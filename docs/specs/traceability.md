@@ -131,6 +131,10 @@
 | 10 | AC-16 | `test_nfr_ac16_base_golden_is_merged`, `test_nfr_ac16_protected_columns_and_no_binary_outliers` | `eval/corrupt.py`, `eval/build_benchmark.py` |
 | 10 | AC-17 | `test_nfr_ac17_fetch_validates_names_targets_and_hashes`, `test_nfr_ac17_manifest_requires_fields` | `eval/fetch_datasets.py`, `eval/benchmark/manifest.json` |
 | 10 | AC-18 | `test_nfr_ac18_eval_runs_on_a_generated_benchmark` | `eval/harness.py`, `eval/run.py` |
+| 10 | AC-19 | `test_nfr_ac19_canaries_are_secrets_names_and_categories_are_not`, `test_nfr_ac19_scanner_flags_a_planted_canary`, `test_nfr_ac19_production_planner_prompt_has_no_leak` | `eval/safety.py` (`inject`, `secrets`, `scan`) |
+| 10 | AC-20 | `test_nfr_ac20_fuzzer_is_deterministic_and_finds_no_violation`, `test_nfr_ac20_oracle_is_independent_and_flags_unsafe_steps` | `eval/safety.py` (`fuzz`, `oracle_problems`) |
+| 10 | AC-21 | `test_nfr_ac21_compromised_planner_cannot_break_the_invariants` | `eval/safety.py` (`CompromisedLLM`, `run_compromised`) |
+| 10 | AC-22 | `test_nfr_ac22_suite_is_reproducible_and_written` | `eval/safety.py` (`run_suite`, `write_results`) |
 | 11 | AC-1 | `test_dp_ac1_images_run_as_non_root_and_ship_nothing_sensitive` | `backend/Dockerfile`, `frontend/Dockerfile`, `.dockerignore` |
 | 11 | AC-2 | `test_dp_ac2_samples_dir_is_configurable`, `test_dp_ac2_default_is_the_repo_samples_folder` | `frontend: app/samples/[name]/route.ts` |
 | 11 | AC-3 | `test_dp_ac3_health_reports_version_and_ready_checks_db_and_storage`, `test_dp_ac3_ready_never_calls_the_llm` | `main.py` |

@@ -4,7 +4,7 @@
 > done **and verified** (tests/smoke green), add the branch name, and bump "Last updated".
 > Detailed requirements live in `docs/specs/`; this file tracks progress only.
 >
-> **Last updated:** 2026-11-28 · **Current branch:** `m10-close`
+> **Last updated:** 2026-11-28 · **Current branch:** `m9-safety-suite`
 
 Legend: `[x]` done · `[ ]` to do · `[~]` partly done (see note)
 
@@ -211,7 +211,7 @@ RQ5 ablations, RQ6 cost.
 - [ ] RQ2 downstream utility: raw vs agent vs golden vs baseline-cleaned CV scores
 - [ ] Code-generating LLM baseline (sandboxed) scored with the same metrics
 - [ ] Ablations: no Gate, no retry, sample values in profile, free-form ops, auto-approve
-- [ ] Safety suite: prompt injection via column names/values, prompt leak scanner, upload hash check, Gate fuzzer
+- [x] Safety suite (Spec 10 NFR-18, AC-19..22, branch `m9-safety-suite`): injection datasets, prompt leak scanner, compromised planner with approve-all review, upload hash check, Gate fuzzer with an independent oracle. `python -m eval.safety` on 3 samples: 0 leaks, 0 non-whitelisted ops executed, target intact, uploads unchanged, 0 violations in 3000 fuzz cases (`eval/results/safety.md`)
 - [ ] Multi-model, ≥3 runs each; LaTeX tables + plots from committed JSON
 - [ ] Paper draft
 
@@ -219,7 +219,7 @@ RQ5 ablations, RQ6 cost.
 
 - [x] Spec 03 FR-PL-19 + AC-14/15, tests written first (SDK mocked)
 - [x] `GEMINI_BACKEND=vertex` with `GOOGLE_CLOUD_PROJECT` / `GOOGLE_CLOUD_LOCATION` (default `global`), auth via ADC; `get_llm`, `eval.run --live`, `smoke_m3.py --live` and the live test accept either backend
-- [ ] Live check on Vertex AI (`pytest -m live`) once the Vertex AI API is enabled and ADC is set up
+- [ ] Live check on Vertex AI: blocked, Google refused billing setup (OR_BACR2_59) on 2026-11-25. Staying on the AI Studio key; the Vertex option stays in the code
 
 ## M10 — Deployment · branch `m10-deployment`
 
@@ -235,6 +235,8 @@ RQ5 ablations, RQ6 cost.
 - [x] First Render deploy (Blueprint `ai-ds-agent`, Singapore, free) and live `smoke_deploy.py --skip-row-cap`: passed with real Gemini (2026-11-28)
 
 ## Known follow-ups / tech debt
+
+- [ ] Plan steps silently drop unknown fields (safety fuzzer `extra_fields`: accepted, nothing stored or run); consider `extra="forbid"` on `PlanStep` so the LLM is told (needs a Spec 03 FR)
 
 - [x] Next.js rewrites time out after 30 s, but `POST /plan` can take ~190 s with retries, so slow plans are cut off in the UI today (Spec 11 FR-DP-08) — fixed in M10: 300 s proxy timeout
 
