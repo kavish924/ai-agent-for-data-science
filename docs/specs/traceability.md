@@ -136,6 +136,10 @@
 | 10 | AC-20 | `test_nfr_ac20_fuzzer_is_deterministic_and_finds_no_violation`, `test_nfr_ac20_oracle_is_independent_and_flags_unsafe_steps` | `eval/safety.py` (`fuzz`, `oracle_problems`) |
 | 10 | AC-21 | `test_nfr_ac21_compromised_planner_cannot_break_the_invariants` | `eval/safety.py` (`CompromisedLLM`, `run_compromised`) |
 | 10 | AC-22 | `test_nfr_ac22_suite_is_reproducible_and_written` | `eval/safety.py` (`run_suite`, `write_results`) |
+| 10 | AC-23 | `test_nfr_ac23_test_rows_are_clean_disjoint_and_deterministic`, `test_nfr_ac23_no_leak_scenario_has_no_target_copy` | `eval/downstream.py` (`prepare`) |
+| 10 | AC-24 | `test_nfr_ac24_every_arm_is_scored_and_leakage_shows_as_optimism`, `test_nfr_ac24_golden_and_baseline_steps_pass_the_gate` | `eval/downstream.py` (`evaluate`, `golden_steps`, `baseline_steps`) |
+| 10 | AC-25 | `test_nfr_ac25_seeds_are_averaged_per_source_and_failures_counted` | `eval/downstream.py` (`aggregate`) |
+| 10 | AC-26 | `test_nfr_ac26_failing_planner_only_fails_the_agent_arms`, `test_nfr_ac26_suite_is_reproducible_and_names_the_planner` | `eval/downstream.py` (`run_one`, `run_suite`, `write_results`) |
 | 11 | AC-1 | `test_dp_ac1_images_run_as_non_root_and_ship_nothing_sensitive` | `backend/Dockerfile`, `frontend/Dockerfile`, `.dockerignore` |
 | 11 | AC-2 | `test_dp_ac2_samples_dir_is_configurable`, `test_dp_ac2_default_is_the_repo_samples_folder` | `frontend: app/samples/[name]/route.ts` |
 | 11 | AC-3 | `test_dp_ac3_health_reports_version_and_ready_checks_db_and_storage`, `test_dp_ac3_ready_never_calls_the_llm` | `main.py` |

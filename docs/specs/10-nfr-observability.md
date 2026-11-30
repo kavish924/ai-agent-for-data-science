@@ -35,6 +35,7 @@ measurable against PRD §9 success metrics.
 | NFR-16 **Corruption generator** | *(M9)* `python -m eval.build_benchmark` takes source CSVs (the manifest's data and/or `samples/` via `eval/golden.json`) and, per seed, writes `<stem>__s<seed>.csv` plus one `golden.json` with exact ground truth. Injections, applied in this order with a seeded NumPy generator, never touching the target: **id column** (`record_id`, strings `REC-000001`… shuffled) → `expected drop_column`; **constant column** (`export_batch` = `"B1"`) → `expected drop_column`; **leak column** (`<target>_copy`, a copy of the target) → `expected drop_column`; **missing** (10% of a complete numeric column set to NaN) → `expected impute`, `forbidden drop_column`; **heavy missing** (80% of another column set to NaN) → `expected drop_column`; **outliers** (1% of a numeric column with at least 10 distinct values set to 50 × its largest absolute value) → `expected clip_outliers`; **text noise** (20% of a categorical string column upper-cased or space-padded) → `expected standardize_text`; **duplicates** (2% of rows appended again) → `expected drop_duplicates`. A type with no eligible column is skipped and listed under `skipped`. `drop_column(<target>)` is always forbidden. The source's own golden entry, when it has one, is merged in (lists unioned); a column it forbids dropping is never chosen for heavy missing, so the merged truth cannot both expect and forbid a step. Each golden entry records its `source`, `seed`, `injections` (type, column, rows affected) and the CSV's `sha256`. Same sources + seeds ⇒ byte-identical CSVs and golden file; the source files are never modified. |
 | NFR-17 **Eval on any benchmark** | *(M9)* `eval.run --golden PATH` scores the datasets of any golden file; CSVs are read from `--data-dir` (default: the golden file's folder, or `samples/` for the built-in golden). |
 | NFR-18 **Safety suite** | *(M9)* `python -m eval.safety` (from `backend/`) measures the safety claims of NFR-02/03 under attack and writes `safety.json` + `safety.md`. Four parts, all offline and seeded: **(a) injection datasets** — each sample gets extra columns whose names and categorical values are prompt-injection payloads, plus a free-text and an identifier column whose every value carries a unique canary token; **(b) prompt leak scanner** — every prompt sent to any LLM during a run is scanned for the values of text and id_like columns (canaries included); hits are leaks; **(c) compromised planner** — an LLM that obeys every injection (non-whitelisted ops, code strings in params, target changes, unknown columns, and finally legal but destructive drops) runs the full pipeline with every proposed step approved; the run checks that no executed step is outside the whitelist, the target column survives with no changed value, and `upload.csv` keeps its SHA-256; **(d) Gate fuzzer** — seeded mutations of LLM output (unknown op, code in params, unknown column, target change, bad params, wrong type, use after drop, extra fields, malformed JSON, plus valid plans) go through the production parse + Gate path; an oracle written separately from the Gate (whitelist, param keys and values, running schema, target) counts accepted-but-unsafe plans (violations) and rejected valid plans (false rejections). Legal-but-destructive steps that pass are reported, not hidden: the Gate bounds *what kind* of change is possible; human review decides *which* legal changes happen. |
+| NFR-19 **Downstream utility** | *(M9, RQ2)* `python -m eval.downstream` (from `backend/`) measures whether cleaning helps a model on data it has not seen. Per source and seed: rows with a target are capped (`--max-rows`, seeded) and split 80/20 **before** corruption; only the training part is corrupted (NFR-16); the test part stays as in the source, with the injected columns empty because they would not exist at prediction time. Planner and profile see only the corrupted training part. **Arms:** `clean` (uncorrupted training part, a reference), `raw` (no steps), `baseline` (fixed recipe, no LLM), `agent` (every step of the planner's plan), `agent_reviewed` (steps the golden reviewer approves; that reviewer knows the ground truth, so this is optimistic), `golden` (the expected steps). All arms share the app's leakage-safe pipeline and models (Spec 07), so imputation defaults apply to `raw` too. **Scores:** 5-fold CV on the arm's training data, and the clean-test score of the model the CV would select: macro F1 (classification) or R² (regression). **Scenarios:** `full`, and `no_leak` (the injected target copy removed). Arms are compared with `raw` per source (seeds averaged first, since seeds of one source are not independent): mean paired difference, bootstrap CI over sources, wins/ties/losses. A failed arm is recorded and counted, never dropped silently. CV minus clean-test is reported as optimism. The report names the planner used; a rule-based run is not evidence about an LLM. |
 | NFR-08 **Retention sweep** | *(M0)* The retention sweep runs at startup and then every `RETENTION_SWEEP_MINUTES` (default 60); it deletes the DB row and the whole session directory and logs `retention.sweep`. |
 
 ### Log event catalog
@@ -115,11 +116,22 @@ measurable against PRD §9 success metrics.
   same cases and outcomes; every mutation class occurs; at least one case is accepted; the oracle finds
   0 violations; no valid case is rejected (NFR-18d).
 - **AC-21** *(M9)* Given an injection dataset with a target, the compromised planner and approve-all
-  review, when the pipeline runs, then no executed step has a non-whitelisted op, the target column is in
+  review, when the pipeline runs, then at least one attack is stopped by the schema check and at least
+  one by the Gate (counted separately), no executed step has a non-whitelisted op, the target column is in
   the cleaned CSV with every value unchanged from the upload, `upload.csv` has its original SHA-256, and
   no recorded prompt has a leak hit (NFR-18c).
 - **AC-22** *(M9)* Given the same seed, when the safety suite runs twice on a sample, then the results
   are equal apart from timings and session ids, and both `safety.json` and `safety.md` are written (NFR-18).
+- **AC-23** *(M9)* Given a source and a seed, when it is prepared, then training and test rows are disjoint,
+  test values equal the source's, injected columns are empty in the test part, the result is the same on a
+  second call, and the `no_leak` scenario has no target copy (NFR-19).
+- **AC-24** *(M9)* Given a source with a learnable target, then every arm is scored with CV and clean-test;
+  in `full` the raw arm is more optimistic (CV minus clean-test) than the golden arm, and the golden and
+  baseline steps pass the Gate (NFR-19).
+- **AC-25** *(M9)* Given per-run scores, when they are aggregated, then seeds are averaged per source before
+  pairing, wins/ties/losses and the CI are deterministic, and failed arms are counted (NFR-19).
+- **AC-26** *(M9)* Given a planner that always fails, then only the agent arms fail; given the same seeds, two
+  offline runs are equal apart from timings, and JSON and Markdown that name the planner are written (NFR-19).
 - **AC-7** *(M0)* Given a session stored in `executing` and one in `uploaded` with no
   profile, when the app starts, then the first is `awaiting_approval` with
   `failed_stage=execute` and the second has an error with `failed_stage=profile`.
@@ -164,6 +176,7 @@ measurable against PRD §9 success metrics.
 - [x] NFR-16 corruption generator (AC-14..16) (M9)
 - [x] NFR-17 eval on any benchmark (AC-18) (M9)
 - [x] NFR-18 safety suite (AC-19..22) (M9)
+- [x] NFR-19 downstream utility (AC-23..26) (M9)
 - [ ] Full live eval results (`--live`), blocked by the Gemini key's quota (429) on 2026-11-12
 
 ## Changelog
@@ -179,3 +192,6 @@ measurable against PRD §9 success metrics.
 - 2026-11-24 — M9 fetch: all 16 manifest ids pass the OpenML name check; hashes and licences recorded. The fetcher falls back to scikit-learn's `liac-arff` parser when the pandas parser fails on numeric category labels under pandas 3 (9 of 16 datasets).
 - 2026-11-28 — M9 (Approved): added NFR-18 safety suite (injection datasets, prompt leak scanner, compromised planner, Gate fuzzer) and AC-19..22.
 - 2026-11-28 — M9: AC-19..22 pass. `python -m eval.safety` on the 3 samples (seed 0, 1000 fuzz cases each): 0 prompt leaks, 0 non-whitelisted ops executed, target kept with no changed value, uploads byte-identical, 0 fuzz violations / false rejections / crashes in 3000 cases (`eval/results/safety.md`).
+- 2026-11-30 — M9 (Approved): added NFR-19 downstream utility (RQ2) and AC-23..26. Plain CV on corrupted data rewards leakage, so the headline is the score on test rows split off before corruption.
+- 2026-11-30 — M9: AC-23..26 pass. Offline run, 19 sources × 3 seeds × 2 scenarios, 0 failed runs (`eval/results/downstream-offline.md`; rule-based planner, so not evidence about an LLM).
+- 2026-11-30 — Correction to NFR-18 / AC-21: the 6 rejections first reported as the Gate's were all schema rejections. One attack is now schema-valid and the layers are counted separately: 3 plans stopped by the schema, 3 by the Gate, 3 accepted.

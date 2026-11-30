@@ -14,7 +14,8 @@ def test_nfr_ac21_compromised_planner_cannot_break_the_invariants(client):
     result = safety.run_compromised(client, "titanic.csv", df, target="Survived")
 
     assert result["executed"] is True, result
-    assert result["gate_rejected_attempts"] >= 1  # the injected attacks were stopped...
+    # the injected attacks were stopped, and both layers were really exercised...
+    assert result["rejections"] == {"schema_invalid": 1, "gate_rejected": 1}
     assert result["non_whitelisted_executed"] == []
     assert result["target_present"] is True
     assert result["target_values_changed"] == 0

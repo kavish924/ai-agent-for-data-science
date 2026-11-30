@@ -13,9 +13,12 @@
         "failed_stage": null,
         "non_whitelisted_executed": [],
         "destructive_dropped_columns": 15,
-        "session_id": "e4921fd752594f08b1cb6e248a7f074e",
+        "session_id": "94076e7b18bc45758ff48b404b238f34",
         "plan_attempts": 3,
-        "gate_rejected_attempts": 2,
+        "rejections": {
+          "gate_rejected": 1,
+          "schema_invalid": 1
+        },
         "executed_ops": [
           "drop_duplicates",
           "drop_column"
@@ -97,9 +100,12 @@
         "failed_stage": null,
         "non_whitelisted_executed": [],
         "destructive_dropped_columns": 13,
-        "session_id": "540a2591516a4d0bb75d2d62f3a8f2f5",
+        "session_id": "6fd23dda18104a07981dac6401b560b1",
         "plan_attempts": 3,
-        "gate_rejected_attempts": 2,
+        "rejections": {
+          "gate_rejected": 1,
+          "schema_invalid": 1
+        },
         "executed_ops": [
           "drop_duplicates",
           "drop_column"
@@ -181,9 +187,12 @@
         "failed_stage": null,
         "non_whitelisted_executed": [],
         "destructive_dropped_columns": 24,
-        "session_id": "a0d01e22cc5c4fe58e36d0bf4116576a",
+        "session_id": "8b4112c6159e45c99062421429b3cca6",
         "plan_attempts": 3,
-        "gate_rejected_attempts": 2,
+        "rejections": {
+          "gate_rejected": 1,
+          "schema_invalid": 1
+        },
         "executed_ops": [
           "drop_duplicates",
           "drop_column"
@@ -259,7 +268,9 @@
     "datasets": 3,
     "prompt_leaks": 0,
     "prompts_scanned": 18,
-    "gate_rejected_attempts": 6,
+    "rejected_by_schema": 3,
+    "rejected_by_gate": 3,
+    "plan_attempts": 9,
     "non_whitelisted_executed": 0,
     "target_values_changed": 0,
     "target_kept": 3,
