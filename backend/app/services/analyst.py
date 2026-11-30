@@ -230,7 +230,8 @@ def _features(frame: pd.DataFrame, target: str) -> tuple[pd.DataFrame, list[str]
         elif kind in ("categorical", "boolean"):
             categorical.append(column)
             series = frame[column]
-            columns[column] = series.astype(object).where(series.isna(), series.astype(str))
+            # sklearn can't compare pd.NA (nullable dtypes from structural ops): FR-ML-16
+            columns[column] = series.astype(str).astype(object).where(series.notna(), np.nan)
         else:
             excluded.append(column)
     return pd.DataFrame(columns, index=frame.index), numeric, categorical, excluded
