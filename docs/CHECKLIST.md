@@ -4,7 +4,7 @@
 > done **and verified** (tests/smoke green), add the branch name, and bump "Last updated".
 > Detailed requirements live in `docs/specs/`; this file tracks progress only.
 >
-> **Last updated:** 2026-11-30 · **Current branch:** `fix/ml-missing-extension-dtypes`
+> **Last updated:** 2026-11-30 · **Current branch:** `m9-downstream-utility`
 
 Legend: `[x]` done · `[ ]` to do · `[~]` partly done (see note)
 
@@ -208,7 +208,9 @@ RQ5 ablations, RQ6 cost.
 - [x] Offline baseline on the full benchmark, 57 datasets (19 sources × 3 seeds): 57/57 ran every stage; F1 0.58, 0/57 sensible, 100% approval, 0% forbidden, 9.6 s mean to report (`eval/results/benchmark-offline.md`)
 - [x] Fetched all 16 OpenML datasets (every id passed the name check); hashes + licences in the manifest. `house-prices` reports licence "NA": check before redistributing
 - [ ] Natural (uncorrupted) golden plans for the OpenML datasets + second annotator (κ)
-- [ ] RQ2 downstream utility: raw vs agent vs golden vs baseline-cleaned CV scores
+- [x] RQ2 downstream utility, offline (Spec 10 NFR-19, AC-23..26, branch `m9-downstream-utility`): CV and clean-test scores for clean / raw / baseline / agent / golden, with and without the injected target copy. 114 runs, 0 failed (`eval/results/downstream-offline.md`)
+- [ ] RQ2 downstream utility with a real LLM planner (`python -m eval.downstream --live --cache DIR`)
+- [x] Correction: the safety suite's 6 "Gate" rejections were schema rejections; layers now counted separately (3 schema, 3 Gate, 3 accepted). The description of PR #15 still has the old claim
 - [ ] Code-generating LLM baseline (sandboxed) scored with the same metrics
 - [ ] Ablations: no Gate, no retry, sample values in profile, free-form ops, auto-approve
 - [x] Safety suite (Spec 10 NFR-18, AC-19..22, branch `m9-safety-suite`): injection datasets, prompt leak scanner, compromised planner with approve-all review, upload hash check, Gate fuzzer with an independent oracle. `python -m eval.safety` on 3 samples: 0 leaks, 0 non-whitelisted ops executed, target intact, uploads unchanged, 0 violations in 3000 fuzz cases (`eval/results/safety.md`)
