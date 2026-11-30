@@ -30,6 +30,7 @@ baseline models with cross-validation, and compare them without data leakage.
 | FR-ML-13 | *(M5)* Datasets above `MODEL_MAX_ROWS` (default 50,000) are down-sampled with the fixed seed (stratified for classification) before splitting; the sample size is recorded. Feature columns that are `id_like`, text or datetime are excluded and listed. |
 | FR-ML-14 | *(M5, UI)* The Download screen offers **Train baseline models**: target preselected (session target, else the top suggestion), progress while training, then a comparison table (CV mean ± std and hold-out score per model, best marked, dummy shown as the floor) with a "baselines, not production models" note. |
 | FR-ML-15 | *(M7)* Once a plan has run, each `GET /targets` suggestion carries `changed_by_plan: true` when an executed step dropped, imputed, clipped or cast that column; the Model panel leaves those out of its target list (the session's own target always stays), so the user can't pick a target the server would refuse. |
+| FR-ML-16 | *(fix)* Missing values in feature columns reach the pipelines as `np.nan`, whatever dtype the replayed structural ops produced (`standardize_text` and `cast_type` create nullable pandas dtypes whose missing marker is `pd.NA`, which scikit-learn can't compare). Present values and the cleaned CSV are unaffected. |
 | FR-ML-11 | *(M5)* **No leakage from cleaning.** Ops are classed *structural* (`drop_duplicates`, `drop_column`, `cast_type`, `parse_datetime`, `standardize_text`) or *statistical* (`impute`, `clip_outliers`). The Analyst replays only the approved structural ops on `upload.csv`; statistical ops are re-created inside each model's `Pipeline` (imputer, `IQRClipper`) so they are fit on training folds only. The cleaned CSV deliverable still applies all approved ops; the report states this split. |
 
 ## Interfaces
@@ -72,6 +73,9 @@ baseline models with cross-validation, and compare them without data leakage.
 - **AC-12** *(M7)* Given an executed plan that imputed `Embarked`, `GET /targets` marks it
   `changed_by_plan: true` and the Model panel doesn't offer it; untouched columns are
   `false` and offered.
+- **AC-13** *(fix)* Given an approved `standardize_text` or `cast_type` (`str`, `int`,
+  `float`, `bool`, `category`) step on a feature column that has missing values, every
+  baseline trains with finite CV scores, and no feature cell the pipelines receive is `pd.NA`.
 
 ## Dependencies
 
@@ -102,6 +106,7 @@ baseline models with cross-validation, and compare them without data leakage.
 - [x] FR-ML-08 background job + `model_runs.json`
 - [x] FR-ML-11 structural replay
 - [x] FR-ML-14 UI
+- [x] FR-ML-16 missing values normalised to `np.nan`
 
 ## Changelog
 
@@ -110,3 +115,5 @@ baseline models with cross-validation, and compare them without data leakage.
 - 2026-11-12 — M5 complete: AC-1..11 pass. Titanic via the API: random forest F1 0.801 vs dummy 0.381 (5-fold CV), 2.3 s; only structural ops replayed.
 - 2026-11-12 — M7: FR-ML-15 / AC-12 (targets changed by the plan are flagged and hidden).
 - 2026-11-12 — M7 complete: AC-12 passes.
+- 2026-11-30 — Fix: FR-ML-16 / AC-13 (training failed on `pd.NA` in categorical features
+  after `standardize_text` / `cast_type`); AC-13 passes.

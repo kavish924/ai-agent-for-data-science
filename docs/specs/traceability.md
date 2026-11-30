@@ -87,6 +87,7 @@
 | 07 | AC-10 | `test_ml_ac10_best_model_is_never_the_dummy` | `services/analyst.py` |
 | 07 | AC-11 | `test_ml_ac11_results_table_marks_the_best_model`, `test_ml_ac11_train_sends_the_chosen_target` | `frontend: ModelPanel.tsx` |
 | 07 | AC-12 | `test_ml_ac12_targets_changed_by_the_plan_are_flagged`, `test_ml_ac12_model_panel_hides_targets_changed_by_the_plan` | `routers/models.py`; `frontend: ModelPanel.tsx` |
+| 07 | AC-13 | `test_ml_ac13_missing_values_survive_structural_ops` | `services/analyst.py` (`_features`) |
 | 08 | AC-1 | `test_rp_ac1_seven_sections_in_order` | `services/reporter.py`, `templates/report.html.j2` |
 | 08 | AC-2 | `test_rp_ac2_step_shows_rationale_status_and_logged_counts` | `services/reporter.py` |
 | 08 | AC-3 | `test_rp_ac3_numbers_come_from_artifacts`, `test_rp_ac3_render_fills_numbers_from_facts` | `services/reporter.py`, `services/narrator.py` |

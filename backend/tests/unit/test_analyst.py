@@ -13,6 +13,7 @@ from sklearn.pipeline import Pipeline
 
 from app.services.analyst import (
     TargetError,
+    _features,
     build_pipeline,
     replay_structural,
     suggest_targets,
@@ -155,3 +156,33 @@ def test_ml_fr13_large_data_is_sampled_with_the_seed():
     assert runs["rows"]["sampled"] is True
     excluded = set(runs["features"]["excluded"])
     assert {"PassengerId", "Name", "Ticket"} <= excluded
+
+
+@pytest.mark.parametrize(
+    ("values", "op", "params"),
+    [
+        (["North ", np.nan, "south"], "standardize_text", {"ops": ["trim"]}),
+        (["North", np.nan, "south"], "cast_type", {"to": "str"}),
+        (["North", np.nan, "south"], "cast_type", {"to": "category"}),
+        (["yes", np.nan, "no"], "cast_type", {"to": "bool"}),
+        ([3.0, np.nan, 7.0], "cast_type", {"to": "int"}),
+        ([1.0, np.nan, 0.0], "cast_type", {"to": "int"}),  # typed boolean, dtype Int64
+        ([3.5, np.nan, 7.5], "cast_type", {"to": "float"}),
+        ([3.0, np.nan, 7.0], "cast_type", {"to": "str"}),
+    ],
+)
+def test_ml_ac13_missing_values_survive_structural_ops(values, op, params):
+    rows = 120
+    rng = np.random.default_rng(3)
+    df = pd.DataFrame({"feature": values * (rows // 3), "size": rng.normal(0, 1, rows),
+                       "label": rng.choice(["a", "b"], rows)})
+    steps = [{"op": op, "column": "feature", "params": params, "status": "approved"}]
+
+    features, *_ = _features(replay_structural(df, steps)[0], "label")
+    assert features["feature"].isna().sum() == rows // 3  # still missing...
+    assert not any(v is pd.NA for v in features["feature"].astype(object))  # ...as NaN
+
+    runs = _train(df, "label", steps)
+    assert "feature" in runs["features"]["numeric"] + runs["features"]["categorical"]
+    for model in runs["models"]:
+        assert all(score is not None for score in model["cv"]["f1_macro"]["folds"])

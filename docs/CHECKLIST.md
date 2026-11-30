@@ -4,7 +4,7 @@
 > done **and verified** (tests/smoke green), add the branch name, and bump "Last updated".
 > Detailed requirements live in `docs/specs/`; this file tracks progress only.
 >
-> **Last updated:** 2026-11-28 · **Current branch:** `m9-safety-suite`
+> **Last updated:** 2026-11-30 · **Current branch:** `fix/ml-missing-extension-dtypes`
 
 Legend: `[x]` done · `[ ]` to do · `[~]` partly done (see note)
 
@@ -220,6 +220,11 @@ RQ5 ablations, RQ6 cost.
 - [x] Spec 03 FR-PL-19 + AC-14/15, tests written first (SDK mocked)
 - [x] `GEMINI_BACKEND=vertex` with `GOOGLE_CLOUD_PROJECT` / `GOOGLE_CLOUD_LOCATION` (default `global`), auth via ADC; `get_llm`, `eval.run --live`, `smoke_m3.py --live` and the live test accept either backend
 - [ ] Live check on Vertex AI: blocked, Google refused billing setup (OR_BACR2_59) on 2026-11-25. Staying on the AI Studio key; the Vertex option stays in the code
+
+## Fix — Missing values in model features · branch `fix/ml-missing-extension-dtypes`
+
+- [x] Spec 07 FR-ML-16 + AC-13, test written first (4 of 8 cases failed before the fix)
+- [x] `_features` hands missing categorical/boolean values to the pipelines as `np.nan`, so `standardize_text` / `cast_type` on a column with gaps no longer breaks training
 
 ## M10 — Deployment · branch `m10-deployment`
 
