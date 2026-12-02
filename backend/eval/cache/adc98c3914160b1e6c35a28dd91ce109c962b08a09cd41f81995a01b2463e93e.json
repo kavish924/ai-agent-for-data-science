@@ -1,0 +1,7 @@
+{
+ "key": "adc98c3914160b1e6c35a28dd91ce109c962b08a09cd41f81995a01b2463e93e",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 16 duplicate rows which should be removed.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\",\n     \"num_dependents\"\n    ]\n   },\n   \"rationale\": \"export_batch is a single-value column, and num_dependents has 79.9% null cells.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"existing_credits\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"existing_credits has 10.3% null values and is numeric.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"savings_status\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"savings_status has casing and spacing variations in its categories.\"\n  }\n]}",
+ "prompt_tokens": 4173,
+ "output_tokens": 298
+}

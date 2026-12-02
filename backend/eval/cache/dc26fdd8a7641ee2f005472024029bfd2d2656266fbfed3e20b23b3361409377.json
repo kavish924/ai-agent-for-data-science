@@ -1,0 +1,7 @@
+{
+ "key": "dc26fdd8a7641ee2f005472024029bfd2d2656266fbfed3e20b23b3361409377",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"schema\": \"v1\",\n  \"steps\": [\n    {\n      \"op\": \"drop_duplicates\",\n      \"column\": null,\n      \"params\": {},\n      \"rationale\": \"Dataset contains 92 duplicate rows which should be removed.\"\n    },\n    {\n      \"op\": \"drop_column\",\n      \"column\": null,\n      \"params\": {\n        \"columns\": [\n          \"export_batch\"\n        ]\n      },\n      \"rationale\": \"Column export_batch has a single value (4693 counts of B1) providing no variance.\"\n    },\n    {\n      \"op\": \"drop_column\",\n      \"column\": null,\n      \"params\": {\n        \"columns\": [\n          \"class_copy\"\n        ]\n      },\n      \"rationale\": \"Column class_copy is a duplicate/redundant copy of the target column class.\"\n    },\n    {\n      \"op\": \"impute\",\n      \"column\": \"word_freq_free\",\n      \"params\": {\n        \"strategy\": \"median\"\n      },\n      \"rationale\": \"Column word_freq_free has 467 null values (10.0% missing).\"\n    },\n    {\n      \"op\": \"drop_column\",\n      \"column\": null,\n      \"params\": {\n        \"columns\": [\n          \"char_freq_%28\"\n        ]\n      },\n      \"rationale\": \"Column char_freq_%28 has 3754 null values (80.0% missing), exceeding safe imputation thresholds.\"\n    }\n  ]\n}",
+ "prompt_tokens": 10825,
+ "output_tokens": 376
+}

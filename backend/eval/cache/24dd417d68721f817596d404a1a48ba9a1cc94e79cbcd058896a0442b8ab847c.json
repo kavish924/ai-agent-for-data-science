@@ -1,0 +1,7 @@
+{
+ "key": "24dd417d68721f817596d404a1a48ba9a1cc94e79cbcd058896a0442b8ab847c",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"schema\": \"v1\",\n  \"steps\": [\n    {\n      \"op\": \"drop_column\",\n      \"column\": null,\n      \"params\": {\n        \"columns\": [\n          \"export_batch\",\n          \"class_copy\"\n        ]\n      },\n      \"rationale\": \"Drop redundant or single-value columns: export_batch has a single value (49819 counts of 'B1') and class_copy duplicates the protected target column.\"\n    },\n    {\n      \"op\": \"standardize_text\",\n      \"column\": \"race\",\n      \"params\": {\n        \"ops\": [\n          \"trim\",\n          \"lowercase\",\n          \"collapse_spaces\"\n        ]\n      },\n      \"rationale\": \"The race column contains messy casing and whitespace variations (e.g., ' White  ', 'WHITE', 'Black').\"\n    }\n  ]\n}",
+ "prompt_tokens": 4511,
+ "output_tokens": 212
+}

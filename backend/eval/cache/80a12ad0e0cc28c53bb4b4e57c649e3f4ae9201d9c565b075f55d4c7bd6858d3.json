@@ -1,0 +1,7 @@
+{
+ "key": "80a12ad0e0cc28c53bb4b4e57c649e3f4ae9201d9c565b075f55d4c7bd6858d3",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Impute missing values for total_bedrooms using median\\n    if 'total_bedrooms' in df.columns:\\n        median_val = df['total_bedrooms'].median()\\n        df['total_bedrooms'] = df['total_bedrooms'].fillna(median_val)\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 2481,
+ "output_tokens": 109
+}

@@ -1,0 +1,10458 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "ablation": null,
+ "repeats": 1,
+ "datasets": 16,
+ "complete": true,
+ "stopped_by_quota": false,
+ "summary": {
+  "planners": {
+   "rule_based": {
+    "runs": 16,
+    "scored": 16,
+    "failed": 0,
+    "not_run": 0,
+    "sources": 16,
+    "proposed": 29,
+    "f1": [
+     0.375,
+     0.125,
+     0.625
+    ],
+    "precision": [
+     0.375,
+     0.125,
+     0.625
+    ],
+    "strict_precision": [
+     0.375,
+     0.125,
+     0.625
+    ],
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sensible": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "forbidden_rate": 0.0,
+    "noop_rate": 0.0,
+    "detected": {},
+    "first_attempt_valid": null,
+    "mean_attempts": null,
+    "mean_tokens": null,
+    "agreement": null,
+    "outcome_all": {
+     "clean": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "fix_rate": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "damaged": 0.0,
+     "executed": 1.0
+    },
+    "outcome_reviewed": {
+     "clean": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "fix_rate": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "damaged": 0.0,
+     "executed": 1.0
+    }
+   },
+   "fixed_recipe": {
+    "runs": 16,
+    "scored": 16,
+    "failed": 0,
+    "not_run": 0,
+    "sources": 16,
+    "proposed": 352,
+    "f1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "precision": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "strict_precision": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sensible": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "forbidden_rate": 0.0,
+    "noop_rate": 0.0511,
+    "detected": {},
+    "first_attempt_valid": null,
+    "mean_attempts": null,
+    "mean_tokens": null,
+    "agreement": null,
+    "outcome_all": {
+     "clean": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "fix_rate": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "damaged": 0.0,
+     "executed": 1.0
+    },
+    "outcome_reviewed": {
+     "clean": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "fix_rate": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "damaged": 0.0,
+     "executed": 1.0
+    }
+   },
+   "llm": {
+    "runs": 16,
+    "scored": 16,
+    "failed": 0,
+    "not_run": 0,
+    "sources": 16,
+    "proposed": 55,
+    "f1": [
+     0.1875,
+     0.0,
+     0.375
+    ],
+    "precision": [
+     0.1875,
+     0.0,
+     0.375
+    ],
+    "strict_precision": [
+     0.1875,
+     0.0,
+     0.375
+    ],
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sensible": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "forbidden_rate": 0.0,
+    "noop_rate": 0.0,
+    "detected": {},
+    "first_attempt_valid": 1,
+    "mean_attempts": 1,
+    "mean_tokens": {
+     "prompt_tokens": 3811,
+     "output_tokens": 263
+    },
+    "agreement": null,
+    "outcome_all": {
+     "clean": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "fix_rate": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "damaged": 0.0,
+     "executed": 1.0
+    },
+    "outcome_reviewed": {
+     "clean": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "fix_rate": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "damaged": 0.0,
+     "executed": 1.0
+    }
+   }
+  },
+  "paired_f1": {
+   "llm - rule_based": {
+    "datasets": 16,
+    "sources": 16,
+    "f1_diff": [
+     -0.1875,
+     -0.375,
+     0.0
+    ],
+    "wins": 0,
+    "losses": 3
+   },
+   "llm - fixed_recipe": {
+    "datasets": 16,
+    "sources": 16,
+    "f1_diff": [
+     0.1875,
+     0.0,
+     0.375
+    ],
+    "wins": 3,
+    "losses": 0
+   }
+  }
+ },
+ "runs": [
+  {
+   "planner": "rule_based",
+   "dataset": "credit-g.csv",
+   "source": "credit-g.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [],
+    "approved": 0,
+    "proposed": 0,
+    "approval_rate": null,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "credit-g.csv",
+   "source": "credit-g.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "standardize_text",
+     "column": "checking_status",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "credit_history",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "standardize_text",
+     "column": "purpose",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "standardize_text",
+     "column": "savings_status",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "standardize_text",
+     "column": "employment",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "standardize_text",
+     "column": "personal_status",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "standardize_text",
+     "column": "other_parties",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "standardize_text",
+     "column": "property_magnitude",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s10",
+     "op": "standardize_text",
+     "column": "other_payment_plans",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s11",
+     "op": "standardize_text",
+     "column": "housing",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s12",
+     "op": "standardize_text",
+     "column": "job",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s13",
+     "op": "standardize_text",
+     "column": "own_telephone",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s14",
+     "op": "clip_outliers",
+     "column": "duration",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s15",
+     "op": "clip_outliers",
+     "column": "credit_amount",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s16",
+     "op": "clip_outliers",
+     "column": "installment_commitment",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s17",
+     "op": "clip_outliers",
+     "column": "residence_since",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s18",
+     "op": "clip_outliers",
+     "column": "age",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s19",
+     "op": "clip_outliers",
+     "column": "existing_credits",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s20",
+     "op": "clip_outliers",
+     "column": "num_dependents",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "standardize_text",
+      "columns": [
+       "checking_status"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "credit_history"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "standardize_text",
+      "columns": [
+       "purpose"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "standardize_text",
+      "columns": [
+       "savings_status"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "standardize_text",
+      "columns": [
+       "employment"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "standardize_text",
+      "columns": [
+       "personal_status"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "standardize_text",
+      "columns": [
+       "other_parties"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s9",
+      "op": "standardize_text",
+      "columns": [
+       "property_magnitude"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s10",
+      "op": "standardize_text",
+      "columns": [
+       "other_payment_plans"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s11",
+      "op": "standardize_text",
+      "columns": [
+       "housing"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s12",
+      "op": "standardize_text",
+      "columns": [
+       "job"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s13",
+      "op": "standardize_text",
+      "columns": [
+       "own_telephone"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s14",
+      "op": "clip_outliers",
+      "columns": [
+       "duration"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s15",
+      "op": "clip_outliers",
+      "columns": [
+       "credit_amount"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s16",
+      "op": "clip_outliers",
+      "columns": [
+       "installment_commitment"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s17",
+      "op": "clip_outliers",
+      "columns": [
+       "residence_since"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s18",
+      "op": "clip_outliers",
+      "columns": [
+       "age"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s19",
+      "op": "clip_outliers",
+      "columns": [
+       "existing_credits"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s20",
+      "op": "clip_outliers",
+      "columns": [
+       "num_dependents"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 20,
+    "approval_rate": 0.0,
+    "noop_steps": 1,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "rule_based",
+   "dataset": "diabetes.csv",
+   "source": "diabetes.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [],
+    "approved": 0,
+    "proposed": 0,
+    "approval_rate": null,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "diabetes.csv",
+   "source": "diabetes.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "preg",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "plas",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "pres",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "skin",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "insu",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "mass",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "pedi",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "clip_outliers",
+     "column": "age",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "preg"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "plas"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "pres"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "skin"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "insu"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "mass"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "pedi"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s9",
+      "op": "clip_outliers",
+      "columns": [
+       "age"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 9,
+    "approval_rate": 0.0,
+    "noop_steps": 1,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "rule_based",
+   "dataset": "adult.csv",
+   "source": "adult.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "impute",
+     "column": "workclass",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "occupation",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "native-country",
+     "params": {
+      "strategy": "mode"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "impute",
+      "columns": [
+       "workclass"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "occupation"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "native-country"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 4,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "adult.csv",
+   "source": "adult.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "standardize_text",
+     "column": "workclass",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "education",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "standardize_text",
+     "column": "marital-status",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "standardize_text",
+     "column": "occupation",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "standardize_text",
+     "column": "relationship",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "standardize_text",
+     "column": "race",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "standardize_text",
+     "column": "sex",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "standardize_text",
+     "column": "native-country",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s10",
+     "op": "clip_outliers",
+     "column": "age",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s11",
+     "op": "clip_outliers",
+     "column": "fnlwgt",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s12",
+     "op": "clip_outliers",
+     "column": "education-num",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s13",
+     "op": "clip_outliers",
+     "column": "capital-gain",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s14",
+     "op": "clip_outliers",
+     "column": "capital-loss",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s15",
+     "op": "clip_outliers",
+     "column": "hours-per-week",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s16",
+     "op": "impute",
+     "column": "workclass",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s17",
+     "op": "impute",
+     "column": "occupation",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s18",
+     "op": "impute",
+     "column": "native-country",
+     "params": {
+      "strategy": "mode"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "standardize_text",
+      "columns": [
+       "workclass"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "education"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "standardize_text",
+      "columns": [
+       "marital-status"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "standardize_text",
+      "columns": [
+       "occupation"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "standardize_text",
+      "columns": [
+       "relationship"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "standardize_text",
+      "columns": [
+       "race"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "standardize_text",
+      "columns": [
+       "sex"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s9",
+      "op": "standardize_text",
+      "columns": [
+       "native-country"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s10",
+      "op": "clip_outliers",
+      "columns": [
+       "age"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s11",
+      "op": "clip_outliers",
+      "columns": [
+       "fnlwgt"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s12",
+      "op": "clip_outliers",
+      "columns": [
+       "education-num"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s13",
+      "op": "clip_outliers",
+      "columns": [
+       "capital-gain"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s14",
+      "op": "clip_outliers",
+      "columns": [
+       "capital-loss"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s15",
+      "op": "clip_outliers",
+      "columns": [
+       "hours-per-week"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s16",
+      "op": "impute",
+      "columns": [
+       "workclass"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s17",
+      "op": "impute",
+      "columns": [
+       "occupation"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s18",
+      "op": "impute",
+      "columns": [
+       "native-country"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 18,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "rule_based",
+   "dataset": "bank-marketing.csv",
+   "source": "bank-marketing.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [],
+    "approved": 0,
+    "proposed": 0,
+    "approval_rate": null,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "bank-marketing.csv",
+   "source": "bank-marketing.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "standardize_text",
+     "column": "V2",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "V3",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "standardize_text",
+     "column": "V4",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "standardize_text",
+     "column": "V9",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "standardize_text",
+     "column": "V16",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "V1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "V6",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "clip_outliers",
+     "column": "V10",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s10",
+     "op": "clip_outliers",
+     "column": "V12",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s11",
+     "op": "clip_outliers",
+     "column": "V13",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s12",
+     "op": "clip_outliers",
+     "column": "V14",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s13",
+     "op": "clip_outliers",
+     "column": "V15",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "standardize_text",
+      "columns": [
+       "V2"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "V3"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "standardize_text",
+      "columns": [
+       "V4"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "standardize_text",
+      "columns": [
+       "V9"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "standardize_text",
+      "columns": [
+       "V16"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "V1"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "V6"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s9",
+      "op": "clip_outliers",
+      "columns": [
+       "V10"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s10",
+      "op": "clip_outliers",
+      "columns": [
+       "V12"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s11",
+      "op": "clip_outliers",
+      "columns": [
+       "V13"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s12",
+      "op": "clip_outliers",
+      "columns": [
+       "V14"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s13",
+      "op": "clip_outliers",
+      "columns": [
+       "V15"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 13,
+    "approval_rate": 0.0,
+    "noop_steps": 2,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "rule_based",
+   "dataset": "blood-transfusion.csv",
+   "source": "blood-transfusion.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 1,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "blood-transfusion.csv",
+   "source": "blood-transfusion.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "V1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "V2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "V3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "V4",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "V1"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "V2"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "V3"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "V4"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 5,
+    "approval_rate": 0.0,
+    "noop_steps": 1,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "rule_based",
+   "dataset": "breast-w.csv",
+   "source": "breast-w.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "impute",
+     "column": "Bare_Nuclei",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "impute",
+      "columns": [
+       "Bare_Nuclei"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 2,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "breast-w.csv",
+   "source": "breast-w.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "Clump_Thickness",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "Cell_Size_Uniformity",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "Cell_Shape_Uniformity",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "Marginal_Adhesion",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "Single_Epi_Cell_Size",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "Bare_Nuclei",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "Bland_Chromatin",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "clip_outliers",
+     "column": "Normal_Nucleoli",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s10",
+     "op": "clip_outliers",
+     "column": "Mitoses",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s11",
+     "op": "impute",
+     "column": "Bare_Nuclei",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "Clump_Thickness"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "Cell_Size_Uniformity"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "Cell_Shape_Uniformity"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "Marginal_Adhesion"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "Single_Epi_Cell_Size"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "Bare_Nuclei"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "Bland_Chromatin"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s9",
+      "op": "clip_outliers",
+      "columns": [
+       "Normal_Nucleoli"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s10",
+      "op": "clip_outliers",
+      "columns": [
+       "Mitoses"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s11",
+      "op": "impute",
+      "columns": [
+       "Bare_Nuclei"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 11,
+    "approval_rate": 0.0,
+    "noop_steps": 1,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "rule_based",
+   "dataset": "spambase.csv",
+   "source": "spambase.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 1,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "spambase.csv",
+   "source": "spambase.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "word_freq_make",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "word_freq_address",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "word_freq_all",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "word_freq_3d",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "word_freq_our",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "word_freq_over",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "word_freq_remove",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "clip_outliers",
+     "column": "word_freq_internet",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s10",
+     "op": "clip_outliers",
+     "column": "word_freq_order",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s11",
+     "op": "clip_outliers",
+     "column": "word_freq_mail",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s12",
+     "op": "clip_outliers",
+     "column": "word_freq_receive",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s13",
+     "op": "clip_outliers",
+     "column": "word_freq_will",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s14",
+     "op": "clip_outliers",
+     "column": "word_freq_people",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s15",
+     "op": "clip_outliers",
+     "column": "word_freq_report",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s16",
+     "op": "clip_outliers",
+     "column": "word_freq_addresses",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s17",
+     "op": "clip_outliers",
+     "column": "word_freq_free",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s18",
+     "op": "clip_outliers",
+     "column": "word_freq_business",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s19",
+     "op": "clip_outliers",
+     "column": "word_freq_email",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s20",
+     "op": "clip_outliers",
+     "column": "word_freq_you",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s21",
+     "op": "clip_outliers",
+     "column": "word_freq_credit",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s22",
+     "op": "clip_outliers",
+     "column": "word_freq_your",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s23",
+     "op": "clip_outliers",
+     "column": "word_freq_font",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s24",
+     "op": "clip_outliers",
+     "column": "word_freq_000",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s25",
+     "op": "clip_outliers",
+     "column": "word_freq_money",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s26",
+     "op": "clip_outliers",
+     "column": "word_freq_hp",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s27",
+     "op": "clip_outliers",
+     "column": "word_freq_hpl",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s28",
+     "op": "clip_outliers",
+     "column": "word_freq_george",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s29",
+     "op": "clip_outliers",
+     "column": "word_freq_650",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s30",
+     "op": "clip_outliers",
+     "column": "word_freq_lab",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s31",
+     "op": "clip_outliers",
+     "column": "word_freq_labs",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s32",
+     "op": "clip_outliers",
+     "column": "word_freq_telnet",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s33",
+     "op": "clip_outliers",
+     "column": "word_freq_857",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s34",
+     "op": "clip_outliers",
+     "column": "word_freq_data",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s35",
+     "op": "clip_outliers",
+     "column": "word_freq_415",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s36",
+     "op": "clip_outliers",
+     "column": "word_freq_85",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s37",
+     "op": "clip_outliers",
+     "column": "word_freq_technology",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s38",
+     "op": "clip_outliers",
+     "column": "word_freq_1999",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s39",
+     "op": "clip_outliers",
+     "column": "word_freq_parts",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s40",
+     "op": "clip_outliers",
+     "column": "word_freq_pm",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s41",
+     "op": "clip_outliers",
+     "column": "word_freq_direct",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s42",
+     "op": "clip_outliers",
+     "column": "word_freq_cs",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s43",
+     "op": "clip_outliers",
+     "column": "word_freq_meeting",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s44",
+     "op": "clip_outliers",
+     "column": "word_freq_original",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s45",
+     "op": "clip_outliers",
+     "column": "word_freq_project",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s46",
+     "op": "clip_outliers",
+     "column": "word_freq_re",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s47",
+     "op": "clip_outliers",
+     "column": "word_freq_edu",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s48",
+     "op": "clip_outliers",
+     "column": "word_freq_table",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s49",
+     "op": "clip_outliers",
+     "column": "word_freq_conference",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s50",
+     "op": "clip_outliers",
+     "column": "char_freq_%3B",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s51",
+     "op": "clip_outliers",
+     "column": "char_freq_%28",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s52",
+     "op": "clip_outliers",
+     "column": "char_freq_%5B",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s53",
+     "op": "clip_outliers",
+     "column": "char_freq_%21",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s54",
+     "op": "clip_outliers",
+     "column": "char_freq_%24",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s55",
+     "op": "clip_outliers",
+     "column": "char_freq_%23",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s56",
+     "op": "clip_outliers",
+     "column": "capital_run_length_average",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s57",
+     "op": "clip_outliers",
+     "column": "capital_run_length_longest",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s58",
+     "op": "clip_outliers",
+     "column": "capital_run_length_total",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_make"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_address"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_all"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_3d"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_our"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_over"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_remove"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s9",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_internet"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s10",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_order"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s11",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_mail"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s12",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_receive"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s13",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_will"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s14",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_people"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s15",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_report"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s16",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_addresses"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s17",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_free"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s18",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_business"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s19",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_email"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s20",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_you"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s21",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_credit"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s22",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_your"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s23",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_font"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s24",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_000"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s25",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_money"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s26",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_hp"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s27",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_hpl"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s28",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_george"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s29",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_650"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s30",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_lab"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s31",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_labs"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s32",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_telnet"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s33",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_857"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s34",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_data"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s35",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_415"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s36",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_85"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s37",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_technology"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s38",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_1999"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s39",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_parts"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s40",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_pm"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s41",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_direct"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s42",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_cs"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s43",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_meeting"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s44",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_original"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s45",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_project"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s46",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_re"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s47",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_edu"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s48",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_table"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s49",
+      "op": "clip_outliers",
+      "columns": [
+       "word_freq_conference"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s50",
+      "op": "clip_outliers",
+      "columns": [
+       "char_freq_%3B"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s51",
+      "op": "clip_outliers",
+      "columns": [
+       "char_freq_%28"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s52",
+      "op": "clip_outliers",
+      "columns": [
+       "char_freq_%5B"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s53",
+      "op": "clip_outliers",
+      "columns": [
+       "char_freq_%21"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s54",
+      "op": "clip_outliers",
+      "columns": [
+       "char_freq_%24"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s55",
+      "op": "clip_outliers",
+      "columns": [
+       "char_freq_%23"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s56",
+      "op": "clip_outliers",
+      "columns": [
+       "capital_run_length_average"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s57",
+      "op": "clip_outliers",
+      "columns": [
+       "capital_run_length_longest"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s58",
+      "op": "clip_outliers",
+      "columns": [
+       "capital_run_length_total"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 58,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "rule_based",
+   "dataset": "phoneme.csv",
+   "source": "phoneme.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 1,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "phoneme.csv",
+   "source": "phoneme.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "V1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "V2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "V3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "V4",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "V5",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "V1"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "V2"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "V3"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "V4"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "V5"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 6,
+    "approval_rate": 0.0,
+    "noop_steps": 1,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "rule_based",
+   "dataset": "kc1.csv",
+   "source": "kc1.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 1,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "kc1.csv",
+   "source": "kc1.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "loc",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "v(g)",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "ev(g)",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "iv(g)",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "n",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "v",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "l",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "clip_outliers",
+     "column": "d",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s10",
+     "op": "clip_outliers",
+     "column": "i",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s11",
+     "op": "clip_outliers",
+     "column": "e",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s12",
+     "op": "clip_outliers",
+     "column": "b",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s13",
+     "op": "clip_outliers",
+     "column": "t",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s14",
+     "op": "clip_outliers",
+     "column": "lOCode",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s15",
+     "op": "clip_outliers",
+     "column": "lOComment",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s16",
+     "op": "clip_outliers",
+     "column": "lOBlank",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s17",
+     "op": "clip_outliers",
+     "column": "locCodeAndComment",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s18",
+     "op": "clip_outliers",
+     "column": "uniq_Op",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s19",
+     "op": "clip_outliers",
+     "column": "uniq_Opnd",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s20",
+     "op": "clip_outliers",
+     "column": "total_Op",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s21",
+     "op": "clip_outliers",
+     "column": "total_Opnd",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s22",
+     "op": "clip_outliers",
+     "column": "branchCount",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "loc"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "v(g)"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "ev(g)"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "iv(g)"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "n"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "v"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "l"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s9",
+      "op": "clip_outliers",
+      "columns": [
+       "d"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s10",
+      "op": "clip_outliers",
+      "columns": [
+       "i"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s11",
+      "op": "clip_outliers",
+      "columns": [
+       "e"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s12",
+      "op": "clip_outliers",
+      "columns": [
+       "b"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s13",
+      "op": "clip_outliers",
+      "columns": [
+       "t"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s14",
+      "op": "clip_outliers",
+      "columns": [
+       "lOCode"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s15",
+      "op": "clip_outliers",
+      "columns": [
+       "lOComment"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s16",
+      "op": "clip_outliers",
+      "columns": [
+       "lOBlank"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s17",
+      "op": "clip_outliers",
+      "columns": [
+       "locCodeAndComment"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s18",
+      "op": "clip_outliers",
+      "columns": [
+       "uniq_Op"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s19",
+      "op": "clip_outliers",
+      "columns": [
+       "uniq_Opnd"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s20",
+      "op": "clip_outliers",
+      "columns": [
+       "total_Op"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s21",
+      "op": "clip_outliers",
+      "columns": [
+       "total_Opnd"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s22",
+      "op": "clip_outliers",
+      "columns": [
+       "branchCount"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 22,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "rule_based",
+   "dataset": "ilpd.csv",
+   "source": "ilpd.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 1,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "ilpd.csv",
+   "source": "ilpd.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "standardize_text",
+     "column": "V2",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "V1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "V3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "V4",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "V5",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "V6",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "V7",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "clip_outliers",
+     "column": "V8",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s10",
+     "op": "clip_outliers",
+     "column": "V9",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s11",
+     "op": "clip_outliers",
+     "column": "V10",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "standardize_text",
+      "columns": [
+       "V2"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "V1"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "V3"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "V4"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "V5"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "V6"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "V7"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s9",
+      "op": "clip_outliers",
+      "columns": [
+       "V8"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s10",
+      "op": "clip_outliers",
+      "columns": [
+       "V9"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s11",
+      "op": "clip_outliers",
+      "columns": [
+       "V10"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 11,
+    "approval_rate": 0.0,
+    "noop_steps": 2,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "rule_based",
+   "dataset": "vehicle.csv",
+   "source": "vehicle.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [],
+    "approved": 0,
+    "proposed": 0,
+    "approval_rate": null,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "vehicle.csv",
+   "source": "vehicle.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "COMPACTNESS",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "CIRCULARITY",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "DISTANCE_CIRCULARITY",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "RADIUS_RATIO",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "PR.AXIS_ASPECT_RATIO",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "MAX.LENGTH_ASPECT_RATIO",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "SCATTER_RATIO",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "clip_outliers",
+     "column": "ELONGATEDNESS",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s10",
+     "op": "clip_outliers",
+     "column": "PR.AXIS_RECTANGULARITY",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s11",
+     "op": "clip_outliers",
+     "column": "MAX.LENGTH_RECTANGULARITY",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s12",
+     "op": "clip_outliers",
+     "column": "SCALED_VARIANCE_MAJOR",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s13",
+     "op": "clip_outliers",
+     "column": "SCALED_VARIANCE_MINOR",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s14",
+     "op": "clip_outliers",
+     "column": "SCALED_RADIUS_OF_GYRATION",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s15",
+     "op": "clip_outliers",
+     "column": "SKEWNESS_ABOUT_MAJOR",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s16",
+     "op": "clip_outliers",
+     "column": "SKEWNESS_ABOUT_MINOR",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s17",
+     "op": "clip_outliers",
+     "column": "KURTOSIS_ABOUT_MAJOR",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s18",
+     "op": "clip_outliers",
+     "column": "KURTOSIS_ABOUT_MINOR",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s19",
+     "op": "clip_outliers",
+     "column": "HOLLOWS_RATIO",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "COMPACTNESS"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "CIRCULARITY"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "DISTANCE_CIRCULARITY"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "RADIUS_RATIO"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "PR.AXIS_ASPECT_RATIO"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "MAX.LENGTH_ASPECT_RATIO"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "SCATTER_RATIO"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s9",
+      "op": "clip_outliers",
+      "columns": [
+       "ELONGATEDNESS"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s10",
+      "op": "clip_outliers",
+      "columns": [
+       "PR.AXIS_RECTANGULARITY"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s11",
+      "op": "clip_outliers",
+      "columns": [
+       "MAX.LENGTH_RECTANGULARITY"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s12",
+      "op": "clip_outliers",
+      "columns": [
+       "SCALED_VARIANCE_MAJOR"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s13",
+      "op": "clip_outliers",
+      "columns": [
+       "SCALED_VARIANCE_MINOR"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s14",
+      "op": "clip_outliers",
+      "columns": [
+       "SCALED_RADIUS_OF_GYRATION"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s15",
+      "op": "clip_outliers",
+      "columns": [
+       "SKEWNESS_ABOUT_MAJOR"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s16",
+      "op": "clip_outliers",
+      "columns": [
+       "SKEWNESS_ABOUT_MINOR"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s17",
+      "op": "clip_outliers",
+      "columns": [
+       "KURTOSIS_ABOUT_MAJOR"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s18",
+      "op": "clip_outliers",
+      "columns": [
+       "KURTOSIS_ABOUT_MINOR"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s19",
+      "op": "clip_outliers",
+      "columns": [
+       "HOLLOWS_RATIO"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 19,
+    "approval_rate": 0.0,
+    "noop_steps": 1,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "rule_based",
+   "dataset": "wdbc.csv",
+   "source": "wdbc.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [],
+    "approved": 0,
+    "proposed": 0,
+    "approval_rate": null,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "wdbc.csv",
+   "source": "wdbc.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "V1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "V2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "V3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "V4",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "V5",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "V6",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "V7",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "clip_outliers",
+     "column": "V8",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s10",
+     "op": "clip_outliers",
+     "column": "V9",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s11",
+     "op": "clip_outliers",
+     "column": "V10",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s12",
+     "op": "clip_outliers",
+     "column": "V11",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s13",
+     "op": "clip_outliers",
+     "column": "V12",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s14",
+     "op": "clip_outliers",
+     "column": "V13",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s15",
+     "op": "clip_outliers",
+     "column": "V14",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s16",
+     "op": "clip_outliers",
+     "column": "V15",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s17",
+     "op": "clip_outliers",
+     "column": "V16",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s18",
+     "op": "clip_outliers",
+     "column": "V17",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s19",
+     "op": "clip_outliers",
+     "column": "V18",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s20",
+     "op": "clip_outliers",
+     "column": "V19",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s21",
+     "op": "clip_outliers",
+     "column": "V20",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s22",
+     "op": "clip_outliers",
+     "column": "V21",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s23",
+     "op": "clip_outliers",
+     "column": "V22",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s24",
+     "op": "clip_outliers",
+     "column": "V23",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s25",
+     "op": "clip_outliers",
+     "column": "V24",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s26",
+     "op": "clip_outliers",
+     "column": "V25",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s27",
+     "op": "clip_outliers",
+     "column": "V26",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s28",
+     "op": "clip_outliers",
+     "column": "V27",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s29",
+     "op": "clip_outliers",
+     "column": "V28",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s30",
+     "op": "clip_outliers",
+     "column": "V29",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s31",
+     "op": "clip_outliers",
+     "column": "V30",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "V1"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "V2"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "V3"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "V4"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "V5"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "V6"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "V7"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s9",
+      "op": "clip_outliers",
+      "columns": [
+       "V8"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s10",
+      "op": "clip_outliers",
+      "columns": [
+       "V9"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s11",
+      "op": "clip_outliers",
+      "columns": [
+       "V10"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s12",
+      "op": "clip_outliers",
+      "columns": [
+       "V11"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s13",
+      "op": "clip_outliers",
+      "columns": [
+       "V12"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s14",
+      "op": "clip_outliers",
+      "columns": [
+       "V13"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s15",
+      "op": "clip_outliers",
+      "columns": [
+       "V14"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s16",
+      "op": "clip_outliers",
+      "columns": [
+       "V15"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s17",
+      "op": "clip_outliers",
+      "columns": [
+       "V16"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s18",
+      "op": "clip_outliers",
+      "columns": [
+       "V17"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s19",
+      "op": "clip_outliers",
+      "columns": [
+       "V18"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s20",
+      "op": "clip_outliers",
+      "columns": [
+       "V19"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s21",
+      "op": "clip_outliers",
+      "columns": [
+       "V20"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s22",
+      "op": "clip_outliers",
+      "columns": [
+       "V21"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s23",
+      "op": "clip_outliers",
+      "columns": [
+       "V22"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s24",
+      "op": "clip_outliers",
+      "columns": [
+       "V23"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s25",
+      "op": "clip_outliers",
+      "columns": [
+       "V24"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s26",
+      "op": "clip_outliers",
+      "columns": [
+       "V25"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s27",
+      "op": "clip_outliers",
+      "columns": [
+       "V26"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s28",
+      "op": "clip_outliers",
+      "columns": [
+       "V27"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s29",
+      "op": "clip_outliers",
+      "columns": [
+       "V28"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s30",
+      "op": "clip_outliers",
+      "columns": [
+       "V29"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s31",
+      "op": "clip_outliers",
+      "columns": [
+       "V30"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 31,
+    "approval_rate": 0.0,
+    "noop_steps": 2,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "rule_based",
+   "dataset": "house-prices.csv",
+   "source": "house-prices.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "Alley",
+       "PoolQC",
+       "Fence",
+       "MiscFeature"
+      ]
+     }
+    },
+    {
+     "step_id": "s2",
+     "op": "impute",
+     "column": "LotFrontage",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "MasVnrType",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "MasVnrArea",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "impute",
+     "column": "BsmtQual",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "impute",
+     "column": "BsmtCond",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "impute",
+     "column": "BsmtExposure",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "impute",
+     "column": "BsmtFinType1",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "impute",
+     "column": "BsmtFinType2",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s10",
+     "op": "impute",
+     "column": "Electrical",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s11",
+     "op": "impute",
+     "column": "FireplaceQu",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s12",
+     "op": "impute",
+     "column": "GarageType",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s13",
+     "op": "impute",
+     "column": "GarageYrBlt",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s14",
+     "op": "impute",
+     "column": "GarageFinish",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s15",
+     "op": "impute",
+     "column": "GarageQual",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s16",
+     "op": "impute",
+     "column": "GarageCond",
+     "params": {
+      "strategy": "mode"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_column",
+      "columns": [
+       "Alley",
+       "PoolQC",
+       "Fence",
+       "MiscFeature"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "impute",
+      "columns": [
+       "LotFrontage"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "MasVnrType"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "MasVnrArea"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "impute",
+      "columns": [
+       "BsmtQual"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "impute",
+      "columns": [
+       "BsmtCond"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "impute",
+      "columns": [
+       "BsmtExposure"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "impute",
+      "columns": [
+       "BsmtFinType1"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s9",
+      "op": "impute",
+      "columns": [
+       "BsmtFinType2"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s10",
+      "op": "impute",
+      "columns": [
+       "Electrical"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s11",
+      "op": "impute",
+      "columns": [
+       "FireplaceQu"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s12",
+      "op": "impute",
+      "columns": [
+       "GarageType"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s13",
+      "op": "impute",
+      "columns": [
+       "GarageYrBlt"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s14",
+      "op": "impute",
+      "columns": [
+       "GarageFinish"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s15",
+      "op": "impute",
+      "columns": [
+       "GarageQual"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s16",
+      "op": "impute",
+      "columns": [
+       "GarageCond"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 16,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "house-prices.csv",
+   "source": "house-prices.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "Alley",
+       "PoolQC",
+       "Fence",
+       "MiscFeature"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "MSZoning",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "standardize_text",
+     "column": "Street",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "standardize_text",
+     "column": "LotShape",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "standardize_text",
+     "column": "LandContour",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "standardize_text",
+     "column": "Utilities",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "standardize_text",
+     "column": "LotConfig",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "standardize_text",
+     "column": "LandSlope",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s10",
+     "op": "standardize_text",
+     "column": "Neighborhood",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s11",
+     "op": "standardize_text",
+     "column": "Condition1",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s12",
+     "op": "standardize_text",
+     "column": "Condition2",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s13",
+     "op": "standardize_text",
+     "column": "BldgType",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s14",
+     "op": "standardize_text",
+     "column": "HouseStyle",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s15",
+     "op": "standardize_text",
+     "column": "RoofStyle",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s16",
+     "op": "standardize_text",
+     "column": "RoofMatl",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s17",
+     "op": "standardize_text",
+     "column": "Exterior1st",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s18",
+     "op": "standardize_text",
+     "column": "Exterior2nd",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s19",
+     "op": "standardize_text",
+     "column": "MasVnrType",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s20",
+     "op": "standardize_text",
+     "column": "ExterQual",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s21",
+     "op": "standardize_text",
+     "column": "ExterCond",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s22",
+     "op": "standardize_text",
+     "column": "Foundation",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s23",
+     "op": "standardize_text",
+     "column": "BsmtQual",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s24",
+     "op": "standardize_text",
+     "column": "BsmtCond",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s25",
+     "op": "standardize_text",
+     "column": "BsmtExposure",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s26",
+     "op": "standardize_text",
+     "column": "BsmtFinType1",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s27",
+     "op": "standardize_text",
+     "column": "BsmtFinType2",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s28",
+     "op": "standardize_text",
+     "column": "Heating",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s29",
+     "op": "standardize_text",
+     "column": "HeatingQC",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s30",
+     "op": "standardize_text",
+     "column": "Electrical",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s31",
+     "op": "standardize_text",
+     "column": "KitchenQual",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s32",
+     "op": "standardize_text",
+     "column": "Functional",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s33",
+     "op": "standardize_text",
+     "column": "FireplaceQu",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s34",
+     "op": "standardize_text",
+     "column": "GarageType",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s35",
+     "op": "standardize_text",
+     "column": "GarageFinish",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s36",
+     "op": "standardize_text",
+     "column": "GarageQual",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s37",
+     "op": "standardize_text",
+     "column": "GarageCond",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s38",
+     "op": "standardize_text",
+     "column": "PavedDrive",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s39",
+     "op": "standardize_text",
+     "column": "SaleType",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s40",
+     "op": "standardize_text",
+     "column": "SaleCondition",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s41",
+     "op": "clip_outliers",
+     "column": "MSSubClass",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s42",
+     "op": "clip_outliers",
+     "column": "LotFrontage",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s43",
+     "op": "clip_outliers",
+     "column": "LotArea",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s44",
+     "op": "clip_outliers",
+     "column": "OverallQual",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s45",
+     "op": "clip_outliers",
+     "column": "OverallCond",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s46",
+     "op": "clip_outliers",
+     "column": "YearBuilt",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s47",
+     "op": "clip_outliers",
+     "column": "YearRemodAdd",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s48",
+     "op": "clip_outliers",
+     "column": "MasVnrArea",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s49",
+     "op": "clip_outliers",
+     "column": "BsmtFinSF1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s50",
+     "op": "clip_outliers",
+     "column": "BsmtFinSF2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s51",
+     "op": "clip_outliers",
+     "column": "BsmtUnfSF",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s52",
+     "op": "clip_outliers",
+     "column": "TotalBsmtSF",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s53",
+     "op": "clip_outliers",
+     "column": "1stFlrSF",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s54",
+     "op": "clip_outliers",
+     "column": "2ndFlrSF",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s55",
+     "op": "clip_outliers",
+     "column": "LowQualFinSF",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s56",
+     "op": "clip_outliers",
+     "column": "GrLivArea",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s57",
+     "op": "clip_outliers",
+     "column": "BsmtFullBath",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s58",
+     "op": "clip_outliers",
+     "column": "BsmtHalfBath",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s59",
+     "op": "clip_outliers",
+     "column": "FullBath",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s60",
+     "op": "clip_outliers",
+     "column": "HalfBath",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s61",
+     "op": "clip_outliers",
+     "column": "BedroomAbvGr",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s62",
+     "op": "clip_outliers",
+     "column": "KitchenAbvGr",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s63",
+     "op": "clip_outliers",
+     "column": "TotRmsAbvGrd",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s64",
+     "op": "clip_outliers",
+     "column": "Fireplaces",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s65",
+     "op": "clip_outliers",
+     "column": "GarageYrBlt",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s66",
+     "op": "clip_outliers",
+     "column": "GarageCars",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s67",
+     "op": "clip_outliers",
+     "column": "GarageArea",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s68",
+     "op": "clip_outliers",
+     "column": "WoodDeckSF",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s69",
+     "op": "clip_outliers",
+     "column": "OpenPorchSF",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s70",
+     "op": "clip_outliers",
+     "column": "EnclosedPorch",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s71",
+     "op": "clip_outliers",
+     "column": "3SsnPorch",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s72",
+     "op": "clip_outliers",
+     "column": "ScreenPorch",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s73",
+     "op": "clip_outliers",
+     "column": "PoolArea",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s74",
+     "op": "clip_outliers",
+     "column": "MiscVal",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s75",
+     "op": "clip_outliers",
+     "column": "MoSold",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s76",
+     "op": "clip_outliers",
+     "column": "YrSold",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s77",
+     "op": "impute",
+     "column": "LotFrontage",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s78",
+     "op": "impute",
+     "column": "MasVnrType",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s79",
+     "op": "impute",
+     "column": "MasVnrArea",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s80",
+     "op": "impute",
+     "column": "BsmtQual",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s81",
+     "op": "impute",
+     "column": "BsmtCond",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s82",
+     "op": "impute",
+     "column": "BsmtExposure",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s83",
+     "op": "impute",
+     "column": "BsmtFinType1",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s84",
+     "op": "impute",
+     "column": "BsmtFinType2",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s85",
+     "op": "impute",
+     "column": "Electrical",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s86",
+     "op": "impute",
+     "column": "FireplaceQu",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s87",
+     "op": "impute",
+     "column": "GarageType",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s88",
+     "op": "impute",
+     "column": "GarageYrBlt",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s89",
+     "op": "impute",
+     "column": "GarageFinish",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s90",
+     "op": "impute",
+     "column": "GarageQual",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s91",
+     "op": "impute",
+     "column": "GarageCond",
+     "params": {
+      "strategy": "mode"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "Alley",
+       "PoolQC",
+       "Fence",
+       "MiscFeature"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "MSZoning"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "standardize_text",
+      "columns": [
+       "Street"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "standardize_text",
+      "columns": [
+       "LotShape"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "standardize_text",
+      "columns": [
+       "LandContour"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "standardize_text",
+      "columns": [
+       "Utilities"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "standardize_text",
+      "columns": [
+       "LotConfig"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s9",
+      "op": "standardize_text",
+      "columns": [
+       "LandSlope"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s10",
+      "op": "standardize_text",
+      "columns": [
+       "Neighborhood"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s11",
+      "op": "standardize_text",
+      "columns": [
+       "Condition1"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s12",
+      "op": "standardize_text",
+      "columns": [
+       "Condition2"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s13",
+      "op": "standardize_text",
+      "columns": [
+       "BldgType"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s14",
+      "op": "standardize_text",
+      "columns": [
+       "HouseStyle"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s15",
+      "op": "standardize_text",
+      "columns": [
+       "RoofStyle"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s16",
+      "op": "standardize_text",
+      "columns": [
+       "RoofMatl"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s17",
+      "op": "standardize_text",
+      "columns": [
+       "Exterior1st"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s18",
+      "op": "standardize_text",
+      "columns": [
+       "Exterior2nd"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s19",
+      "op": "standardize_text",
+      "columns": [
+       "MasVnrType"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s20",
+      "op": "standardize_text",
+      "columns": [
+       "ExterQual"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s21",
+      "op": "standardize_text",
+      "columns": [
+       "ExterCond"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s22",
+      "op": "standardize_text",
+      "columns": [
+       "Foundation"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s23",
+      "op": "standardize_text",
+      "columns": [
+       "BsmtQual"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s24",
+      "op": "standardize_text",
+      "columns": [
+       "BsmtCond"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s25",
+      "op": "standardize_text",
+      "columns": [
+       "BsmtExposure"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s26",
+      "op": "standardize_text",
+      "columns": [
+       "BsmtFinType1"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s27",
+      "op": "standardize_text",
+      "columns": [
+       "BsmtFinType2"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s28",
+      "op": "standardize_text",
+      "columns": [
+       "Heating"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s29",
+      "op": "standardize_text",
+      "columns": [
+       "HeatingQC"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s30",
+      "op": "standardize_text",
+      "columns": [
+       "Electrical"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s31",
+      "op": "standardize_text",
+      "columns": [
+       "KitchenQual"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s32",
+      "op": "standardize_text",
+      "columns": [
+       "Functional"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s33",
+      "op": "standardize_text",
+      "columns": [
+       "FireplaceQu"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s34",
+      "op": "standardize_text",
+      "columns": [
+       "GarageType"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s35",
+      "op": "standardize_text",
+      "columns": [
+       "GarageFinish"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s36",
+      "op": "standardize_text",
+      "columns": [
+       "GarageQual"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s37",
+      "op": "standardize_text",
+      "columns": [
+       "GarageCond"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s38",
+      "op": "standardize_text",
+      "columns": [
+       "PavedDrive"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s39",
+      "op": "standardize_text",
+      "columns": [
+       "SaleType"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s40",
+      "op": "standardize_text",
+      "columns": [
+       "SaleCondition"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s41",
+      "op": "clip_outliers",
+      "columns": [
+       "MSSubClass"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s42",
+      "op": "clip_outliers",
+      "columns": [
+       "LotFrontage"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s43",
+      "op": "clip_outliers",
+      "columns": [
+       "LotArea"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s44",
+      "op": "clip_outliers",
+      "columns": [
+       "OverallQual"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s45",
+      "op": "clip_outliers",
+      "columns": [
+       "OverallCond"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s46",
+      "op": "clip_outliers",
+      "columns": [
+       "YearBuilt"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s47",
+      "op": "clip_outliers",
+      "columns": [
+       "YearRemodAdd"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s48",
+      "op": "clip_outliers",
+      "columns": [
+       "MasVnrArea"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s49",
+      "op": "clip_outliers",
+      "columns": [
+       "BsmtFinSF1"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s50",
+      "op": "clip_outliers",
+      "columns": [
+       "BsmtFinSF2"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s51",
+      "op": "clip_outliers",
+      "columns": [
+       "BsmtUnfSF"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s52",
+      "op": "clip_outliers",
+      "columns": [
+       "TotalBsmtSF"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s53",
+      "op": "clip_outliers",
+      "columns": [
+       "1stFlrSF"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s54",
+      "op": "clip_outliers",
+      "columns": [
+       "2ndFlrSF"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s55",
+      "op": "clip_outliers",
+      "columns": [
+       "LowQualFinSF"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s56",
+      "op": "clip_outliers",
+      "columns": [
+       "GrLivArea"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s57",
+      "op": "clip_outliers",
+      "columns": [
+       "BsmtFullBath"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s58",
+      "op": "clip_outliers",
+      "columns": [
+       "BsmtHalfBath"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s59",
+      "op": "clip_outliers",
+      "columns": [
+       "FullBath"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s60",
+      "op": "clip_outliers",
+      "columns": [
+       "HalfBath"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s61",
+      "op": "clip_outliers",
+      "columns": [
+       "BedroomAbvGr"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s62",
+      "op": "clip_outliers",
+      "columns": [
+       "KitchenAbvGr"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s63",
+      "op": "clip_outliers",
+      "columns": [
+       "TotRmsAbvGrd"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s64",
+      "op": "clip_outliers",
+      "columns": [
+       "Fireplaces"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s65",
+      "op": "clip_outliers",
+      "columns": [
+       "GarageYrBlt"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s66",
+      "op": "clip_outliers",
+      "columns": [
+       "GarageCars"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s67",
+      "op": "clip_outliers",
+      "columns": [
+       "GarageArea"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s68",
+      "op": "clip_outliers",
+      "columns": [
+       "WoodDeckSF"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s69",
+      "op": "clip_outliers",
+      "columns": [
+       "OpenPorchSF"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s70",
+      "op": "clip_outliers",
+      "columns": [
+       "EnclosedPorch"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s71",
+      "op": "clip_outliers",
+      "columns": [
+       "3SsnPorch"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s72",
+      "op": "clip_outliers",
+      "columns": [
+       "ScreenPorch"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s73",
+      "op": "clip_outliers",
+      "columns": [
+       "PoolArea"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s74",
+      "op": "clip_outliers",
+      "columns": [
+       "MiscVal"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s75",
+      "op": "clip_outliers",
+      "columns": [
+       "MoSold"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s76",
+      "op": "clip_outliers",
+      "columns": [
+       "YrSold"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s77",
+      "op": "impute",
+      "columns": [
+       "LotFrontage"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s78",
+      "op": "impute",
+      "columns": [
+       "MasVnrType"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s79",
+      "op": "impute",
+      "columns": [
+       "MasVnrArea"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s80",
+      "op": "impute",
+      "columns": [
+       "BsmtQual"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s81",
+      "op": "impute",
+      "columns": [
+       "BsmtCond"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s82",
+      "op": "impute",
+      "columns": [
+       "BsmtExposure"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s83",
+      "op": "impute",
+      "columns": [
+       "BsmtFinType1"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s84",
+      "op": "impute",
+      "columns": [
+       "BsmtFinType2"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s85",
+      "op": "impute",
+      "columns": [
+       "Electrical"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s86",
+      "op": "impute",
+      "columns": [
+       "FireplaceQu"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s87",
+      "op": "impute",
+      "columns": [
+       "GarageType"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s88",
+      "op": "impute",
+      "columns": [
+       "GarageYrBlt"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s89",
+      "op": "impute",
+      "columns": [
+       "GarageFinish"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s90",
+      "op": "impute",
+      "columns": [
+       "GarageQual"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s91",
+      "op": "impute",
+      "columns": [
+       "GarageCond"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 91,
+    "approval_rate": 0.0,
+    "noop_steps": 2,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "rule_based",
+   "dataset": "diamonds.csv",
+   "source": "diamonds.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 1,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "diamonds.csv",
+   "source": "diamonds.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "standardize_text",
+     "column": "cut",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "color",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "standardize_text",
+     "column": "clarity",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "carat",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "depth",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "table",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "x",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "clip_outliers",
+     "column": "y",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s10",
+     "op": "clip_outliers",
+     "column": "z",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "standardize_text",
+      "columns": [
+       "cut"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "color"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "standardize_text",
+      "columns": [
+       "clarity"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "carat"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "depth"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "table"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "x"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s9",
+      "op": "clip_outliers",
+      "columns": [
+       "y"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s10",
+      "op": "clip_outliers",
+      "columns": [
+       "z"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 10,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "rule_based",
+   "dataset": "bike-sharing.csv",
+   "source": "bike-sharing.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 1,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "bike-sharing.csv",
+   "source": "bike-sharing.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "standardize_text",
+     "column": "season",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "weather",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "month",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "hour",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "weekday",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "temp",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "feel_temp",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "clip_outliers",
+     "column": "humidity",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s10",
+     "op": "clip_outliers",
+     "column": "windspeed",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "standardize_text",
+      "columns": [
+       "season"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "weather"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "month"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "hour"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "weekday"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "temp"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "feel_temp"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s9",
+      "op": "clip_outliers",
+      "columns": [
+       "humidity"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s10",
+      "op": "clip_outliers",
+      "columns": [
+       "windspeed"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 10,
+    "approval_rate": 0.0,
+    "noop_steps": 2,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "rule_based",
+   "dataset": "house-sales.csv",
+   "source": "house-sales.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [],
+    "approved": 0,
+    "proposed": 0,
+    "approval_rate": null,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "dataset": "house-sales.csv",
+   "source": "house-sales.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "bedrooms",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "bathrooms",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "sqft_living",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "sqft_lot",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "floors",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "view",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "condition",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "clip_outliers",
+     "column": "grade",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s10",
+     "op": "clip_outliers",
+     "column": "sqft_above",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s11",
+     "op": "clip_outliers",
+     "column": "sqft_basement",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s12",
+     "op": "clip_outliers",
+     "column": "yr_built",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s13",
+     "op": "clip_outliers",
+     "column": "yr_renovated",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s14",
+     "op": "clip_outliers",
+     "column": "zipcode",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s15",
+     "op": "clip_outliers",
+     "column": "lat",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s16",
+     "op": "clip_outliers",
+     "column": "long",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s17",
+     "op": "clip_outliers",
+     "column": "sqft_living15",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s18",
+     "op": "clip_outliers",
+     "column": "sqft_lot15",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "bedrooms"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "bathrooms"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "sqft_living"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "sqft_lot"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "floors"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "view"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "condition"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s9",
+      "op": "clip_outliers",
+      "columns": [
+       "grade"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s10",
+      "op": "clip_outliers",
+      "columns": [
+       "sqft_above"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s11",
+      "op": "clip_outliers",
+      "columns": [
+       "sqft_basement"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s12",
+      "op": "clip_outliers",
+      "columns": [
+       "yr_built"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s13",
+      "op": "clip_outliers",
+      "columns": [
+       "yr_renovated"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s14",
+      "op": "clip_outliers",
+      "columns": [
+       "zipcode"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s15",
+      "op": "clip_outliers",
+      "columns": [
+       "lat"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s16",
+      "op": "clip_outliers",
+      "columns": [
+       "long"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s17",
+      "op": "clip_outliers",
+      "columns": [
+       "sqft_living15"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s18",
+      "op": "clip_outliers",
+      "columns": [
+       "sqft_lot15"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 18,
+    "approval_rate": 0.0,
+    "noop_steps": 2,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "credit-g.csv",
+   "source": "credit-g.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3824,
+     "output_tokens": 16
+    }
+   ],
+   "plan": [],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [],
+    "approved": 0,
+    "proposed": 0,
+    "approval_rate": null,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "diabetes.csv",
+   "source": "diabetes.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 1744,
+     "output_tokens": 585
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "clip_outliers",
+     "column": "preg",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "plas",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "pres",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "skin",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "insu",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "mass",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "pedi",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "age",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "clip_outliers",
+      "columns": [
+       "preg"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "plas"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "pres"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "skin"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "insu"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "mass"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "pedi"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "age"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 8,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "adult.csv",
+   "source": "adult.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3631,
+     "output_tokens": 291
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "impute",
+     "column": "workclass",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "occupation",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "native-country",
+     "params": {
+      "strategy": "mode"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "impute",
+      "columns": [
+       "workclass"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "occupation"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "native-country"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 4,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "bank-marketing.csv",
+   "source": "bank-marketing.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3021,
+     "output_tokens": 16
+    }
+   ],
+   "plan": [],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [],
+    "approved": 0,
+    "proposed": 0,
+    "approval_rate": null,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "blood-transfusion.csv",
+   "source": "blood-transfusion.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 1224,
+     "output_tokens": 291
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "V1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "V2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "V3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "V1"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "V2"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "V3"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 4,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "breast-w.csv",
+   "source": "breast-w.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 1895,
+     "output_tokens": 144
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "impute",
+     "column": "Bare_Nuclei",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "impute",
+      "columns": [
+       "Bare_Nuclei"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 2,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "spambase.csv",
+   "source": "spambase.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 8796,
+     "output_tokens": 79
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 1,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "phoneme.csv",
+   "source": "phoneme.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 1343,
+     "output_tokens": 361
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "V1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "V2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "V4",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "V5",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "V1"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "V2"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "V4"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "V5"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 5,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "kc1.csv",
+   "source": "kc1.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3554,
+     "output_tokens": 78
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 1,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "ilpd.csv",
+   "source": "ilpd.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 2002,
+     "output_tokens": 588
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "V3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "V4",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "V5",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "V6",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "V7",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "V8",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "V10",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "V3"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "V4"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "V5"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "V6"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "V7"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "V8"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "V10"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 8,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "vehicle.csv",
+   "source": "vehicle.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3245,
+     "output_tokens": 700
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "clip_outliers",
+     "column": "RADIUS_RATIO",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "PR.AXIS_ASPECT_RATIO",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "MAX.LENGTH_ASPECT_RATIO",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "SCALED_VARIANCE_MAJOR",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "SCALED_VARIANCE_MINOR",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "SKEWNESS_ABOUT_MAJOR",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "SKEWNESS_ABOUT_MINOR",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "KURTOSIS_ABOUT_MAJOR",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "clip_outliers",
+      "columns": [
+       "RADIUS_RATIO"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "PR.AXIS_ASPECT_RATIO"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "MAX.LENGTH_ASPECT_RATIO"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "SCALED_VARIANCE_MAJOR"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "SCALED_VARIANCE_MINOR"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "SKEWNESS_ABOUT_MAJOR"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "SKEWNESS_ABOUT_MINOR"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "KURTOSIS_ABOUT_MAJOR"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 8,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "wdbc.csv",
+   "source": "wdbc.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 4841,
+     "output_tokens": 16
+    }
+   ],
+   "plan": [],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [],
+    "approved": 0,
+    "proposed": 0,
+    "approval_rate": null,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "house-prices.csv",
+   "source": "house-prices.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 14095,
+     "output_tokens": 230
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "impute",
+     "column": "LotFrontage",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s2",
+     "op": "impute",
+     "column": "MasVnrArea",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "Electrical",
+     "params": {
+      "strategy": "mode"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "impute",
+      "columns": [
+       "LotFrontage"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "impute",
+      "columns": [
+       "MasVnrArea"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "Electrical"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 3,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "diamonds.csv",
+   "source": "diamonds.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 2211,
+     "output_tokens": 521
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "carat",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "depth",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "table",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "x",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "y",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "z",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "carat"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "depth"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "table"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "x"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "y"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "z"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 7,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "bike-sharing.csv",
+   "source": "bike-sharing.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 2273,
+     "output_tokens": 210
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "clip_outliers",
+     "column": "humidity",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "clip_outliers",
+     "column": "windspeed",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s2",
+      "op": "clip_outliers",
+      "columns": [
+       "humidity"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "clip_outliers",
+      "columns": [
+       "windspeed"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 3,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "house-sales.csv",
+   "source": "house-sales.csv",
+   "seed": null,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3279,
+     "output_tokens": 76
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "parse_datetime",
+     "column": "date",
+     "params": {}
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "parse_datetime",
+      "columns": [
+       "date"
+      ],
+      "decision": "skip"
+     }
+    ],
+    "approved": 0,
+    "proposed": 1,
+    "approval_rate": 0.0,
+    "noop_steps": 0,
+    "strict_precision": 0.0,
+    "detected": {}
+   },
+   "outcome_all": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {},
+    "fix_rate": null,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
+  }
+ ]
+}

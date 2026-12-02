@@ -1,0 +1,7 @@
+{
+ "key": "2d3b7ab7f70e01d428bd8f63c5c49569408893ae51fd912bb4d95d67885a8b4e",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 18 duplicate rows.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\",\n     \"Survived_copy\"\n    ]\n   },\n   \"rationale\": \"export_batch has only a single unique value, and Survived_copy is a duplicate of the target column.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"Sex\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"Sex has case and whitespace inconsistencies resulting in 6 unique values instead of 2.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"Age\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Age has 183 null values (20.1%); imputing with median preserves distribution.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"Fare\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Fare contains 125 IQR outliers with extreme max values up to 25616.46.\"\n  }\n ]\n}",
+ "prompt_tokens": 2676,
+ "output_tokens": 382
+}

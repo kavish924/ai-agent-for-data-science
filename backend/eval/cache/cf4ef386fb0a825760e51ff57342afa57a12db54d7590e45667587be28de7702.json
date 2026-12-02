@@ -1,0 +1,7 @@
+{
+ "key": "cf4ef386fb0a825760e51ff57342afa57a12db54d7590e45667587be28de7702",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 23 duplicate rows.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\"\n    ]\n   },\n   \"rationale\": \"Column 'export_batch' is a single-value column with no variance.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"BldgType\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"Column 'BldgType' has formatting variations and inconsistent casing (e.g., '1Fam', '1FAM', ' 1Fam  ').\"\n  }\n}\n]}",
+ "prompt_tokens": 14416,
+ "output_tokens": 234
+}

@@ -1,0 +1,7 @@
+{
+ "key": "f03850a0a385a594344c8c48f237738153ecaf3e99b367f9851b38aa938a1f04",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 432 duplicate rows.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\",\n     \"price_copy\"\n    ]\n   },\n   \"rationale\": \"export_batch is a single-value column, and price_copy is an exact duplicate of the target column price.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"floors\"\n    ]\n   },\n   \"rationale\": \"floors has 80.0% null values (17634 missing values).\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"zipcode\",\n   \"params\": {\n    \"strategy\": \"mode\"\n   },\n   \"rationale\": \"zipcode has 10.0% missing values (2203 nulls).\"\n  },\n  {\n   \"op\": \"parse_datetime\",\n   \"column\": \"date\",\n   \"params\": {\n    \"format\": \"%Y%m%dT%H%M%S\"\n   },\n   \"rationale\": \"date is a datetime-like text column that should be parsed into a proper datetime format.\"\n  }\n}\n]}",
+ "prompt_tokens": 4384,
+ "output_tokens": 366
+}

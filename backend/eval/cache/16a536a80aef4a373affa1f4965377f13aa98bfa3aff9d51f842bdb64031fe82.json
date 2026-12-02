@@ -1,0 +1,7 @@
+{
+ "key": "16a536a80aef4a373affa1f4965377f13aa98bfa3aff9d51f842bdb64031fe82",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset contains 23 duplicate rows.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\",\n     \"SalePrice_copy\"\n    ]\n   },\n   \"rationale\": \"export_batch has a single unique value, and SalePrice_copy is redundant with the target column.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"HeatingQC\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"HeatingQC contains unstandardized string values with leading/trailing spaces and mixed casing (e.g., ' TA  ', 'EX', 'Ex').\"\n  }\n]}",
+ "prompt_tokens": 14645,
+ "output_tokens": 244
+}

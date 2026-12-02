@@ -1,0 +1,7 @@
+{
+ "key": "6ff7ad3d9040a9049da295358d6f8c3b0da9293927fafdda762299992d37238f",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"schema\": \"v1\",\n  \"steps\": [\n    {\n      \"op\": \"drop_duplicates\",\n      \"column\": null,\n      \"params\": {},\n      \"rationale\": \"There are 92 duplicate rows present in the dataset.\"\n    },\n    {\n      \"op\": \"drop_column\",\n      \"column\": null,\n      \"params\": {\n        \"columns\": [\n          \"export_batch\",\n          \"class_copy\"\n        ]\n      },\n      \"rationale\": \"export_batch has a single unique value (B1) across all 4693 rows, providing no variance, and class_copy is a redundant duplicate of the target column.\"\n    },\n    {\n      \"op\": \"impute\",\n      \"column\": \"word_freq_our\",\n      \"params\": {\n        \"strategy\": \"mean\"\n      },\n      \"rationale\": \"word_freq_our has 467 nulls (10.0% of rows), which should be imputed.\"\n    },\n    {\n      \"op\": \"impute\",\n      \"column\": \"word_freq_report\",\n      \"params\": {\n        \"strategy\": \"mean\"\n      },\n      \"rationale\": \"word_freq_report has 3759 nulls (80.1% of rows), which should be imputed.\"\n    }\n  ]\n}",
+ "prompt_tokens": 9119,
+ "output_tokens": 324
+}

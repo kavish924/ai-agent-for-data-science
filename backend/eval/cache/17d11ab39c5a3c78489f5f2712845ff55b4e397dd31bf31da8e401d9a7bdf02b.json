@@ -1,0 +1,7 @@
+{
+ "key": "17d11ab39c5a3c78489f5f2712845ff55b4e397dd31bf31da8e401d9a7bdf02b",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop duplicate/redundant target copy column if present\\n    if 'SalePrice_copy' in df.columns:\\n        df = df.drop(columns=['SalePrice_copy'])\\n        \\n    # Clean string columns with whitespace padding/quotes\\n    whitespace_cols = ['MSZoning', 'Exterior1st', 'Exterior2nd']\\n    for col in whitespace_cols:\\n        if col in df.columns:\\n            df[col] = df[col].astype(str).str.strip().str.strip(\\\"'\\\")\\n            \\n    return df\\n\"\n}",
+ "prompt_tokens": 14443,
+ "output_tokens": 233
+}

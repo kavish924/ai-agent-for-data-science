@@ -1,0 +1,7 @@
+{
+ "key": "523046750f9369cc5c3ee83f7a54a895e354911449a31b0921d051dd6a998c1f",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n    \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    return df\\n\"\n}",
+ "prompt_tokens": 3411,
+ "output_tokens": 93
+}

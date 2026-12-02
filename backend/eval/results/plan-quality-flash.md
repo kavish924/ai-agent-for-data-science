@@ -1,0 +1,56 @@
+# Plan quality (Spec 10 NFR-20, RQ1)
+
+57 datasets. LLM: `gemini-3.5-flash`, 3 run(s) per dataset.
+
+**Incomplete LLM run: 142 of 171 runs got no answer from the provider.** The LLM column covers only the rest; compare planners with the paired table, not the means.
+
+| Metric | rule_based | fixed_recipe | llm |
+|---|---|---|---|
+| Runs scored / planned | 57 / 57 | 57 / 57 | 29 / 171 |
+| No valid plan (scored 0) | 0 | 0 | 0 |
+| Sources | 19 | 19 | 10 |
+| F1 (95% CI over sources) | 0.583 [0.566, 0.602] | 0.849 [0.842, 0.857] | 0.946 [0.924, 0.972] |
+| Precision | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| Strict precision | 1.000 [1.000, 1.000] | 0.953 [0.928, 0.975] | 1.000 [1.000, 1.000] |
+| Recall | 0.413 [0.396, 0.433] | 0.738 [0.727, 0.751] | 0.902 [0.861, 0.948] |
+| Sensible plans | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.400 [0.133, 0.700] |
+| Forbidden steps | 0.0% | 0.0% | 0.0% |
+| No-op steps | 0.0% | 3.2% | 0.0% |
+| First attempt valid | - | - | 100.0% |
+| Mean attempts | - | - | 1 |
+| Mean tokens per plan (in / out) | - | - | 3353 / 453 |
+| Agreement between repeats (Jaccard) | - | - | - |
+| Clean data, all steps (NFR-22) | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.200 [0.000, 0.433] |
+| Fix rate, all steps | 0.400 [0.389, 0.412] | 0.733 [0.726, 0.741] | 0.835 [0.786, 0.888] |
+| Damaged data, all steps | 0.0% | 0.0% | 0.0% |
+| Clean data, reviewed steps (NFR-22) | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.200 [0.000, 0.433] |
+| Fix rate, reviewed steps | 0.400 [0.389, 0.412] | 0.733 [0.726, 0.741] | 0.835 [0.786, 0.888] |
+| Damaged data, reviewed steps | 0.0% | 0.0% | 0.0% |
+
+## Injected problems found
+
+| Injection | rule_based | fixed_recipe | llm |
+|---|---|---|---|
+| id_column | 0.0% (n=57) | 0.0% (n=57) | 69.0% (n=29) |
+| constant | 0.0% (n=57) | 100.0% (n=57) | 100.0% (n=29) |
+| leak | 0.0% (n=57) | 0.0% (n=57) | 96.5% (n=29) |
+| missing | 100.0% (n=57) | 100.0% (n=57) | 96.5% (n=29) |
+| heavy_missing | 100.0% (n=57) | 100.0% (n=57) | 89.7% (n=29) |
+| outliers | 0.0% (n=57) | 100.0% (n=57) | 65.5% (n=29) |
+| text_noise | 0.0% (n=30) | 100.0% (n=30) | 100.0% (n=18) |
+| duplicates | 100.0% (n=57) | 100.0% (n=57) | 100.0% (n=29) |
+
+## Paired F1 difference (shared datasets only)
+
+| Comparison | Difference (95% CI) | Sources won / lost | Sources | Datasets |
+|---|---|---|---|---|
+| llm - rule_based | 0.356 [0.311, 0.389] | 10 / 0 | 10 | 29 |
+| llm - fixed_recipe | 0.093 [0.059, 0.128] | 9 / 0 | 10 | 29 |
+
+Notes:
+
+- Runs and seeds are averaged per source before the CI; the CI resamples sources.
+- The corrupted golden accepts any impute, clip, standardize or cast, so precision is lenient; strict precision also requires that the step changes the data.
+- Natural ID-like columns have no golden entry outside `samples/`, so dropping one counts against precision.
+- The injected columns have telling names (`record_id`, `<target>_copy`), which helps a planner that reads names.
+- `rule_based` and `fixed_recipe` were written by the authors of the benchmark.

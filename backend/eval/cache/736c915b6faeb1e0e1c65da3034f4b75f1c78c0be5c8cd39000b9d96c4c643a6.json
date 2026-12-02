@@ -1,0 +1,7 @@
+{
+ "key": "736c915b6faeb1e0e1c65da3034f4b75f1c78c0be5c8cd39000b9d96c4c643a6",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"schema\": \"v1\",\n  \"steps\": [\n    {\n      \"op\": \"drop_duplicates\",\n      \"column\": null,\n      \"params\": {},\n      \"rationale\": \"Dataset contains 32 duplicate rows which should be removed for data integrity.\"\n    },\n    {\n      \"op\": \"drop_column\",\n      \"column\": null,\n      \"params\": {\n        \"columns\": [\n          \"record_id\",\n          \"export_batch\"\n        ]\n      },\n      \"rationale\": \"Drop record_id as an ID-like column and export_batch because it has a single unique value across all 1632 rows.\"\n    },\n    {\n      \"op\": \"standardize_text\",\n      \"column\": \"marital-status\",\n      \"params\": {\n        \"ops\": [\n          \"trim\",\n          \"lowercase\",\n          \"collapse_spaces\"\n        ]\n      },\n      \"rationale\": \"marital-status contains casing inconsistencies and extra whitespace causing high cardinality in unique values.\"\n    }\n  ]\n}",
+ "prompt_tokens": 3778,
+ "output_tokens": 249
+}

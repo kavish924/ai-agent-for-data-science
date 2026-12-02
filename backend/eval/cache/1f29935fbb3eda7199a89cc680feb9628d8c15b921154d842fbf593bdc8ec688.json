@@ -1,0 +1,7 @@
+{
+ "key": "1f29935fbb3eda7199a89cc680feb9628d8c15b921154d842fbf593bdc8ec688",
+ "model": "gemini-3.5-flash-lite",
+ "text": "```python\nimport pandas as pd\nimport numpy as np\n\ndef clean(df):\n    df = df.copy()\n    \n    # Drop duplicate rows\n    df = df.drop_duplicates()\n    \n    # Drop single value column\n    if \"export_batch\" in df.columns:\n        df = df.drop(columns=[\"export_batch\"])\n        \n    # Drop redundant column 'Churn_copy' matching the target 'Churn'\n    if \"Churn_copy\" in df.columns:\n        df = df.drop(columns=[\"Churn_copy\"])\n        \n    # Fix messy categorical values in 'OnlineSecurity' (whitespace and casing issues)\n    if \"OnlineSecurity\" in df.columns:\n        # Strip whitespace, convert to title case to unify values like \"NO\", \"No\", \" No  \", \"yes\", etc.\n        def clean_security(val):\n            if pd.isna(val):\n                return val\n            s = str(val).strip().title()\n            if \"Internet\" in s:\n                return \"No internet service\"\n            return s\n        df[\"OnlineSecurity\"] = df[\"OnlineSecurity\"].apply(clean_security)\n        \n    return df\n```",
+ "prompt_tokens": 3581,
+ "output_tokens": 269
+}

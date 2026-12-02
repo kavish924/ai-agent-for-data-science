@@ -1,0 +1,7 @@
+{
+ "key": "4a52487afef8e23e9e986821d290ae67b148683d2c8e0888902a2723ff79dddf",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop redundant copy of target if present\\n    if 'Survived_copy' in df.columns:\\n        df = df.drop(columns=['Survived_copy'])\\n        \\n    # Clean categorical column 'Sex' (strip whitespace and lowercase)\\n    if 'Sex' in df.columns:\\n        df['Sex'] = df['Sex'].astype(str).str.strip().str.lower()\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 2115,
+ "output_tokens": 198
+}

@@ -1,0 +1,7 @@
+{
+ "key": "88efa704056c6c44178cd02d602224c57d7a5bf3120e4d409f0ab13d3065f432",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop redundant column copy\\n    if 'Churn_copy' in df.columns:\\n        df = df.drop(columns=['Churn_copy'])\\n        \\n    # Clean 'StreamingMovies' formatting issues\\n    if 'StreamingMovies' in df.columns:\\n        s = df['StreamingMovies'].str.strip().str.lower()\\n        mapping = {\\n            'no': 'No',\\n            'yes': 'Yes',\\n            'no internet service': 'No internet service'\\n        }\\n        df['StreamingMovies'] = s.map(mapping).fillna(df['StreamingMovies'])\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 3581,
+ "output_tokens": 244
+}

@@ -1,0 +1,7 @@
+{
+ "key": "93fe41a5165a770eb6c5eaa213c25bc8309944668149b19f8725b9991c15aa36",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop column with extremely high null percentage (>79%)\\n    if 'residence_since' in df.columns:\\n        df = df.drop(columns=['residence_since'])\\n        \\n    # Drop duplicate column 'class_copy'\\n    if 'class_copy' in df.columns:\\n        df = df.drop(columns=['class_copy'])\\n        \\n    # Clean categorical column 'purpose' (strip whitespace and unify case)\\n    if 'purpose' in df.columns:\\n        df['purpose'] = df['purpose'].astype(str).str.strip().str.lower()\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 3950,
+ "output_tokens": 248
+}

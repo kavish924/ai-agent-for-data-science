@@ -1,0 +1,7 @@
+{
+ "key": "86fb0d190e84977aacc6b7419b7ba19a1368d29beeed5eacd6320eccef4cdc80",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"parse_datetime\",\n   \"column\": \"date\",\n   \"params\": {},\n   \"rationale\": \"The column date is of type datetime with 0 nulls, so parsing it ensures correct temporal representation.\"\n  }\n ]\n}",
+ "prompt_tokens": 3279,
+ "output_tokens": 76
+}

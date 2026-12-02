@@ -1,0 +1,7 @@
+{
+ "key": "98c7418fd86d115cd308b4f2e06acc5e26d8442a1c9f1259e6ee291da42dd2f7",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 32 duplicate rows.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\"\n    ]\n   },\n   \"rationale\": \"Column 'export_batch' is a single-value column providing no variance.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"marital-status\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"Column 'marital-status' has unstandardized casing and spacing issues visible in top values.\"\n  }\n ]\n}",
+ "prompt_tokens": 3871,
+ "output_tokens": 221
+}

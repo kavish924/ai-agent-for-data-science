@@ -1,0 +1,101 @@
+{
+ "_doc": "Targets only, no labels: for collecting planner proposals.",
+ "datasets": {
+  "credit-g.csv": {
+   "target": "class",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  },
+  "diabetes.csv": {
+   "target": "class",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  },
+  "adult.csv": {
+   "target": "class",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  },
+  "bank-marketing.csv": {
+   "target": "Class",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  },
+  "blood-transfusion.csv": {
+   "target": "Class",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  },
+  "breast-w.csv": {
+   "target": "Class",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  },
+  "spambase.csv": {
+   "target": "class",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  },
+  "phoneme.csv": {
+   "target": "Class",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  },
+  "kc1.csv": {
+   "target": "defects",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  },
+  "ilpd.csv": {
+   "target": "Class",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  },
+  "vehicle.csv": {
+   "target": "Class",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  },
+  "wdbc.csv": {
+   "target": "Class",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  },
+  "house-prices.csv": {
+   "target": "SalePrice",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  },
+  "diamonds.csv": {
+   "target": "price",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  },
+  "bike-sharing.csv": {
+   "target": "count",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  },
+  "house-sales.csv": {
+   "target": "price",
+   "expected": [],
+   "acceptable": [],
+   "forbidden": []
+  }
+ }
+}

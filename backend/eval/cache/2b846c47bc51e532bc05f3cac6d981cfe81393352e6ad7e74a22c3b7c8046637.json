@@ -1,0 +1,7 @@
+{
+ "key": "2b846c47bc51e532bc05f3cac6d981cfe81393352e6ad7e74a22c3b7c8046637",
+ "model": "gemini-3.5-flash",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"Remove 20 duplicate rows detected in the dataset profile.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"record_id\", \"export_batch\", \"class_copy\", \"age\"]}, \"rationale\": \"Drop identifier column 'record_id', single-value column 'export_batch' (100% 'B1'), duplicate target column 'class_copy', and 'age' which has 80% (816) missing values.\"}, {\"op\": \"standardize_text\", \"column\": \"housing\", \"params\": {\"ops\": [\"trim\", \"lowercase\", \"collapse_spaces\"]}, \"rationale\": \"Standardize 'housing' column to merge inconsistent casing and whitespace variants (e.g., 'OWN', ' own  ', 'own').\"}, {\"op\": \"impute\", \"column\": \"num_dependents\", \"params\": {\"strategy\": \"median\"}, \"rationale\": \"Impute 102 missing values (10.0% nulls) in 'num_dependents' using median imputation.\"}, {\"op\": \"clip_outliers\", \"column\": \"credit_amount\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Clip 79 IQR outliers in 'credit_amount' to handle extreme values up to 921,200.0.\"}, {\"op\": \"clip_outliers\", \"column\": \"duration\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Clip 71 IQR outliers in 'duration' to limit extreme feature values.\"}]}",
+ "prompt_tokens": 4289,
+ "output_tokens": 386
+}

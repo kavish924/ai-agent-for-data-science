@@ -1,0 +1,7 @@
+{
+ "key": "8ff10c45b6cf99b0c07b739e31e22e5f277147f4e3075abde02ab56a84a0db16",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 108 duplicate rows.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\",\n     \"Class_copy\"\n    ]\n   },\n   \"rationale\": \"export_batch is a single-value column, and Class_copy duplicates the protected target column Class.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"V3\",\n   \"params\": {\n    \"strategy\": \"mean\"\n   },\n   \"rationale\": \"V3 has 551 null values (10.0%); imputing with mean for numeric column.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"V5\"\n    ]\n   },\n   \"rationale\": \"V5 has 4414 null values (80.1%), which is too high to reliably impute.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"V1\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"V1 has 502 outliers identified by IQR.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"V4\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"V4 has 58 outliers identified by IQR, including extreme max value 152.34.\"\n  }\n ]\n}",
+ "prompt_tokens": 2002,
+ "output_tokens": 451
+}

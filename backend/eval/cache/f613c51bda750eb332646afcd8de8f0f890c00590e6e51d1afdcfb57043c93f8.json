@@ -1,0 +1,7 @@
+{
+ "key": "f613c51bda750eb332646afcd8de8f0f890c00590e6e51d1afdcfb57043c93f8",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop duplicate target/redundant column if present\\n    if 'Churn_copy' in df.columns:\\n        df = df.drop(columns=['Churn_copy'])\\n        \\n    # Clean 'OnlineSecurity' categorical inconsistencies (strip spaces, lowercase, then map standard values)\\n    if 'OnlineSecurity' in df.columns:\\n        # Standardize formatting\\n        cleaned_os = df['OnlineSecurity'].astype(str).str.strip().str.lower()\\n        mapping = {\\n            'no': 'No',\\n            'yes': 'Yes',\\n            'no internet service': 'No internet service'\\n        }\\n        df['OnlineSecurity'] = cleaned_os.map(mapping).fillna(df['OnlineSecurity'])\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 3617,
+ "output_tokens": 274
+}

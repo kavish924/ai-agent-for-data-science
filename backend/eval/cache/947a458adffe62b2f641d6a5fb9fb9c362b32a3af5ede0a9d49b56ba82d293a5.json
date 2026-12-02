@@ -1,0 +1,7 @@
+{
+ "key": "947a458adffe62b2f641d6a5fb9fb9c362b32a3af5ede0a9d49b56ba82d293a5",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"schema\": \"v1\",\n  \"steps\": [\n    {\n      \"op\": \"drop_duplicates\",\n      \"column\": null,\n      \"params\": {},\n      \"rationale\": \"There are 23 duplicate rows in the dataset which should be removed.\"\n    },\n    {\n      \"op\": \"drop_column\",\n      \"column\": null,\n      \"params\": {\n        \"columns\": [\n          \"export_batch\",\n          \"SalePrice_copy\"\n        ]\n      },\n      \"rationale\": \"export_batch is a single-value column, and SalePrice_copy is an unnecessary duplicate of the target column.\"\n    },\n    {\n      \"op\": \"standardize_text\",\n      \"column\": \"Exterior2nd\",\n      \"params\": {\n        \"ops\": [\n          \"trim\",\n          \"lowercase\",\n          \"collapse_spaces\"\n        ]\n      },\n      \"rationale\": \"Exterior2nd has inconsistent casing and whitespace variations across its unique values.\"\n    }\n  ]\n}",
+ "prompt_tokens": 14477,
+ "output_tokens": 242
+}

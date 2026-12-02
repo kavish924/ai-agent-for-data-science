@@ -1,0 +1,7 @@
+{
+ "key": "af176be60c8aac953c82d1afdd5b4fe9c381b83f659fd217136fc7db9bf64df3",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 16 duplicate rows.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"record_id\",\n     \"export_batch\",\n     \"class_copy\"\n    ]\n   },\n   \"rationale\": \"Drop ID-like column record_id, single-value column export_batch, and redundant duplicate column class_copy.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"existing_credits\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column existing_credits has 9.9% nulls (81 missing values).\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"credit_amount\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column credit_amount has 79.7% nulls (650 missing values).\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"foreign_worker\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"Column foreign_worker has inconsistent casing and whitespace (e.g. ' yes  ', 'YES', 'NO').\"\n  }\n]}",
+ "prompt_tokens": 4234,
+ "output_tokens": 384
+}

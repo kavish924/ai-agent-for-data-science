@@ -1,0 +1,7 @@
+{
+ "key": "632a1881fc71a65c9e1eba4f39013729130cc103b393658c2d912498c783839b",
+ "model": "gemini-3.5-flash-lite",
+ "text": "```python\nimport pandas as pd\nimport numpy as np\n\ndef clean(df):\n    # Drop duplicate rows\n    df = df.drop_duplicates()\n    \n    # Drop single-value column\n    if 'export_batch' in df.columns:\n        df = df.drop(columns=['export_batch'])\n        \n    # Drop redundant copy of the target column if present\n    if 'SalePrice_copy' in df.columns:\n        df = df.drop(columns=['SalePrice_copy'])\n        \n    # Clean up whitespace/inconsistent casing in 'Condition2'\n    if 'Condition2' in df.columns:\n        df['Condition2'] = df['Condition2'].str.strip()\n        df['Condition2'] = df['Condition2'].replace({'NORM': 'Norm'})\n        \n    return df\n```",
+ "prompt_tokens": 14369,
+ "output_tokens": 188
+}

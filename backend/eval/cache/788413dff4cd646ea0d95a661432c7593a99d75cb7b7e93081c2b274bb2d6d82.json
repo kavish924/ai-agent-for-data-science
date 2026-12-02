@@ -1,0 +1,7 @@
+{
+ "key": "788413dff4cd646ea0d95a661432c7593a99d75cb7b7e93081c2b274bb2d6d82",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop duplicate column copy of target\\n    if 'median_house_value_copy' in df.columns:\\n        df = df.drop(columns=['median_house_value_copy'])\\n        \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Clean longitude erroneous max value (e.g., max is 6217.5, valid California longitude is roughly -124 to -114)\\n    if 'longitude' in df.columns:\\n        df.loc[df['longitude'] > 0, 'longitude'] = np.nan\\n        \\n    # Clean ocean_proximity categorical values (strip whitespace and standardize casing)\\n    if 'ocean_proximity' in df.columns:\\n        df['ocean_proximity'] = df['ocean_proximity'].astype(str).str.strip()\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 2347,
+ "output_tokens": 282
+}

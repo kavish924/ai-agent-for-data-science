@@ -1,0 +1,7 @@
+{
+ "key": "34d282b6cc0afcd3c6c44a277ba91e6324ebd9f06fb592cd8d2434008b7088ad",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop duplicate price_copy column as it's redundant\\n    if 'price_copy' in df.columns:\\n        df = df.drop(columns=['price_copy'])\\n        \\n    # Clean whitespace in categorical column 'color'\\n    if 'color' in df.columns:\\n        df['color'] = df['color'].astype(str).str.strip()\\n        \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    return df\\n\"\n}",
+ "prompt_tokens": 2441,
+ "output_tokens": 194
+}

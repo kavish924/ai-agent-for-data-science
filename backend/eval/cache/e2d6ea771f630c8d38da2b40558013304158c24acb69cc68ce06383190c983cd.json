@@ -1,0 +1,7 @@
+{
+ "key": "e2d6ea771f630c8d38da2b40558013304158c24acb69cc68ce06383190c983cd",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"Cabin\"\n    ]\n   },\n   \"rationale\": \"Cabin has 77.1% nulls (687 missing values), making it uninformative for modeling.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"Age\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Age has 19.9% nulls (177 missing values); imputing with median preserves the distribution for this numeric column.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"Embarked\",\n   \"params\": {\n    \"strategy\": \"mode\"\n   },\n   \"rationale\": \"Embarked has 0.2% nulls (2 missing values); imputing with mode fills the very few missing values.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"Fare\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Fare contains 116 IQR outliers which can distort numeric scaling and models.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"Age\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Age contains 11 IQR outliers that should be clipped.\"\n  }\n]}",
+ "prompt_tokens": 2475,
+ "output_tokens": 387
+}
