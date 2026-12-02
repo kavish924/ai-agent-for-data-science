@@ -1,0 +1,7 @@
+{
+ "key": "f14ae0d04597ba32ed9fe7ce20d241001e971d0bd1e2069f223c4432b7cf8148",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop redundant class_copy column if it exists\\n    if 'class_copy' in df.columns:\\n        df = df.drop(columns=['class_copy'])\\n        \\n    # Drop column 'pres' due to high missingness (80.1% nulls)\\n    if 'pres' in df.columns:\\n        df = df.drop(columns=['pres'])\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 1854,
+ "output_tokens": 197
+}

@@ -1,0 +1,7 @@
+{
+ "key": "7c43009fd6e3b027a3f34709ae23f786dd7fc5b658c1de54e5ddb34b2f1b5d8e",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset contains 42 duplicate rows.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\"\n    ]\n   },\n   \"rationale\": \"Column 'export_batch' has a single unique value across all rows.\"\n  }\n ]\n}",
+ "prompt_tokens": 4519,
+ "output_tokens": 132
+}

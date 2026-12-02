@@ -1,0 +1,7 @@
+{
+ "key": "2a40dcdbf32f7c361b6624f8cd5e65891744b8c11327cd1f033d25317f276b3e",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop redundant copy of target column\\n    if 'median_house_value_copy' in df.columns:\\n        df = df.drop(columns=['median_house_value_copy'])\\n        \\n    # Clean categorical whitespace issues in ocean_proximity\\n    if 'ocean_proximity' in df.columns:\\n        df['ocean_proximity'] = df['ocean_proximity'].str.strip()\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 2344,
+ "output_tokens": 189
+}

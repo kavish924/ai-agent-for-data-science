@@ -1,4 +1,4 @@
-"""LLM record/replay cache for the eval (Spec 10 NFR-13).
+"""LLM record/replay cache for the eval (Spec 10 NFR-13), and patient retries (NFR-20).
 
 Wraps any `LLMClient`. Answers are stored on disk keyed by the SHA-256 of model, system
 prompt, prompt and a run tag, so reruns, metric fixes and ablations cost no API calls on
@@ -17,6 +17,7 @@ from app.llm.client import LLMClient, LLMError, LLMResponse
 
 _now = time.monotonic  # replaced in tests
 _sleep = time.sleep
+WAITS = (5, 15, 30, 60)  # seconds between transport retries (PatientLLM)
 
 
 def cache_key(model: str, system: str, prompt: str, run_tag: str) -> str:
@@ -65,3 +66,32 @@ class CachingLLM:
 
     def stats(self) -> dict[str, int]:
         return {"hits": self.hits, "misses": self.misses}
+
+
+class ProviderUnavailable(Exception):
+    """Transport keeps failing. Not an LLMError, so the planner does not spend attempts on it."""
+
+    def __init__(self, status: int | None) -> None:
+        self.status = status
+        super().__init__(f"provider unavailable ({status or 'network'})")
+
+
+class PatientLLM:
+    """Retries transport errors below the planner, so it only ever sees the model's answers."""
+
+    def __init__(self, inner: LLMClient, waits: tuple[int, ...] = WAITS) -> None:
+        self.inner, self.model, self.waits = inner, inner.model, waits
+        self.retries = 0
+
+    def generate_json(self, *, system: str, prompt: str) -> LLMResponse:
+        attempt = 0
+        while True:
+            try:
+                return self.inner.generate_json(system=system, prompt=prompt)
+            except LLMError as exc:
+                fatal = exc.status is not None and 400 <= exc.status < 500 and exc.status not in (408, 429)
+                if fatal or attempt >= len(self.waits):
+                    raise ProviderUnavailable(exc.status) from exc
+                _sleep(self.waits[attempt])
+                attempt += 1
+                self.retries += 1

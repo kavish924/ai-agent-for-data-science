@@ -1,0 +1,7 @@
+{
+ "key": "c1b1901e2edfa5d72a628f65238924361bb5b71209fe4ebddf1c2c24af9aa87b",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 32 duplicate rows which should be removed.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\",\n     \"weekday\"\n    ]\n   },\n   \"rationale\": \"export_batch is a single-value column, and weekday has 80.2% nulls.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"season\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"season has inconsistent casing and extra spaces leading to redundant categories.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"hour\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"hour has 10.0% nulls and is a numeric column.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"humidity\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"humidity has 21 IQR outliers.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"windspeed\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"windspeed has 29 IQR outliers.\"\n  }\n]}",
+ "prompt_tokens": 2600,
+ "output_tokens": 424
+}

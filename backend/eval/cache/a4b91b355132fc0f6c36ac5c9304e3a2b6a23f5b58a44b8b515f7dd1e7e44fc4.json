@@ -1,0 +1,7 @@
+{
+ "key": "a4b91b355132fc0f6c36ac5c9304e3a2b6a23f5b58a44b8b515f7dd1e7e44fc4",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 18 duplicate rows.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\",\n     \"Survived_copy\"\n    ]\n   },\n   \"rationale\": \"export_batch is a single-value column, and Survived_copy is a redundant copy of the target column.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"Sex\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"Sex has inconsistent casing and surrounding spaces resulting in 6 unique values instead of 2.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"Age\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Age has 179 null values (19.7%).\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"Fare\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Fare has 90 null values (9.9%).\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"Embarked\",\n   \"params\": {\n    \"strategy\": \"mode\"\n   },\n   \"rationale\": \"Embarked has 2 null values (0.2%).\"\n  }\n ]\n}",
+ "prompt_tokens": 2325,
+ "output_tokens": 414
+}

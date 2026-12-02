@@ -1,0 +1,7 @@
+{
+ "key": "2e593cfbfa3bc584a951643d6a1c9e6ae52b4f7a2668c40056537226abf82002",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 32 duplicate rows.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\"\n    ]\n   },\n   \"rationale\": \"Column export_batch contains a single unique value across all 1632 rows.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"V5\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"Column V5 has inconsistent casing and spacing issues (' no  ', 'NO', ' yes  ', 'YES').\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"V10\"\n    ]\n   },\n   \"rationale\": \"Column V10 has 79.9% null values (1304 missing out of 1632).\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"V12\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column V12 has 10.0% null values (163 missing).\"\n  }\n]}",
+ "prompt_tokens": 3265,
+ "output_tokens": 375
+}

@@ -1,0 +1,7 @@
+{
+ "key": "fdb5aec9c75058bba58c7fa07fa90afaf9ddfaa1f3165bf8614472c265fa618d",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Clean categorical string formatting issues (e.g. extra spaces, quotes)\\n    if 'Condition2' in df.columns:\\n        df['Condition2'] = df['Condition2'].astype(str).str.strip()\\n        df['Condition2'] = df['Condition2'].replace({'NORM': 'Norm'})\\n        \\n    if 'MSZoning' in df.columns:\\n        df['MSZoning'] = df['MSZoning'].str.replace(\\\"'\\\", \\\"\\\").str.strip()\\n        \\n    for col in ['Exterior1st', 'Exterior2nd']:\\n        if col in df.columns:\\n            df[col] = df[col].astype(str).str.replace(\\\"'\\\", \\\"\\\").str.strip()\\n            \\n    return df\\n\"\n}",
+ "prompt_tokens": 14405,
+ "output_tokens": 279
+}

@@ -1,0 +1,7 @@
+{
+ "key": "9e83e054ff7d73a23e53dcbacbefb74c7b2a536bd2023642a04b4ed754a6b4d1",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop duplicate column (price_copy is identical to price)\\n    if 'price_copy' in df.columns:\\n        df = df.drop(columns=['price_copy'])\\n        \\n    # Clean string spaces in 'clarity'\\n    if 'clarity' in df.columns:\\n        df['clarity'] = df['clarity'].str.strip()\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 2422,
+ "output_tokens": 182
+}

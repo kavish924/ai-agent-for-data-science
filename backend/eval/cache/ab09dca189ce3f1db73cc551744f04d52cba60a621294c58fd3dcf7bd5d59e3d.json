@@ -1,0 +1,7 @@
+{
+ "key": "ab09dca189ce3f1db73cc551744f04d52cba60a621294c58fd3dcf7bd5d59e3d",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop columns with high missingness (80% nulls) or single value\\n    cols_to_drop = ['MAX.LENGTH_RECTANGULARITY', 'export_batch']\\n    df = df.drop(columns=[c for c in cols_to_drop if c in df.columns])\\n    \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    return df\\n\"\n}",
+ "prompt_tokens": 3421,
+ "output_tokens": 127
+}

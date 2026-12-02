@@ -1,0 +1,7 @@
+{
+ "key": "2dc6689aad434d43e607cc9eb177c3308a16efef95ea47b440b985e778693b9e",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Clean categorical variable 'sex' (strip whitespace and unify case)\\n    if 'sex' in df.columns:\\n        df['sex'] = df['sex'].astype(str).str.strip().str.capitalize()\\n        # Map variations if needed, but capitalisation and stripping handles most\\n        # Let's map explicitly to be safe:\\n        sex_map = {'Male': 'Male', 'Female': 'Female'}\\n        # If there are unexpected values, we can leave them or normalize\\n        df['sex'] = df['sex'].replace({'MALE': 'Male', 'FEMALE': 'Female'})\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 3859,
+ "output_tokens": 248
+}

@@ -1,0 +1,7 @@
+{
+ "key": "80b1291dbb98ed0c7d3caed3f2583bcb97fbc76123e6b6f2ef7b510c9536044f",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"schema\": \"v1\",\n  \"steps\": [\n    {\n      \"op\": \"drop_column\",\n      \"column\": null,\n      \"params\": {\n        \"columns\": [\n          \"export_batch\",\n          \"Class_copy\"\n        ]\n      },\n      \"rationale\": \"Drop redundant or single-value columns: 'export_batch' has a single value across all 46115 rows, and 'Class_copy' is a duplicate of the protected target column.\"\n    },\n    {\n      \"op\": \"standardize_text\",\n      \"column\": \"V9\",\n      \"params\": {\n        \"ops\": [\n          \"trim\",\n          \"lowercase\",\n          \"collapse_spaces\"\n        ]\n      },\n      \"rationale\": \"Column V9 contains unstandardized text categories with casing and whitespace variations (' cellular  ', 'CELLULAR', 'telephone', etc.).\"\n    },\n    {\n      \"op\": \"impute\",\n      \"column\": \"V12\",\n      \"params\": {\n        \"strategy\": \"median\"\n      },\n      \"rationale\": \"Column V12 has 10.0% null values (4612 missing cells); applying median imputation to preserve record count.\"\n    },\n    {\n      \"op\": \"impute\",\n      \"column\": \"V15\",\n      \"params\": {\n        \"strategy\": \"median\"\n      },\n      \"rationale\": \"Column V15 has 80.0% null values (36904 missing cells); applying median imputation as a robust central tendency strategy.\"\n    }\n  ]\n}",
+ "prompt_tokens": 3519,
+ "output_tokens": 380
+}

@@ -1,0 +1,7 @@
+{
+ "key": "0f5c4ac713d782168bcf91adb02e96b15609f7bfd5e2032fc19a5ce751424fc8",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Clean categorical column V2 (fix case and whitespace)\\n    if 'V2' in df.columns:\\n        df['V2'] = df['V2'].astype(str).str.strip().str.capitalize()\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 2205,
+ "output_tokens": 147
+}

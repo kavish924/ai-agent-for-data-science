@@ -1,0 +1,7 @@
+{
+ "key": "e89ffd44b10cf8fdba4f14326909238cc2edd7bbe75dfa837b1335e3256b71fb",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop duplicate/redundant column if it matches Class\\n    if 'Class_copy' in df.columns:\\n        df = df.drop(columns=['Class_copy'])\\n        \\n    # Fix categorical inconsistencies in V2 (strip spaces, lowercase, then title case)\\n    if 'V2' in df.columns:\\n        df['V2'] = df['V2'].astype(str).str.strip().str.lower().str.title()\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 2208,
+ "output_tokens": 212
+}

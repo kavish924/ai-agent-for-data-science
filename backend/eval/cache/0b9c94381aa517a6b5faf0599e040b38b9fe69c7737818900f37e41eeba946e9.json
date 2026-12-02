@@ -1,0 +1,7 @@
+{
+ "key": "0b9c94381aa517a6b5faf0599e040b38b9fe69c7737818900f37e41eeba946e9",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop exact copy of target column\\n    if 'SalePrice_copy' in df.columns:\\n        df = df.drop(columns=['SalePrice_copy'])\\n        \\n    # Clean formatting issues in categorical columns (strip whitespace, quotes)\\n    for col in df.select_dtypes(include=['object', 'category']).columns:\\n        if col != 'SalePrice':\\n            df[col] = df[col].astype(str).str.strip(\\\" '\\\")\\n            df[col] = df[col].replace({'nan': np.nan, 'None': np.nan})\\n            \\n    return df\\n\"\n}",
+ "prompt_tokens": 14367,
+ "output_tokens": 244
+}

@@ -1,0 +1,7 @@
+{
+ "key": "de77db69a23fd812303959c51c68a3828757dfdf0f77c29b8a95fffd732c319d",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"schema\": \"v1\",\n  \"steps\": [\n    {\n      \"op\": \"drop_duplicates\",\n      \"column\": null,\n      \"params\": {},\n      \"rationale\": \"Dataset profile shows 11 duplicate rows which should be removed.\"\n    },\n    {\n      \"op\": \"drop_column\",\n      \"column\": null,\n      \"params\": {\n        \"columns\": [\n          \"export_batch\"\n        ]\n      },\n      \"rationale\": \"Column export_batch has a single unique value across all 580 rows and provides no variance.\"\n    },\n    {\n      \"op\": \"impute\",\n      \"column\": \"V3\",\n      \"params\": {\n        \"strategy\": \"median\"\n      },\n      \"rationale\": \"Column V3 has 464 null values (80.0%) and is numeric; imputing with median preserves distribution.\"\n    },\n    {\n      \"op\": \"impute\",\n      \"column\": \"V17\",\n      \"params\": {\n        \"strategy\": \"median\"\n      },\n      \"rationale\": \"Column V17 has 59 null values (10.2%) and is numeric; imputing with median.\"\n    }\n  ]\n}",
+ "prompt_tokens": 6413,
+ "output_tokens": 295
+}

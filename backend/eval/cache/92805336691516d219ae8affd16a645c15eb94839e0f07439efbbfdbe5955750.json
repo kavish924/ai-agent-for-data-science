@@ -1,0 +1,7 @@
+{
+ "key": "92805336691516d219ae8affd16a645c15eb94839e0f07439efbbfdbe5955750",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"schema\": \"v1\",\n  \"steps\": [\n    {\n      \"op\": \"drop_column\",\n      \"column\": null,\n      \"params\": {\n        \"columns\": [\n          \"export_batch\",\n          \"defects_copy\"\n        ]\n      },\n      \"rationale\": \"export_batch has only a single unique value (B1) across all 2151 rows, and defects_copy is a duplicate of the protected target column defects.\"\n    },\n    {\n      \"op\": \"drop_column\",\n      \"column\": null,\n      \"params\": {\n        \"columns\": [\n          \"t\"\n        ]\n      },\n      \"rationale\": \"Column t has 1724 nulls (80.1% missing), making imputation unreliable.\"\n    },\n    {\n      \"op\": \"impute\",\n      \"column\": \"b\",\n      \"params\": {\n        \"strategy\": \"median\"\n      },\n      \"rationale\": \"Column b has 214 nulls (9.9% missing). Using median imputation to preserve distribution.\"\n    }\n  ]\n}",
+ "prompt_tokens": 4537,
+ "output_tokens": 265
+}

@@ -1,0 +1,7 @@
+{
+ "key": "e8ec2511cb511305edc37afe01d7a0e01c3fbc6a1dfc64e0708056caa6b37241",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 20 duplicate rows that should be removed.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\",\n     \"class_copy\"\n    ]\n   },\n   \"rationale\": \"export_batch has a single unique value across all rows, and class_copy is a redundant duplicate of the protected target column 'class'.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"residence_since\"\n    ]\n   },\n   \"rationale\": \"residence_since has 814 nulls (79.8% nulls), which is too high to reliably impute.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"duration\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"duration has 101 nulls (9.9%) and is numeric, so we impute using the median.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"purpose\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\"\n    ]\n   },\n   \"rationale\": \"purpose contains casing variations and padded spaces (e.g. ' RADIO/TV  ', 'RADIO/TV') that need standardization.\"\n  }\n ]\n}",
+ "prompt_tokens": 4160,
+ "output_tokens": 400
+}

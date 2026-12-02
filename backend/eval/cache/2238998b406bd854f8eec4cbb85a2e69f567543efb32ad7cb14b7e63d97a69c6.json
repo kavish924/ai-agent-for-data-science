@@ -1,0 +1,7 @@
+{
+ "key": "2238998b406bd854f8eec4cbb85a2e69f567543efb32ad7cb14b7e63d97a69c6",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop single value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n    \\n    # Drop exact duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Clean categorical column 'personal_status' (strip whitespace and lowercase)\\n    if 'personal_status' in df.columns:\\n        df['personal_status'] = df['personal_status'].astype(str).str.strip().str.lower()\\n        \\n    # Drop redundant column 'class_copy' if present\\n    if 'class_copy' in df.columns:\\n        df = df.drop(columns=['class_copy'])\\n        \\n    # Fix obvious erroneous max value in 'age' (max is 3750, reasonable human age max ~100)\\n    if 'age' in df.columns:\\n        df.loc[df['age'] > 120, 'age'] = np.nan\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 4097,
+ "output_tokens": 266
+}

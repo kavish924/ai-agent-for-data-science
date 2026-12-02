@@ -109,3 +109,16 @@ def test_nfr_ac26_suite_is_reproducible_and_names_the_planner(source, tmp_path):
     json_path, md_path = downstream.write_results(first, tmp_path)
     assert json.loads(json_path.read_text(encoding="utf-8"))["planner"] == "rule-based-fake"
     assert "rule-based-fake" in md_path.read_text(encoding="utf-8")
+
+
+def test_nfr_ac39_provider_down_makes_agent_arms_not_run(source, monkeypatch):
+    from eval.llm_cache import PatientLLM
+
+    monkeypatch.setattr("eval.llm_cache._sleep", lambda s: None)
+    llm = PatientLLM(ScriptedLLM([LLMError("down", status=503)] * 10), waits=(1,))
+    run = downstream.run_one("toy", source, "label", seed=1, scenario="no_leak", llm=llm)
+    arms = run["arms"]
+    assert {n for n, a in arms.items() if a["status"] == "not_run"} == {"agent", "agent_reviewed"}
+    assert all(arms[n]["status"] == "ok" for n in ("clean", "raw", "baseline", "golden"))
+    row = downstream.aggregate([run])["no_leak"]["classification"]["agent"]
+    assert row["not_run"] == 1 and row["failed_runs"] == 0

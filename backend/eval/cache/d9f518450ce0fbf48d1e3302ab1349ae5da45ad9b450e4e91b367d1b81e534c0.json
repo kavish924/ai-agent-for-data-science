@@ -1,0 +1,7 @@
+{
+ "key": "d9f518450ce0fbf48d1e3302ab1349ae5da45ad9b450e4e91b367d1b81e534c0",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 32 duplicate rows that should be removed.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\",\n     \"class_copy\"\n    ]\n   },\n   \"rationale\": \"export_batch is a single-value column providing no information, and class_copy is redundant with the target column.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"marital-status\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"marital-status contains mixed case and spacing variations for the same categories.\"\n  }\n ]\n}",
+ "prompt_tokens": 3900,
+ "output_tokens": 235
+}

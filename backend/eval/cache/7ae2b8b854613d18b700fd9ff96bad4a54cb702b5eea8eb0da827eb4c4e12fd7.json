@@ -1,0 +1,7 @@
+{
+ "key": "7ae2b8b854613d18b700fd9ff96bad4a54cb702b5eea8eb0da827eb4c4e12fd7",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 977 duplicate rows which should be removed for cleaner analysis.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\",\n     \"class_copy\"\n    ]\n   },\n   \"rationale\": \"export_batch is a single-value column with 0 variance, and class_copy is a redundant duplicate of the target variable.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"sex\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\"\n    ]\n   },\n   \"rationale\": \"sex has messy categorical formatting with leading/trailing spaces and mixed casing (e.g., ' Male  ', 'MALE', 'Male').\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"hours-per-week\"\n    ]\n   },\n   \"rationale\": \"hours-per-week has 80.0% missing values (39831 nulls), making imputation unreliable.\"\n  }\n ]\n}",
+ "prompt_tokens": 4069,
+ "output_tokens": 333
+}

@@ -1,0 +1,7 @@
+{
+ "key": "fc7acc3e8621801cd64cf863b0013a41d6f2ba5267cb760863f9958a10ca2b23",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 432 duplicate rows that should be removed to avoid duplication bias.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\",\n     \"price_copy\"\n    ]\n   },\n   \"rationale\": \"export_batch is a single-value column providing no information, and price_copy is a redundant duplicate of the protected target column.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"sqft_above\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column sqft_above has 10.0% null values (2211 nulls) which should be imputed.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"sqft_basement\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column sqft_basement has 80.0% null values (17630 nulls) which should be imputed.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"sqft_living15\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Column sqft_living15 has 712 IQR outliers, with an extreme max value of 310500 compared to a mean of 5092.\"\n  }\n ]\n}",
+ "prompt_tokens": 3659,
+ "output_tokens": 420
+}

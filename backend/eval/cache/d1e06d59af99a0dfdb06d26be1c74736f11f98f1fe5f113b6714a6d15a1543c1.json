@@ -1,0 +1,7 @@
+{
+ "key": "d1e06d59af99a0dfdb06d26be1c74736f11f98f1fe5f113b6714a6d15a1543c1",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop duplicate column copy\\n    if 'count_copy' in df.columns:\\n        df = df.drop(columns=['count_copy'])\\n        \\n    # Clean categorical column 'season' (strip whitespace, lowercase)\\n    if 'season' in df.columns:\\n        df['season'] = df['season'].astype(str).str.strip().str.lower()\\n        \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    return df\\n\"\n}",
+ "prompt_tokens": 2571,
+ "output_tokens": 195
+}

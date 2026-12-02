@@ -1,0 +1,7 @@
+{
+ "key": "969c7ede9e4e26a454f5c5575608e5d8d7538897d8bda6270bbc199263756cb8",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop ID-like column\\n    if 'record_id' in df.columns:\\n        df = df.drop(columns=['record_id'])\\n        \\n    # Drop redundant copy of Class (Class_copy is identical in meaning/stats to Class)\\n    if 'Class_copy' in df.columns:\\n        df = df.drop(columns=['Class_copy'])\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 1353,
+ "output_tokens": 196
+}

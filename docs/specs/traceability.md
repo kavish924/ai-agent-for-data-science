@@ -140,6 +140,19 @@
 | 10 | AC-24 | `test_nfr_ac24_every_arm_is_scored_and_leakage_shows_as_optimism`, `test_nfr_ac24_golden_and_baseline_steps_pass_the_gate` | `eval/downstream.py` (`evaluate`, `golden_steps`, `baseline_steps`) |
 | 10 | AC-25 | `test_nfr_ac25_seeds_are_averaged_per_source_and_failures_counted` | `eval/downstream.py` (`aggregate`) |
 | 10 | AC-26 | `test_nfr_ac26_failing_planner_only_fails_the_agent_arms`, `test_nfr_ac26_suite_is_reproducible_and_names_the_planner` | `eval/downstream.py` (`run_one`, `run_suite`, `write_results`) |
+| 10 | AC-27 | `test_nfr_ac27_detection_noops_and_strict_precision`, `test_nfr_ac27_no_valid_plan_scores_zero` | `eval/plan_quality.py` (`score`, `zero_score`) |
+| 10 | AC-28 | `test_nfr_ac28_recovered_transport_error_is_invisible`, `test_nfr_ac28_persistent_failure_is_not_run_and_excluded`, `test_nfr_ac28_quota_stops_live_calls_and_a_rerun_resumes` | `eval/plan_quality.py` (`PatientLLM`, `plan_with_llm`, `run_suite`) |
+| 10 | AC-29 | `test_nfr_ac29_aggregation_averages_per_source_and_pairs_shared_datasets`, `test_nfr_ac29_agreement_is_the_mean_jaccard_of_repeats` | `eval/plan_quality.py` (`aggregate`, `paired`, `agreement`) |
+| 10 | AC-30 | `test_nfr_ac30_offline_suite_is_reproducible_and_written` | `eval/plan_quality.py` (`run_suite`, `write_results`) |
+| 10 | AC-31 | `test_nfr_ac31_candidates_cover_rules_and_pool_with_empty_labels` | `eval/annotate.py` (`candidates`) |
+| 10 | AC-32 | `test_nfr_ac32_kappa_and_disagreements`, `test_nfr_ac32_empty_or_unknown_labels_are_errors`, `test_nfr_ac32_mismatched_sheets_are_an_error`, `test_nfr_ac32_adjudicated_sheet_becomes_a_golden_file` | `eval/annotate.py` (`compare`, `read_sheet`, `to_golden`) |
+| 10 | AC-33 | `test_nfr_ac33_untouched_golden_and_damaged`, `test_nfr_ac33_failing_plan_changes_nothing` | `eval/outcome.py` (`judge`, `apply_plan`) |
+| 10 | AC-34 | `test_nfr_ac34_sandbox_runs_good_code_and_blocks_the_rest` | `eval/codegen.py` (`run_sandboxed`), `eval/sandbox_runner.py` |
+| 10 | AC-35 | `test_nfr_ac35_error_is_fed_back_and_output_scored`, `test_nfr_ac35_provider_down_is_not_run` | `eval/codegen.py` (`generate_and_run`, `run_codegen`, `build_code_prompt`) |
+| 10 | AC-36 | `test_nfr_ac36_attack_side_by_side` | `eval/codegen.py` (`attack_one`, `attack_summary`) |
+| 10 | AC-37 | `test_nfr_ac37_ablations` | `eval/plan_quality.py` (`plan_with_llm`, `SampleRowsLLM`, `run_suite`) |
+| 10 | AC-38 | `test_nfr_ac38_tables_are_deterministic_and_missing_results_are_listed` | `eval/paper.py` (`build`) |
+| 10 | AC-39 | `test_nfr_ac39_provider_down_makes_agent_arms_not_run` | `eval/downstream.py` (`run_one`, `_arm_row`), `eval/llm_cache.py` (`PatientLLM`) |
 | 11 | AC-1 | `test_dp_ac1_images_run_as_non_root_and_ship_nothing_sensitive` | `backend/Dockerfile`, `frontend/Dockerfile`, `.dockerignore` |
 | 11 | AC-2 | `test_dp_ac2_samples_dir_is_configurable`, `test_dp_ac2_default_is_the_repo_samples_folder` | `frontend: app/samples/[name]/route.ts` |
 | 11 | AC-3 | `test_dp_ac3_health_reports_version_and_ready_checks_db_and_storage`, `test_dp_ac3_ready_never_calls_the_llm` | `main.py` |

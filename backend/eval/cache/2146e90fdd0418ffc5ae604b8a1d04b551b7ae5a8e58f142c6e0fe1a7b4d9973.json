@@ -1,0 +1,7 @@
+{
+ "key": "2146e90fdd0418ffc5ae604b8a1d04b551b7ae5a8e58f142c6e0fe1a7b4d9973",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 9 duplicate rows.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"export_batch\"\n    ]\n   },\n   \"rationale\": \"Column 'export_batch' has a single unique value and carries no variance.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"Class_copy\"\n    ]\n   },\n   \"rationale\": \"Column 'Class_copy' is a redundant duplicate of the protected target column 'Class'.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"V11\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column 'V11' has 48 null values (10.3%).\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"V19\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column 'V19' has 371 null values (80.0%).\"\n  }\n]}",
+ "prompt_tokens": 5174,
+ "output_tokens": 340
+}

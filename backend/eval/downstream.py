@@ -37,6 +37,7 @@ from app.services.numeric import parse_numeric
 from app.services.profiler import profile_dataframe
 
 from . import build_benchmark, corrupt, harness, metrics
+from .llm_cache import PatientLLM, ProviderUnavailable
 
 Steps = list[dict[str, Any]]
 
@@ -271,6 +272,8 @@ def run_one(name: str, df: pd.DataFrame, target: str, *, seed: int, scenario: st
         plans["agent_reviewed"] = [s for s in proposed if s["step_id"] in approved]
     except planner.PlanningFailed as exc:
         arms["agent"] = arms["agent_reviewed"] = _failed(exc)
+    except ProviderUnavailable as exc:  # the provider's fault, not the planner's (AC-39)
+        arms["agent"] = arms["agent_reviewed"] = {**_failed(exc), "status": "not_run"}
 
     done: dict[str, dict[str, Any]] = {}
     for arm in ARMS:
@@ -306,7 +309,9 @@ def _arm_row(group: list[dict[str, Any]], arm: str) -> dict[str, Any]:
         if r["arms"]["raw"]["status"] == "ok":
             diffs.setdefault(r["source"], []).append(r["arms"][arm]["test"] - r["arms"]["raw"]["test"])
     per_source = [mean(diffs[s]) for s in sorted(diffs)]
-    row: dict[str, Any] = {"sources": len(per_source), "failed_runs": len(group) - len(ok)}
+    not_run = sum(r["arms"][arm]["status"] == "not_run" for r in group)
+    row: dict[str, Any] = {"sources": len(per_source), "failed_runs": len(group) - len(ok) - not_run,
+                           "not_run": not_run}
     for key in ("cv", "test", "optimism"):
         row[key] = round(mean(mean(scores[s][key]) for s in sorted(scores)), 4) if scores else None
     if per_source:
@@ -364,15 +369,15 @@ def to_markdown(report: dict[str, Any]) -> str:
         for problem, table in problems.items():
             lines += [f"## {scenario} - {problem} ({HEADLINE[problem]})", "",
                       "| Arm | CV | Clean test | Optimism | Diff vs raw (95% CI) | W/T/L "
-                      "| Sources | Failed runs |",
-                      "|---|---|---|---|---|---|---|---|"]
+                      "| Sources | Failed runs | No provider answer |",
+                      "|---|---|---|---|---|---|---|---|---|"]
             for arm, r in table.items():
                 diff, wtl = "-", "-"
                 if "mean_diff" in r:
                     diff = f"{r['mean_diff']:+.4f} [{r['ci'][0]:+.4f}, {r['ci'][1]:+.4f}]"
                     wtl = f"{r['wins']}/{r['ties']}/{r['losses']}"
                 lines.append(f"| {arm} | {r['cv']} | {r['test']} | {r['optimism']} | {diff} | {wtl} | "
-                             f"{r['sources']} | {r['failed_runs']} |")
+                             f"{r['sources']} | {r['failed_runs']} | {r.get('not_run', 0)} |")
             lines.append("")
     lines += ["Notes:", "",
               "- Clean test: source rows split off before corruption, injected columns empty. "
@@ -427,7 +432,8 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         from app.llm.gemini import GeminiClient
 
-        llm = GeminiClient.from_settings(settings)
+        settings.llm_retry_backoff_s = 0.0  # PatientLLM does the waiting
+        llm = PatientLLM(GeminiClient.from_settings(settings))
     if args.cache:
         from .llm_cache import CachingLLM
 

@@ -1,0 +1,7 @@
+{
+ "key": "431a4d826bcb5bc084fe9f132f5916a0f80edf1cf813ff15ef419dce65cf24a6",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Drop single-value column\\n    if 'export_batch' in df.columns:\\n        df = df.drop(columns=['export_batch'])\\n        \\n    # Drop duplicate column copy of target if present\\n    if 'class_copy' in df.columns:\\n        df = df.drop(columns=['class_copy'])\\n        \\n    # Clean race column: strip whitespace and standardize capitalization\\n    if 'race' in df.columns:\\n        df['race'] = df['race'].str.strip().str.title()\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 3880,
+ "output_tokens": 173
+}

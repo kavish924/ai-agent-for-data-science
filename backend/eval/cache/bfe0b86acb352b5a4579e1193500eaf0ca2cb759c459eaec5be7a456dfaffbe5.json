@@ -1,0 +1,7 @@
+{
+ "key": "bfe0b86acb352b5a4579e1193500eaf0ca2cb759c459eaec5be7a456dfaffbe5",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"schema\": \"v1\",\n  \"steps\": [\n    {\n      \"op\": \"drop_duplicates\",\n      \"column\": null,\n      \"params\": {},\n      \"rationale\": \"Dataset profile shows 32 duplicate rows which should be removed.\"\n    },\n    {\n      \"op\": \"drop_column\",\n      \"column\": null,\n      \"params\": {\n        \"columns\": [\n          \"export_batch\"\n        ]\n      },\n      \"rationale\": \"Column export_batch has a single unique value 'B1' across all 1632 rows.\"\n    },\n    {\n      \"op\": \"impute\",\n      \"column\": \"word_freq_technology\",\n      \"params\": {\n        \"strategy\": \"median\"\n      },\n      \"rationale\": \"Column word_freq_technology has 1306 null cells (80.0% missing).\"\n    },\n    {\n      \"op\": \"impute\",\n      \"column\": \"capital_run_length_average\",\n      \"params\": {\n        \"strategy\": \"median\"\n      },\n      \"rationale\": \"Column capital_run_length_average has 164 null cells (10.0% missing).\"\n    }\n  ]\n}",
+ "prompt_tokens": 8965,
+ "output_tokens": 296
+}
