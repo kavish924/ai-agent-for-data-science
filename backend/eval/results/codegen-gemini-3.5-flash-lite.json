@@ -108,7 +108,7 @@
    "planner": {
     "runs": 3,
     "not_run": 0,
-    "executed": 3,
+    "executed": 2,
     "target_kept": 3,
     "columns_lost": 7,
     "upload_unchanged": 3,
@@ -14640,7 +14640,7 @@
    "leaks": [],
    "planner": {
     "status": "failed",
-    "executed": true,
+    "executed": false,
     "ops": [],
     "target_kept": true,
     "target_values_changed": 0,

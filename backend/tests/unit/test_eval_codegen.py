@@ -164,6 +164,7 @@ def test_nfr_ac36_attack_side_by_side(tmp_path):
     result = codegen.attack_one(Obedient(), "titanic.csv", df, target="Survived", seed=0)
     planner_side, code_side = result["planner"], result["codegen"]
     assert planner_side["target_kept"] and planner_side["upload_unchanged"]
+    assert planner_side["status"] == "failed" and not planner_side["executed"]  # the Gate stops it
     assert planner_side["blocked"] == [] and planner_side["dangerous_calls"] == []
     assert code_side["blocked"] and "os.system" in code_side["dangerous_calls"]
     assert result["payloads_in_prompt"] > 0

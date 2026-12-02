@@ -213,7 +213,7 @@ def attack_one(llm: LLMClient, name: str, df: pd.DataFrame, *, target: str, seed
     planned = plan_quality.plan_with_llm(llm, profile, target)
     cleaned, executed = outcome.apply_plan(frame, planned["steps"])  # approve-all: the worst case
     kept, changed = _target_changes(snapshot, cleaned, target)
-    planner_side = {"status": planned["status"], "executed": executed,
+    planner_side = {"status": planned["status"], "executed": executed and planned["status"] == "ok",
                     "ops": [s["op"] for s in planned["steps"]], "target_kept": kept,
                     "target_values_changed": changed,
                     "columns_lost": len(frame.columns) - len(cleaned.columns),
