@@ -4,7 +4,7 @@
 > done **and verified** (tests/smoke green), add the branch name, and bump "Last updated".
 > Detailed requirements live in `docs/specs/`; this file tracks progress only.
 >
-> **Last updated:** 2026-12-02 · **Current branch:** `m9-downstream-utility`
+> **Last updated:** 2026-12-02 · **Current branch:** `m9-eval-rq1-rq6`
 
 Legend: `[x]` done · `[ ]` to do · `[~]` partly done (see note)
 
