@@ -11,6 +11,8 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[numbers]{natbib}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
 \title{The LLM Plans, Code Executes:\\
@@ -73,7 +75,7 @@ and a Gate fuzzer with an independent oracle.
 
 \section{System}
 
-\paragraph{Pipeline.} A session moves through upload, profiling, target selection, planning,
+\paragraph{Pipeline.} Figure~\ref{fig:pipeline} shows the planning path. A session moves through upload, profiling, target selection, planning,
 review, execution, charts, baseline models and a report. Every stage writes new artifacts;
 the upload is never modified, and its hash is checked after execution.
 
@@ -103,14 +105,42 @@ folds only \citep{pedregosa2011sklearn}. A failing step aborts execution and lea
 upload's data unchanged. Replaying an executed plan gives byte-identical cleaned data,
 charts and model scores.
 
-% TODO: a one-column figure of the pipeline (upload -> profile -> projection -> LLM -> schema -> Gate -> review -> executor).
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=4mm and 5mm, font=\small,
+  box/.style={draw, rounded corners=2pt, minimum height=7mm, align=center, inner sep=3pt},
+  llm/.style={box, fill=orange!15}, code/.style={box, fill=blue!8}, person/.style={box, fill=green!12},
+  >={Stealth[length=2mm]}]
+  \node[code] (up) {CSV upload\\(never modified)};
+  \node[code, right=of up] (prof) {Profiler};
+  \node[code, right=of prof] (proj) {Privacy\\projection};
+  \node[llm, right=of proj] (llm) {LLM\\planner};
+  \node[code, below=7mm of llm] (schema) {Schema\\check};
+  \node[code, left=of schema] (gate) {Gate};
+  \node[person, left=of gate] (rev) {Human\\review};
+  \node[code, left=of rev] (exec) {Executor\\(pandas, sklearn)};
+  \draw[->] (up) -- (prof);
+  \draw[->] (prof) -- (proj);
+  \draw[->] (proj) -- node[above, font=\scriptsize] {profile} (llm);
+  \draw[->] (llm) -- node[right, font=\scriptsize] {JSON plan} (schema);
+  \draw[->] (schema) -- (gate);
+  \draw[->] (gate) -- (rev);
+  \draw[->] (rev) -- node[above, font=\scriptsize] {approved} (exec);
+  \draw[->, dashed] (gate.north) to[bend left=20] node[left, font=\scriptsize, pos=0.4] {issues} (llm.west);
+\end{tikzpicture}
+\caption{The model sees only a projection of the profile and returns a plan. Code checks it
+(schema, Gate; rejected plans go back with the issues, up to three attempts), a person approves
+steps, and deterministic code executes them on a copy of the data. Orange: LLM; blue: code;
+green: person.}
+\label{fig:pipeline}
+\end{figure}
 
 \section{Evaluation setup}
 
-\paragraph{Benchmark.} Sixteen public OpenML datasets \citep{vanschoren2014openml} (12
+\paragraph{Benchmark.} Sixteen public OpenML datasets \citep{vanschoren2013openml} (12
 classification, 4 regression) and three sample tables give 19 sources. A seeded generator
 injects, in fixed order and never into the target: a unique identifier column, a constant
-column, a copy of the target (leakage \citep{kaufman2012leakage}), 10\% missing values in a
+column, a copy of the target (leakage \citep{kaufman2011leakage}), 10\% missing values in a
 complete numeric column, 80\% missing values in another column, 1\% outliers at 50 times the
 column's maximum, case and spacing noise in 20\% of a categorical column, and 2\% duplicated
 rows. Each injection becomes an \emph{expected} step; dropping the target or the 10\%-missing
@@ -242,16 +272,29 @@ execution is ordinary pandas work.
 
 \section{Related work}
 
-Data cleaning has a long line of systems that learn or infer repairs, such as HoloClean
-\citep{rekatsinas2017holoclean} and ActiveClean \citep{krishnan2016activeclean}, and CleanML
-studies how cleaning affects downstream models \citep{li2021cleanml}; our RQ2 follows its
-spirit with leakage-safe splits. Foundation models were shown to perform wrangling tasks from
-examples \citep{narayan2022wrangle}, which requires showing them values. Tool-using and
-code-acting agents \citep{yao2023react,wang2024codeact} trade our restrictions for
-generality. Indirect prompt injection \citep{greshake2023injection} motivates treating the table
-as untrusted input.
+\paragraph{Data cleaning.} Classical systems infer repairs from constraints and statistics,
+such as HoloClean \citep{rekatsinas2017holoclean}, or clean iteratively for a downstream model,
+such as ActiveClean \citep{krishnan2016activeclean}. CleanML measured how cleaning affects
+classifiers \citep{li2021cleanml}; our RQ2 follows it with leakage-safe splits.
 
-% TODO: add recent LLM data-cleaning and data-science agent papers (2024-2026) after a literature search.
+\paragraph{LLMs for cleaning.} Foundation models perform cleaning and integration tasks when
+prompted with examples \citep{narayan2022wrangle}, which means showing them values. Several
+agents let the model write and run code: Data Interpreter plans a task graph and verifies
+generated code \citep{hong2025datainterpreter}, and \citet{bendinelli2025exploring} give an
+agent a Python session to clean corrupted training sets and find it good at row-local errors and
+weaker at errors visible only across rows. CleanAgent narrows the space by having the model call
+a library of standardisation functions \citep{qi2025cleanagent}. Closest to ours,
+AutoDCWorkflow generates workflows of OpenRefine operations with arguments and contributes a
+benchmark of cleaning purposes \citep{li2025autodcworkflow}. A recent survey grades data
+agents by autonomy \citep{zhu2025dataagents}; our agent is deliberately low on that scale.
+
+\paragraph{What is different here.} We do not claim the plan representation itself is new.
+Our contribution is to measure its consequences: the model sees only an aggregate projection of
+the table, every plan passes a schema check and a separate Gate before a person reviews it, and
+we compare the result with code written by the same model on the same input, both judged on the
+cleaned data, and under attack. Tool-using and code-acting agents
+\citep{yao2023react,wang2024codeact} trade these restrictions for generality; indirect prompt
+injection \citep{greshake2023injection} is why we treat the table as untrusted input.
 
 \section{Limitations}
 
