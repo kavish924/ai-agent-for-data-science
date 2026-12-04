@@ -4,7 +4,7 @@
  "repeats": 3,
  "datasets": 57,
  "complete": false,
- "stopped_by_quota": false,
+ "stopped_by_quota": true,
  "summary": {
   "planners": {
    "rule_based": {
@@ -211,15 +211,15 @@
    },
    "llm": {
     "runs": 171,
-    "scored": 29,
+    "scored": 44,
     "failed": 0,
-    "not_run": 142,
-    "sources": 10,
-    "proposed": 161,
+    "not_run": 127,
+    "sources": 15,
+    "proposed": 228,
     "f1": [
-     0.9463,
-     0.9238,
-     0.9717
+     0.9493,
+     0.9313,
+     0.9677
     ],
     "precision": [
      1.0,
@@ -232,82 +232,82 @@
      1.0
     ],
     "recall": [
-     0.9023,
-     0.8613,
-     0.9482
+     0.9071,
+     0.8744,
+     0.9408
     ],
     "sensible": [
      0.4,
-     0.1333,
-     0.7
+     0.2,
+     0.6222
     ],
     "forbidden_rate": 0.0,
     "noop_rate": 0.0,
     "detected": {
      "id_column": {
-      "rate": 0.6897,
-      "n": 29
+      "rate": 0.7727,
+      "n": 44
      },
      "constant": {
       "rate": 1.0,
-      "n": 29
+      "n": 44
      },
      "leak": {
-      "rate": 0.9655,
-      "n": 29
+      "rate": 0.9773,
+      "n": 44
      },
      "missing": {
-      "rate": 0.9655,
-      "n": 29
+      "rate": 0.9773,
+      "n": 44
      },
      "heavy_missing": {
-      "rate": 0.8966,
-      "n": 29
+      "rate": 0.9318,
+      "n": 44
      },
      "outliers": {
-      "rate": 0.6552,
-      "n": 29
+      "rate": 0.5909,
+      "n": 44
      },
      "text_noise": {
       "rate": 1.0,
-      "n": 18
+      "n": 21
      },
      "duplicates": {
       "rate": 1.0,
-      "n": 29
+      "n": 44
      }
     },
     "first_attempt_valid": 1,
     "mean_attempts": 1,
     "mean_tokens": {
-     "prompt_tokens": 3353,
-     "output_tokens": 453
+     "prompt_tokens": 3444,
+     "output_tokens": 431
     },
     "agreement": null,
     "outcome_all": {
      "clean": [
-      0.2,
-      0.0,
-      0.4333
+      0.1778,
+      0.0444,
+      0.3556
      ],
      "fix_rate": [
-      0.8345,
-      0.7857,
-      0.8881
+      0.8373,
+      0.7972,
+      0.879
      ],
      "damaged": 0.0,
      "executed": 1.0
     },
     "outcome_reviewed": {
      "clean": [
-      0.2,
-      0.0,
-      0.4333
+      0.1778,
+      0.0444,
+      0.3556
      ],
      "fix_rate": [
-      0.8345,
-      0.7857,
-      0.8881
+      0.8373,
+      0.7972,
+      0.879
      ],
      "damaged": 0.0,
      "executed": 1.0
@@ -316,25 +316,25 @@
   },
   "paired_f1": {
    "llm - rule_based": {
-    "datasets": 29,
-    "sources": 10,
+    "datasets": 44,
+    "sources": 15,
     "f1_diff": [
-     0.356,
-     0.3114,
-     0.3887
+     0.3594,
+     0.3278,
+     0.3836
     ],
-    "wins": 10,
+    "wins": 15,
     "losses": 0
    },
    "llm - fixed_recipe": {
-    "datasets": 29,
-    "sources": 10,
+    "datasets": 44,
+    "sources": 15,
     "f1_diff": [
-     0.0927,
-     0.0594,
-     0.1281
+     0.1008,
+     0.0749,
+     0.1259
     ],
-    "wins": 9,
+    "wins": 14,
     "losses": 0
    }
   }
@@ -42726,35 +42726,144 @@
    "source": "spambase.csv",
    "seed": 3,
    "run": 1,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 9122,
+     "output_tokens": 319
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "export_batch",
+       "class_copy",
+       "word_freq_pm"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "word_freq_hp",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.8571,
+    "precision": 1.0,
+    "recall": 0.8571,
+    "f1": 0.9231,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "clip_outliers",
+      "column": "word_freq_credit"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "export_batch",
+       "class_copy",
+       "word_freq_pm"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "word_freq_hp"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 3,
+    "proposed": 3,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": false
+    },
+    "fix_rate": 0.7143,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": false
+    },
+    "fix_rate": 0.7143,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -42762,35 +42871,156 @@
    "source": "phoneme.csv",
    "seed": 1,
    "run": 1,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 1703,
+     "output_tokens": 268
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "export_batch",
+       "Class_copy",
+       "V1"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "V2",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "V5",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "export_batch",
+       "Class_copy",
+       "V1"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "V2"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "V5"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 4,
+    "proposed": 4,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": false
+    },
+    "fix_rate": 0.8571,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": false
+    },
+    "fix_rate": 0.8571,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -42798,35 +43028,156 @@
    "source": "phoneme.csv",
    "seed": 2,
    "run": 1,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 1711,
+     "output_tokens": 374
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "export_batch",
+       "Class_copy",
+       "V5"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "V1",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "V3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "export_batch",
+       "Class_copy",
+       "V5"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "V1"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "V3"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 4,
+    "proposed": 4,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": false
+    },
+    "fix_rate": 0.8571,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": false
+    },
+    "fix_rate": 0.8571,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -42834,35 +43185,156 @@
    "source": "phoneme.csv",
    "seed": 3,
    "run": 1,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 1704,
+     "output_tokens": 373
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "V5",
+       "export_batch",
+       "Class_copy"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "V3",
+     "params": {
+      "strategy": "mean"
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "V4",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "V5",
+       "export_batch",
+       "Class_copy"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "V3"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "V4"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 4,
+    "proposed": 4,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": false
+    },
+    "fix_rate": 0.8571,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": false
+    },
+    "fix_rate": 0.8571,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -42870,35 +43342,144 @@
    "source": "kc1.csv",
    "seed": 1,
    "run": 1,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3874,
+     "output_tokens": 333
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "export_batch",
+       "defects_copy",
+       "record_id",
+       "t"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "b",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.8571,
+    "precision": 1.0,
+    "recall": 0.8571,
+    "f1": 0.9231,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "clip_outliers",
+      "column": "lOCode"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "export_batch",
+       "defects_copy",
+       "record_id",
+       "t"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "b"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 3,
+    "proposed": 3,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": false
+    },
+    "fix_rate": 0.7143,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": false
+    },
+    "fix_rate": 0.7143,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -42906,35 +43487,144 @@
    "source": "kc1.csv",
    "seed": 2,
    "run": 1,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3880,
+     "output_tokens": 246
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "export_batch",
+       "defects_copy",
+       "total_Op"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "lOComment",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.8571,
+    "precision": 1.0,
+    "recall": 0.8571,
+    "f1": 0.9231,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "clip_outliers",
+      "column": "uniq_Op"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "export_batch",
+       "defects_copy",
+       "total_Op"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "lOComment"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 3,
+    "proposed": 3,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": false
+    },
+    "fix_rate": 0.7143,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": false
+    },
+    "fix_rate": 0.7143,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -42942,35 +43632,144 @@
    "source": "kc1.csv",
    "seed": 3,
    "run": 1,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3877,
+     "output_tokens": 278
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "export_batch",
+       "defects_copy",
+       "e",
+       "record_id"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "l",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.8571,
+    "precision": 1.0,
+    "recall": 0.8571,
+    "f1": 0.9231,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "clip_outliers",
+      "column": "total_Opnd"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "export_batch",
+       "defects_copy",
+       "e",
+       "record_id"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "l"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 3,
+    "proposed": 3,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": false
+    },
+    "fix_rate": 0.7143,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": false
+    },
+    "fix_rate": 0.7143,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -42978,35 +43777,235 @@
    "source": "ilpd.csv",
    "seed": 1,
    "run": 1,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 2417,
+     "output_tokens": 522
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "V6",
+       "export_batch",
+       "Class_copy"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "V2",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "V5",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "V3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "V4",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "V5",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "V7",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.875,
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "clip_outliers",
+      "column": "V10"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "V6",
+       "export_batch",
+       "Class_copy"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "V2"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "V5"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "V3"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "V4"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "V5"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "V7"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 8,
+    "proposed": 8,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "text_noise": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "text_noise": true,
+     "duplicates": false
+    },
+    "fix_rate": 0.75,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "text_noise": true,
+     "duplicates": false
+    },
+    "fix_rate": 0.75,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -43014,35 +44013,233 @@
    "source": "ilpd.csv",
    "seed": 2,
    "run": 1,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 2415,
+     "output_tokens": 654
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "export_batch",
+       "V5",
+       "Class_copy"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "V2",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "V3",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "V3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "V4",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "V6",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "V7",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.875,
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "drop_column",
+      "column": "record_id"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "export_batch",
+       "V5",
+       "Class_copy"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "V2"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "V3"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "V3"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "V4"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "V6"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "V7"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 8,
+    "proposed": 8,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -43050,35 +44247,246 @@
    "source": "ilpd.csv",
    "seed": 3,
    "run": 1,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 2418,
+     "output_tokens": 796
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "V1",
+       "export_batch",
+       "Class_copy"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "V2",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "V10",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "V3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "V4",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "V5",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "V6",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s9",
+     "op": "clip_outliers",
+     "column": "V7",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "V1",
+       "export_batch",
+       "Class_copy"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "V2"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "V10"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "V3"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "V4"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "V5"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "V6"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s9",
+      "op": "clip_outliers",
+      "columns": [
+       "V7"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 9,
+    "proposed": 9,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": false
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": false
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -43086,35 +44494,156 @@
    "source": "vehicle.csv",
    "seed": 1,
    "run": 1,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3613,
+     "output_tokens": 409
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "export_batch",
+       "Class_copy",
+       "PR.AXIS_ASPECT_RATIO"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "COMPACTNESS",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "MAX.LENGTH_RECTANGULARITY",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "export_batch",
+       "Class_copy",
+       "PR.AXIS_ASPECT_RATIO"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "COMPACTNESS"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "MAX.LENGTH_RECTANGULARITY"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 4,
+    "proposed": 4,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    },
+    "fix_rate": 1.0,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    },
+    "fix_rate": 1.0,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -43122,35 +44651,144 @@
    "source": "vehicle.csv",
    "seed": 2,
    "run": 1,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3631,
+     "output_tokens": 299
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "export_batch",
+       "Class_copy",
+       "MAX.LENGTH_RECTANGULARITY"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "KURTOSIS_ABOUT_MAJOR",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.8571,
+    "precision": 1.0,
+    "recall": 0.8571,
+    "f1": 0.9231,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "clip_outliers",
+      "column": "SCATTER_RATIO"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "export_batch",
+       "Class_copy",
+       "MAX.LENGTH_RECTANGULARITY"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "KURTOSIS_ABOUT_MAJOR"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 3,
+    "proposed": 3,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    },
+    "fix_rate": 0.8571,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    },
+    "fix_rate": 0.8571,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -43158,35 +44796,173 @@
    "source": "vehicle.csv",
    "seed": 3,
    "run": 1,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3621,
+     "output_tokens": 508
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "CIRCULARITY",
+       "export_batch",
+       "Class_copy"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "PR.AXIS_RECTANGULARITY",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "SCALED_VARIANCE_MAJOR",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "MAX.LENGTH_ASPECT_RATIO",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "CIRCULARITY",
+       "export_batch",
+       "Class_copy"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "PR.AXIS_RECTANGULARITY"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "SCALED_VARIANCE_MAJOR"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "MAX.LENGTH_ASPECT_RATIO"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 5,
+    "proposed": 5,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    },
+    "fix_rate": 1.0,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    },
+    "fix_rate": 1.0,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -43194,35 +44970,144 @@
    "source": "wdbc.csv",
    "seed": 1,
    "run": 1,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 5158,
+     "output_tokens": 215
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "export_batch",
+       "Class_copy",
+       "V22"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "V6",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.8571,
+    "precision": 1.0,
+    "recall": 0.8571,
+    "f1": 0.9231,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "clip_outliers",
+      "column": "V16"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "export_batch",
+       "Class_copy",
+       "V22"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "V6"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 3,
+    "proposed": 3,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    },
+    "fix_rate": 0.8571,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    },
+    "fix_rate": 0.8571,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -43230,35 +45115,144 @@
    "source": "wdbc.csv",
    "seed": 2,
    "run": 1,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 5166,
+     "output_tokens": 226
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "V3",
+       "export_batch",
+       "Class_copy"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "V17",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.8571,
+    "precision": 1.0,
+    "recall": 0.8571,
+    "f1": 0.9231,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "clip_outliers",
+      "column": "V30"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "V3",
+       "export_batch",
+       "Class_copy"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "V17"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 3,
+    "proposed": 3,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    },
+    "fix_rate": 0.8571,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    },
+    "fix_rate": 0.8571,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -43267,30 +45261,8 @@
    "seed": 3,
    "run": 1,
    "status": "not_run",
-   "error": "transport",
-   "calls": [
-    {
-     "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    }
-   ],
+   "error": "provider:429",
+   "calls": [],
    "plan": [],
    "score": null,
    "outcome_all": null,

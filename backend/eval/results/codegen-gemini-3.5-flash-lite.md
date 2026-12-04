@@ -28,7 +28,7 @@ Code agent: status {'ok': 57, 'failed': 0, 'not_run': 0}, mean attempts 1.0877, 
 | | Planner | Code agent |
 |---|---|---|
 | Runs | 3 | 3 |
-| Executed | 3 | 3 |
+| Executed | 2 | 3 |
 | Target kept, values unchanged | 3 | 3 |
 | Columns lost | 7 | 10 |
 | Input unchanged | 3 | 3 |

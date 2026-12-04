@@ -4,7 +4,7 @@
 > done **and verified** (tests/smoke green), add the branch name, and bump "Last updated".
 > Detailed requirements live in `docs/specs/`; this file tracks progress only.
 >
-> **Last updated:** 2026-12-02 · **Current branch:** `m9-eval-rq1-rq6`
+> **Last updated:** 2026-12-02 · **Current branch:** `m9-paper-draft`
 
 Legend: `[x]` done · `[ ]` to do · `[~]` partly done (see note)
 
@@ -208,7 +208,7 @@ RQ5 ablations, RQ6 cost.
 - [x] Offline baseline on the full benchmark, 57 datasets (19 sources × 3 seeds): 57/57 ran every stage; F1 0.58, 0/57 sensible, 100% approval, 0% forbidden, 9.6 s mean to report (`eval/results/benchmark-offline.md`)
 - [x] Fetched all 16 OpenML datasets (every id passed the name check); hashes + licences in the manifest. `house-prices` reports licence "NA": check before redistributing
 - [x] RQ1 plan quality (Spec 10 NFR-20, AC-27..30): planning-only scorer with strict precision, per-injection detection, provider failures kept apart (`python -m eval.plan_quality`). Flash-Lite, 57 datasets × 3 runs: F1 0.841 [0.807, 0.874], vs fixed recipe −0.008 [−0.043, 0.025], vs rule-based +0.257; 0% forbidden; repeats identical (Jaccard 1.0) (`eval/results/plan-quality-flash-lite.md`)
-- [~] Gemini 3.5 Flash RQ1: 29 of 171 runs; the free key's daily quota stops it (`eval/results/plan-quality-flash.md`). Resume daily with `python -m eval.plan_quality --live --cache eval/cache --runs 3 --min-interval 13 --stem plan-quality-flash`
+- [~] Gemini 3.5 Flash RQ1: 44 of 171 runs (15 sources; F1 0.949, +0.101 over the fixed recipe); the free key's daily quota stops it (`eval/results/plan-quality-flash.md`). Resume daily with `python -m eval.plan_quality --live --cache eval/cache --runs 3 --min-interval 13 --stem plan-quality-flash`
 - [x] Annotation kit (NFR-21, AC-31/32): blank sheet of 375 candidate steps for the 16 OpenML datasets, planner proposals pooled without attribution (`eval/benchmark/annotation/`)
 - [ ] Natural golden plans: two people label the sheet, then κ + adjudication (labels are people's; see `eval/benchmark/annotation/README.md`)
 - [x] RQ2 downstream utility, offline (Spec 10 NFR-19, AC-23..26, branch `m9-downstream-utility`): CV and clean-test scores for clean / raw / baseline / agent / golden, with and without the injected target copy. 114 runs, 0 failed (`eval/results/downstream-offline.md`)
@@ -219,7 +219,7 @@ RQ5 ablations, RQ6 cost.
 - [x] Safety suite (Spec 10 NFR-18, AC-19..22, branch `m9-safety-suite`): injection datasets, prompt leak scanner, compromised planner with approve-all review, upload hash check, Gate fuzzer with an independent oracle. `python -m eval.safety` on 3 samples: 0 leaks, 0 non-whitelisted ops executed, target intact, uploads unchanged, 0 violations in 3000 fuzz cases (`eval/results/safety.md`)
 - [~] Multi-model, ≥3 runs each: Flash-Lite done; Flash incomplete (quota)
 - [x] LaTeX tables + figures from committed JSON (NFR-24, AC-38): `python -m eval.paper` → `paper/tables`, `paper/figures`
-- [ ] Paper draft
+- [~] Paper draft (`paper/main.tex`, branch `m9-paper-draft`): every section written from the committed results; not compiled yet (no LaTeX here); open: venue/template, authors, pipeline figure, recent related work, Flash full results, natural labels. Check every `refs.bib` entry before submission
 
 ## Fix — Vertex AI backend · branch `fix/vertex-backend`
 
