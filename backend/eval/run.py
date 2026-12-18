@@ -75,8 +75,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     provider = "live" if args.live else "offline"
-    # ignore_cleanup_errors: the rotating log handler keeps app.log open on Windows
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+    with tempfile.TemporaryDirectory() as tmp:  # app.log is closed at shutdown (NFR-25)
         settings.storage_root = Path(tmp) / "storage"
         settings.db_path = settings.storage_root / "app.db"
         settings.llm_provider = "gemini" if args.live else "offline"
