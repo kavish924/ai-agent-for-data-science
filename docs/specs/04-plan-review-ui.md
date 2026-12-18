@@ -37,6 +37,7 @@ rationales, allow toggling and parameter edits, and require explicit approval.
 | FR-RV-20 | *(M7)* **Error and empty states** always offer a next step: an unknown or expired session shows "This analysis isn't available" with **Start a new analysis**; a network failure shows a banner with **Retry**; empty lists explain why and what to do. |
 | FR-RV-21 | *(M7, a11y)* A **skip link** jumps to the main content; each screen has exactly one `h1`; after a screen change, focus moves to that screen's `h1` and a polite live region announces the new step (e.g. "Profile ready"); the step indicator marks finished steps with a check that screen readers read ("Upload, done"). |
 | FR-RV-22 | *(M7)* One animation library: `motion` (`motion/react`) only, `framer-motion` removed; `MotionConfig reducedMotion="user"` stays at the root. |
+| FR-RV-23 | *(fix/profiler-unparseable)* The `cast_type` editor offers "If a value can't be converted": Fail the run (default) / Make it empty, shown only for `int`/`float`; switching to another type removes `on_invalid`. The step header says "to float, unreadable → empty". |
 | FR-RV-16 | *(M3.5, a11y)* Every control is keyboard reachable with a visible focus ring; motion uses Framer Motion and is disabled when the OS asks for reduced motion; text meets 4.5:1 contrast. |
 
 ## Interfaces
@@ -82,6 +83,9 @@ rationales, allow toggling and parameter edits, and require explicit approval.
 - **AC-15** *(M7)* Given a screen change, focus lands on the new screen's `h1` and the live
   region announces it; a skip link targets `#main`.
 - **AC-16** *(M7)* No source file imports `framer-motion`.
+- **AC-17** Given a `cast_type` step to `float`, choosing Make it empty sets
+  `on_invalid: "null"` and the header shows it; switching to `str` hides the choice and
+  removes `on_invalid`.
 
 ## Dependencies
 
@@ -118,6 +122,7 @@ rationales, allow toggling and parameter edits, and require explicit approval.
 - [x] FR-RV-01..05, 07, 08 review screen behaviors (M3.5)
 - [x] FR-RV-16 accessibility + reduced motion (M3.5)
 - [x] FR-RV-17..22 tabs, report view, plan history, error states, a11y, one motion library (M7)
+- [x] FR-RV-23 `on_invalid` in the cast editor
 
 ## Changelog
 
@@ -128,3 +133,5 @@ rationales, allow toggling and parameter edits, and require explicit approval.
 - 2026-11-12 — M7: added FR-RV-17..22 and AC-11..16 (results tabs, in-app report, plan history, error states, focus/announcements, motion/react).
 - 2026-11-12 — M7 complete: AC-11..16 pass; every AC of Spec 04 now has tests.
 - 2026-11-12 — M7: report iframe uses `sandbox="allow-same-origin"` instead of `sandbox=""`: the Claude app's browser blocked the opaque-origin frame (`ERR_BLOCKED_BY_CLIENT`); scripts stay forbidden.
+- 2026-12-18 — (Approved): added FR-RV-23 / AC-17 (`cast_type` `on_invalid` editor, Spec 05 FR-EX-14).
+- 2026-12-18 — `fix/profiler-unparseable` complete: AC-17 passes.

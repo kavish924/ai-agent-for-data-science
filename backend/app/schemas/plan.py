@@ -61,6 +61,13 @@ class ClipOutliersParams(_Strict):
 
 class CastTypeParams(_Strict):
     to: Literal["int", "float", "str", "bool", "category"]
+    on_invalid: Literal["error", "null"] = "error"  # Spec 05 FR-EX-14
+
+    @model_validator(mode="after")
+    def _null_only_for_numbers(self) -> CastTypeParams:
+        if self.on_invalid == "null" and self.to not in ("int", "float"):
+            raise ValueError("'on_invalid: null' is only allowed when casting to int or float")
+        return self
 
 
 class ParseDatetimeParams(_Strict):

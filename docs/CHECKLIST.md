@@ -4,7 +4,7 @@
 > done **and verified** (tests/smoke green), add the branch name, and bump "Last updated".
 > Detailed requirements live in `docs/specs/`; this file tracks progress only.
 >
-> **Last updated:** 2026-12-19 · **Current branch:** `fix/sqlite-wal-log-handler`
+> **Last updated:** 2026-12-19 · **Current branch:** `fix/profiler-unparseable`
 
 Legend: `[x]` done · `[ ]` to do · `[~]` partly done (see note)
 
@@ -239,6 +239,16 @@ RQ5 ablations, RQ6 cost.
 - [x] Planner stops after that attempt (no wait, no retries) → `503 llm_quota_exhausted` with a plain message; narrator falls back to the template at once
 - [ ] Confirm the detection against a real used-up-quota response (the 429 body shape is from Google's docs, not yet seen live)
 
+## Fix — Unreadable numeric values · branch `fix/profiler-unparseable`
+
+- [x] Spec 02 FR-PR-13, Spec 03 FR-PL-20, Spec 04 FR-RV-23, Spec 05 FR-EX-14, Spec 08 FR-RP-18 + one AC each; Spec 09 changelog. Tests written first
+- [x] Profiler counts `unparseable` per numeric column (Telco `TotalCharges`: 11) and lists `issues.columns_with_unparseable`; `llm_profile()` carries them only when present
+- [x] `cast_type` `on_invalid: "error"` (default, strict) | `"null"` (int/float only): unreadable values become counted nulls (`notes.unparseable_to_null`)
+- [x] Planner prompt names such columns and the option; system prompt unchanged, so only Telco's eval prompts change (sample + 3 of 57 benchmark datasets)
+- [x] Report "Issues found" lists them; plan review cast editor: "If a value can't be converted" → Fail the run / Make it empty
+- [ ] Live check: Telco plan with real Gemini now fixes `TotalCharges` (needs API calls)
+- [ ] Offline rule-based planner still ignores them (left alone so the committed offline baselines stay valid)
+
 ## M10 — Deployment · branch `m10-deployment`
 
 - [x] Spec 11 drafted: FR-DP-01..23 + AC-1..15, `dp` test prefix (Status: Draft)
@@ -272,4 +282,4 @@ RQ5 ablations, RQ6 cost.
 - [ ] Consider moving to `gemini-3.8-flash` once its 503 "high demand" errors stop (one `GEMINI_MODEL` change in `.env`)
 - [ ] Narration wording can still be inaccurate without a wrong number (live run said the charts cover "model evaluation results"; they don't) — tighten the prompt or add a facts-only phrasing check
 - [ ] Reproducible Python script of the executed steps (Spec 08 FR-RP-06 stretch)
-- [ ] Profile doesn't count non-numeric values in numeric columns (Telco `TotalCharges` has 11 blanks), so the planner can't see or fix them — add an `unparseable` count per column
+- [x] Profile doesn't count non-numeric values in numeric columns (Telco `TotalCharges` has 11 blanks), so the planner can't see or fix them — fixed in `fix/profiler-unparseable`

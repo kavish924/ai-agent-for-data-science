@@ -44,6 +44,15 @@ def build_plan_prompt(profile: dict, previous_issues: list[str] | None = None) -
     parts = ["Propose a cleaning plan for this dataset."]
     if profile.get("target"):
         parts.append(f"Protected target column: {profile['target']!r}.")
+    unreadable = profile.get("issues", {}).get("columns_with_unparseable")
+    if unreadable:  # FR-PL-20; absent otherwise, so other prompts are unchanged
+        names = ", ".join(repr(name) for name in unreadable)
+        parts.append(
+            f"Numeric columns with values that are not numbers ('unparseable'): {names}. "
+            'cast_type with params {"to": "float", "on_invalid": "null"} turns those values '
+            "into nulls (counted); a later impute can fill them. Without on_invalid, the cast "
+            "fails on them."
+        )
     if previous_issues:
         listed = "\n".join(f"- {issue}" for issue in previous_issues[:20])
         parts.append(

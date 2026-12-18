@@ -171,3 +171,48 @@ def test_ex_fr13_impute_median_ignores_unparseable_and_keeps_them():
     assert float(out["a"].iloc[2]) == 2.0
     assert notes["filled"] == 1
     assert notes["unparseable_kept"] == 1
+
+
+# --- fix/profiler-unparseable (Spec 05 FR-EX-14) ------------------------------
+
+def _cast_on_invalid(values, to, on_invalid):
+    df = pd.DataFrame({"a": values})
+    params = {"to": to, "on_invalid": on_invalid}
+    return apply_step(df, {"op": "cast_type", "column": "a", "params": params})
+
+
+def test_ex_ac12_float_cast_turns_unreadable_values_into_counted_nulls():
+    out, notes = _cast_on_invalid(["1,000", " ", "2.5", "n/a", None], "float", "null")
+    result = out["a"].tolist()
+    assert result[0] == 1000.0 and result[2] == 2.5
+    assert all(pd.isna(v) for v in (result[1], result[3], result[4]))
+    assert notes["unparseable_to_null"] == 2
+
+
+def test_ex_ac12_float_cast_without_on_invalid_still_fails():
+    with pytest.raises(StepError, match="would fail"):
+        _cast(["1,000", " ", "2.5"], "float")
+
+
+def test_ex_ac12_int_cast_on_invalid_null_still_rejects_fractions():
+    with pytest.raises(StepError, match="non-integral"):
+        _cast_on_invalid(["1", "?", "1.5"], "int", "null")
+
+
+def test_ex_ac12_int_cast_on_invalid_null():
+    out, notes = _cast_on_invalid(["1", "?", "3"], "int", "null")
+    assert str(out["a"].dtype) == "Int64"
+    assert out["a"].iloc[0] == 1 and pd.isna(out["a"].iloc[1])
+    assert notes["unparseable_to_null"] == 1
+
+
+def test_ex_ac12_on_invalid_null_only_for_numeric_casts():
+    from pydantic import ValidationError
+
+    from app.schemas.plan import PlanIn
+
+    step = {"op": "cast_type", "column": "a", "params": {"to": "str", "on_invalid": "null"}}
+    with pytest.raises(ValidationError):
+        PlanIn.model_validate({"steps": [step]})
+    ok = {"op": "cast_type", "column": "a", "params": {"to": "float", "on_invalid": "error"}}
+    PlanIn.model_validate({"steps": [ok]})

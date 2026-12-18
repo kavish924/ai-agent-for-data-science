@@ -225,3 +225,32 @@ def test_pl_ac18_extra_top_level_key_is_rejected_and_named(db):
     llm = ScriptedLLM([{**GOOD, "postprocess": "df.drop(columns=df.columns)"}, GOOD])
     assert len(_plan(db, llm).steps) == 2
     assert "postprocess" in llm.prompts[1]
+
+
+# --- fix/profiler-unparseable (Spec 03 FR-PL-20) ------------------------------
+
+TELCO = profile_dataframe("sid", pd.read_csv(SAMPLES / "telco_churn.csv"))
+
+
+def test_pl_ac16_prompt_names_unreadable_columns_and_the_option():
+    prompt = build_plan_prompt(llm_profile(TELCO, target="Churn"))
+    hint = prompt.split("PROFILE_JSON:")[0]
+    assert "TotalCharges" in hint
+    assert '"on_invalid": "null"' in hint
+
+
+def test_pl_ac16_prompt_unchanged_without_unreadable_values():
+    prompt = build_plan_prompt(llm_profile(PROFILE, target="Survived"))
+    assert "on_invalid" not in prompt
+    assert "unparseable" not in prompt
+    assert "on_invalid" not in SYSTEM_PROMPT
+
+
+def test_pl_ac16_on_invalid_cast_passes_schema_and_gate():
+    from app.schemas.plan import PlanIn
+    from app.services.gate import validate_plan
+
+    step = {"op": "cast_type", "column": "TotalCharges",
+            "params": {"to": "float", "on_invalid": "null"}, "rationale": "11 blanks."}
+    plan = PlanIn.model_validate({"steps": [step]})
+    assert validate_plan(plan, TELCO, target="Churn") == []

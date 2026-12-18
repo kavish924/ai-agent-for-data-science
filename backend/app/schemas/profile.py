@@ -25,6 +25,7 @@ class ColumnProfile(BaseModel):
     unique: int
     top_values: list[TopValue] = Field(default_factory=list)
     outliers_iqr: int | None = None
+    unparseable: int | None = None  # numeric columns only (Spec 02 FR-PR-13)
     stats: NumericStats | None = None
     flags: list[str] = Field(default_factory=list)
 

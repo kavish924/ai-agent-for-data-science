@@ -128,6 +128,8 @@ def _issues(profile: dict) -> list[str]:
             found.append(f"{c['name']}: {c['nulls']:,} missing values ({c['null_pct']}%).")
         if c.get("outliers_iqr"):
             found.append(f"{c['name']}: {c['outliers_iqr']:,} outliers by the IQR rule.")
+        if c.get("unparseable"):
+            found.append(f"{c['name']}: {c['unparseable']:,} values are not numbers.")
         if "single_value" in c.get("flags", []):
             found.append(f"{c['name']}: a single repeated value.")
     return found

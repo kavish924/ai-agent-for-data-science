@@ -175,3 +175,33 @@ def test_pr_ac1_titanic_age_and_sex():
     assert cols["Age"]["null_pct"] == 19.9
     assert cols["Sex"]["type"] == "categorical"
     assert {v["value"] for v in cols["Sex"]["top_values"]} == {"male", "female"}
+
+
+# --- fix/profiler-unparseable (Spec 02 FR-PR-13) ------------------------------
+
+def test_pr_ac10_unparseable_values_counted_apart_from_nulls():
+    values = [str(i) for i in range(1, 31)] + [" ", " ", "n/a", None]
+    df = pd.DataFrame({"amount": values, "clean": [1.5, 2.5] * 17})
+    full = profile_dataframe("sid", df)
+    cols = {c["name"]: c for c in full["columns"]}
+    assert cols["amount"]["type"] == "numeric"
+    assert cols["amount"]["unparseable"] == 3
+    assert cols["amount"]["nulls"] == 1
+    assert cols["clean"]["unparseable"] == 0
+    assert full["issues"]["columns_with_unparseable"] == ["amount"]
+    llm = {c["name"]: c for c in llm_profile(full)["columns"]}
+    assert llm["amount"]["unparseable"] == 3
+    assert "unparseable" not in llm["clean"]
+
+
+def test_pr_ac10_telco_total_charges_has_11_unparseable():
+    df = pd.read_csv(SAMPLES / "telco_churn.csv")
+    cols = {c["name"]: c for c in profile_dataframe("sid", df)["columns"]}
+    assert cols["TotalCharges"]["type"] == "numeric"
+    assert cols["TotalCharges"]["unparseable"] == 11
+
+
+def test_pr_ac10_llm_profile_unchanged_without_unparseable_values():
+    llm = llm_profile(profile_dataframe("sid", pd.read_csv(SAMPLES / "titanic.csv")))
+    assert "columns_with_unparseable" not in llm["issues"]
+    assert all("unparseable" not in c for c in llm["columns"])

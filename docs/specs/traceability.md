@@ -23,6 +23,7 @@
 | 02 | AC-7 | `test_pr_ac7_titanic_passenger_id_is_id_like`, `test_pr_fr11_id_name_hint_with_unique_integers` | `services/profiler.py` |
 | 02 | AC-8 | `test_pr_ac8_comma_numbers_parsed_consistently`, `test_pr_fr10_strips_thousands_separators_and_spaces` | `services/numeric.py` |
 | 02 | AC-9 | `test_pr_ac9_llm_profile_excludes_text_and_id_values` | `services/profiler.py` (`llm_profile`) |
+| 02 | AC-10 | `test_pr_ac10_unparseable_values_counted_apart_from_nulls`, `test_pr_ac10_telco_total_charges_has_11_unparseable`, `test_pr_ac10_llm_profile_unchanged_without_unparseable_values` | `services/profiler.py` |
 | 03 | AC-1 | `test_pl_ac1_valid_plan_on_first_attempt`, `test_pl_ac1_generate_titanic_plan` (fake LLM; live plan quality is measured in M8) | `services/planner.py` |
 | 03 | AC-2 | `test_pl_ac2_unknown_op_rejected_and_reprompted` | `services/planner.py` |
 | 03 | AC-3 | `test_pl_ac3_typo_column_rejected_and_reprompted` | `services/planner.py` |
@@ -36,6 +37,7 @@
 | 03 | AC-13 | `test_pl_ac13_transport_errors_back_off_then_succeed`, `test_pl_ac13_gate_rejection_is_reprompted_without_waiting`, `test_pl_ac13_no_wait_after_the_last_attempt` | `services/planner.py`, `llm/client.py` (`backoff`), `llm/gemini.py` |
 | 03 | AC-14 | `test_pl_ac14_vertex_backend_uses_project_and_no_key`, `test_pl_ac14_vertex_backend_honours_location`, `test_pl_ac14_default_backend_uses_api_key_not_vertex` | `config.py` (`gemini_configured`), `llm/gemini.py` (`from_settings`), `routers/plans.py` |
 | 03 | AC-15 | `test_pl_ac15_vertex_without_project_is_not_configured`, `test_pl_ac15_vertex_without_project_is_503_and_changes_nothing` | `config.py`, `routers/plans.py` |
+| 03 | AC-16 | `test_pl_ac16_prompt_names_unreadable_columns_and_the_option`, `test_pl_ac16_prompt_unchanged_without_unreadable_values`, `test_pl_ac16_on_invalid_cast_passes_schema_and_gate` | `llm/prompts.py`, `schemas/plan.py` |
 | 03 | AC-17 | `test_pl_ac17_daily_quota_marks_llm_error`, `test_pl_ac17_used_up_quota_stops_at_once`, `test_pl_ac17_rate_limit_429_is_still_retried`, `test_pl_ac17_used_up_quota_is_503_and_keeps_state` | `llm/gemini.py`, `services/planner.py`, `routers/plans.py` |
 | 03 | AC-18 | `test_pl_ac18_extra_step_key_is_rejected_and_named`, `test_pl_ac18_extra_top_level_key_is_rejected_and_named`, `test_pl_ac18_manual_plan_with_extra_step_key_is_422` | `schemas/plan.py`, `services/planner.py` |
 | 03 | AC-7 | `test_pl_ac7_column_dropped_earlier_is_rejected`, `test_pl_ac7_cast_changes_type_for_later_steps` | `services/gate.py` |
@@ -56,6 +58,7 @@
 | 04 | AC-14 | `test_rv_ac14_missing_session_and_network_errors_offer_a_next_step` | `frontend: ErrorState.tsx`, `AgentFlow.tsx` |
 | 04 | AC-15 | `test_rv_ac15_focus_moves_to_the_new_heading_and_is_announced`, `test_rv_ac15_skip_link_targets_main`, `test_rv_ac15_stepper_reads_finished_steps` | `frontend: useScreenFocus.ts`, `Shell.tsx` |
 | 04 | AC-16 | `test_rv_ac16_no_framer_motion_imports` | `frontend: package.json` |
+| 04 | AC-17 | `test_rv_ac17_cast_editor_sets_and_clears_on_invalid` | `frontend: components/ParamEditor.tsx`, `lib/plan.ts` |
 | 05 | AC-1 | `test_full_flow_plan_review_approve_execute` | `services/executor.py` |
 | 05 | AC-2 | `test_ap_ac6_execute_runs_the_frozen_approved_plan` | `services/executor.py` |
 | 05 | AC-3 | `test_ex_fr05_failing_step_returns_to_review_and_keeps_log`, `test_cast_type_str_to_int_fails_dry_run` | `services/executor.py` |
@@ -67,6 +70,7 @@
 | 05 | AC-9 | `test_ex_ac9_int_cast_allows_nulls`, `test_ex_ac9_int_cast_rejects_fractions` | `services/executor.py` |
 | 05 | AC-10 | `test_ex_ac10_clip_keeps_unparseable_values`, `test_ex_fr13_impute_median_ignores_unparseable_and_keeps_them` | `services/executor.py` |
 | 05 | AC-11 | `test_ex_ac11_unexpected_exception_never_leaves_executing` | `services/executor.py` |
+| 05 | AC-12 | `test_ex_ac12_float_cast_turns_unreadable_values_into_counted_nulls`, `test_ex_ac12_float_cast_without_on_invalid_still_fails`, `test_ex_ac12_int_cast_on_invalid_null`, `test_ex_ac12_int_cast_on_invalid_null_still_rejects_fractions`, `test_ex_ac12_on_invalid_null_only_for_numeric_casts` | `services/executor.py`, `schemas/plan.py` |
 | 06 | AC-1 | `test_ch_ac1_titanic_standard_charts` | `services/charts.py` |
 | 06 | AC-2 | `test_ch_ac2_cap_enforced_and_skips_recorded` | `services/charts.py` |
 | 06 | AC-3 | `test_ch_ac3_no_nulls_means_no_missing_map`, `test_ch_fr05_missing_map_when_nulls_remain` | `services/charts.py` |
@@ -102,6 +106,7 @@
 | 08 | AC-10 | `test_rp_ac10_no_model_run_says_training_skipped` | `templates/report.html.j2` |
 | 08 | AC-11 | `test_rp_ac11_create_report_before_one_exists`, `test_rp_ac11_links_and_summary_source_once_reported` | `frontend: ReportPanel.tsx` |
 | 08 | AC-12 | `test_rp_ac12_transport_error_backs_off_then_uses_llm` | `services/narrator.py` |
+| 08 | AC-13 | `test_rp_ac13_issues_list_unreadable_values`, `test_rp_ac13_no_unreadable_line_for_clean_columns` | `services/reporter.py` |
 | 08 | AC-14 | `test_rp_ac14_used_up_quota_uses_template_at_once` | `services/narrator.py` |
 | 09 | AC-1 | `test_file_too_large_413`, `test_get_plan_before_created_409`, `test_ap_ac6_execute_before_approve_is_409`, `test_ap_ac9_cleaned_csv_download` | `routers/sessions.py` |
 | 09 | AC-2 | `test_unknown_session_404_with_envelope`, `test_missing_file_422` | `errors.py` |

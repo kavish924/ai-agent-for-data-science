@@ -128,7 +128,7 @@ export function paramSummary(step: PlanStep): string {
     case "clip_outliers":
       return `IQR × ${String(params.factor ?? 1.5)}`;
     case "cast_type":
-      return `to ${String(params.to)}`;
+      return params.on_invalid === "null" ? `to ${String(params.to)}, unreadable → empty` : `to ${String(params.to)}`;
     case "parse_datetime":
       return params.format ? `format ${String(params.format)}` : "format auto";
     case "standardize_text":
