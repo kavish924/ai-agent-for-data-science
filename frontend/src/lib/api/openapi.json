@@ -175,6 +175,7 @@
         "type": "object"
       },
       "PlanStep": {
+        "additionalProperties": false,
         "properties": {
           "column": {
             "anyOf": [
@@ -521,6 +522,29 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/config": {
+      "get": {
+        "operationId": "public_config_api_v1_config_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Public Config Api V1 Config Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Public deployment settings for the UI (FR-AP-24)",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
     "/api/v1/health": {
       "get": {
         "operationId": "health_api_v1_health_get",
@@ -538,7 +562,30 @@
             "description": "Successful Response"
           }
         },
-        "summary": "Health",
+        "summary": "Liveness and version (FR-AP-23)",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
+    "/api/v1/ready": {
+      "get": {
+        "operationId": "ready_api_v1_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Ready Api V1 Ready Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Readiness: database and storage (FR-AP-23)",
         "tags": [
           "meta"
         ]

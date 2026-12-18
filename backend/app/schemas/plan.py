@@ -103,6 +103,8 @@ def normalized_params(op: str, params: dict[str, Any]) -> dict[str, Any]:
 
 
 class PlanStep(BaseModel):
+    model_config = ConfigDict(extra="forbid")  # unknown keys are rejected, not dropped (FR-PL-22)
+
     step_id: str | None = Field(default=None, max_length=32)  # assigned by the server
     op: WhitelistOp
     column: str | None = None

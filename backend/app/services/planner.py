@@ -49,6 +49,9 @@ class _Rejected(Exception):
         super().__init__(error_class)
 
 
+_TOP_LEVEL_KEYS = {"schema", "schema_version", "steps", "version"}
+
+
 def _parse(text: str) -> PlanIn:
     """LLM text -> PlanIn, or _Rejected with issues phrased for a re-prompt."""
     fenced = _FENCE.match(text)
@@ -59,6 +62,10 @@ def _parse(text: str) -> PlanIn:
     steps = data.get("steps") if isinstance(data, dict) else None
     if not isinstance(steps, list):
         raise _Rejected("schema_invalid", ['the answer must be an object with a "steps" list'])
+    unknown = sorted(str(key) for key in data if key not in _TOP_LEVEL_KEYS)
+    if unknown:  # FR-PL-22: named so the re-prompt tells the model (the model's own keys)
+        raise _Rejected("schema_invalid",
+                        [f"unknown top-level key {key[:40]!r}: not allowed" for key in unknown])
     try:
         return PlanIn.model_validate({"schema_version": "v1", "steps": steps})
     except ValidationError as exc:

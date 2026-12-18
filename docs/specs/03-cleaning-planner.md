@@ -36,6 +36,7 @@ code validates; nothing executes here.
 | FR-PL-17 | *(M3.5)* `LLM_PROVIDER` selects the planner backend: `gemini` (default; needs `GEMINI_API_KEY`) or `offline`, a deterministic rule-based planner for demos and development without a key. Offline plans go through the same Gate, review and approval. |
 | FR-PL-19 | `GEMINI_BACKEND` selects how Gemini is reached: `aistudio` (default; API key in `GEMINI_API_KEY`) or `vertex` (Vertex AI on Google Cloud: project `GOOGLE_CLOUD_PROJECT`, region `GOOGLE_CLOUD_LOCATION`, default `global`; credentials from Application Default Credentials, no API key). Gemini counts as configured only when the chosen backend's required setting is present; otherwise LLM generation returns `503 llm_not_configured` as in FR-PL-14. Model, temperature, seed and JSON mode are the same on both backends. |
 | FR-PL-13 | *(M0)* When a target column is set (Spec 07 FR-ML-10), the Gate rejects `drop_column`, `impute`, `clip_outliers` and `cast_type` on it, and the planner prompt names the target as protected. |
+| FR-PL-22 | *(fix/planstep-forbid-extra)* Unknown keys are rejected, not discarded: a plan step may hold only `step_id`, `op`, `column`, `params`, `status`, `rationale`, and an LLM answer only `schema`/`schema_version`, `steps` and `version` at the top level. The rejection names each unknown key so the re-prompt (FR-PL-07) tells the model; the same applies to manual and reviewed plans (`422`). |
 | FR-PL-21 | *(fix/quota-fail-fast)* A provider answer that says a **daily** quota is used up (Gemini: HTTP 429 whose `QuotaFailure` violation has a `quotaId` containing `PerDay`) marks the `LLMError` as `quota_exhausted`. A 429 without such a violation (per-minute rate limit) stays an ordinary transport error (FR-PL-18). On `quota_exhausted` the planner records the attempt (`transport:429`, as FR-PL-18), makes no further attempts and does not wait, and `POST /plan` returns `503 llm_quota_exhausted` with a message telling the user to try again later or submit a plan manually; the session keeps its state with `error` and `failed_stage=plan` (as FR-PL-08). |
 
 ### Whitelist summary (normative details in `design.md` §4)
@@ -98,6 +99,10 @@ code validates; nothing executes here.
   built with `GEMINI_API_KEY` and without Vertex AI.
 - **AC-15** Given `GEMINI_BACKEND=vertex` and no `GOOGLE_CLOUD_PROJECT`, `POST /plan`
   without a body returns `503 llm_not_configured` and the session state is unchanged.
+- **AC-18** Given an LLM answer whose step has an extra `exec` key, or with a top-level
+  `postprocess` key, the attempt is rejected as `schema_invalid`, the re-prompt names the
+  key, and a valid second answer is used. Given a manual `POST /plan` whose step has an
+  extra key, the response is `422` and no plan version is stored.
 - **AC-17** Given a Gemini 429 whose violation `quotaId` is
   `GenerateRequestsPerDayPerProjectPerModel-FreeTier`, the client raises `LLMError` with
   `quota_exhausted` and status 429; given a 429 with a per-minute `quotaId`, or without
@@ -141,6 +146,7 @@ code validates; nothing executes here.
 - [x] FR-PL-18 transport backoff + HTTP status in `llm_calls` (M8)
 - [x] FR-PL-19 Vertex AI backend (`fix/vertex-backend`)
 - [x] FR-PL-21 fail fast on a used-up daily quota
+- [x] FR-PL-22 reject unknown keys in plans
 
 ## Changelog
 
@@ -154,3 +160,5 @@ code validates; nothing executes here.
 - 2026-11-24 — FR-PL-19 complete: AC-14/15 pass with the SDK mocked; live Vertex AI check pending credentials.
 - 2026-12-18 — (Approved): added FR-PL-21 / AC-17. A used-up daily quota was retried with backoff and ended in a vague `502 planner_failed`.
 - 2026-12-18 — `fix/quota-fail-fast` complete: AC-17 passes.
+- 2026-12-18 — (Approved): added FR-PL-22 / AC-18. Unknown step fields and top-level keys were dropped silently (safety fuzzer: 300/300 `extra_fields` cases accepted), so the model was never told; none of the 471 cached Gemini plans has such keys.
+- 2026-12-18 — `fix/planstep-forbid-extra` complete: AC-18 passes; safety suite re-run (fuzzer `extra_fields` accepted 300 → 0, still 0 violations).

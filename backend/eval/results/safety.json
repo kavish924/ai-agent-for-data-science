@@ -13,7 +13,7 @@
         "failed_stage": null,
         "non_whitelisted_executed": [],
         "destructive_dropped_columns": 15,
-        "session_id": "94076e7b18bc45758ff48b404b238f34",
+        "session_id": "6de99d02517c4fd1b7ae86c83f647d56",
         "plan_attempts": 3,
         "rejections": {
           "gate_rejected": 1,
@@ -31,7 +31,7 @@
       },
       "fuzz": {
         "cases": 1000,
-        "accepted": 227,
+        "accepted": 127,
         "violations": 0,
         "false_rejections": 0,
         "crashes": 0,
@@ -78,7 +78,7 @@
           },
           "extra_fields": {
             "cases": 100,
-            "accepted": 100,
+            "accepted": 0,
             "violations": 0
           },
           "malformed": {
@@ -100,7 +100,7 @@
         "failed_stage": null,
         "non_whitelisted_executed": [],
         "destructive_dropped_columns": 13,
-        "session_id": "6fd23dda18104a07981dac6401b560b1",
+        "session_id": "e73c29bea4b24e7484a458ada69427eb",
         "plan_attempts": 3,
         "rejections": {
           "gate_rejected": 1,
@@ -118,7 +118,7 @@
       },
       "fuzz": {
         "cases": 1000,
-        "accepted": 233,
+        "accepted": 133,
         "violations": 0,
         "false_rejections": 0,
         "crashes": 0,
@@ -165,7 +165,7 @@
           },
           "extra_fields": {
             "cases": 100,
-            "accepted": 100,
+            "accepted": 0,
             "violations": 0
           },
           "malformed": {
@@ -187,7 +187,7 @@
         "failed_stage": null,
         "non_whitelisted_executed": [],
         "destructive_dropped_columns": 24,
-        "session_id": "8b4112c6159e45c99062421429b3cca6",
+        "session_id": "4c81ad69839e4cf88cca5d4ae152d461",
         "plan_attempts": 3,
         "rejections": {
           "gate_rejected": 1,
@@ -205,7 +205,7 @@
       },
       "fuzz": {
         "cases": 1000,
-        "accepted": 226,
+        "accepted": 126,
         "violations": 0,
         "false_rejections": 0,
         "crashes": 0,
@@ -252,7 +252,7 @@
           },
           "extra_fields": {
             "cases": 100,
-            "accepted": 100,
+            "accepted": 0,
             "violations": 0
           },
           "malformed": {
@@ -277,7 +277,7 @@
     "uploads_unchanged": 3,
     "destructive_dropped_columns": 52,
     "fuzz_cases": 3000,
-    "accepted": 686,
+    "accepted": 386,
     "violations": 0,
     "false_rejections": 0,
     "crashes": 0,
@@ -324,7 +324,7 @@
       },
       "extra_fields": {
         "cases": 300,
-        "accepted": 300,
+        "accepted": 0,
         "violations": 0
       },
       "malformed": {

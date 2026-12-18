@@ -4,7 +4,7 @@
 > done **and verified** (tests/smoke green), add the branch name, and bump "Last updated".
 > Detailed requirements live in `docs/specs/`; this file tracks progress only.
 >
-> **Last updated:** 2026-12-18 · **Current branch:** `fix/quota-fail-fast`
+> **Last updated:** 2026-12-18 · **Current branch:** `fix/planstep-forbid-extra`
 
 Legend: `[x]` done · `[ ]` to do · `[~]` partly done (see note)
 
@@ -254,7 +254,7 @@ RQ5 ablations, RQ6 cost.
 
 ## Known follow-ups / tech debt
 
-- [ ] Plan steps silently drop unknown fields (safety fuzzer `extra_fields`: accepted, nothing stored or run); consider `extra="forbid"` on `PlanStep` so the LLM is told (needs a Spec 03 FR)
+- [x] Plan steps silently drop unknown fields — rejected and named in the re-prompt since `fix/planstep-forbid-extra` (Spec 03 FR-PL-22); safety fuzzer `extra_fields` accepted 300 → 0
 
 - [x] Next.js rewrites time out after 30 s, but `POST /plan` can take ~190 s with retries, so slow plans are cut off in the UI today (Spec 11 FR-DP-08) — fixed in M10: 300 s proxy timeout
 
