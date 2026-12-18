@@ -117,3 +117,13 @@ def test_rp_ac12_transport_error_backs_off_then_uses_llm(db, monkeypatch):
     assert narration.source == "llm"
     assert waits == [2.0]
     assert [c["error"] for c in session_store.list_llm_calls(db, "sid")] == ["transport:503", None]
+
+
+def test_rp_ac14_used_up_quota_uses_template_at_once(db, monkeypatch):
+    waits: list[float] = []
+    monkeypatch.setattr("app.llm.client._sleep", waits.append)
+    llm = ScriptedLLM([LLMError("gemini API error 429", status=429, quota_exhausted=True), GOOD])
+    narration = _narrate(db, llm, retries=2)
+    assert narration.source == "template"
+    assert len(llm.prompts) == 1
+    assert waits == []

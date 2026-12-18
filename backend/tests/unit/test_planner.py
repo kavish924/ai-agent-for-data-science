@@ -185,3 +185,25 @@ def test_pl_ac13_no_wait_after_the_last_attempt(db, monkeypatch):
     with pytest.raises(PlanningFailed):
         _plan(db, ScriptedLLM([LLMError("down")] * 3))
     assert waits == [1.0, 2.0]
+
+
+# --- fix/quota-fail-fast (Spec 03 FR-PL-21) -----------------------------------
+
+def test_pl_ac17_used_up_quota_stops_at_once(db, monkeypatch):
+    from app.services.planner import QuotaExhausted
+
+    waits: list[float] = []
+    monkeypatch.setattr("app.llm.client._sleep", waits.append)
+    llm = ScriptedLLM([LLMError("gemini API error 429", status=429, quota_exhausted=True), GOOD])
+    with pytest.raises(QuotaExhausted):
+        _plan(db, llm, retries=3)
+    assert len(llm.prompts) == 1
+    assert waits == []
+    calls = session_store.list_llm_calls(db, "sid")
+    assert [(c["valid"], c["error"]) for c in calls] == [(0, "transport:429")]
+
+
+def test_pl_ac17_rate_limit_429_is_still_retried(db, monkeypatch):
+    monkeypatch.setattr("app.llm.client._sleep", lambda _: None)
+    llm = ScriptedLLM([LLMError("gemini API error 429", status=429), GOOD])
+    assert len(_plan(db, llm).steps) == 2

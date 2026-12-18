@@ -38,6 +38,10 @@ class PlanningFailed(Exception):
         super().__init__(f"no valid plan after {attempts} attempt(s)")
 
 
+class QuotaExhausted(Exception):
+    """The provider's daily quota is used up; retrying cannot help (Spec 03 FR-PL-21)."""
+
+
 class _Rejected(Exception):
     def __init__(self, error_class: str, issues: list[str]):
         self.error_class = error_class
@@ -105,6 +109,7 @@ def generate_plan(
         model: str | None = getattr(client, "model", None)
         error_class: str | None = None
         plan: PlanIn | None = None
+        quota_gone = False
         try:
             response = client.generate_json(system=SYSTEM_PROMPT, prompt=prompt)
             model, prompt_tokens, output_tokens = (
@@ -116,6 +121,7 @@ def generate_plan(
             error_class = transport_error_class(exc)
             issues = ["the previous request failed; please answer again"]
             plan = None
+            quota_gone = exc.quota_exhausted
         except _Rejected as exc:
             error_class, issues, plan = exc.error_class, exc.issues, None
 
@@ -134,6 +140,8 @@ def generate_plan(
         )
         if plan is not None:
             return plan
+        if quota_gone:
+            raise QuotaExhausted()  # FR-PL-21: no further attempts, no wait
         if error_class and error_class.startswith("transport:") and attempt < attempts:
             backoff(attempt)  # FR-PL-18: give a busy provider time before the next try
 
