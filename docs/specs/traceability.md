@@ -59,6 +59,7 @@
 | 04 | AC-15 | `test_rv_ac15_focus_moves_to_the_new_heading_and_is_announced`, `test_rv_ac15_skip_link_targets_main`, `test_rv_ac15_stepper_reads_finished_steps` | `frontend: useScreenFocus.ts`, `Shell.tsx` |
 | 04 | AC-16 | `test_rv_ac16_no_framer_motion_imports` | `frontend: package.json` |
 | 04 | AC-17 | `test_rv_ac17_cast_editor_sets_and_clears_on_invalid` | `frontend: components/ParamEditor.tsx`, `lib/plan.ts` |
+| 04 | AC-18 | `test_rv_ac18_python_script_link` | `frontend: components/RunScreen.tsx` |
 | 05 | AC-1 | `test_full_flow_plan_review_approve_execute` | `services/executor.py` |
 | 05 | AC-2 | `test_ap_ac6_execute_runs_the_frozen_approved_plan` | `services/executor.py` |
 | 05 | AC-3 | `test_ex_fr05_failing_step_returns_to_review_and_keeps_log`, `test_cast_type_str_to_int_fails_dry_run` | `services/executor.py` |
@@ -108,6 +109,7 @@
 | 08 | AC-12 | `test_rp_ac12_transport_error_backs_off_then_uses_llm` | `services/narrator.py` |
 | 08 | AC-13 | `test_rp_ac13_issues_list_unreadable_values`, `test_rp_ac13_no_unreadable_line_for_clean_columns` | `services/reporter.py` |
 | 08 | AC-14 | `test_rp_ac14_used_up_quota_uses_template_at_once` | `services/narrator.py` |
+| 08 | AC-15 | `test_rp_ac15_every_op_reproduces_byte_identical`, `test_rp_ac15_samples_with_offline_plan_reproduce`, `test_rp_ac15_on_invalid_null_cast_reproduces`, `test_rp_ac15_code_like_column_name_is_data`, `test_rp_ac15_other_input_prints_a_hash_warning`, `test_rp_ac15_script_is_deterministic`, `test_rp_ac15_script_runs_the_executor_own_code` | `services/reproduce.py`, `services/cleaning_ops.py` |
 | 09 | AC-1 | `test_file_too_large_413`, `test_get_plan_before_created_409`, `test_ap_ac6_execute_before_approve_is_409`, `test_ap_ac9_cleaned_csv_download` | `routers/sessions.py` |
 | 09 | AC-2 | `test_unknown_session_404_with_envelope`, `test_missing_file_422` | `errors.py` |
 | 09 | AC-3 | `test_ap_ac3_review_edits_are_regated` | `routers/sessions.py` |
@@ -122,6 +124,7 @@
 | 09 | AC-12 | `test_ap_ac12_model_and_targets_endpoints` | `routers/models.py` |
 | 09 | AC-13 | `test_ap_ac13_report_and_bundle_endpoints` | `routers/reports.py` |
 | 09 | AC-14 | `test_ap_ac14_meta_endpoints_and_token` | `main.py`, `security.py` |
+| 09 | AC-15 | `test_ap_ac15_reproduce_404_before_run_then_python` | `routers/execution.py` |
 | 10 | AC-1 | `test_nfr_ac1_replayed_plan_is_byte_identical` (also `test_deterministic_outputs_across_sessions`, `test_ch_ac4_png_bytes_are_deterministic`, `test_ml_ac5_scores_are_reproducible`) | `eval/harness.py` |
 | 10 | AC-2 | `test_nfr_ac2_no_data_or_prompt_in_logs` | `services/planner.py`, `logging_setup.py` |
 | 10 | AC-3 | `test_nfr_ac3_retention_sweep_deletes_expired_sessions` | `services/retention.py` |

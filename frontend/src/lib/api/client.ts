@@ -184,6 +184,7 @@ export const api = {
     request<{ state: string }>(`/sessions/${id}/execute`, { method: "POST" }),
   executionLog: (id: string) => request<ExecutionLog>(`/sessions/${id}/execution-log`),
   cleanedCsvUrl: (id: string) => `${BASE}/sessions/${id}/cleaned.csv`,
+  scriptUrl: (id: string) => `${BASE}/sessions/${id}/reproduce.py`,
   charts: (id: string) => request<ChartManifest>(`/sessions/${id}/charts`),
   targets: (id: string) =>
     request<{ suggestions: TargetSuggestion[] }>(`/sessions/${id}/targets`).then((r) => r.suggestions),

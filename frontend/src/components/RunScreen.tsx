@@ -159,6 +159,13 @@ export function DoneScreen({
             </svg>
             Download cleaned CSV
           </a>
+          <a
+            href={api.scriptUrl(session.id)}
+            download
+            className="text-center text-sm text-[#b9bab3] underline underline-offset-4 hover:text-ground"
+          >
+            Python script to reproduce it
+          </a>
         </section>
       </aside>
     </div>

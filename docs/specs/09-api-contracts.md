@@ -42,6 +42,7 @@ All paths are under the `/api/v1` prefix (normative; other docs may abbreviate).
 | FR-AP-22 | *(M6)* `GET /sessions/{id}/bundle.zip` — all deliverables in one archive (Spec 08 FR-RP-15). `200 application/zip` · `404` unless `reported`. |
 | FR-AP-23 | *(M10)* `GET /health` returns `{status: "ok", version}`; `version` is `APP_VERSION`, else `RENDER_GIT_COMMIT`, else `"dev"` (Spec 11 FR-DP-04). `GET /ready` returns `200 {status: "ready"}` when the database answers and the storage root is writable, else `503` with the failed check (Spec 11 FR-DP-17). Neither needs the internal token. |
 | FR-AP-24 | *(M10)* `GET /config` — public deployment settings `{max_file_size_mb, max_rows, retention_days, storage_persistent, hosted}` and nothing else (Spec 11 FR-DP-30). `200`. |
+| FR-AP-26 | *(feat/reproducible-script)* `GET /sessions/{id}/reproduce.py` — the reproducible script (Spec 08 FR-RP-20), `text/x-python`, filename `reproduce_<original stem>.py`. `200` once executed (any later state) · `404 script_not_ready` before. |
 | FR-AP-25 | *(M10)* When `INTERNAL_API_TOKEN` is set, every route except `/health` and `/ready` needs the header `X-Internal-Token`; otherwise `401 unauthorized` with the error envelope (Spec 11 FR-DP-14). The frontend proxy adds it; browsers never send it. |
 
 ### Session state table (normative)
@@ -132,6 +133,8 @@ Violations return `409` with the current state in `details`.
 
 - **AC-14** *(M10)* `/health` reports the version, `/ready` is `200` or `503`, `/config` returns exactly its five
   fields, and with `INTERNAL_API_TOKEN` set a request without the header is `401 unauthorized` (Spec 11 AC-3, 11, 18, 19).
+- **AC-15** `GET /reproduce.py` is `404 script_not_ready` before a run and `200 text/x-python` with a download
+  filename after it.
 ## Dependencies
 
 - Definitions depend on schemas from Specs 02, 03, 05, 07, 08; consumed by Spec 04 UI.
@@ -159,6 +162,7 @@ Violations return `409` with the current state in `details`.
 - [x] FR-AP-10..15 history, review, approve, target, profile retry, cleaned.csv (M0)
 - [x] FR-AP-05, FR-AP-20, FR-AP-21 (M5)
 - [x] FR-AP-06, FR-AP-22 (M6)
+- [x] FR-AP-26 reproduce.py download
 
 ## Changelog
 
@@ -176,3 +180,5 @@ Violations return `409` with the current state in `details`.
 - 2026-12-18 — FR-AP-03: added `503 llm_quota_exhausted` (Spec 03 FR-PL-21).
 - 2026-12-18 — Plans with unknown keys (in a step or at the top level) are `422` on `POST /plan`, `PUT /plan` and `POST /plan/approve` instead of having the keys dropped (Spec 03 FR-PL-22).
 - 2026-12-18 — Profile columns gain `unparseable` (numeric only) and `issues.columns_with_unparseable` (Spec 02 FR-PR-13); `cast_type` params gain optional `on_invalid: "error" | "null"` (Spec 05 FR-EX-14). Additive; no status code changes.
+- 2026-12-18 — Added FR-AP-26 `GET /reproduce.py` and AC-15 (Spec 08 FR-RP-20).
+- 2026-12-18 — `feat/reproducible-script` complete: AC-15 passes.
