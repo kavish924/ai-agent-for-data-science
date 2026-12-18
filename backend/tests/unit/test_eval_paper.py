@@ -54,3 +54,28 @@ def test_nfr_ac38_tables_are_deterministic_and_missing_results_are_listed(result
     assert "model-x" in rq1 and "\\footnote" in rq1 and "rule\\_based" in rq1
     listing = (tmp_path / "p1" / "README.md").read_text(encoding="utf-8")
     assert "rq2_downstream" in listing and "plan-quality-model-x.json" in listing
+
+
+def _tables(results, out):
+    paper.build(results, out, figures=False)
+    return {p.stem: p.read_text(encoding="utf-8") for p in (out / "tables").glob("rq1_*.tex")}
+
+
+def test_nfr_ac41_incomplete_run_is_marked_in_every_rq1_table(results, tmp_path):
+    path = results / "plan-quality-model-x.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    row = report["summary"]["planners"]["llm"]
+    row.update(runs=6, scored=4, agreement=0.9, agreement_datasets=1, runs_per_dataset={"2": 1, "1": 2})
+    path.write_text(json.dumps(report), encoding="utf-8")
+    tables = _tables(results, tmp_path / "p")
+    for name in ("rq1_detection", "rq1_paired"):
+        assert "Incomplete: model-x scored 4 of 6 runs" in tables[name], name
+        assert "2 runs for 1 dataset, 1 run for 2 datasets" in tables[name], name
+        assert "\\footnote{" not in tables[name]
+    assert "0.900 (1 dataset)" in tables["rq1_plan_quality"]
+
+    report["complete"] = True
+    path.write_text(json.dumps(report), encoding="utf-8")
+    tables = _tables(results, tmp_path / "q")
+    assert all("Incomplete" not in t for t in tables.values())
+    assert "0.900 &" in tables["rq1_plan_quality"] or "0.900 \\\\" in tables["rq1_plan_quality"]

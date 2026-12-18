@@ -75,6 +75,35 @@ def _incomplete(report: dict[str, Any]) -> str:
     return ""
 
 
+def _plural(n: int, word: str) -> str:
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+def _incomplete_note(report: dict[str, Any]) -> str:
+    """Table note for an incomplete LLM run (AC-41): scored/planned runs and runs per dataset."""
+    row = report["summary"]["planners"].get("llm")
+    if report.get("complete") is not False or not row:
+        return ""
+    spread = ", ".join(
+        f"{_plural(int(k), 'run')} for {_plural(n, 'dataset')}"
+        for k, n in (row.get("runs_per_dataset") or {}).items()
+    )
+    return (
+        f"Incomplete: {tex(report['model'])} scored {row['scored']} of {row['runs']} runs; "
+        f"the rest got no answer from the provider"
+        + (f" ({spread})." if spread else ".")
+    )
+
+
+def _agreement(p: dict[str, Any], incomplete: bool) -> str:
+    if p.get("agreement") is None:
+        return "--"
+    n = p.get("agreement_datasets")
+    if incomplete and n is not None:
+        return f"{p['agreement']:.3f} ({_plural(n, 'dataset')})"
+    return f"{p['agreement']:.3f}"
+
+
 def _plan_reports(data: dict[str, dict[str, Any]]) -> list[tuple[str, dict[str, Any]]]:
     return [
         (n, r)
@@ -89,14 +118,18 @@ def rq1(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         return {}
     rows, seen_offline = [], False
     columns: list[tuple[str, dict[str, Any]]] = []
+    incomplete: set[int] = set()
+    notes = [n for n in (_incomplete_note(r) for _, r in reports) if n]
     for _, report in reports:
         planners = report["summary"]["planners"]
         if not seen_offline:
             columns += [(p, planners[p]) for p in ("rule_based", "fixed_recipe") if p in planners]
             seen_offline = True
         if "llm" in planners:
+            if report.get("complete") is False:
+                incomplete.add(len(columns))
             columns.append((f"{report['model']}{_incomplete(report)}", planners["llm"]))
-    for label, p in columns:
+    for i, (label, p) in enumerate(columns):
         label = label if "\\footnote" in label else tex(label)
         rows.append(
             [
@@ -108,7 +141,7 @@ def rq1(data: dict[str, dict[str, Any]]) -> dict[str, str]:
                 ci(p["recall"]),
                 pct(p["forbidden_rate"]),
                 pct(p["first_attempt_valid"]),
-                "--" if p.get("agreement") is None else f"{p['agreement']:.3f}",
+                _agreement(p, i in incomplete),
             ]
         )
     head = [
@@ -137,7 +170,11 @@ def rq1(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         if any(c != "--" for c in cells):
             det_rows.append([INJECTIONS[kind]] + cells)
     out["rq1_detection"] = table(
-        "rq1_detection", "Injected problems the plan addresses (RQ1).", [tex(h) for h in det_head], det_rows
+        "rq1_detection",
+        "Injected problems the plan addresses (RQ1).",
+        [tex(h) for h in det_head],
+        det_rows,
+        " ".join(notes),
     )
     paired = []
     for _, report in reports:
@@ -157,6 +194,7 @@ def rq1(data: dict[str, dict[str, Any]]) -> dict[str, str]:
             "Paired F1 difference on shared datasets (RQ1).",
             ["Comparison", "F1 difference", "Sources won/lost", "Datasets"],
             paired,
+            " ".join(notes),
         )
     return out
 

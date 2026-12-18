@@ -79,6 +79,10 @@
     "mean_attempts": null,
     "mean_tokens": null,
     "agreement": null,
+    "agreement_datasets": 0,
+    "runs_per_dataset": {
+     "1": 57
+    },
     "outcome_all": {
      "clean": [
       0.0,
@@ -180,6 +184,10 @@
     "mean_attempts": null,
     "mean_tokens": null,
     "agreement": null,
+    "agreement_datasets": 0,
+    "runs_per_dataset": {
+     "1": 57
+    },
     "outcome_all": {
      "clean": [
       0.0,
@@ -284,6 +292,10 @@
      "output_tokens": 546
     },
     "agreement": null,
+    "agreement_datasets": 0,
+    "runs_per_dataset": {
+     "1": 57
+    },
     "outcome_all": {
      "clean": [
       0.0,

@@ -14,6 +14,7 @@ import argparse
 import json
 import sys
 import tempfile
+from collections import Counter
 from collections.abc import Callable
 from itertools import combinations
 from pathlib import Path
@@ -177,14 +178,27 @@ def step_set(plan: Steps) -> frozenset[tuple[str, str]]:
     return frozenset((s["op"], c) for s in plan for c in (metrics.step_columns(s) or ["*"]))
 
 
-def agreement(runs: list[Run]) -> float | None:
-    """Mean over datasets of the mean pairwise Jaccard of the repeats' step sets."""
+def _agreement_per_dataset(runs: list[Run]) -> list[float]:
     by: dict[str, list[frozenset[tuple[str, str]]]] = {}
     for r in runs:
         by.setdefault(r["dataset"], []).append(step_set(r["plan"]))
-    per = [mean(len(a & b) / len(a | b) if a | b else 1.0 for a, b in combinations(sets, 2))
-           for sets in by.values() if len(sets) > 1]
+    return [mean(len(a & b) / len(a | b) if a | b else 1.0 for a, b in combinations(sets, 2))
+            for sets in by.values() if len(sets) > 1]
+
+
+def agreement(runs: list[Run]) -> float | None:
+    """Mean over datasets of the mean pairwise Jaccard of the repeats' step sets.
+
+    Only datasets with two or more runs count; `agreement_datasets` says how many (AC-40).
+    """
+    per = _agreement_per_dataset(runs)
     return round(mean(per), 4) if per else None
+
+
+def runs_per_dataset(runs: list[Run]) -> dict[str, int]:
+    """How many datasets have 1, 2, ... scored runs, most runs first (AC-40)."""
+    counts = Counter(Counter(r["dataset"] for r in runs).values())
+    return {str(k): counts[k] for k in sorted(counts, reverse=True)}
 
 
 def _f1_by_dataset(runs: list[Run], name: str) -> dict[str, tuple[str, float]]:
@@ -234,6 +248,8 @@ def summarize_planner(runs: list[Run], name: str) -> dict[str, Any]:
     out["mean_tokens"] = ({t: round(mean(sum(c[t] or 0 for c in r["calls"]) for r in called))
                            for t in TOKENS} if called else None)
     out["agreement"] = agreement(scored)
+    out["agreement_datasets"] = len(_agreement_per_dataset(scored))
+    out["runs_per_dataset"] = runs_per_dataset(scored)
     for key in ("outcome_all", "outcome_reviewed"):
         judged = [(r["source"], r[key]) for r in scored if r.get(key)]
         out[key] = ({"clean": _ci([(s, float(o["clean"])) for s, o in judged]),
@@ -331,6 +347,17 @@ def _opt(v: Any) -> str:
     return "-" if v is None else str(v)
 
 
+def _runs_per_dataset(counts: dict[str, int] | None) -> str:
+    return ", ".join(f"{k}×{n}" for k, n in counts.items()) if counts else "-"
+
+
+def _agreement_cell(row: dict[str, Any]) -> str:
+    if row["agreement"] is None:
+        return "-"
+    n = row.get("agreement_datasets")
+    return str(row["agreement"]) if n is None else f"{row['agreement']} ({n} dataset{'s' if n != 1 else ''})"
+
+
 def to_markdown(report: dict[str, Any]) -> str:
     planners = report["summary"]["planners"]
     rows = list(planners.values())
@@ -365,7 +392,8 @@ def to_markdown(report: dict[str, Any]) -> str:
     line("Mean attempts", lambda r: _opt(r["mean_attempts"]))
     line("Mean tokens per plan (in / out)",
          lambda r: " / ".join(str(r["mean_tokens"][t]) for t in TOKENS) if r["mean_tokens"] else "-")
-    line("Agreement between repeats (Jaccard)", lambda r: _opt(r["agreement"]))
+    line("Scored runs per dataset", lambda r: _runs_per_dataset(r.get("runs_per_dataset")))
+    line("Agreement between repeats (Jaccard)", _agreement_cell)
     for key, label in (("outcome_all", "all steps"), ("outcome_reviewed", "reviewed steps")):
         def judged(field: str, fmt: Callable[[Any], str], k: str = key) -> Callable[[dict[str, Any]], str]:
             return lambda r: fmt(r[k][field]) if r.get(k) else "-"
