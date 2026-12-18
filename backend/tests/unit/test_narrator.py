@@ -127,3 +127,52 @@ def test_rp_ac14_used_up_quota_uses_template_at_once(db, monkeypatch):
     assert narration.source == "template"
     assert len(llm.prompts) == 1
     assert waits == []
+
+
+# --- fix/narrator-prompt (Spec 08 FR-RP-21) -----------------------------------
+
+def _ctx():
+    return {
+        "profile": {"columns": [{"name": "Age"}, {"name": "Sex"}]},
+        "row": {"original_filename": "titanic.csv"},
+        "log": {"steps": [
+            {"status": "executed", "op": "impute", "column": "Age", "params": {"strategy": "median"}},
+            {"status": "disabled", "op": "drop_column", "column": None, "params": {"columns": ["Sex"]}},
+        ]},
+        "charts": {"status": "completed", "charts": [
+            {"file": "01_missing_map.png", "kind": "missing_map", "column": None, "before_overlay": False},
+            {"file": "02_distribution_Age.png", "kind": "distribution", "column": "Age",
+             "before_overlay": True},
+        ]},
+        "runs": None,
+    }
+
+
+def test_rp_ac16_prompt_context_describes_only_what_exists():
+    import re
+
+    from app.services.reporter import collect_context
+
+    context = collect_context(_ctx())
+    prompt = build_prompt(FACTS, KNOWN, context=context)
+    block = prompt.split("CONTEXT:")[1].split("FACTS:")[0]
+    assert "where values are missing" in block
+    assert "distribution of Age" in block and "before cleaning" in block
+    assert "fill missing values in Age" in block
+    assert "Sex" not in block  # the skipped step did not run
+    assert "No baseline models were trained" in block
+    assert not re.search(r"\d", block.replace("Age", ""))
+
+
+def test_rp_ac16_system_prompt_forbids_claims_beyond_context():
+    from app.services.narrator import SYSTEM_PROMPT
+
+    assert "CONTEXT" in SYSTEM_PROMPT
+    assert "never" in SYSTEM_PROMPT.lower() and "does not list" in SYSTEM_PROMPT
+
+
+def test_rp_ac16_context_is_part_of_the_cache_key():
+    from app.services.narrator import facts_hash
+
+    assert facts_hash(FACTS, ["a"]) != facts_hash(FACTS, ["b"])
+    assert facts_hash(FACTS, ["a"]) == facts_hash(FACTS, ["a"])

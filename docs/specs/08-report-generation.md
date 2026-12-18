@@ -34,6 +34,7 @@ dataset and the HTML report — with the LLM narrating findings from computed nu
 | FR-RP-17 | *(M8)* Narrator retries after a transport failure use the planner's backoff and error recording (Spec 03 FR-PL-18). |
 | FR-RP-18 | *(fix/profiler-unparseable)* "Issues found" lists each numeric column with unreadable values: "`col`: N values are not numbers." (Spec 02 FR-PR-13). |
 | FR-RP-20 | *(feat/reproducible-script)* After a successful run, a standalone `reproduce.py` re-applies the executed steps (in order; skipped steps left out) to the original upload and writes the cleaned CSV. It needs only Python and pandas, takes the input path and an optional `-o` output, reads the CSV with the session's encoding and delimiter, warns when the input's SHA-256 differs from the upload's, and names the pandas version it was generated with. Step data is embedded as JSON read at run time, never as code, so column names cannot inject code. Same upload + same pandas version ⇒ a byte-identical cleaned CSV to the app's. Generating it twice gives identical bytes. |
+| FR-RP-21 | *(fix/narrator-prompt)* The narrator prompt carries a CONTEXT block built from the artifacts in plain words (no numbers): what each chart shows (missing values, correlations, a column's distribution with or without the before-cleaning outline, a column's top values) or that there are no charts; which cleaning steps ran, by kind and column; whether baseline models were trained and for which target. The system prompt tells the model to describe charts, steps and models only as CONTEXT states and never to claim analyses it does not list. The narration cache key covers CONTEXT as well as FACTS. Prompt-only: the validator is unchanged. |
 | FR-RP-19 | *(fix/quota-fail-fast)* On a `quota_exhausted` error (Spec 03 FR-PL-21) the narrator stops retrying and uses the template summary at once (FR-RP-04). |
 | FR-RP-16 | *(M6, UI)* The Download screen offers **Create report**, then **Open report** (new tab) and **Download all (.zip)**, and says whether the summary was written by the AI or by the template. |
 
@@ -80,6 +81,11 @@ dataset and the HTML report — with the LLM narrating findings from computed nu
   to `cleaned_<name>.csv`; a column named like code (`x"); import os; ("`) is treated as data;
   a different input file prints a hash warning; the script embeds the executor's own
   `cleaning_ops` source (no second implementation to drift).
+- **AC-16** Given a run with a missing-value map, a distribution of `Age` with the before
+  outline and an `impute(Age)` step but no model run, the narrator prompt's CONTEXT lists
+  exactly those, says no models were trained, and contains no digit outside column names;
+  the system prompt forbids claims beyond CONTEXT; changing CONTEXT with the same FACTS
+  changes the narration cache key.
 - **AC-11** *(M6, UI)* The Download screen creates the report, then shows Open report and
   Download all links and the summary's source.
 
@@ -115,6 +121,7 @@ dataset and the HTML report — with the LLM narrating findings from computed nu
 - [x] FR-RP-17 narrator transport backoff (M8)
 - [x] FR-RP-18 unreadable values in issues found
 - [x] FR-RP-20 reproducible Python script
+- [x] FR-RP-21 CONTEXT block in the narrator prompt
 - [x] FR-RP-19 template at once on a used-up quota
 
 ## Changelog
@@ -130,3 +137,5 @@ dataset and the HTML report — with the LLM narrating findings from computed nu
 - 2026-12-18 — `fix/profiler-unparseable` complete: AC-13 passes.
 - 2026-12-18 — (Approved): added FR-RP-20 / AC-15: the reproducible script (FR-RP-06 stretch), as the separate download decided under Open Questions.
 - 2026-12-18 — `feat/reproducible-script` complete: AC-15 passes.
+- 2026-12-18 — (Approved): added FR-RP-21 / AC-16. The narrator only knew the chart count, and a live summary claimed the charts showed model evaluation results. Prompt-only fix chosen by the user (no new validator).
+- 2026-12-18 — `fix/narrator-prompt` complete: AC-16 passes (offline). Whether live summaries stop over-claiming needs live Gemini runs.

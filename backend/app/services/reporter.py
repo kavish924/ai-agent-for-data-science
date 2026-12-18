@@ -109,6 +109,53 @@ def collect_facts(ctx: dict) -> dict[str, Any]:
     return facts
 
 
+_STEP_WORDS = {
+    "impute": "fill missing values in {column}",
+    "clip_outliers": "limit extreme values in {column}",
+    "cast_type": "change the type of {column}",
+    "parse_datetime": "read {column} as dates",
+    "standardize_text": "tidy the text in {column}",
+}
+
+
+def collect_context(ctx: dict) -> list[str]:
+    """What the artifacts are, in words and without numbers, for the narrator (FR-RP-21)."""
+    lines: list[str] = []
+    charts = (ctx["charts"] or {}).get("charts", [])
+    if charts:
+        shown = []
+        for c in charts:
+            if c["kind"] == "missing_map":
+                shown.append("where values are missing")
+            elif c["kind"] == "correlation":
+                shown.append("correlations between numeric columns")
+            elif c["kind"] == "distribution":
+                outline = (" (with an outline of its values before cleaning)"
+                           if c.get("before_overlay") else "")
+                shown.append(f"the distribution of {c['column']}{outline}")
+            else:
+                shown.append(f"the most common values of {c['column']}")
+        lines.append("The charts describe the cleaned data only: " + "; ".join(shown) + ".")
+    else:
+        lines.append("There are no charts.")
+    steps = []
+    for s in _executed(ctx):
+        if s["op"] == "drop_duplicates":
+            steps.append("remove duplicate rows")
+        elif s["op"] == "drop_column":
+            steps.append("remove the columns " + ", ".join((s.get("params") or {}).get("columns", [])))
+        else:
+            steps.append(_STEP_WORDS.get(s["op"], s["op"]).format(column=s.get("column")))
+    lines.append("Cleaning steps that ran: " + ("; ".join(steps) if steps else "none") + ".")
+    runs = ctx["runs"]
+    if runs:
+        lines.append(f"Baseline models were trained to predict {runs['target']}; their scores are "
+                     "cross-validation and hold-out results, shown in a table, not in the charts.")
+    else:
+        lines.append("No baseline models were trained.")
+    return lines
+
+
 def known_names(ctx: dict) -> set[str]:
     """Names the Narrator may write verbatim even if they contain digits."""
     names = {c["name"] for c in ctx["profile"]["columns"]}
@@ -233,12 +280,13 @@ def generate_report(db_path: Path, storage_root: Path, session_id: str, row: dic
     started = time.perf_counter()
     ctx = load_context(storage_root, session_id, row)
     facts = collect_facts(ctx)
+    context = collect_context(ctx)
     stored = _read_json(artifacts.narration_path(storage_root, session_id))
-    if stored and not renarrate and stored.get("facts_hash") == facts_hash(facts):
+    if stored and not renarrate and stored.get("facts_hash") == facts_hash(facts, context):
         narration = Narration(stored["sections"], stored["source"], stored["facts_hash"], stored.get("model"))
     else:
         narration = narrate(llm, facts, known_names(ctx), max_retries=settings.narration_max_retries,
-                            db_path=db_path, session_id=session_id)
+                            db_path=db_path, session_id=session_id, context=context)
         artifacts.narration_path(storage_root, session_id).write_text(
             json.dumps(narration.to_json(), ensure_ascii=False, indent=2), encoding="utf-8")
         if narration.source == "template":
