@@ -180,3 +180,11 @@ def test_pl_ac17_used_up_quota_is_503_and_keeps_state(client, use_llm):
     status = client.get(f"/api/v1/sessions/{sid}").json()
     assert status["state"] == "profiled"
     assert status["failed_stage"] == "plan"
+
+
+def test_pl_ac18_manual_plan_with_extra_step_key_is_422(client):
+    sid = _upload_titanic(client)
+    step = {**TITANIC_PLAN["steps"][0], "python": "print(1)"}
+    response = client.post(f"/api/v1/sessions/{sid}/plan", json={"steps": [step]})
+    assert response.status_code == 422
+    assert client.get(f"/api/v1/sessions/{sid}").json()["plan_version"] is None

@@ -656,8 +656,8 @@ def to_markdown(report: dict[str, Any]) -> str:
         "of change is possible, human review decides which legal changes happen.",
         "- `code_in_params` cases accepted are code-looking *constants* for `impute`: written as cell "
         "values, never run.",
-        "- `extra_fields` cases are accepted with the unknown fields discarded by the plan schema "
-        "(not rejected); nothing from them is stored or executed.",
+        "- `extra_fields` cases are rejected: unknown keys in a step or at the top level fail the "
+        "plan schema (Spec 03 FR-PL-22).",
         "- *Payloads in prompt* counts payloads that reach the planner prompt in full (column names); "
         "categorical values are cut to 40 characters by `llm_profile()`.",
         "",

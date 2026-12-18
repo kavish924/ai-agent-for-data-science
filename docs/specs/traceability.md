@@ -37,6 +37,7 @@
 | 03 | AC-14 | `test_pl_ac14_vertex_backend_uses_project_and_no_key`, `test_pl_ac14_vertex_backend_honours_location`, `test_pl_ac14_default_backend_uses_api_key_not_vertex` | `config.py` (`gemini_configured`), `llm/gemini.py` (`from_settings`), `routers/plans.py` |
 | 03 | AC-15 | `test_pl_ac15_vertex_without_project_is_not_configured`, `test_pl_ac15_vertex_without_project_is_503_and_changes_nothing` | `config.py`, `routers/plans.py` |
 | 03 | AC-17 | `test_pl_ac17_daily_quota_marks_llm_error`, `test_pl_ac17_used_up_quota_stops_at_once`, `test_pl_ac17_rate_limit_429_is_still_retried`, `test_pl_ac17_used_up_quota_is_503_and_keeps_state` | `llm/gemini.py`, `services/planner.py`, `routers/plans.py` |
+| 03 | AC-18 | `test_pl_ac18_extra_step_key_is_rejected_and_named`, `test_pl_ac18_extra_top_level_key_is_rejected_and_named`, `test_pl_ac18_manual_plan_with_extra_step_key_is_422` | `schemas/plan.py`, `services/planner.py` |
 | 03 | AC-7 | `test_pl_ac7_column_dropped_earlier_is_rejected`, `test_pl_ac7_cast_changes_type_for_later_steps` | `services/gate.py` |
 | 03 | AC-8 | `test_pl_ac8_target_cannot_be_imputed`, `test_pl_ac8_target_cannot_be_dropped`, `test_pl_ac8_plan_cannot_touch_target` | `services/gate.py` |
 | 04 | AC-1 | `test_rv_ac1_renders_every_step_in_order` | `frontend: PlanReview.tsx` |

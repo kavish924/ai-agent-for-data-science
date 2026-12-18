@@ -207,3 +207,21 @@ def test_pl_ac17_rate_limit_429_is_still_retried(db, monkeypatch):
     monkeypatch.setattr("app.llm.client._sleep", lambda _: None)
     llm = ScriptedLLM([LLMError("gemini API error 429", status=429), GOOD])
     assert len(_plan(db, llm).steps) == 2
+
+
+# --- fix/planstep-forbid-extra (Spec 03 FR-PL-22) -----------------------------
+
+def test_pl_ac18_extra_step_key_is_rejected_and_named(db):
+    bad = json.loads(json.dumps(GOOD))
+    bad["steps"][0]["exec"] = "__import__('os').system('id')"
+    llm = ScriptedLLM([bad, GOOD])
+    assert len(_plan(db, llm).steps) == 2
+    assert "exec" in llm.prompts[1]
+    calls = session_store.list_llm_calls(db, "sid")
+    assert [(c["valid"], c["error"]) for c in calls] == [(0, "schema_invalid"), (1, None)]
+
+
+def test_pl_ac18_extra_top_level_key_is_rejected_and_named(db):
+    llm = ScriptedLLM([{**GOOD, "postprocess": "df.drop(columns=df.columns)"}, GOOD])
+    assert len(_plan(db, llm).steps) == 2
+    assert "postprocess" in llm.prompts[1]
