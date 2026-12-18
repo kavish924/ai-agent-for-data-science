@@ -17,6 +17,7 @@
 | First attempt valid | - | - | 96.5% |
 | Mean attempts | - | - | 1 |
 | Mean tokens per plan (in / out) | - | - | 3996 / 523 |
+| Scored runs per dataset | 1×57 | 1×57 | 1×57 |
 | Agreement between repeats (Jaccard) | - | - | - |
 | Clean data, all steps (NFR-22) | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] |
 | Fix rate, all steps | 0.400 [0.389, 0.412] | 0.733 [0.726, 0.741] | 0.699 [0.637, 0.761] |

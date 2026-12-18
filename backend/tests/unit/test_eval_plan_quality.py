@@ -156,6 +156,23 @@ def test_nfr_ac29_agreement_is_the_mean_jaccard_of_repeats():
     assert plan_quality.agreement(runs[:1]) is None
 
 
+def test_nfr_ac40_agreement_basis_and_runs_per_dataset_are_reported():
+    runs = [_run("llm", "a", "a1", 1.0, ("x", "y"), run=1), _run("llm", "a", "a1", 1.0, ("x",), run=2),
+            _run("llm", "a", "a2", 1.0, run=1), _run("llm", "b", "b1", 1.0, run=1),
+            _run("llm", "b", "b1", 1.0, run=2), _run("llm", "b", "b1", 1.0, run=3)]
+    lost = {**_run("llm", "a", "a2", 0.0, run=2), "status": "not_run", "score": None}
+    row = plan_quality.aggregate([*runs, lost])["planners"]["llm"]
+    assert row["agreement"] == 0.75  # (0.5 + 1.0) / 2: a2 has one scored run and is left out
+    assert row["agreement_datasets"] == 2
+    assert row["runs_per_dataset"] == {"3": 1, "2": 1, "1": 1}
+
+    report = {"model": "m", "ablation": None, "repeats": 3, "datasets": 3, "complete": False,
+              "summary": plan_quality.aggregate([*runs, lost]), "runs": [*runs, lost]}
+    md = plan_quality.to_markdown(report)
+    assert "| Scored runs per dataset | 3×1, 2×1, 1×1 |" in md
+    assert "| Agreement between repeats (Jaccard) | 0.75 (2 datasets) |" in md
+
+
 class GateBreaker(RuleBasedLLM):
     """Plans like the rules, plus a step the Gate rejects (imputing the target)."""
 

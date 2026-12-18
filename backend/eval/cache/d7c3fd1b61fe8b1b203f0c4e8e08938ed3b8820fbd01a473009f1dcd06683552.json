@@ -1,0 +1,7 @@
+{
+ "key": "d7c3fd1b61fe8b1b203f0c4e8e08938ed3b8820fbd01a473009f1dcd06683552",
+ "model": "gemini-3.5-flash",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"The profile identifies 29 duplicate rows in the dataset.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"export_batch\", \"SalePrice_copy\", \"PoolQC\", \"MiscFeature\", \"Alley\", \"Fence\", \"Fireplaces\"]}, \"rationale\": \"Drop single-value column export_batch, redundant copy column SalePrice_copy, and columns with over 80% missing values (PoolQC 99.5%, MiscFeature 96.3%, Alley 93.9%, Fence 80.7%, Fireplaces 80.2%).\"}, {\"op\": \"standardize_text\", \"column\": \"HouseStyle\", \"params\": {\"ops\": [\"trim\", \"lowercase\", \"collapse_spaces\"]}, \"rationale\": \"HouseStyle contains unstandardized string formats with leading/trailing spaces and inconsistent casing (e.g., ' 1Story  ', '1STORY').\"}, {\"op\": \"impute\", \"column\": \"LotFrontage\", \"params\": {\"strategy\": \"median\"}, \"rationale\": \"LotFrontage is a numeric column missing 266 values (17.9%).\"}, {\"op\": \"impute\", \"column\": \"GarageYrBlt\", \"params\": {\"strategy\": \"median\"}, \"rationale\": \"GarageYrBlt is a numeric column missing 84 values (5.6%).\"}, {\"op\": \"impute\", \"column\": \"MasVnrArea\", \"params\": {\"strategy\": \"median\"}, \"rationale\": \"MasVnrArea is a numeric column missing 8 values (0.5%).\"}]}",
+ "prompt_tokens": 14577,
+ "output_tokens": 383
+}

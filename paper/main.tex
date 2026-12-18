@@ -186,9 +186,14 @@ neither baseline can, but drops the injected identifier column in only 12.3\% an
 80\%-missing column (47.4\%) and the outliers (52.6\%) about half the time, where the recipe's
 blanket rules always do.
 
-On the 44 runs Gemini 3.5 Flash has completed so far (15 sources, first run of each table), its F1
-is 0.949 [0.931, 0.968] and it beats the fixed recipe by +0.101 [0.075, 0.126] on the same tables
-(14 sources won, none lost). % TODO: replace with the full 171-run result.
+Gemini 3.5 Flash has so far answered 104 of its 171 runs: every one of the 57 tables and 19
+sources, but with two of the three repeats for 47 tables and one for the other 10, so its row
+averages fewer runs than Flash-Lite's. On these runs its F1 is 0.936 [0.914, 0.956] and it beats
+the fixed recipe by +0.087 [0.061, 0.112] on the same tables (18 sources won, 1 lost). The gain
+comes from exactly the problems Flash-Lite misses: it drops the identifier column in 70.2\% of
+tables and the 80\%-missing column in 93.3\%, although it still clips outliers only about half
+the time (55.8\%). Its repeats agree less than Flash-Lite's (Jaccard 0.922 over the 47 tables
+with two repeats, against 1.000). % TODO: replace with the full 171-run result.
 
 \subsection{RQ2: downstream utility}
 
