@@ -1,6 +1,6 @@
 # Spec 09 — API Contracts
 
-> **Status:** In progress (M0) · **Source:** PRD §8 · **Milestone:** M1–M7 (grows with each) · **Boundary:** Next.js ↔ FastAPI
+> **Status:** Done · **Source:** PRD §8 · **Milestone:** M1–M7 (grows with each) · **Boundary:** Next.js ↔ FastAPI
 
 ## Purpose
 
