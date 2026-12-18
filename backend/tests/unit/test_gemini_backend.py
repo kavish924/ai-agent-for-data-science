@@ -72,3 +72,45 @@ def test_pl_ac15_vertex_without_project_is_not_configured(sdk_calls, monkeypatch
     assert settings.gemini_configured is False
     assert get_llm() is None
     assert sdk_calls == []
+
+
+# --- fix/quota-fail-fast (Spec 03 FR-PL-21) -----------------------------------
+
+def _quota_error(quota_id: str | None):
+    from google.genai import errors
+
+    details = [{"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "40s"}]
+    if quota_id:
+        details.insert(0, {"@type": "type.googleapis.com/google.rpc.QuotaFailure",
+                           "violations": [{"quotaId": quota_id, "quotaValue": "20"}]})
+    body = {"error": {"code": 429, "message": "You exceeded your current quota.",
+                      "status": "RESOURCE_EXHAUSTED", "details": details}}
+    return errors.APIError(429, body)
+
+
+def _client_raising(monkeypatch, exc):
+    class Models:
+        def generate_content(self, **_: Any) -> None:
+            raise exc
+
+    class FakeClient:
+        def __init__(self, **_: Any) -> None:
+            self.models = Models()
+
+    monkeypatch.setattr(gemini.genai, "Client", FakeClient)
+    return gemini.GeminiClient(model="m", seed=1, timeout_s=5, api_key="k")
+
+
+@pytest.mark.parametrize(("quota_id", "exhausted"), [
+    ("GenerateRequestsPerDayPerProjectPerModel-FreeTier", True),
+    ("GenerateRequestsPerMinutePerProjectPerModel-FreeTier", False),
+    (None, False),
+])
+def test_pl_ac17_daily_quota_marks_llm_error(monkeypatch, quota_id, exhausted):
+    from app.llm.client import LLMError
+
+    client = _client_raising(monkeypatch, _quota_error(quota_id))
+    with pytest.raises(LLMError) as caught:
+        client.generate_json(system="s", prompt="p")
+    assert caught.value.status == 429
+    assert caught.value.quota_exhausted is exhausted

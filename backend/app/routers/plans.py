@@ -98,6 +98,15 @@ def create_plan(
                 llm, profile, target=row["target"], max_retries=settings.plan_max_retries,
                 db_path=settings.db_path, session_id=session_id,
             )
+        except planner.QuotaExhausted as exc:  # FR-PL-21: retrying now cannot help
+            session_store.update_session(settings.db_path, session_id,
+                                         error="planning stopped: LLM daily quota used up",
+                                         failed_stage="plan")
+            logger.warning("plan.quota_exhausted", extra={"session_id": session_id,
+                                                          "stage": "plan"})
+            raise ApiError(503, "llm_quota_exhausted",
+                           "The AI planner's daily quota is used up. Try again later "
+                           "(it usually resets within a day), or submit a plan manually.") from exc
         except planner.PlanningFailed as exc:  # FR-PL-08: visible, state kept, retryable
             message = f"planning failed after {exc.attempts} attempt(s)"
             session_store.update_session(settings.db_path, session_id, error=message,

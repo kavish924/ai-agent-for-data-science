@@ -175,6 +175,7 @@ def narrate(
         prompt_tokens = output_tokens = None
         error_class: str | None = None
         sections: dict[str, str] | None = None
+        quota_gone = False
         try:
             response = client.generate_json(system=SYSTEM_PROMPT,
                                             prompt=build_prompt(facts, known_names, issues or None))
@@ -183,6 +184,7 @@ def narrate(
             sections = _validate(response.text, facts, known_names)
         except LLMError as exc:
             error_class, issues = transport_error_class(exc), ["the previous request failed"]
+            quota_gone = exc.quota_exhausted
         except _Rejected as exc:
             error_class, issues = exc.error_class, exc.issues
 
@@ -199,6 +201,8 @@ def narrate(
         })
         if sections is not None:
             return Narration(sections, "llm", digest, model=model)
+        if quota_gone:
+            break  # FR-RP-19: a used-up daily quota will not recover in this request
         if error_class and error_class.startswith("transport:") and attempt < max(1, max_retries):
             backoff(attempt)  # FR-RP-17: same backoff as the planner (Spec 03 FR-PL-18)
 

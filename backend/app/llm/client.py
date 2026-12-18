@@ -24,12 +24,15 @@ class LLMError(Exception):
 
     Counted as a failed attempt by the planner (Spec 03 FR-PL-16). The message must
     never contain prompt or response content. `status` is the provider's HTTP status
-    when there is one.
+    when there is one. `quota_exhausted` marks a used-up daily quota: retrying cannot
+    help, so callers stop at once (Spec 03 FR-PL-21).
     """
 
-    def __init__(self, message: str, *, status: int | None = None) -> None:
+    def __init__(self, message: str, *, status: int | None = None,
+                 quota_exhausted: bool = False) -> None:
         super().__init__(message)
         self.status = status
+        self.quota_exhausted = quota_exhausted
 
 
 _sleep = time.sleep  # replaced in tests

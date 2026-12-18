@@ -165,3 +165,18 @@ def test_pl_ac12_offline_provider_plans_without_a_key(client, monkeypatch):
     assert response.status_code == 201, response.json()
     ops = [s["op"] for s in response.json()["steps"]]
     assert "impute" in ops
+
+
+def test_pl_ac17_used_up_quota_is_503_and_keeps_state(client, use_llm):
+    from app.llm.client import LLMError
+
+    use_llm(ScriptedLLM([LLMError("gemini API error 429", status=429, quota_exhausted=True)]))
+    sid = _upload_titanic(client)
+    response = client.post(f"/api/v1/sessions/{sid}/plan")
+    assert response.status_code == 503
+    error = response.json()["error"]
+    assert error["code"] == "llm_quota_exhausted"
+    assert "quota" in error["message"]
+    status = client.get(f"/api/v1/sessions/{sid}").json()
+    assert status["state"] == "profiled"
+    assert status["failed_stage"] == "plan"

@@ -60,7 +60,8 @@ class GeminiClient:
         except errors.APIError as exc:  # 4xx/5xx from the API
             code = getattr(exc, "code", None)
             raise LLMError(f"gemini API error {code or '?'}",
-                           status=code if isinstance(code, int) else None) from exc
+                           status=code if isinstance(code, int) else None,
+                           quota_exhausted=code == 429 and _daily_quota(exc)) from exc
         except Exception as exc:  # network, timeout, SDK errors
             raise LLMError(f"gemini call failed: {type(exc).__name__}") from exc
 
@@ -74,3 +75,16 @@ class GeminiClient:
             prompt_tokens=usage.prompt_token_count if usage else None,
             output_tokens=usage.candidates_token_count if usage else None,
         )
+
+
+def _daily_quota(exc: errors.APIError) -> bool:
+    """True when a 429 names a per-day quota (FR-PL-21); per-minute limits pass in time."""
+    body = exc.details if isinstance(exc.details, dict) else {}
+    error = body.get("error", body)
+    for detail in error.get("details") or [] if isinstance(error, dict) else []:
+        if not isinstance(detail, dict) or not str(detail.get("@type", "")).endswith("QuotaFailure"):
+            continue
+        for violation in detail.get("violations") or []:
+            if "PerDay" in str(violation.get("quotaId", "")):
+                return True
+    return False

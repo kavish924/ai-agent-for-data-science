@@ -4,7 +4,7 @@
 > done **and verified** (tests/smoke green), add the branch name, and bump "Last updated".
 > Detailed requirements live in `docs/specs/`; this file tracks progress only.
 >
-> **Last updated:** 2026-12-18 · **Current branch:** `m9-paper-draft`
+> **Last updated:** 2026-12-18 · **Current branch:** `fix/quota-fail-fast`
 
 Legend: `[x]` done · `[ ]` to do · `[~]` partly done (see note)
 
@@ -232,6 +232,13 @@ RQ5 ablations, RQ6 cost.
 - [x] Spec 07 FR-ML-16 + AC-13, test written first (4 of 8 cases failed before the fix)
 - [x] `_features` hands missing categorical/boolean values to the pipelines as `np.nan`, so `standardize_text` / `cast_type` on a column with gaps no longer breaks training
 
+## Fix — Fail fast on a used-up quota · branch `fix/quota-fail-fast`
+
+- [x] Spec 03 FR-PL-21 + AC-17, Spec 08 FR-RP-19 + AC-14, Spec 09 FR-AP-03 (`503 llm_quota_exhausted`). Tests written first (SDK mocked)
+- [x] Gemini 429 with a `PerDay` quota violation → `LLMError.quota_exhausted`; per-minute 429s are still retried with backoff
+- [x] Planner stops after that attempt (no wait, no retries) → `503 llm_quota_exhausted` with a plain message; narrator falls back to the template at once
+- [ ] Confirm the detection against a real used-up-quota response (the 429 body shape is from Google's docs, not yet seen live)
+
 ## M10 — Deployment · branch `m10-deployment`
 
 - [x] Spec 11 drafted: FR-DP-01..23 + AC-1..15, `dp` test prefix (Status: Draft)
@@ -253,7 +260,7 @@ RQ5 ablations, RQ6 cost.
 
 - [ ] SQLite open/close per call is slow on Windows (~1 s per API flow in tests); consider WAL or a pooled connection
 - [ ] Rotating log handler keeps `app.log` open (temp-dir cleanup on Windows)
-- [ ] A 429 for a used-up *quota* (not a rate limit) can't be fixed by retrying; consider failing fast on `RESOURCE_EXHAUSTED` with a clearer message
+- [x] A 429 for a used-up *quota* (not a rate limit) can't be fixed by retrying — fails fast since `fix/quota-fail-fast`
 - [ ] Don't run `npm run build` while `npm run dev` is running: both write `frontend/.next` and the dev server breaks (500s) until restarted
 - [ ] Titanic `Name` is typed `id_like` (every name is unique) — confirm this is desired
 - [ ] Next.js bundles postcss/sharp with open advisories (build-time CSS only; image optimisation disabled) — bump Next when fixed
