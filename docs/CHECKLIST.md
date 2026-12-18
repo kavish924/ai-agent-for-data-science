@@ -4,7 +4,7 @@
 > done **and verified** (tests/smoke green), add the branch name, and bump "Last updated".
 > Detailed requirements live in `docs/specs/`; this file tracks progress only.
 >
-> **Last updated:** 2026-12-18 · **Current branch:** `fix/planstep-forbid-extra`
+> **Last updated:** 2026-12-18 · **Current branch:** `fix/next-bump`
 
 Legend: `[x]` done · `[ ]` to do · `[~]` partly done (see note)
 
@@ -263,7 +263,8 @@ RQ5 ablations, RQ6 cost.
 - [x] A 429 for a used-up *quota* (not a rate limit) can't be fixed by retrying — fails fast since `fix/quota-fail-fast`
 - [ ] Don't run `npm run build` while `npm run dev` is running: both write `frontend/.next` and the dev server breaks (500s) until restarted
 - [ ] Titanic `Name` is typed `id_like` (every name is unique) — confirm this is desired
-- [ ] Next.js bundles postcss/sharp with open advisories (build-time CSS only; image optimisation disabled) — bump Next when fixed
+- [x] Next.js bundles postcss/sharp with open advisories — fixed in `fix/next-bump`: Next 15.5.31 with npm `overrides` (postcss 8.5.32, sharp 0.35.6; every 15.5.x still pins postcss 8.4.31), dev tools updated (vitest 4), `npm audit`: 0 vulnerabilities
+- [ ] Next 16 upgrade (major; the only release line with patched postcss upstream — drop the `overrides` after it)
 - [x] Frontend tests for M3.5 were written right after the components, not red-first; M4 went back to red-first
 - [x] Target candidates are "all non-identifier columns"; Spec 07 FR-ML-01 suggestions with reasons came in M5
 - [x] Split `routers/sessions.py` per stage before M3 to reduce merge conflicts (M3)
