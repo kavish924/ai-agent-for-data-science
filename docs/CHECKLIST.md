@@ -4,7 +4,7 @@
 > done **and verified** (tests/smoke green), add the branch name, and bump "Last updated".
 > Detailed requirements live in `docs/specs/`; this file tracks progress only.
 >
-> **Last updated:** 2026-12-19 · **Current branch:** `fix/narrator-prompt`
+> **Last updated:** 2026-12-19 · **Current branch:** none, all work is merged to `main`
 
 Legend: `[x]` done · `[ ]` to do · `[~]` partly done (see note)
 
@@ -92,7 +92,7 @@ Legend: `[x]` done · `[ ]` to do · `[~]` partly done (see note)
 - [x] Spec 10 AC-2 (no data in logs) and AC-5 (LLM failure is recoverable)
 - [x] `smoke_m3.py` (offline fake by default, `--live` for Gemini); added to CI
 - [x] `pytest -m live` passes against real Gemini (2026-11-12, `gemini-3.5-flash`)
-- [ ] Run `smoke_m3.py --live` on all three samples with the real key
+- [x] Run `smoke_m3.py --live` on all three samples with the real key (2026-12-18, `GEMINI_MODEL=gemini-3.5-flash-lite`: the default `gemini-3.5-flash` hit its daily quota, HTTP 429). All passed: Titanic valid on attempt 2, Housing and Telco on the first try; Housing narration fell back to the template; Telco plan had no steps (its unreadable `TotalCharges` values led to `fix/profiler-unparseable`)
 - [x] Open PR `m3-llm-planner` → `main` and merge it (PR #2)
 
 ## M3.5 — Thin UI slice · branch `m3.5-thin-ui`
