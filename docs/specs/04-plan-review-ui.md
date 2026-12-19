@@ -36,6 +36,7 @@ rationales, allow toggling and parameter edits, and require explicit approval.
 | FR-RV-19 | *(M7)* The Review screen has a **Plan history** panel listing every stored version (`vN · generated` / `vN · approved`, step count) from `GET /plan/history`; choosing one shows its steps read-only, and the current version is marked. Completes AC-6. |
 | FR-RV-20 | *(M7)* **Error and empty states** always offer a next step: an unknown or expired session shows "This analysis isn't available" with **Start a new analysis**; a network failure shows a banner with **Retry**; empty lists explain why and what to do. |
 | FR-RV-21 | *(M7, a11y)* A **skip link** jumps to the main content; each screen has exactly one `h1`; after a screen change, focus moves to that screen's `h1` and a polite live region announces the new step (e.g. "Profile ready"); the step indicator marks finished steps with a check that screen readers read ("Upload, done"). |
+| FR-RV-24 | *(feat/reproducible-script)* The Download screen's cleaned-dataset card has a "Python script" link to `reproduce.py` (Spec 09 FR-AP-26) next to Download cleaned CSV. |
 | FR-RV-22 | *(M7)* One animation library: `motion` (`motion/react`) only, `framer-motion` removed; `MotionConfig reducedMotion="user"` stays at the root. |
 | FR-RV-23 | *(fix/profiler-unparseable)* The `cast_type` editor offers "If a value can't be converted": Fail the run (default) / Make it empty, shown only for `int`/`float`; switching to another type removes `on_invalid`. The step header says "to float, unreadable → empty". |
 | FR-RV-16 | *(M3.5, a11y)* Every control is keyboard reachable with a visible focus ring; motion uses Framer Motion and is disabled when the OS asks for reduced motion; text meets 4.5:1 contrast. |
@@ -86,6 +87,8 @@ rationales, allow toggling and parameter edits, and require explicit approval.
 - **AC-17** Given a `cast_type` step to `float`, choosing Make it empty sets
   `on_invalid: "null"` and the header shows it; switching to `str` hides the choice and
   removes `on_invalid`.
+- **AC-18** Given an executed session, the Download screen shows a "Python script" link to
+  `/sessions/{id}/reproduce.py` with the `download` attribute.
 
 ## Dependencies
 
@@ -123,6 +126,7 @@ rationales, allow toggling and parameter edits, and require explicit approval.
 - [x] FR-RV-16 accessibility + reduced motion (M3.5)
 - [x] FR-RV-17..22 tabs, report view, plan history, error states, a11y, one motion library (M7)
 - [x] FR-RV-23 `on_invalid` in the cast editor
+- [x] FR-RV-24 Python script link
 
 ## Changelog
 
@@ -135,3 +139,5 @@ rationales, allow toggling and parameter edits, and require explicit approval.
 - 2026-11-12 — M7: report iframe uses `sandbox="allow-same-origin"` instead of `sandbox=""`: the Claude app's browser blocked the opaque-origin frame (`ERR_BLOCKED_BY_CLIENT`); scripts stay forbidden.
 - 2026-12-18 — (Approved): added FR-RV-23 / AC-17 (`cast_type` `on_invalid` editor, Spec 05 FR-EX-14).
 - 2026-12-18 — `fix/profiler-unparseable` complete: AC-17 passes.
+- 2026-12-18 — (Approved): added FR-RV-24 / AC-18 (link to the reproducible script, Spec 08 FR-RP-20).
+- 2026-12-18 — `feat/reproducible-script` complete: AC-18 passes.

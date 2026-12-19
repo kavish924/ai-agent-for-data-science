@@ -7,13 +7,13 @@ import logging
 from pathlib import Path
 
 from fastapi import APIRouter, BackgroundTasks
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 
 from ..config import settings
 from ..db import session_store
 from ..errors import ApiError
 from ..schemas.profile import ProfileOut
-from ..services import executor
+from ..services import executor, reproduce
 from ..storage import artifacts
 from ._common import EXECUTED_OR_LATER, get_row_or_404, read_plan, require_state
 
@@ -94,6 +94,27 @@ def get_after_profile(session_id: str) -> ProfileOut:
     data = _read_json_or_404(artifacts.after_profile_path(settings.storage_root, session_id),
                              "after_profile_not_found", "The cleaned profile is created when a plan has run.")
     return ProfileOut.model_validate(data)
+
+
+@router.get("/{session_id}/reproduce.py", response_class=Response,
+            summary="Reproducible Python script of the executed steps (FR-AP-26)")
+def download_script(session_id: str) -> Response:
+    row = get_row_or_404(session_id)
+    log_path = artifacts.execution_log_path(settings.storage_root, session_id)
+    if row["state"] not in EXECUTED_OR_LATER or not log_path.exists():
+        raise ApiError(404, "script_not_ready", "The script is available once a plan has run.",
+                       details={"state": row["state"]})
+    script = reproduce.build_script(
+        steps=reproduce.executed_steps(json.loads(log_path.read_text(encoding="utf-8"))),
+        upload=artifacts.upload_path(settings.storage_root, session_id),
+        original_filename=row["original_filename"],
+        cleaned_filename=artifacts.cleaned_filename(row["original_filename"]),
+        encoding=row["encoding"] or "utf-8",
+        delimiter=row["delimiter"] or ",",
+    )
+    stem = Path(row["original_filename"]).stem
+    return Response(script, media_type="text/x-python; charset=utf-8",
+                    headers={"Content-Disposition": f'attachment; filename="reproduce_{stem}.py"'})
 
 
 @router.get("/{session_id}/cleaned.csv", response_class=FileResponse,

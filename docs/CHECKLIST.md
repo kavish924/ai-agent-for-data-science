@@ -4,7 +4,7 @@
 > done **and verified** (tests/smoke green), add the branch name, and bump "Last updated".
 > Detailed requirements live in `docs/specs/`; this file tracks progress only.
 >
-> **Last updated:** 2026-12-19 · **Current branch:** `fix/profiler-unparseable`
+> **Last updated:** 2026-12-19 · **Current branch:** `feat/reproducible-script`
 
 Legend: `[x]` done · `[ ]` to do · `[~]` partly done (see note)
 
@@ -281,5 +281,5 @@ RQ5 ablations, RQ6 cost.
 - [x] Model panel offers targets the executed plan changed — filtered via `changed_by_plan` (M7)
 - [ ] Consider moving to `gemini-3.8-flash` once its 503 "high demand" errors stop (one `GEMINI_MODEL` change in `.env`)
 - [ ] Narration wording can still be inaccurate without a wrong number (live run said the charts cover "model evaluation results"; they don't) — tighten the prompt or add a facts-only phrasing check
-- [ ] Reproducible Python script of the executed steps (Spec 08 FR-RP-06 stretch)
+- [x] Reproducible Python script of the executed steps — `GET /reproduce.py` + link on the Download screen (`feat/reproducible-script`, Spec 08 FR-RP-20): embeds the executor's own `cleaning_ops` code; byte-identical cleaned CSV on every op and all samples
 - [x] Profile doesn't count non-numeric values in numeric columns (Telco `TotalCharges` has 11 blanks), so the planner can't see or fix them — fixed in `fix/profiler-unparseable`
