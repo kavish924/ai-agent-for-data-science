@@ -49,4 +49,14 @@ def configure_logging(level: str = "INFO", log_dir: Path | None = None) -> None:
 
     root = logging.getLogger()
     root.setLevel(level.upper())
-    root.handlers = handlers
+    replaced, root.handlers = root.handlers, handlers
+    for handler in replaced:  # NFR-25: a replaced file handler must not keep app.log open
+        handler.close()
+
+
+def close_file_logging() -> None:
+    """Close and drop file handlers at app shutdown (NFR-25); stdout logging stays."""
+    root = logging.getLogger()
+    for handler in [h for h in root.handlers if isinstance(h, logging.FileHandler)]:
+        root.removeHandler(handler)
+        handler.close()

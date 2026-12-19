@@ -15,7 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .config import check_production, settings
 from .db import session_store
 from .errors import ApiError, install_error_handlers
-from .logging_setup import configure_logging
+from .logging_setup import close_file_logging, configure_logging
 from .routers import execution, models, plans, reports, sessions
 from .security import install_internal_token
 from .services import retention
@@ -54,6 +54,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         task.cancel()
         with contextlib.suppress(asyncio.CancelledError):
             await task
+        close_file_logging()  # Spec 10 NFR-25: release app.log (Windows file lock)
 
 
 def _ready_problems() -> list[str]:

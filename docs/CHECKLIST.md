@@ -4,7 +4,7 @@
 > done **and verified** (tests/smoke green), add the branch name, and bump "Last updated".
 > Detailed requirements live in `docs/specs/`; this file tracks progress only.
 >
-> **Last updated:** 2026-12-18 · **Current branch:** `fix/next-bump`
+> **Last updated:** 2026-12-19 · **Current branch:** `fix/sqlite-wal-log-handler`
 
 Legend: `[x]` done · `[ ]` to do · `[~]` partly done (see note)
 
@@ -258,8 +258,8 @@ RQ5 ablations, RQ6 cost.
 
 - [x] Next.js rewrites time out after 30 s, but `POST /plan` can take ~190 s with retries, so slow plans are cut off in the UI today (Spec 11 FR-DP-08) — fixed in M10: 300 s proxy timeout
 
-- [ ] SQLite open/close per call is slow on Windows (~1 s per API flow in tests); consider WAL or a pooled connection
-- [ ] Rotating log handler keeps `app.log` open (temp-dir cleanup on Windows)
+- [x] SQLite open/close per call is slow on Windows — measured 2026-12-18, not changed: 3.8 ms per connection, 5.8 s of the 103 s integration suite (~6%, ~0.1–0.2 s per flow, not ~1 s). WAL alone gains nothing with per-call connections (closing the last one checkpoints and syncs); a pooled connection would save at most ~5 s and keep the DB file open (Windows locks). Revisit only if the DB shows up in a real latency profile
+- [x] Rotating log handler keeps `app.log` open (temp-dir cleanup on Windows) — closed on reconfigure and at app shutdown since `fix/sqlite-wal-log-handler` (Spec 10 NFR-25); `ignore_cleanup_errors` removed from `smoke_m0`, `smoke_m3`, `eval.run`
 - [x] A 429 for a used-up *quota* (not a rate limit) can't be fixed by retrying — fails fast since `fix/quota-fail-fast`
 - [ ] Don't run `npm run build` while `npm run dev` is running: both write `frontend/.next` and the dev server breaks (500s) until restarted
 - [ ] Titanic `Name` is typed `id_like` (every name is unique) — confirm this is desired

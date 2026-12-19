@@ -87,8 +87,7 @@ def run_case(client: TestClient, name: str, case: dict) -> None:
 
 
 def main() -> int:
-    # ignore_cleanup_errors: the rotating log handler keeps app.log open on Windows
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+    with tempfile.TemporaryDirectory() as tmp:  # app.log is closed at shutdown (NFR-25)
         settings.storage_root = Path(tmp) / "storage"
         settings.db_path = settings.storage_root / "app.db"
         from app.main import create_app
