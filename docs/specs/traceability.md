@@ -110,6 +110,7 @@
 | 08 | AC-13 | `test_rp_ac13_issues_list_unreadable_values`, `test_rp_ac13_no_unreadable_line_for_clean_columns` | `services/reporter.py` |
 | 08 | AC-14 | `test_rp_ac14_used_up_quota_uses_template_at_once` | `services/narrator.py` |
 | 08 | AC-15 | `test_rp_ac15_every_op_reproduces_byte_identical`, `test_rp_ac15_samples_with_offline_plan_reproduce`, `test_rp_ac15_on_invalid_null_cast_reproduces`, `test_rp_ac15_code_like_column_name_is_data`, `test_rp_ac15_other_input_prints_a_hash_warning`, `test_rp_ac15_script_is_deterministic`, `test_rp_ac15_script_runs_the_executor_own_code` | `services/reproduce.py`, `services/cleaning_ops.py` |
+| 08 | AC-16 | `test_rp_ac16_prompt_context_describes_only_what_exists`, `test_rp_ac16_system_prompt_forbids_claims_beyond_context`, `test_rp_ac16_context_is_part_of_the_cache_key` | `services/narrator.py`, `services/reporter.py` |
 | 09 | AC-1 | `test_file_too_large_413`, `test_get_plan_before_created_409`, `test_ap_ac6_execute_before_approve_is_409`, `test_ap_ac9_cleaned_csv_download` | `routers/sessions.py` |
 | 09 | AC-2 | `test_unknown_session_404_with_envelope`, `test_missing_file_422` | `errors.py` |
 | 09 | AC-3 | `test_ap_ac3_review_edits_are_regated` | `routers/sessions.py` |
