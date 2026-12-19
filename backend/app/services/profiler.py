@@ -137,7 +137,9 @@ def _profile_column(name: str, s: pd.Series) -> dict:
             {"value": value, "count": int(count)} for value, count in value_counts.items()
         ]
     if col_type == "numeric":
-        as_num = parse_numeric(nn)[0].dropna()
+        parsed, unparseable = parse_numeric(nn)
+        profile["unparseable"] = int(unparseable.sum())  # not nulls (FR-PR-13)
+        as_num = parsed.dropna()
         if not as_num.empty:
             q1, q3 = as_num.quantile(0.25), as_num.quantile(0.75)
             iqr = q3 - q1
@@ -162,6 +164,7 @@ def profile_dataframe(session_id: str, df: pd.DataFrame) -> dict:
         ],
         "all_empty_columns": [c["name"] for c in columns if "all_empty" in c["flags"]],
         "single_value_columns": [c["name"] for c in columns if "single_value" in c["flags"]],
+        "columns_with_unparseable": [c["name"] for c in columns if c.get("unparseable")],
     }
     return {
         "session_id": session_id,
@@ -223,6 +226,9 @@ def run_profiling(db_path: Path, storage_root: Path, session_id: str) -> None:
 
 
 _LLM_COLUMN_KEYS = ("name", "type", "nulls", "null_pct", "unique", "outliers_iqr", "stats", "flags")
+# FR-PR-13: carried only when present, so prompts for data without them are unchanged
+_LLM_IF_NONZERO = ("unparseable",)
+_LLM_ISSUES_IF_NONEMPTY = ("columns_with_unparseable",)
 _LLM_TOP_VALUE_TYPES = {"categorical", "boolean"}
 
 
@@ -235,6 +241,7 @@ def llm_profile(profile: dict, target: str | None = None) -> dict:
     columns = []
     for column in profile.get("columns", []):
         projected = {key: column[key] for key in _LLM_COLUMN_KEYS if column.get(key) is not None}
+        projected.update({key: column[key] for key in _LLM_IF_NONZERO if column.get(key)})
         if column.get("type") in _LLM_TOP_VALUE_TYPES and column.get("top_values"):
             projected["top_values"] = [
                 {"value": str(item["value"])[:LLM_VALUE_MAX_CHARS], "count": item["count"]}
@@ -249,5 +256,9 @@ def llm_profile(profile: dict, target: str | None = None) -> dict:
         "outlier_method": profile.get("inference", {}).get("outlier_method"),
         "target": target,
         "columns": columns,
-        "issues": profile.get("issues", {}),
+        "issues": {
+            key: value
+            for key, value in profile.get("issues", {}).items()
+            if value or key not in _LLM_ISSUES_IF_NONEMPTY
+        },
     }

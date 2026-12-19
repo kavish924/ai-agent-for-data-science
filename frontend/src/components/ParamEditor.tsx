@@ -81,17 +81,48 @@ export function ParamEditor({
           />
         </label>
       );
-    case "cast_type":
+    case "cast_type": {
+      const numeric = params.to === "int" || params.to === "float";
       return (
-        <label className={labelText}>
-          Convert to
-          <select className={`${field} min-w-36`} value={String(params.to ?? "")} onChange={(event) => set({ to: event.target.value })}>
-            {["int", "float", "str", "bool", "category"].map((t) => (
-              <option key={t} value={t}>{t}</option>
-            ))}
-          </select>
-        </label>
+        <div className="flex flex-wrap items-end gap-3">
+          <label className={labelText}>
+            Convert to
+            <select
+              className={`${field} min-w-36`}
+              value={String(params.to ?? "")}
+              onChange={(event) => {
+                const to = event.target.value;
+                const next: Record<string, unknown> = { ...params, to };
+                if (to !== "int" && to !== "float") delete next.on_invalid; // Spec 05 FR-EX-14
+                onChange(next);
+              }}
+            >
+              {["int", "float", "str", "bool", "category"].map((t) => (
+                <option key={t} value={t}>{t}</option>
+              ))}
+            </select>
+          </label>
+          {numeric && (
+            <label className={labelText}>
+              If a value can&apos;t be converted
+              <select
+                className={`${field} min-w-44`}
+                value={String(params.on_invalid ?? "error")}
+                onChange={(event) => {
+                  const next: Record<string, unknown> = { ...params };
+                  if (event.target.value === "null") next.on_invalid = "null";
+                  else delete next.on_invalid;
+                  onChange(next);
+                }}
+              >
+                <option value="error">Fail the run</option>
+                <option value="null">Make it empty</option>
+              </select>
+            </label>
+          )}
+        </div>
       );
+    }
     case "parse_datetime":
       return (
         <label className={labelText}>

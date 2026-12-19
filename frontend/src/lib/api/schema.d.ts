@@ -377,6 +377,8 @@ export interface components {
             type: string;
             /** Unique */
             unique: number;
+            /** Unparseable */
+            unparseable?: number | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {

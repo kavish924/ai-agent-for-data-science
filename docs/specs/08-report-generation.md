@@ -32,6 +32,7 @@ dataset and the HTML report — with the LLM narrating findings from computed nu
 | FR-RP-14 | *(M6)* Sparse paths render explicitly: no issues → "No issues found"; no executed steps → "No changes applied"; no model run → "Model training was skipped"; charts failed → "Charts are unavailable". The ML section states which plan steps were replayed and which ran inside the model pipelines (Spec 07 FR-ML-11). |
 | FR-RP-15 | *(M6)* `GET /sessions/{id}/bundle.zip` (state `reported`) contains `report.html`, the cleaned CSV, `charts/*.png`, `model_runs.json` (if any), `execution_log.json` and the approved plan, with fixed entry timestamps so identical inputs give an identical zip. |
 | FR-RP-17 | *(M8)* Narrator retries after a transport failure use the planner's backoff and error recording (Spec 03 FR-PL-18). |
+| FR-RP-18 | *(fix/profiler-unparseable)* "Issues found" lists each numeric column with unreadable values: "`col`: N values are not numbers." (Spec 02 FR-PR-13). |
 | FR-RP-19 | *(fix/quota-fail-fast)* On a `quota_exhausted` error (Spec 03 FR-PL-21) the narrator stops retrying and uses the template summary at once (FR-RP-04). |
 | FR-RP-16 | *(M6, UI)* The Download screen offers **Create report**, then **Open report** (new tab) and **Download all (.zip)**, and says whether the summary was written by the AI or by the template. |
 
@@ -69,6 +70,8 @@ dataset and the HTML report — with the LLM narrating findings from computed nu
   report still completes.
 - **AC-12** *(M8)* Given a 503 on attempt 1 and a valid summary on attempt 2, the narrator
   waits `LLM_RETRY_BACKOFF_S`, uses the LLM summary, and records `transport:503`.
+- **AC-13** Given a profile where `TotalCharges` has 11 unreadable values, the issues
+  section lists "TotalCharges: 11 values are not numbers."
 - **AC-14** Given a quota-exhausted error on attempt 1 and `NARRATION_MAX_RETRIES=2`, the
   narrator calls the LLM once, does not wait, and returns the template summary.
 - **AC-11** *(M6, UI)* The Download screen creates the report, then shows Open report and
@@ -104,6 +107,7 @@ dataset and the HTML report — with the LLM narrating findings from computed nu
 - [x] FR-RP-05/06/15 bundle
 - [x] FR-RP-16 UI
 - [x] FR-RP-17 narrator transport backoff (M8)
+- [x] FR-RP-18 unreadable values in issues found
 - [x] FR-RP-19 template at once on a used-up quota
 
 ## Changelog
@@ -115,3 +119,5 @@ dataset and the HTML report — with the LLM narrating findings from computed nu
 - 2026-11-12 — M8 complete: AC-12 passes.
 - 2026-12-18 — (Approved): added FR-RP-19 / AC-14 (no retries on a used-up daily quota).
 - 2026-12-18 — `fix/quota-fail-fast` complete: AC-14 passes.
+- 2026-12-18 — (Approved): added FR-RP-18 / AC-13 (unreadable numeric values in "Issues found").
+- 2026-12-18 — `fix/profiler-unparseable` complete: AC-13 passes.

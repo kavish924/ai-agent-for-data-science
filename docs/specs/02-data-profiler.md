@@ -29,6 +29,7 @@ network access.
 | FR-PR-10 | *(M0)* Numeric parsing uses one shared helper (`services/numeric.py`) for type inference, stats, and the executor, so a value counted as numeric here (e.g. `"1,234"`) is numeric everywhere. |
 | FR-PR-11 | *(M0)* Integer columns that are fully unique and either monotonic (≥ 20 rows) or named like an identifier (`id`, `*_id`, `*Id`, `*ID`) are typed `id_like`, not `numeric`. |
 | FR-PR-12 | *(M0, privacy)* The LLM never receives `profile.json` directly; it receives `llm_profile()`, a projection that keeps aggregates and keeps top values **only** for `categorical`/`boolean` columns (≤ 10 values, each ≤ 40 chars). `text` and `id_like` values are never included. |
+| FR-PR-13 | *(fix/profiler-unparseable)* Every `numeric` column reports `unparseable`: the number of non-null values the shared parser (FR-PR-10) cannot read (e.g. blank `" "` cells, `"n/a"`). These are not nulls, so they are not in `nulls`. `issues.columns_with_unparseable` lists the columns where it is above 0. `llm_profile()` carries the count only where it is above 0 and the issues key only when non-empty, so prompts for data without such values do not change. |
 
 ### Type inference rules (priority order)
 
@@ -69,6 +70,11 @@ auditability.
   `numeric` and its stats use the parsed values (min 1234, not NaN).
 - **AC-9** *(M0)* Given a profile with `text`/`id_like` columns, `llm_profile()` contains
   none of their values; categorical top values are capped at 10 entries of ≤ 40 chars.
+- **AC-10** Given a numeric column with 2 blank (`" "`) cells and 1 `"n/a"`, the profile
+  reports `unparseable: 3` and `nulls` excludes them, the column is listed in
+  `issues.columns_with_unparseable`, and `llm_profile()` carries the count. Given Telco,
+  `TotalCharges` has `unparseable: 11`. Given a numeric column without such values,
+  `llm_profile()` has no `unparseable` key and no `columns_with_unparseable` issue.
 
 ## Dependencies
 
@@ -97,6 +103,7 @@ auditability.
 - [x] FR-PR-10 shared numeric parsing
 - [x] FR-PR-11 integer id_like detection
 - [x] FR-PR-12 `llm_profile()` privacy projection
+- [x] FR-PR-13 unparseable count per numeric column
 
 ## Changelog
 
@@ -104,3 +111,6 @@ auditability.
   privacy projection). Fixes a privacy contradiction: top values of text/id_like
   columns were in the profile that the planner would have sent.
 - 2026-11-11 — M0 complete: all ACs pass (see `traceability.md`).
+- 2026-12-18 — (Approved): added FR-PR-13 / AC-10. Telco's 11 blank `TotalCharges` cells
+  were invisible to the profile, so the planner could not see or fix them.
+- 2026-12-18 — `fix/profiler-unparseable` complete: AC-10 passes.

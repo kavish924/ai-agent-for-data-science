@@ -129,4 +129,23 @@ describe("Spec 04 plan review", () => {
     expect(screen.getByText(/rejected some steps/)).toBeInTheDocument();
     expect(mocked.execute).not.toHaveBeenCalled();
   });
+
+  test("test_rv_ac17_cast_editor_sets_and_clears_on_invalid", async () => {
+    const user = userEvent.setup();
+    const castPlan = { ...plan, steps: [
+      { step_id: "c1", op: "cast_type" as const, column: "Fare", params: { to: "float" }, status: "proposed" as const,
+        rationale: "Fare has 3 values that are not numbers." },
+    ] };
+    render(<PlanReview sessionId={session.id} initialPlan={castPlan} profile={profile} onStarted={onStarted} />);
+    const card = () => within(screen.getByRole("list", { name: "Plan steps" })).getAllByRole("listitem")[0];
+
+    await user.selectOptions(within(card()).getByLabelText("If a value can't be converted"), "null");
+    expect(within(card()).getByText("to float, unreadable → empty")).toBeInTheDocument();
+
+    await user.selectOptions(within(card()).getByLabelText("Convert to"), "str");
+    expect(within(card()).queryByLabelText("If a value can't be converted")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Approve all" }));
+    await user.click(screen.getByRole("button", { name: /approve plan & run/i }));
+    expect(mocked.approve.mock.calls[0][1][0].params).toEqual({ to: "str" });
+  });
 });

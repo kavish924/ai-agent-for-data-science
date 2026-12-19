@@ -175,3 +175,4 @@ Violations return `409` with the current state in `details`.
 - 2026-11-28 — M10 (Spec 11): FR-AP-23 (`/health` version, `/ready`), FR-AP-24 (`GET /config`), FR-AP-25 (internal token, `401 unauthorized`); AC-14.
 - 2026-12-18 — FR-AP-03: added `503 llm_quota_exhausted` (Spec 03 FR-PL-21).
 - 2026-12-18 — Plans with unknown keys (in a step or at the top level) are `422` on `POST /plan`, `PUT /plan` and `POST /plan/approve` instead of having the keys dropped (Spec 03 FR-PL-22).
+- 2026-12-18 — Profile columns gain `unparseable` (numeric only) and `issues.columns_with_unparseable` (Spec 02 FR-PR-13); `cast_type` params gain optional `on_invalid: "error" | "null"` (Spec 05 FR-EX-14). Additive; no status code changes.

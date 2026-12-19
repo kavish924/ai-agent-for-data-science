@@ -67,11 +67,14 @@ def _merge_numeric(original: pd.Series, values: pd.Series, unparseable: pd.Serie
     return merged
 
 
-def _cast(s: pd.Series, to: str) -> pd.Series:
-    """Strict cast semantics (FR-EX-12). Raises StepError instead of guessing."""
+def _cast(s: pd.Series, to: str, on_invalid: str = "error") -> pd.Series:
+    """Strict cast semantics (FR-EX-12). Raises StepError instead of guessing.
+
+    `on_invalid="null"` (FR-EX-14, int/float only) turns unreadable values into nulls.
+    """
     if to in ("int", "float"):
         values, unparseable = parse_numeric(s)
-        if unparseable.any():
+        if unparseable.any() and on_invalid != "null":
             raise StepError(
                 f"cast to '{to}' would fail: {int(unparseable.sum())} value(s) are not numeric"
             )
@@ -172,7 +175,10 @@ def apply_step(df: pd.DataFrame, step: dict) -> tuple[pd.DataFrame, dict]:
         return df, notes
 
     if op == "cast_type":
-        converted = _cast(df[column], params["to"])  # computed on the side: dry run
+        on_invalid = params.get("on_invalid", "error")
+        converted = _cast(df[column], params["to"], on_invalid)  # computed on the side: dry run
+        if on_invalid == "null":
+            notes["unparseable_to_null"] = int(parse_numeric(df[column])[1].sum())
         df = df.copy()
         df[column] = converted
         return df, notes

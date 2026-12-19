@@ -30,6 +30,7 @@ untouched.
 | FR-EX-11 | *(M0)* **Any** exception during execution (not only step errors, e.g. an unreadable upload) is handled per FR-EX-05; a session can never remain stuck in `executing`. |
 | FR-EX-12 | *(M0)* `cast_type` semantics: `int` parses strictly and uses nullable `Int64` (nulls allowed; non-integral or unparseable values fail the step); `float` parses strictly; `bool` maps only boolean-like values (`true/false/yes/no/y/n/1/0`, case-insensitive) and fails on anything else — never Python truthiness. |
 | FR-EX-13 | *(M0)* `impute(mean/median)` and `clip_outliers` use the shared numeric parser (Spec 02 FR-PR-10). Values that don't parse are **kept unchanged** and counted in the step's `notes.unparseable_kept`; no value is silently turned into null. |
+| FR-EX-14 | *(fix/profiler-unparseable)* `cast_type` takes `on_invalid`: `"error"` (default; FR-EX-12 unchanged) or `"null"`, allowed only with `to: "int"` or `"float"`. With `"null"`, values the shared parser cannot read become nulls and their count is recorded in `notes.unparseable_to_null` (as `parse_datetime` does); non-integral values still fail a cast to `int`. A later `impute` can fill the new nulls. |
 
 ### Operation semantics (normative)
 
@@ -39,7 +40,7 @@ untouched.
 | `drop_column` | `df.drop(columns=[...])`; missing column → step failure |
 | `impute` | mean/median → numeric; mode → any; constant → provided value |
 | `clip_outliers` | IQR fences at Q1−f·IQR / Q3+f·IQR, clip (same method as profiler) |
-| `cast_type` | strict parse on a copy first (FR-EX-12), then commit |
+| `cast_type` | strict parse on a copy first (FR-EX-12), then commit; with `on_invalid: "null"` unreadable values become nulls and are counted (FR-EX-14) |
 | `parse_datetime` | `pd.to_datetime(errors="coerce")`; unparseable values become nulls and are counted in the log |
 | `standardize_text` | apply selected ops (trim / lowercase / collapse spaces) |
 
@@ -72,6 +73,11 @@ untouched.
   are clipped, `"n/a"` is kept, and `notes.unparseable_kept == 1`.
 - **AC-11** *(M0)* Given an unexpected exception inside execution, the session ends in
   `awaiting_approval` with `failed_stage=execute` and an error; never `executing`.
+- **AC-12** Given `cast_type(to=float, on_invalid=null)` on `["1,000", " ", "2.5", "n/a", null]`,
+  the result is `[1000.0, null, 2.5, null, null]` and `notes.unparseable_to_null == 2`;
+  the same step without `on_invalid` fails. `cast_type(to=int, on_invalid=null)` on
+  `["1", "?", "1.5"]` fails (non-integral); `on_invalid=null` with `to=str` is rejected
+  by the plan schema.
 
 ## Dependencies
 
@@ -103,6 +109,7 @@ untouched.
 - [x] FR-EX-11 catch-all failure handling
 - [x] FR-EX-12 strict cast semantics
 - [x] FR-EX-13 non-destructive numeric ops
+- [x] FR-EX-14 `cast_type` `on_invalid: "null"`
 
 ## Changelog
 
@@ -110,3 +117,6 @@ untouched.
   FR-EX-11..13 and AC-8..11. Fixes: `"False"` cast to `True`; numeric ops turned
   unparseable values into nulls; non-step exceptions left sessions in `executing`.
 - 2026-11-11 — M0 complete: all ACs pass (see `traceability.md`).
+- 2026-12-18 — (Approved): added FR-EX-14 / AC-12: an explicit, counted way to turn unreadable numeric values
+  (Spec 02 FR-PR-13) into nulls; strict casting stays the default.
+- 2026-12-18 — `fix/profiler-unparseable` complete: AC-12 passes.

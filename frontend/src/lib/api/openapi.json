@@ -72,6 +72,17 @@
           "unique": {
             "title": "Unique",
             "type": "integer"
+          },
+          "unparseable": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unparseable"
           }
         },
         "required": [
