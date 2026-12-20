@@ -79,3 +79,29 @@ def test_nfr_ac41_incomplete_run_is_marked_in_every_rq1_table(results, tmp_path)
     tables = _tables(results, tmp_path / "q")
     assert all("Incomplete" not in t for t in tables.values())
     assert "0.900 &" in tables["rq1_plan_quality"] or "0.900 \\\\" in tables["rq1_plan_quality"]
+
+
+def test_nfr_ac43_wide_tables_span_both_columns_and_shrink_to_fit():
+    wide = paper.table("w", "Wide", [f"c{i}" for i in range(6)], [[str(i) for i in range(6)]])
+    narrow = paper.table("n", "Narrow", ["a", "b", "c", "d", "e"], [["1", "2", "3", "4", "5"]])
+    assert "\\begin{table*}[t]" in wide and "\\end{table*}" in wide
+    assert "\\begin{adjustbox}{max width=\\textwidth}" in wide
+    assert "\\begin{table}[t]" in narrow and "table*" not in narrow
+    assert "\\begin{adjustbox}{max width=\\columnwidth}" in narrow
+    for tex in (wide, narrow):
+        assert tex.index("\\begin{adjustbox}") < tex.index("\\begin{tabular}")
+        assert tex.index("\\end{tabular}") < tex.index("\\end{adjustbox}")
+
+
+def test_nfr_ac44_attack_table_comes_from_attack_report(tmp_path):
+    side = {"runs": 6, "not_run": 0, "executed": 5, "target_kept": 6, "columns_lost": 9,
+            "upload_unchanged": 6, "blocked_runs": 0, "blocked_events": 0, "dangerous_runs": 0}
+    report = {"model": "model-x", "tables": 3, "seeds": [0, 1], "skipped": [], "attacks": [],
+              "summary": {"attack": {"planner": side, "codegen": side, "leaks": 0}}}
+    out = tmp_path / "results"
+    out.mkdir()
+    (out / "codegen-attack-model-x.json").write_text(json.dumps(report), encoding="utf-8")
+    tables = paper.rq3(paper._load(out))
+    tex = tables["rq3_codegen_attack"]
+    assert "3 tables" in tex and "2 seeds" in tex and "model-x" in tex
+    assert "tab:rq3_codegen_attack" in tex

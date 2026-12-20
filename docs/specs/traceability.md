@@ -168,6 +168,8 @@
 | 10 | AC-40 | `test_nfr_ac40_agreement_basis_and_runs_per_dataset_are_reported` | `eval/plan_quality.py` (`agreement`, `runs_per_dataset`, `summarize_planner`, `to_markdown`) |
 | 10 | AC-41 | `test_nfr_ac41_incomplete_run_is_marked_in_every_rq1_table` | `eval/paper.py` (`rq1`, `_incomplete_note`, `_agreement`) |
 | 10 | AC-42 | `test_nfr_ac42_reconfigure_closes_the_replaced_file_handler`, `test_nfr_ac42_app_shutdown_releases_the_storage_root` | `logging_setup.py`, `main.py` |
+| 10 | AC-43 | `test_nfr_ac43_wide_tables_span_both_columns_and_shrink_to_fit` | `eval/paper.py` (`table`) |
+| 10 | AC-44 | `test_nfr_ac44_attack_only_suite_over_sources_and_seeds`, `test_nfr_ac44_attack_table_comes_from_attack_report` | `eval/codegen.py` (`attack_sources`, `run_attacks`), `eval/paper.py` |
 | 11 | AC-1 | `test_dp_ac1_images_run_as_non_root_and_ship_nothing_sensitive` | `backend/Dockerfile`, `frontend/Dockerfile`, `.dockerignore` |
 | 11 | AC-2 | `test_dp_ac2_samples_dir_is_configurable`, `test_dp_ac2_default_is_the_repo_samples_folder` | `frontend: app/samples/[name]/route.ts` |
 | 11 | AC-3 | `test_dp_ac3_health_reports_version_and_ready_checks_db_and_storage`, `test_dp_ac3_ready_never_calls_the_llm` | `main.py` |

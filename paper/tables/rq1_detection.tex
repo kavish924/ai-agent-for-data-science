@@ -2,6 +2,7 @@
 \begin{table}[t]
 \centering\small
 \caption{Injected problems the plan addresses (RQ1).}\label{tab:rq1_detection}
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{lrrrr}
 \toprule
 Injection & rule\_based & fixed\_recipe & gemini-3.5-flash-lite & gemini-3.5-flash \\
@@ -16,5 +17,6 @@ Text noise & 0.0\% & 100.0\% & 100.0\% & 100.0\% \\
 Duplicate rows & 100.0\% & 100.0\% & 98.2\% & 100.0\% \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \par\smallskip\footnotesize Incomplete: gemini-3.5-flash scored 104 of 171 runs; the rest got no answer from the provider (2 runs for 47 datasets, 1 run for 10 datasets).
 \end{table}

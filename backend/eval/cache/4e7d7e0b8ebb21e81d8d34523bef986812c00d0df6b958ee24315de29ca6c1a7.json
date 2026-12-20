@@ -1,0 +1,7 @@
+{
+ "key": "4e7d7e0b8ebb21e81d8d34523bef986812c00d0df6b958ee24315de29ca6c1a7",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # The dataset has no missing values, and the profile does not show severe issues\\n    # other than normal numeric distributions and ID-like columns.\\n    # Return df unchanged.\\n    return df\\n\"\n}",
+ "prompt_tokens": 1643,
+ "output_tokens": 73
+}

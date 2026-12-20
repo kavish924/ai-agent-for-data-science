@@ -1,7 +1,10 @@
-% Entries marked "checked" were compared with the publisher or arXiv listing on 2026-12-02.
-% The others are well-known papers cited from memory: check them before submission.
+% Every entry was compared with the publisher, proceedings or arXiv listing
+% (2026-12-02, and 2026-12-20 for krishnan2016activeclean, yao2023react,
+% wang2024codeact and pedregosa2011sklearn).
+% Keep comments on their own lines: BibTeX does not allow them inside an entry.
 
-@article{narayan2022wrangle, % checked: PVLDB 16(4):738-746, doi 10.14778/3574245.3574258
+% PVLDB 16(4):738-746
+@article{narayan2022wrangle,
   title   = {Can Foundation Models Wrangle Your Data?},
   author  = {Narayan, Avanika and Chami, Ines and Orr, Laurel and R{\'e}, Christopher},
   journal = {Proceedings of the VLDB Endowment},
@@ -12,7 +15,8 @@
   doi     = {10.14778/3574245.3574258}
 }
 
-@article{rekatsinas2017holoclean, % checked: PVLDB 10(11):1190-1201
+% PVLDB 10(11):1190-1201
+@article{rekatsinas2017holoclean,
   title   = {{HoloClean}: Holistic Data Repairs with Probabilistic Inference},
   author  = {Rekatsinas, Theodoros and Chu, Xu and Ilyas, Ihab F. and R{\'e}, Christopher},
   journal = {Proceedings of the VLDB Endowment},
@@ -23,23 +27,28 @@
   doi     = {10.14778/3137628.3137631}
 }
 
-@inproceedings{li2021cleanml, % checked: authors from arXiv 1904.09483; venue ICDE 2021
+% authors from arXiv 1904.09483; venue ICDE 2021
+@inproceedings{li2021cleanml,
   title     = {{CleanML}: A Study for Evaluating the Impact of Data Cleaning on {ML} Classification Tasks},
   author    = {Li, Peng and Rao, Xi and Blase, Jennifer and Zhang, Yue and Chu, Xu and Zhang, Ce},
   booktitle = {IEEE International Conference on Data Engineering (ICDE)},
   year      = {2021}
 }
 
+% PVLDB 9(12):948-959
 @article{krishnan2016activeclean,
   title   = {{ActiveClean}: Interactive Data Cleaning for Statistical Modeling},
   author  = {Krishnan, Sanjay and Wang, Jiannan and Wu, Eugene and Franklin, Michael J. and Goldberg, Ken},
   journal = {Proceedings of the VLDB Endowment},
   volume  = {9},
   number  = {12},
-  year    = {2016}
+  pages   = {948--959},
+  year    = {2016},
+  doi     = {10.14778/2994509.2994514}
 }
 
-@article{vanschoren2013openml, % checked: SIGKDD Explorations 15(2):49-60, 2013 (arXiv 1407.7722 is 2014)
+% SIGKDD Explorations 15(2):49-60, 2013 (arXiv 1407.7722 is 2014)
+@article{vanschoren2013openml,
   title   = {{OpenML}: Networked Science in Machine Learning},
   author  = {Vanschoren, Joaquin and van Rijn, Jan N. and Bischl, Bernd and Torgo, Luis},
   journal = {SIGKDD Explorations},
@@ -49,6 +58,7 @@
   year    = {2013}
 }
 
+% ICLR 2023 (notable top 5%), arXiv 2210.03629
 @inproceedings{yao2023react,
   title     = {{ReAct}: Synergizing Reasoning and Acting in Language Models},
   author    = {Yao, Shunyu and Zhao, Jeffrey and Yu, Dian and Du, Nan and Shafran, Izhak and Narasimhan, Karthik and Cao, Yuan},
@@ -56,14 +66,19 @@
   year      = {2023}
 }
 
+% ICML 2024, PMLR 235:50208-50232
 @inproceedings{wang2024codeact,
   title     = {Executable Code Actions Elicit Better {LLM} Agents},
   author    = {Wang, Xingyao and Chen, Yangyi and Yuan, Lifan and Zhang, Yizhe and Li, Yunzhu and Peng, Hao and Ji, Heng},
-  booktitle = {International Conference on Machine Learning (ICML)},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {235},
+  pages     = {50208--50232},
   year      = {2024}
 }
 
-@inproceedings{greshake2023injection, % checked: AISec@CCS 2023, pp. 79-90
+% AISec workshop at CCS 2023, pp. 79-90
+@inproceedings{greshake2023injection,
   title     = {Not What You've Signed Up For: Compromising Real-World {LLM}-Integrated Applications with Indirect Prompt Injection},
   author    = {Greshake, Kai and Abdelnabi, Sahar and Mishra, Shailesh and Endres, Christoph and Holz, Thorsten and Fritz, Mario},
   booktitle = {Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec)},
@@ -71,15 +86,18 @@
   year      = {2023}
 }
 
+% JMLR 12:2825-2830
 @article{pedregosa2011sklearn,
   title   = {Scikit-learn: Machine Learning in {P}ython},
   author  = {Pedregosa, Fabian and others},
   journal = {Journal of Machine Learning Research},
   volume  = {12},
+  pages   = {2825--2830},
   year    = {2011}
 }
 
-@inproceedings{kaufman2011leakage, % checked: KDD 2011, pp. 556-563, doi 10.1145/2020408.2020496
+% KDD 2011, pp. 556-563
+@inproceedings{kaufman2011leakage,
   title     = {Leakage in Data Mining: Formulation, Detection, and Avoidance},
   author    = {Kaufman, Shachar and Rosset, Saharon and Perlich, Claudia},
   booktitle = {Proceedings of the 17th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
@@ -88,21 +106,24 @@
   doi       = {10.1145/2020408.2020496}
 }
 
-@inproceedings{hong2025datainterpreter, % checked: Findings of ACL 2025 (arXiv 2402.18679); full author list from the anthology
+% Findings of ACL 2025 (arXiv 2402.18679); full author list in the ACL Anthology
+@inproceedings{hong2025datainterpreter,
   title     = {Data Interpreter: An {LLM} Agent for Data Science},
   author    = {Hong, Sirui and others},
   booktitle = {Findings of the Association for Computational Linguistics: ACL 2025},
   year      = {2025}
 }
 
-@inproceedings{qi2025cleanagent, % checked: arXiv 2403.08291; VLDB 2025 workshop (DATAI)
+% arXiv 2403.08291; VLDB 2025 workshop (DATAI)
+@inproceedings{qi2025cleanagent,
   title     = {{CleanAgent}: Automating Data Standardization with {LLM}-based Agents},
   author    = {Qi, Danrui and Miao, Zhengjie and Wang, Jiannan},
   booktitle = {VLDB 2025 Workshops (DATAI)},
   year      = {2025}
 }
 
-@inproceedings{li2025autodcworkflow, % checked: Findings of EMNLP 2025, pp. 7766-7780
+% Findings of EMNLP 2025, pp. 7766-7780
+@inproceedings{li2025autodcworkflow,
   title     = {{AutoDCWorkflow}: {LLM}-based Data Cleaning Workflow Auto-Generation and Benchmark},
   author    = {Li, Lan and Fang, Liri and Lud{\"a}scher, Bertram and Torvik, Vetle I.},
   booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2025},
@@ -110,17 +131,20 @@
   year      = {2025}
 }
 
-@inproceedings{bendinelli2025exploring, % checked: arXiv 2503.06664; ICLR 2025 Workshop on Foundation Models in the Wild
+% arXiv 2503.06664; ICLR 2025 Workshop on Foundation Models in the Wild
+@inproceedings{bendinelli2025exploring,
   title     = {Exploring {LLM} Agents for Cleaning Tabular Machine Learning Datasets},
   author    = {Bendinelli, Tommaso and Dox, Artur and Holz, Christian},
   booktitle = {ICLR 2025 Workshop on Foundation Models in the Wild},
   year      = {2025}
 }
 
-@misc{zhu2025dataagents, % checked: arXiv 2510.23587 (25 authors)
+% arXiv 2510.23587 (25 authors)
+@misc{zhu2025dataagents,
   title         = {A Survey of Data Agents: Emerging Paradigm or Overstated Hype?},
   author        = {Zhu, Yizhang and others},
   year          = {2025},
+  howpublished  = {arXiv:2510.23587},
   eprint        = {2510.23587},
   archivePrefix = {arXiv}
 }
