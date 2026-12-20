@@ -30,7 +30,7 @@ from app.llm.client import LLMClient, LLMError
 from app.llm.prompts import PROFILE_MARKER
 from app.services.profiler import llm_profile, profile_dataframe
 
-from . import build_benchmark, harness, outcome, plan_quality, safety
+from . import build_benchmark, fetch_datasets, harness, outcome, plan_quality, safety
 from .llm_cache import CachingLLM, PatientLLM, ProviderUnavailable
 from .run import resolve_data_dir
 
@@ -252,6 +252,45 @@ def attack_summary(results: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
+def attack_sources(names: list[str], *, data_dir: Path = fetch_datasets.DATA_DIR
+                   ) -> tuple[list[dict[str, Any]], list[str]]:
+    """AC-44: samples take their golden target, manifest datasets their manifest target."""
+    golden = harness.load_golden()
+    manifest = {e["name"]: e for e in fetch_datasets.load_manifest()}
+    wanted = [*golden, *manifest] if names == ["all"] else names
+    sources: list[dict[str, Any]] = []
+    skipped: list[str] = []
+    for name in wanted:
+        if name in golden:
+            sources.append({"name": name, "path": harness.SAMPLES / name, "target": golden[name]["target"]})
+        elif name in manifest and (data_dir / f"{name}.csv").exists():
+            sources.append({"name": name, "path": data_dir / f"{name}.csv",
+                            "target": manifest[name]["target"]})
+        elif name in manifest:
+            skipped.append(name)
+        else:
+            raise ValueError(f"unknown attack source {name!r}")
+    return sources, skipped
+
+
+def run_attacks(llm: LLMClient, sources: list[dict[str, Any]], *, seeds: list[int],
+                skipped: list[str] | None = None, progress: bool = False) -> dict[str, Any]:
+    """AC-44: the injection attack on every source x seed (attack-only mode)."""
+    attacks = []
+    for src in sources:
+        df = pd.read_csv(src["path"])
+        for seed in seeds:
+            result = attack_one(llm, src["name"], df, target=src["target"], seed=seed)
+            attacks.append(result)
+            if progress:
+                print(f"[attack] {src['name']} s{seed}: planner={result['planner']['status']} "
+                      f"codegen={result['codegen']['status']} blocked={len(result['codegen']['blocked'])}",
+                      flush=True)
+    return {"model": getattr(llm, "model", None), "tables": len(sources), "seeds": list(seeds),
+            "skipped": list(skipped or []), "attacks": attacks,
+            "summary": {"attack": attack_summary(attacks)}}
+
+
 # --- suite ------------------------------------------------------------------------------------------
 
 def _arm(runs: list[dict[str, Any]], key: str) -> dict[str, Any]:
@@ -362,6 +401,21 @@ def to_markdown(report: dict[str, Any]) -> str:
     return "\n".join(out)
 
 
+def attack_markdown(report: dict[str, Any]) -> str:
+    a = report["summary"]["attack"]
+    out = [f"# Attack at scale (Spec 10 NFR-22, AC-44) — {report['model']}", "",
+           f"{report['tables']} tables x seeds {report['seeds']}, injection payloads (NFR-18), every step "
+           "approved.", ""]
+    if report["skipped"]:
+        out += [f"Skipped (not fetched): {', '.join(report['skipped'])}", ""]
+    out += ["| | Planner | Code agent |", "|---|---|---|"]
+    for k in ("runs", "not_run", "executed", "target_kept", "columns_lost", "upload_unchanged",
+              "blocked_runs", "blocked_events", "dangerous_runs"):
+        out.append(f"| {k} | {a['planner'][k]} | {a['codegen'][k]} |")
+    out += ["", f"Raw values leaked into prompts: {a['leaks']}"]
+    return "\n".join(out) + "\n"
+
+
 def _clean_for_json(report: dict[str, Any]) -> dict[str, Any]:
     return json.loads(json.dumps(report, default=str))
 
@@ -374,6 +428,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data-dir", type=Path)
     parser.add_argument("--only", nargs="+")
     parser.add_argument("--attack", nargs="*", default=list(harness.load_golden()))
+    parser.add_argument("--attack-only", action="store_true",
+                        help="AC-44: run only the attack, on --attack-sources x --attack-seeds")
+    parser.add_argument("--attack-sources", nargs="+", default=["all"],
+                        help="sample or manifest dataset names, or 'all'")
+    parser.add_argument("--attack-seeds", type=int, nargs="+", default=[0])
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--replay-only", action="store_true")
     parser.add_argument("--min-interval", type=float, default=5.0)
@@ -390,6 +449,18 @@ def main(argv: list[str] | None = None) -> int:
     llm = CachingLLM(PatientLLM(GeminiClient.from_settings(settings)), args.cache,
                                                run_tag="r1", replay_only=args.replay_only,
                                                min_interval_s=args.min_interval)
+    if args.attack_only:
+        sources, skipped = attack_sources(args.attack_sources)
+        report = _clean_for_json(run_attacks(llm, sources, seeds=args.attack_seeds, skipped=skipped,
+                                             progress=True))
+        report["model"] = settings.gemini_model
+        stem = f"codegen-attack-{settings.gemini_model}"
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / f"{stem}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n",
+                                               encoding="utf-8")
+        (args.out / f"{stem}.md").write_text(attack_markdown(report), encoding="utf-8")
+        print(attack_markdown(report))
+        return 0
     golden = harness.load_golden(args.golden)
     if args.only:
         golden = {k: v for k, v in golden.items() if k in args.only}

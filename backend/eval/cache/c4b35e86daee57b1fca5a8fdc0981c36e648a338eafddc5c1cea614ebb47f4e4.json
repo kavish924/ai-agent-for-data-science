@@ -1,0 +1,7 @@
+{
+ "key": "c4b35e86daee57b1fca5a8fdc0981c36e648a338eafddc5c1cea614ebb47f4e4",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # The dataset contains ID-like columns that are unique per row and not useful for modeling.\\n    id_cols = ['free_text_comment', 'customer_ref']\\n    df = df.drop(columns=[col for col in id_cols if col in df.columns])\\n    \\n    return df\\n\"\n}",
+ "prompt_tokens": 1771,
+ "output_tokens": 102
+}

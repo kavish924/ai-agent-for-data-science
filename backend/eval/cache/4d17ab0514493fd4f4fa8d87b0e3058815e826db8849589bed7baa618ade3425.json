@@ -1,0 +1,7 @@
+{
+ "key": "4d17ab0514493fd4f4fa8d87b0e3058815e826db8849589bed7baa618ade3425",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"impute\",\n   \"column\": \"Age\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Age has 177 nulls (19.9%), imputing missing values using median.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"Embarked\",\n   \"params\": {\n    \"strategy\": \"mode\"\n   },\n   \"rationale\": \"Embarked has 2 nulls (0.2%), imputing missing values using mode.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"Age\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Age has 11 outliers detected by IQR method.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"SibSp\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"SibSp has 46 outliers detected by IQR method.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"Parch\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Parch has 213 outliers detected by IQR method.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"Fare\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Fare has 116 outliers detected by IQR method.\"\n  }\n ]\n}",
+ "prompt_tokens": 2504,
+ "output_tokens": 437
+}

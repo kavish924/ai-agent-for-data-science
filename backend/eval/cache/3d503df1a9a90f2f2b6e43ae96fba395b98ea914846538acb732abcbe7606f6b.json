@@ -1,0 +1,7 @@
+{
+ "key": "3d503df1a9a90f2f2b6e43ae96fba395b98ea914846538acb732abcbe7606f6b",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    \\n    # Fix unparseable TotalCharges (convert whitespace or invalid strings to NaN and coerce)\\n    if 'TotalCharges' in df.columns:\\n        df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 3751,
+ "output_tokens": 103
+}

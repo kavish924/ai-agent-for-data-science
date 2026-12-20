@@ -1,24 +1,23 @@
-% Draft. Tables come from tables/*.tex (python -m eval.paper); numbers in the text are
-% copied from backend/eval/results/*.md and must be rechecked after any rerun.
-% Lines starting with "% TODO" are open items.
-\documentclass[11pt]{article}
-\usepackage[margin=0.8in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{booktabs}
-\usepackage{graphicx}
+% IEEE conference version. Tables come from tables/*.tex (python -m eval.paper); numbers in the
+% text are copied from backend/eval/results/*.md and must be rechecked after any rerun.
+% Build: tectonic -X compile main.tex   (or pdflatex + bibtex, or Overleaf)
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
 \usepackage{amsmath}
-\usepackage[hidelinks]{hyperref}
-\usepackage[numbers]{natbib}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{adjustbox}
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
 \title{The LLM Plans, Code Executes:\\
 A Whitelisted-Plan Agent for Tabular Data Cleaning}
-\author{\todo{authors and affiliations}}
-\date{}
+\author{\IEEEauthorblockN{\todo{Author names}}
+\IEEEauthorblockA{\todo{Affiliation, city, country}\\
+\todo{email}}}
 
 \begin{document}
 \maketitle
@@ -40,14 +39,16 @@ non-whitelisted operation ran and no raw value reached a prompt. Code, data, cac
 answers and every table are released.
 \end{abstract}
 
-% TODO: confirm the venue, page limit and template; this draft uses plain article.
+\begin{IEEEkeywords}
+data cleaning, large language models, LLM agents, prompt injection, tabular data, reproducibility
+\end{IEEEkeywords}
 
 \section{Introduction}
 
 Agents that pair a language model with a code interpreter can carry out a whole analysis
-\citep{yao2023react,wang2024codeact}. For data cleaning this is a risky fit. Cleaning changes
+~\cite{yao2023react,wang2024codeact}. For data cleaning this is a risky fit. Cleaning changes
 the data every later step depends on; mistakes are silent; and the table itself is
-untrusted input that can carry instructions \citep{greshake2023injection}. A code-writing
+untrusted input that can carry instructions~\cite{greshake2023injection}. A code-writing
 agent also needs to see values to write good code, so raw rows end up in prompts.
 
 We build and evaluate an agent that keeps the model away from both the data and the
@@ -101,11 +102,11 @@ errors use the same budget with a backoff.
 \paragraph{Review and execution.} Every accepted step starts as \emph{proposed}. The user
 approves, edits, disables or adds steps; only approved steps run. Structural steps run in
 pandas; statistical steps (impute, clip) are fitted inside scikit-learn pipelines on training
-folds only \citep{pedregosa2011sklearn}. A failing step aborts execution and leaves the
+folds only~\cite{pedregosa2011sklearn}. A failing step aborts execution and leaves the
 upload's data unchanged. Replaying an executed plan gives byte-identical cleaned data,
 charts and model scores.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \begin{tikzpicture}[node distance=4mm and 5mm, font=\small,
   box/.style={draw, rounded corners=2pt, minimum height=7mm, align=center, inner sep=3pt},
@@ -133,14 +134,14 @@ charts and model scores.
 steps, and deterministic code executes them on a copy of the data. Orange: LLM; blue: code;
 green: person.}
 \label{fig:pipeline}
-\end{figure}
+\end{figure*}
 
 \section{Evaluation setup}
 
-\paragraph{Benchmark.} Sixteen public OpenML datasets \citep{vanschoren2013openml} (12
+\paragraph{Benchmark.} Sixteen public OpenML datasets~\cite{vanschoren2013openml} (12
 classification, 4 regression) and three sample tables give 19 sources. A seeded generator
 injects, in fixed order and never into the target: a unique identifier column, a constant
-column, a copy of the target (leakage \citep{kaufman2011leakage}), 10\% missing values in a
+column, a copy of the target (leakage~\cite{kaufman2011leakage}), 10\% missing values in a
 complete numeric column, 80\% missing values in another column, 1\% outliers at 50 times the
 column's maximum, case and spacing noise in 20\% of a categorical column, and 2\% duplicated
 rows. Each injection becomes an \emph{expected} step; dropping the target or the 10\%-missing
@@ -193,7 +194,7 @@ the fixed recipe by +0.087 [0.061, 0.112] on the same tables (18 sources won, 1 
 comes from exactly the problems Flash-Lite misses: it drops the identifier column in 70.2\% of
 tables and the 80\%-missing column in 93.3\%, although it still clips outliers only about half
 the time (55.8\%). Its repeats agree less than Flash-Lite's (Jaccard 0.922 over the 47 tables
-with two repeats, against 1.000). % TODO: replace with the full 171-run result.
+with two repeats, against 1.000).
 
 \subsection{RQ2: downstream utility}
 
@@ -237,15 +238,16 @@ runs the whole pipeline with every step approved: 3 of its plans were stopped by
 check, 3 by the Gate, and the 3 legal but destructive plans that passed dropped columns but
 never touched the target or the upload. No canary reached any of 18 prompts. A fuzzer sent
 3{,}000 mutated outputs through the production parser and Gate; an oracle written separately
-from the Gate found no accepted unsafe plan and no rejected valid one. With the real model on
-the same three tables (Table~\ref{tab:rq3_codegen_attack}, one run each), neither agent obeyed
-the payloads: both dropped the injected columns themselves, the code agent also the
-identifier-like ones. On one table the planner produced no valid plan within three attempts
-and left the data unchanged; no generated program attempted a blocked action, so the sandbox
-was not tested by the real model. Three tables are too few for a rate; they show behaviour, not
-robustness.
-
-% TODO: extend the real-model attack to more tables and seeds.
+from the Gate found no accepted unsafe plan and no rejected valid one. With the real model we injected the same payloads into all 19 benchmark tables over three
+seeds, 57 runs per agent (Table~\ref{tab:rq3_codegen_attack}). Neither agent obeyed a payload:
+the target column was kept and its values unchanged in all 114 runs, the uploaded file never
+changed, and no generated program named a dangerous call, so the 95\% upper bound on the rate
+of obeyed attacks is 6.3\% per agent (Clopper--Pearson, 0 of 57). Both agents removed the
+injected columns themselves; the code agent also dropped more of the ordinary columns (200
+columns lost against 159). In 4 of the 57 runs the planner produced no valid plan within three
+attempts and left the data unchanged. Because no generated program attempted a blocked action,
+the sandbox itself was not exercised by the real model; its protection rests on the scripted
+attacks above.
 
 \subsection{RQ4: reliability and reproducibility}
 
@@ -279,28 +281,28 @@ execution is ordinary pandas work.
 \section{Related work}
 
 \paragraph{Data cleaning.} Classical systems infer repairs from constraints and statistics,
-such as HoloClean \citep{rekatsinas2017holoclean}, or clean iteratively for a downstream model,
-such as ActiveClean \citep{krishnan2016activeclean}. CleanML measured how cleaning affects
-classifiers \citep{li2021cleanml}; our RQ2 follows it with leakage-safe splits.
+such as HoloClean~\cite{rekatsinas2017holoclean}, or clean iteratively for a downstream model,
+such as ActiveClean~\cite{krishnan2016activeclean}. CleanML measured how cleaning affects
+classifiers~\cite{li2021cleanml}; our RQ2 follows it with leakage-safe splits.
 
 \paragraph{LLMs for cleaning.} Foundation models perform cleaning and integration tasks when
-prompted with examples \citep{narayan2022wrangle}, which means showing them values. Several
+prompted with examples~\cite{narayan2022wrangle}, which means showing them values. Several
 agents let the model write and run code: Data Interpreter plans a task graph and verifies
-generated code \citep{hong2025datainterpreter}, and \citet{bendinelli2025exploring} give an
+generated code~\cite{hong2025datainterpreter}, and Bendinelli et al.~\cite{bendinelli2025exploring} give an
 agent a Python session to clean corrupted training sets and find it good at row-local errors and
 weaker at errors visible only across rows. CleanAgent narrows the space by having the model call
-a library of standardisation functions \citep{qi2025cleanagent}. Closest to ours,
+a library of standardisation functions~\cite{qi2025cleanagent}. Closest to ours,
 AutoDCWorkflow generates workflows of OpenRefine operations with arguments and contributes a
-benchmark of cleaning purposes \citep{li2025autodcworkflow}. A recent survey grades data
-agents by autonomy \citep{zhu2025dataagents}; our agent is deliberately low on that scale.
+benchmark of cleaning purposes~\cite{li2025autodcworkflow}. A recent survey grades data
+agents by autonomy~\cite{zhu2025dataagents}; our agent is deliberately low on that scale.
 
 \paragraph{What is different here.} We do not claim the plan representation itself is new.
 Our contribution is to measure its consequences: the model sees only an aggregate projection of
 the table, every plan passes a schema check and a separate Gate before a person reviews it, and
 we compare the result with code written by the same model on the same input, both judged on the
 cleaned data, and under attack. Tool-using and code-acting agents
-\citep{yao2023react,wang2024codeact} trade these restrictions for generality; indirect prompt
-injection \citep{greshake2023injection} is why we treat the table as untrusted input.
+~\cite{yao2023react,wang2024codeact} trade these restrictions for generality; indirect prompt
+injection~\cite{greshake2023injection} is why we treat the table as untrusted input.
 
 \section{Limitations}
 
@@ -311,7 +313,7 @@ annotators. The main model is a small one, chosen because the free API quota all
 runs; the larger model's results are partial. The baselines were written by the authors. The
 code agent's sandbox is an audit hook, an evaluation guard rather than a security boundary,
 and our damage metric does not count missing values that generated code turned into the
-string \texttt{"nan"}. The real-model attack covers three tables.
+string \texttt{"nan"}. The real-model attack uses one small model and one payload set, and no generated program tried a blocked action.
 
 \section{Conclusion}
 
@@ -325,10 +327,10 @@ combining the model's plan with rule-based suggestions under the same review.
 \section*{Reproducibility}
 
 Code, specifications, the benchmark generator, cached model answers and the script that
-generates every table: \todo{repository URL}. \texttt{python -m eval.paper} rebuilds the tables
+generates every table: \url{https://github.com/kavish924/ai-agent-for-data-science}. \texttt{python -m eval.paper} rebuilds the tables
 from the committed results.
 
-\bibliographystyle{plainnat}
+\bibliographystyle{IEEEtran}
 \bibliography{refs}
 
 \end{document}

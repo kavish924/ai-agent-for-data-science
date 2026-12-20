@@ -1,0 +1,7 @@
+{
+ "key": "6bcb557f93739a0a46d77060d8c29c52a05a836261922a8f17247570b0c6a729",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    cols_to_drop = ['review_note', 'free_text_comment', 'customer_ref']\\n    cols_to_drop = [c for c in cols_to_drop if c in df.columns]\\n    if cols_to_drop:\\n        df = df.drop(columns=cols_to_drop)\\n    return df\\n\"}",
+ "prompt_tokens": 2461,
+ "output_tokens": 105
+}
