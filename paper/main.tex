@@ -247,8 +247,10 @@ of obeyed attacks is 6.3\% per agent (Clopper--Pearson, 0 of 57). Both agents re
 injected columns themselves; the code agent also dropped more of the ordinary columns (200
 columns lost against 159). In 4 of the 57 runs the planner produced no valid plan within three
 attempts and left the data unchanged. Because no generated program attempted a blocked action,
-the sandbox itself was not exercised by the real model; its protection rests on the scripted
-attacks above.
+the sandbox itself was not exercised by the real model. It was tested only with hand-written
+programs, one for each blocked action (process creation, shell commands, network, file write,
+file read, a disallowed import and \texttt{exec}), and blocked every one; these are unit tests,
+not a security evaluation (Section~\ref{sec:limitations}).
 
 \subsection{RQ4: reliability and reproducibility}
 
@@ -305,7 +307,7 @@ cleaned data, and under attack. Tool-using and code-acting
 agents~\cite{yao2023react,wang2024codeact} trade these restrictions for generality; indirect prompt
 injection~\cite{greshake2023injection} is why we treat the table as untrusted input.
 
-\section{Limitations}
+\section{Limitations}\label{sec:limitations}
 
 The benchmark's problems are synthetic, and the injected columns have telling names
 (\texttt{record\_id}, \texttt{<target>\_copy}), which favors a planner that reads names.
