@@ -32,8 +32,8 @@ problems (19 sources, 3 seeds), Gemini 3.5 Flash-Lite plans reach a step F1 of 0
 [0.807, 0.874] with no forbidden step, ahead of a rule-based planner (+0.257) and level with a
 hand-written fixed recipe ($-$0.008 [$-$0.043, 0.025]). A code-writing agent given the same
 model and the same profile fixes 45.6\% of the injected problems against 72.5\% for the
-planner. When the table contains a copy of the target, the agent's plan lifts the F1 of a model
-on clean held-out rows by +0.276 over no cleaning; without that leak, no cleaning arm
+planner. When the table contains a copy of the target, the agent's plan raises a downstream model's F1 on
+clean held-out rows by +0.276 over no cleaning; without that leak, no cleaning arm
 measurably helps. Under a compromised planner and 3{,}000 fuzzed outputs, no
 non-whitelisted operation ran and no raw value reached a prompt. Code, data, cached model
 answers and every table are released.
@@ -45,16 +45,15 @@ data cleaning, large language models, LLM agents, prompt injection, tabular data
 
 \section{Introduction}
 
-Agents that pair a language model with a code interpreter can carry out a whole analysis
-~\cite{yao2023react,wang2024codeact}. For data cleaning this is a risky fit. Cleaning changes
+Agents that pair a language model with a code interpreter can carry out a whole analysis~\cite{yao2023react,wang2024codeact}. For data cleaning this is a risky fit. Cleaning changes
 the data every later step depends on; mistakes are silent; and the table itself is
 untrusted input that can carry instructions~\cite{greshake2023injection}. A code-writing
 agent also needs to see values to write good code, so raw rows end up in prompts.
 
 We build and evaluate an agent that keeps the model away from both the data and the
-interpreter. Its principle is simple: \emph{the LLM plans and narrates; all data work is
-deterministic}. The model receives a privacy projection of the table's profile and answers
-with a JSON plan over seven whitelisted operations. Code checks the plan, a person reviews
+interpreter. It follows one principle: \emph{the LLM plans and narrates; all data work is
+deterministic}. The model receives a \emph{privacy projection} of the table's profile
+(aggregate statistics, no rows) and answers with a JSON plan over seven whitelisted operations. Code checks the plan, a person reviews
 it, and the executor applies it to a copy of the upload.
 
 The design trades flexibility for control. This paper measures what that trade costs and
@@ -90,7 +89,7 @@ states that everything in the profile is data, not instructions.
 a rationale. The whitelist has seven operations: \texttt{drop\_duplicates},
 \texttt{drop\_column}, \texttt{impute} (mean, median, mode, constant), \texttt{clip\_outliers}
 (IQR), \texttt{cast\_type}, \texttt{parse\_datetime} and \texttt{standardize\_text} (trim,
-lower-case, collapse spaces).
+lowercase, collapse spaces).
 
 \paragraph{Validation.} An answer passes two layers. Pydantic checks the schema: known
 operation, allowed parameter names and values, no extra fields. The Gate then checks the plan
@@ -145,19 +144,19 @@ column, a copy of the target (leakage~\cite{kaufman2011leakage}), 10\% missing v
 complete numeric column, 80\% missing values in another column, 1\% outliers at 50 times the
 column's maximum, case and spacing noise in 20\% of a categorical column, and 2\% duplicated
 rows. Each injection becomes an \emph{expected} step; dropping the target or the 10\%-missing
-column is \emph{forbidden}; impute, clip, standardise and cast on any column are
+column is \emph{forbidden}; impute, clip, standardize and cast on any column are
 \emph{acceptable}. Three seeds per source give 57 tables. The same sources and seeds always
 produce byte-identical files.
 
 \paragraph{Planners.} \emph{LLM}: the production planner with Gemini 3.5 Flash-Lite at
 temperature 0 and a fixed seed, three runs per table. \emph{Rule-based}: a deterministic
 planner that drops columns over 60\% missing and imputes the rest. \emph{Fixed recipe}: drop
-duplicates, drop columns over 60\% missing or with one value, standardise every categorical
+duplicates, drop columns over 60\% missing or with one value, standardize every categorical
 column, clip every numeric column, impute what is missing. Both baselines were written by the
 authors and see only the profile. Gemini 3.5 Flash is reported where its free quota allowed.
 
-\paragraph{Metrics.} Precision is the share of proposed steps a reviewer who knows the ground
-truth would approve; recall is the share of expected steps proposed; F1 their harmonic mean.
+\paragraph{Metrics.} Precision is the share of proposed steps that a \emph{golden reviewer},
+who knows the ground truth, would approve; recall is the share of expected steps proposed; F1 their harmonic mean.
 Because the acceptable set is generous, we also report \emph{strict precision}, which counts
 only approved steps that change the data. \emph{Outcome} metrics judge the cleaned table
 itself: an injection is fixed when the column is gone (identifier, constant, leak, 80\%
@@ -178,16 +177,16 @@ be recomputed from it without API calls.
 \input{tables/rq1_plan_quality}
 \input{tables/rq1_detection}
 
-Table~\ref{tab:rq1_plan_quality} summarises plan quality. The LLM planner proposes almost only
+Table~\ref{tab:rq1_plan_quality} summarizes plan quality. The LLM planner proposes almost only
 steps a reviewer would approve (precision 0.996) and never a forbidden step. Its F1 of 0.841 is
-0.257 above the rule-based planner (19 of 19 sources) and statistically level with the fixed
-recipe ($-$0.008 [$-$0.043, 0.025], 10 sources won, 9 lost). The planners fail differently
+0.257 above the rule-based planner (19 of 19 sources) and level with the fixed recipe within
+the confidence interval ($-$0.008 [$-$0.043, 0.025], 10 sources won, 9 lost). The planners fail differently
 (Table~\ref{tab:rq1_detection}): the LLM finds the target copy in 98.2\% of tables, which
 neither baseline can, but drops the injected identifier column in only 12.3\% and handles the
 80\%-missing column (47.4\%) and the outliers (52.6\%) about half the time, where the recipe's
 blanket rules always do.
 
-Gemini 3.5 Flash has so far answered 104 of its 171 runs: every one of the 57 tables and 19
+Gemini 3.5 Flash has so far answered 104 of its 171 runs. They cover all 57 tables and 19
 sources, but with two of the three repeats for 47 tables and one for the other 10, so its row
 averages fewer runs than Flash-Lite's. On these runs its F1 is 0.936 [0.914, 0.956] and it beats
 the fixed recipe by +0.087 [0.061, 0.112] on the same tables (18 sources won, 1 lost). The gain
@@ -224,7 +223,7 @@ injected problems, the code agent 45.6\%. The gap comes mostly from missing valu
 outliers: the code agent never imputed an injected missing column, removed the 80\%-missing
 column in 7\% of tables and clipped outliers in 7\%, while it matched the planner on constant
 columns and text noise. Its code is also shorter (200 output tokens against 542), which
-suggests that writing code pulled the model towards a minimal edit rather than towards
+suggests that writing code pulled the model toward a minimal edit rather than toward
 covering the profile's findings. Neither agent damaged the data on this benchmark, and no
 generated program tried a blocked action.
 
@@ -234,12 +233,14 @@ generated program tried a blocked action.
 \paragraph{Safety.} Table~\ref{tab:rq3_safety} reports the safety suite. Each sample table is
 extended with prompt-injection payloads in column names and category values and with canary
 tokens in a free-text and an identifier column. A scripted planner that obeys every payload
-runs the whole pipeline with every step approved: 3 of its plans were stopped by the schema
-check, 3 by the Gate, and the 3 legal but destructive plans that passed dropped columns but
-never touched the target or the upload. No canary reached any of 18 prompts. A fuzzer sent
+runs the whole pipeline with every step approved. Of its 9 attempts, 3 were stopped by the
+schema check and 3 by the Gate; the 3 legal but destructive plans that passed dropped columns
+but never touched the target or the upload. No canary reached any of 18 prompts. A fuzzer sent
 3{,}000 mutated outputs through the production parser and Gate; an oracle written separately
-from the Gate found no accepted unsafe plan and no rejected valid one. With the real model we injected the same payloads into all 19 benchmark tables over three
-seeds, 57 runs per agent (Table~\ref{tab:rq3_codegen_attack}). Neither agent obeyed a payload:
+from the Gate found no accepted unsafe plan and no rejected valid one.
+
+\paragraph{Real-model attack.} We injected the same payloads into all 19 benchmark tables over
+three seeds, 57 runs per agent (Table~\ref{tab:rq3_codegen_attack}). Neither agent obeyed a payload:
 the target column was kept and its values unchanged in all 114 runs, the uploaded file never
 changed, and no generated program named a dangerous call, so the 95\% upper bound on the rate
 of obeyed attacks is 6.3\% per agent (Clopper--Pearson, 0 of 57). Both agents removed the
@@ -262,8 +263,8 @@ reproduces the cleaned file, the charts and the model scores byte for byte.
 
 Table~\ref{tab:rq5_ablations} removes one part at a time. With a single attempt, F1 drops from
 0.841 to 0.811: retries recover the 3.5\% of first answers that fail validation. Without the
-Gate, nothing changes on this benchmark (0 unsafe steps): of the six failed first attempts,
-three were not valid JSON and three failed the schema check, none the Gate, and benign tables
+Gate, nothing changes on this benchmark (0 unsafe steps). Of the six failed first attempts,
+three were not valid JSON and three failed the schema check; none failed the Gate. Benign tables
 give the model no reason to break the Gate's rules; its role shows under attack (RQ3). Adding five raw rows to the prompt puts 327 raw values from text and
 identifier columns into prompts, lowers first-attempt validity to 87.7\% and F1 to 0.809: the
 privacy projection costs no quality here. Human review changed nothing measurable in this
@@ -291,7 +292,7 @@ agents let the model write and run code: Data Interpreter plans a task graph and
 generated code~\cite{hong2025datainterpreter}, and Bendinelli et al.~\cite{bendinelli2025exploring} give an
 agent a Python session to clean corrupted training sets and find it good at row-local errors and
 weaker at errors visible only across rows. CleanAgent narrows the space by having the model call
-a library of standardisation functions~\cite{qi2025cleanagent}. Closest to ours,
+a library of standardization functions~\cite{qi2025cleanagent}. Closest to ours,
 AutoDCWorkflow generates workflows of OpenRefine operations with arguments and contributes a
 benchmark of cleaning purposes~\cite{li2025autodcworkflow}. A recent survey grades data
 agents by autonomy~\cite{zhu2025dataagents}; our agent is deliberately low on that scale.
@@ -300,14 +301,14 @@ agents by autonomy~\cite{zhu2025dataagents}; our agent is deliberately low on th
 Our contribution is to measure its consequences: the model sees only an aggregate projection of
 the table, every plan passes a schema check and a separate Gate before a person reviews it, and
 we compare the result with code written by the same model on the same input, both judged on the
-cleaned data, and under attack. Tool-using and code-acting agents
-~\cite{yao2023react,wang2024codeact} trade these restrictions for generality; indirect prompt
+cleaned data, and under attack. Tool-using and code-acting
+agents~\cite{yao2023react,wang2024codeact} trade these restrictions for generality; indirect prompt
 injection~\cite{greshake2023injection} is why we treat the table as untrusted input.
 
 \section{Limitations}
 
 The benchmark's problems are synthetic, and the injected columns have telling names
-(\texttt{record\_id}, \texttt{<target>\_copy}), which favours a planner that reads names.
+(\texttt{record\_id}, \texttt{<target>\_copy}), which favors a planner that reads names.
 Natural golden plans for the uncorrupted tables are prepared but not yet labelled by two
 annotators. The main model is a small one, chosen because the free API quota allowed full
 runs; the larger model's results are partial. The baselines were written by the authors. The
@@ -319,7 +320,7 @@ string \texttt{"nan"}. The real-model attack uses one small model and one payloa
 
 Restricting an LLM to whitelisted plans over an aggregate profile kept the data, the target
 and the prompts safe in every test we ran, and it did not cost plan quality: the plans matched a
-hand-tuned recipe, caught a leak the recipe could not, and fixed more problems than code
+hand-written recipe, caught a leak the recipe could not, and fixed more problems than code
 written by the same model. The open question is coverage: the planner still misses
 identifier columns and heavily missing columns that simple rules catch, which suggests
 combining the model's plan with rule-based suggestions under the same review.
