@@ -224,8 +224,10 @@ RQ5 ablations, RQ6 cost.
 - [x] IEEE conference template (IEEEtran, `cite`); tables fit two columns (NFR-24, AC-43); compiles with Tectonic to 6 pages, no overfull boxes, BibTeX clean; every `refs.bib` entry checked against its publisher; repository URL filled in
 - [x] Local models through Ollama (NFR-26, AC-45..48): `--provider ollama --model TAG` on `eval.plan_quality`, `eval.codegen`, `eval.downstream`; tested against a stand-in server. Guide: `docs/eval-ollama.md`
 - [x] Code agent: repair escaped line breaks for every model, count rows lost under attack (NFR-22, AC-49/50); first Qwen scores kept in `eval/results/before-repair/`
-- [ ] Rescore the code agent: Qwen RQ3 and attack now; Flash-Lite attack (rows lost) only after its Telco answers are renewed
-- [ ] Ollama runs on the evaluation machine: smoke test, pilot, RQ1/RQ3/RQ5 for two models, RQ2 for the main one
+- [x] Ollama runs on the evaluation machine: RQ1, RQ3 and attack for Qwen 2.5 14B and Llama 3.1 8B; RQ2 and RQ5 for Qwen; code agent rescored after the escaping repair
+- [x] Paper tables hold every model, failed RQ2 runs scored as raw, before-repair scores shown (NFR-24, AC-51/52)
+- [ ] Paper text: still describes only the Gemini runs; add the local models and the claims they change
+- [ ] Flash-Lite attack: count rows lost, after its Telco answers are renewed
 - [ ] New experiments: attack with the Gate off, target-aimed payloads, neutral column names, code agent with the operation menu
 - [ ] Paper open points: author names and affiliations, target conference and page limit, Flash full results (quota), natural golden labels
 

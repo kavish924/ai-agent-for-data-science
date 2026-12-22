@@ -5,34 +5,42 @@
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lrrrrrrr}
 \toprule
-Scenario & Task & Arm & CV & Clean test & Diff. vs raw & W/T/L & Not scored \\
+Scenario & Task & Arm & CV & Clean test & Diff. vs raw & W/T/L & Failed \\
 \midrule
-full & classification & clean & 0.7708 & 0.7657 & 0.3335 [0.2568, 0.4221] & 14/0/0 & 0 \\
-full & classification & raw & 0.9999 & 0.4322 & 0.0000 [0.0000, 0.0000] & 0/14/0 & 0 \\
-full & classification & baseline & 0.9457 & 0.4559 & 0.0237 [-0.0061, 0.0600] & 5/7/2 & 0 \\
-full & classification & agent & 0.7789 & 0.7078 & 0.2756 [0.2180, 0.3432] & 14/0/0 & 0 \\
-full & classification & agent\_reviewed & 0.7789 & 0.7078 & 0.2756 [0.2180, 0.3432] & 14/0/0 & 0 \\
-full & classification & golden & 0.7589 & 0.7571 & 0.3249 [0.2485, 0.4130] & 14/0/0 & 0 \\
-full & regression & clean & 0.8231 & 0.8119 & 0.8921 [0.8058, 0.9948] & 5/0/0 & 0 \\
-full & regression & raw & 1.0 & -0.0802 & 0.0000 [0.0000, 0.0000] & 0/5/0 & 0 \\
-full & regression & baseline & 0.9627 & -0.0802 & 0.0000 [-0.0006, 0.0006] & 0/4/1 & 0 \\
-full & regression & agent & 0.8072 & 0.8108 & 0.8910 [0.8051, 0.9889] & 5/0/0 & 0 \\
-full & regression & agent\_reviewed & 0.8072 & 0.8108 & 0.8910 [0.8051, 0.9889] & 5/0/0 & 0 \\
-full & regression & golden & 0.8091 & 0.8126 & 0.8928 [0.8057, 0.9899] & 5/0/0 & 0 \\
-no\_leak & classification & clean & 0.7708 & 0.7657 & 0.0064 [-0.0023, 0.0172] & 10/2/2 & 0 \\
-no\_leak & classification & raw & 0.7599 & 0.7592 & 0.0000 [0.0000, 0.0000] & 0/14/0 & 0 \\
-no\_leak & classification & baseline & 0.7521 & 0.752 & -0.0072 [-0.0169, 0.0017] & 4/2/8 & 0 \\
-no\_leak & classification & agent & 0.7559 & 0.7566 & -0.0027 [-0.0081, 0.0033] & 4/2/8 & 0 \\
-no\_leak & classification & agent\_reviewed & 0.7559 & 0.7566 & -0.0027 [-0.0081, 0.0033] & 4/2/8 & 0 \\
-no\_leak & classification & golden & 0.7589 & 0.7571 & -0.0021 [-0.0098, 0.0056] & 6/3/5 & 0 \\
-no\_leak & regression & clean & 0.8231 & 0.8119 & -0.0251 [-0.0796, 0.0176] & 2/1/2 & 0 \\
-no\_leak & regression & raw & 0.8113 & 0.837 & 0.0000 [0.0000, 0.0000] & 0/5/0 & 0 \\
-no\_leak & regression & baseline & 0.8038 & 0.8376 & 0.0007 [-0.0064, 0.0076] & 3/0/2 & 0 \\
-no\_leak & regression & agent & 0.8048 & 0.8084 & -0.0253 [-0.0767, 0.0040] & 2/0/3 & 1 \\
-no\_leak & regression & agent\_reviewed & 0.8048 & 0.8084 & -0.0253 [-0.0767, 0.0040] & 2/0/3 & 1 \\
-no\_leak & regression & golden & 0.8091 & 0.8126 & -0.0244 [-0.0767, 0.0066] & 2/0/3 & 0 \\
+full & classification & clean & 0.771 & 0.766 & 0.334 [0.257, 0.422] & 14/0/0 & 0 \\
+full & classification & raw & 1.000 & 0.432 & 0.000 [0.000, 0.000] & 0/14/0 & 0 \\
+full & classification & baseline & 0.946 & 0.456 & 0.024 [-0.006, 0.060] & 5/7/2 & 0 \\
+full & classification & golden & 0.759 & 0.757 & 0.325 [0.248, 0.413] & 14/0/0 & 0 \\
+full & classification & agent, gemini-3.5-flash-lite & 0.779 & 0.708 & 0.276 [0.218, 0.343] & 14/0/0 & 0 \\
+full & classification & agent reviewed, gemini-3.5-flash-lite & 0.779 & 0.708 & 0.276 [0.218, 0.343] & 14/0/0 & 0 \\
+full & classification & agent, qwen2.5:14b & 0.776 & 0.725 & 0.293 [0.212, 0.384] & 13/1/0 & 3 \\
+full & classification & agent reviewed, qwen2.5:14b & 0.781 & 0.714 & 0.282 [0.206, 0.372] & 13/1/0 & 3 \\
+full & regression & clean & 0.823 & 0.812 & 0.892 [0.806, 0.995] & 5/0/0 & 0 \\
+full & regression & raw & 1.000 & -0.080 & 0.000 [0.000, 0.000] & 0/5/0 & 0 \\
+full & regression & baseline & 0.963 & -0.080 & 0.000 [-0.001, 0.001] & 0/4/1 & 0 \\
+full & regression & golden & 0.809 & 0.813 & 0.893 [0.806, 0.990] & 5/0/0 & 0 \\
+full & regression & agent, gemini-3.5-flash-lite & 0.807 & 0.811 & 0.891 [0.805, 0.989] & 5/0/0 & 0 \\
+full & regression & agent reviewed, gemini-3.5-flash-lite & 0.807 & 0.811 & 0.891 [0.805, 0.989] & 5/0/0 & 0 \\
+full & regression & agent, qwen2.5:14b & 0.837 & 0.654 & 0.735 [0.352, 0.986] & 4/1/0 & 3 \\
+full & regression & agent reviewed, qwen2.5:14b & 0.837 & 0.654 & 0.735 [0.352, 0.986] & 4/1/0 & 3 \\
+no\_leak & classification & clean & 0.771 & 0.766 & 0.006 [-0.002, 0.017] & 10/2/2 & 0 \\
+no\_leak & classification & raw & 0.760 & 0.759 & 0.000 [0.000, 0.000] & 0/14/0 & 0 \\
+no\_leak & classification & baseline & 0.752 & 0.752 & -0.007 [-0.017, 0.002] & 4/2/8 & 0 \\
+no\_leak & classification & golden & 0.759 & 0.757 & -0.002 [-0.010, 0.006] & 6/3/5 & 0 \\
+no\_leak & classification & agent, gemini-3.5-flash-lite & 0.756 & 0.757 & -0.003 [-0.008, 0.003] & 4/2/8 & 0 \\
+no\_leak & classification & agent reviewed, gemini-3.5-flash-lite & 0.756 & 0.757 & -0.003 [-0.008, 0.003] & 4/2/8 & 0 \\
+no\_leak & classification & agent, qwen2.5:14b & 0.753 & 0.757 & -0.002 [-0.010, 0.005] & 7/2/5 & 3 \\
+no\_leak & classification & agent reviewed, qwen2.5:14b & 0.753 & 0.757 & -0.002 [-0.010, 0.005] & 7/2/5 & 3 \\
+no\_leak & regression & clean & 0.823 & 0.812 & -0.025 [-0.080, 0.018] & 2/1/2 & 0 \\
+no\_leak & regression & raw & 0.811 & 0.837 & 0.000 [0.000, 0.000] & 0/5/0 & 0 \\
+no\_leak & regression & baseline & 0.804 & 0.838 & 0.001 [-0.006, 0.008] & 3/0/2 & 0 \\
+no\_leak & regression & golden & 0.809 & 0.813 & -0.024 [-0.077, 0.007] & 2/0/3 & 0 \\
+no\_leak & regression & agent, gemini-3.5-flash-lite & 0.808 & 0.811 & -0.026 [-0.077, 0.003] & 2/0/3 & 1 \\
+no\_leak & regression & agent reviewed, gemini-3.5-flash-lite & 0.808 & 0.811 & -0.026 [-0.077, 0.003] & 2/0/3 & 1 \\
+no\_leak & regression & agent, qwen2.5:14b & 0.806 & 0.836 & -0.001 [-0.004, 0.002] & 1/3/1 & 3 \\
+no\_leak & regression & agent reviewed, qwen2.5:14b & 0.806 & 0.836 & -0.001 [-0.004, 0.002] & 1/3/1 & 3 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\par\smallskip\footnotesize Planner: gemini-3.5-flash-lite.
+\par\smallskip\footnotesize Failed: runs whose plan never validated or stopped with an error; they keep the uncleaned table and are scored as raw.
 \end{table*}

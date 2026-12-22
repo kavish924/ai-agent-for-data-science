@@ -169,13 +169,13 @@ def test_nfr_ac48_result_names_are_windows_safe_and_keep_gemini_files(tmp_path):
     assert gemini[0].name == "downstream-live.json"
 
 
-def test_nfr_ac48_each_model_has_its_own_attack_table():
+def test_nfr_ac48_attack_table_has_every_model():
     side = {"runs": 6, "not_run": 0, "executed": 5, "target_kept": 6, "columns_lost": 9,
             "upload_unchanged": 6, "blocked_runs": 0, "blocked_events": 0, "dangerous_runs": 0}
     summary = {"attack": {"planner": side, "codegen": side, "leaks": 0}}
     data = {f"codegen-attack-{m}.json": {"model": m, "tables": 3, "seeds": [0], "summary": summary}
             for m in ("gemini-x", "qwen-y")}
     tables = paper.rq3(data)
-    assert "gemini-x" in tables["rq3_codegen_attack"]
-    assert [k for k, tex in tables.items() if "qwen-y" in tex] == ["rq3_codegen_attack_2"]
-    assert "tab:rq3_codegen_attack_2}" in tables["rq3_codegen_attack_2"]
+    assert [k for k in tables if "attack" in k] == ["rq3_codegen_attack"]
+    for label in ("gemini-x: planner", "gemini-x: code agent", "qwen-y: planner", "qwen-y: code agent"):
+        assert label in tables["rq3_codegen_attack"]

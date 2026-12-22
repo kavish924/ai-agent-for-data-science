@@ -105,3 +105,65 @@ def test_nfr_ac44_attack_table_comes_from_attack_report(tmp_path):
     tex = tables["rq3_codegen_attack"]
     assert "3 tables" in tex and "2 seeds" in tex and "model-x" in tex
     assert "tab:rq3_codegen_attack" in tex
+
+
+def _arm(test, status="ok"):
+    ok = status == "ok"
+    return {"status": status, "cv": 0.9 if ok else None, "test": test if ok else None,
+            "optimism": round(0.9 - test, 4) if ok else None}
+
+
+def _downstream(model, agents):
+    """One classification source per agent arm; raw scores 0.4, clean/golden 0.8, baseline 0.5."""
+    runs = [{"source": f"s{i}", "seed": 1, "scenario": "full", "problem": "classification",
+             "arms": {"clean": _arm(0.8), "raw": _arm(0.4), "baseline": _arm(0.5), "agent": a,
+                      "agent_reviewed": a, "golden": _arm(0.8)}} for i, a in enumerate(agents)]
+    return {"planner": model, "runs": runs, "summary": {}}
+
+
+def _rows(tex, label):
+    return [line for line in tex.splitlines() if f"& {label} &" in line]
+
+
+def test_nfr_ac51_failed_downstream_runs_count_as_raw():
+    data = {"downstream-live.json": _downstream("model-x", [_arm(0.8), _arm(0.8)]),
+            "downstream-live-y.json": _downstream("model-y", [_arm(0.8), _arm(0, "failed")]),
+            "downstream-live-z.json": _downstream("model-z", [_arm(0.8), _arm(0, "not_run")])}
+    tex = paper.rq2(data)["rq2_downstream"]
+    assert len(_rows(tex, "raw")) == len(_rows(tex, "baseline")) == 1
+    (x,), (y,), (z,) = (_rows(tex, f"agent, model-{m}") for m in "xyz")
+    assert "0.400 [0.400, 0.400]" in x and x.rstrip().endswith("& 0 \\\\")
+    assert "& 0.600 & 0.200 [" in y and "1/1/0" in y and y.rstrip().endswith("& 1 \\\\")
+    assert "0.400 [0.400, 0.400]" in z and "1/0/0" in z and "model-z: 1" in tex
+    assert _rows(tex, "agent reviewed, model-y")
+
+    data["downstream-live-y.json"]["runs"][0]["arms"]["baseline"]["test"] = 0.51
+    with pytest.raises(ValueError, match="model-y"):
+        paper.rq2(data)
+
+
+def _codegen(model, fix, ran):
+    arm = {"runs": 2, "scored": 2, "clean": [0, 0, 0], "fix_rate": [fix, fix, fix], "damaged": 0.5,
+           "runs_target_dropped": 1, "runs_target_values_changed": 1, "runs_rows_lost": 1,
+           "runs_forbidden_dropped": 0}
+    runs = [{"status": "ok", "outcome_all": {"executed": True}, "outcome_reviewed": {"executed": True}}] * 2
+    return {"model": model, "planner_runs": runs,
+            "summary": {"planner_all": arm, "planner_reviewed": arm, "codegen": arm,
+                        "codegen_status": {"ok": ran, "failed": 2 - ran, "not_run": 0},
+                        "codegen_blocked_runs": 0, "codegen_dangerous_runs": 0}}
+
+
+def test_nfr_ac52_codegen_table_has_every_model_and_the_scores_before_the_repair(tmp_path):
+    (tmp_path / "before-repair").mkdir()
+    for name, report in {"codegen-x": _codegen("model-x", 0.7, 2), "codegen-y": _codegen("model-y", 0.6, 2),
+                         "before-repair/codegen-y": _codegen("model-y", 0.3, 1)}.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(report), encoding="utf-8")
+    tables = paper.rq3(paper._load(tmp_path))
+    assert list(tables) == ["rq3_codegen"]
+    tex = tables["rq3_codegen"]
+    lines = {line.split(" & ")[0]: line for line in tex.splitlines() if " & " in line}
+    assert "& 2/2 &" in lines["model-x: code agent"] and "0.700" in lines["model-x: code agent"]
+    assert "& 1/2 &" in lines["model-y: code agent, before repair"]
+    assert "0.300" in lines["model-y: code agent, before repair"] and "0.600" in lines["model-y: code agent"]
+    assert "model-x: code agent, before repair" not in lines
+    assert "& 2 &" in lines["model-x: planner, reviewed"]  # target dropped or changed

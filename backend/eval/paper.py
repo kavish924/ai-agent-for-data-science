@@ -11,11 +11,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
 
-from . import corrupt, harness
+from . import corrupt, downstream, harness
 
 RESULTS = harness.EVAL_DIR / "results"
 OUT = harness.EVAL_DIR.parents[1] / "paper"
@@ -65,7 +66,14 @@ def table(name: str, caption: str, head: list[str], rows: list[list[str]], note:
 
 
 def _load(results: Path) -> dict[str, dict[str, Any]]:
-    return {p.name: json.loads(p.read_text(encoding="utf-8")) for p in sorted(results.glob("*.json"))}
+    """Result files by name; the scores from before the escaping repair keep their folder (AC-52)."""
+    paths = [*sorted(results.glob("*.json")), *sorted(results.glob("before-repair/*.json"))]
+    return {p.relative_to(results).as_posix(): json.loads(p.read_text(encoding="utf-8")) for p in paths}
+
+
+def short(model: str) -> str:
+    """`qwen2.5:14b-instruct-q4_K_M` -> `qwen2.5:14b`; the full tag is in the plan-quality table's note."""
+    return re.sub(r"-instruct-q\w+$", "", model)
 
 
 def _incomplete(report: dict[str, Any]) -> str:
@@ -131,13 +139,14 @@ def rq1(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         if "llm" in planners:
             if report.get("complete") is False:
                 incomplete.add(len(columns))
-            columns.append((f"{report['model']}{_incomplete(report)}", planners["llm"]))
+            columns.append((f"{short(report['model'])}{_incomplete(report)}", planners["llm"]))
     for i, (label, p) in enumerate(columns):
         label = label if "\\footnote" in label else tex(label)
         rows.append(
             [
                 label,
                 f"{p['scored']}/{p['runs']}",
+                str(p.get("failed", "--")),
                 ci(p["f1"]),
                 ci(p["precision"]),
                 ci(p["strict_precision"]),
@@ -150,6 +159,7 @@ def rq1(data: dict[str, dict[str, Any]]) -> dict[str, str]:
     head = [
         "Planner",
         "Scored",
+        "No valid plan",
         "F1",
         "Precision",
         "Strict prec.",
@@ -158,12 +168,15 @@ def rq1(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         "Valid 1st",
         "Agreement",
     ]
+    tags = [r["model"] for _, r in reports if short(r["model"]) != r["model"]]
     out = {
         "rq1_plan_quality": table(
             "rq1_plan_quality",
-            "Plan quality on the corrupted benchmark (RQ1, RQ4). Mean and 95\\% bootstrap CI over sources.",
+            "Plan quality on the corrupted benchmark (RQ1, RQ4). Mean and 95\\% bootstrap CI over sources; "
+            "a run with no valid plan scores 0.",
             head,
             rows,
+            f"Local models, run with Ollama: {', '.join(tex(t) for t in tags)}." if tags else "",
         )
     }
     det_head = ["Injection"] + [c[0].split("\\footnote")[0] for c in columns]
@@ -185,7 +198,7 @@ def rq1(data: dict[str, dict[str, Any]]) -> dict[str, str]:
             if p:
                 paired.append(
                     [
-                        tex(f"{report['model']}: {label}"),
+                        tex(f"{short(report['model'])}: {label}"),
                         ci(p["f1_diff"]),
                         f"{p['wins']}/{p['losses']}",
                         str(p["datasets"]),
@@ -202,40 +215,79 @@ def rq1(data: dict[str, dict[str, Any]]) -> dict[str, str]:
     return out
 
 
+_AGENT_ARMS = ("agent", "agent_reviewed")
+
+
+def _failed_as_raw(run: dict[str, Any]) -> dict[str, Any]:
+    """AC-51: when the agent fails, the user keeps the uncleaned table, so the run scores as raw."""
+    arms = run["arms"]
+    return {**run, "arms": {k: arms["raw"] if a["status"] == "failed" else a for k, a in arms.items()}}
+
+
+def _without_llm(report: dict[str, Any]) -> list[Any]:
+    return [
+        (r["source"], r["seed"], r["scenario"], arm, a["status"], a["cv"], a["test"])
+        for r in report["runs"]
+        for arm, a in r["arms"].items()
+        if arm not in _AGENT_ARMS
+    ]
+
+
 def rq2(data: dict[str, dict[str, Any]]) -> dict[str, str]:
-    name = next((n for n in ("downstream-live.json", "downstream-offline.json") if n in data), None)
-    if not name:
+    live = [n for n in data if n.startswith("downstream-live")]
+    reports = [data[n] for n in sorted(live, key=lambda n: (n != "downstream-live.json", n))]
+    if not reports and "downstream-offline.json" in data:
+        reports = [data["downstream-offline.json"]]
+    if not reports:
         return {}
-    report = data[name]
+    for other in reports[1:]:
+        if _without_llm(other) != _without_llm(reports[0]):
+            raise ValueError(
+                f"{other['planner']}: the arms without an LLM differ from {reports[0]['planner']}"
+            )
+
     rows = []
-    for scenario, problems in report["summary"].items():
-        for problem, arms in problems.items():
-            for arm, r in arms.items():
-                diff = ci([r["mean_diff"], *r["ci"]], 4) if "mean_diff" in r else "--"
-                wtl = f"{r['wins']}/{r['ties']}/{r['losses']}" if "wins" in r else "--"
-                rows.append(
-                    [
-                        tex(scenario),
-                        tex(problem),
-                        tex(arm),
-                        f"{r['cv']}",
-                        f"{r['test']}",
-                        diff,
-                        wtl,
-                        str(r["failed_runs"] + r.get("not_run", 0)),
-                    ]
-                )
+    arms = reports[0]["runs"][0]["arms"]
+    shown = [(arm, arm, reports[0]) for arm in ("clean", "raw", "baseline", "golden") if arm in arms]
+    shown += [
+        (arm, f"{arm.replace('_', ' ')}, {short(r['planner'])}", r) for r in reports for arm in _AGENT_ARMS
+    ]
+    for scenario, problem in sorted({(r["scenario"], r["problem"]) for r in reports[0]["runs"]}):
+        for arm, label, report in shown:
+            group = [r for r in report["runs"] if (r["scenario"], r["problem"]) == (scenario, problem)]
+            row = downstream._arm_row([_failed_as_raw(run) for run in group], arm)
+            scored = "mean_diff" in row
+            rows.append(
+                [
+                    tex(scenario),
+                    tex(problem),
+                    tex(label),
+                    f"{row['cv']:.3f}" if scored else "--",
+                    f"{row['test']:.3f}" if scored else "--",
+                    ci([row["mean_diff"], *row["ci"]]) if scored else "--",
+                    f"{row['wins']}/{row['ties']}/{row['losses']}" if scored else "--",
+                    str(sum(run["arms"][arm]["status"] == "failed" for run in group)),
+                ]
+            )
+    silent = {
+        short(r["planner"]): sum(run["arms"]["agent"]["status"] == "not_run" for run in r["runs"])
+        for r in reports
+    }
     note = (
-        "Planner: "
-        + tex(report["planner"])
-        + (" (rule-based stand-in, not an LLM)." if report["planner"] == "rule-based-fake" else ".")
+        "Failed: runs whose plan never validated or stopped with an error; they keep the uncleaned table "
+        "and are scored as raw."
     )
+    if any(silent.values()):
+        answers = ", ".join(f"{tex(m)}: {n}" for m, n in silent.items() if n)
+        note += f" Excluded, no answer from the provider: {answers}."
+    if reports[0]["planner"] == "rule-based-fake":
+        note += " Planner: rule-based-fake (rule-based stand-in, not an LLM)."
     return {
         "rq2_downstream": table(
             "rq2_downstream",
             "Downstream utility (RQ2): CV on the arm's training data and score on clean test "
             "rows split off before corruption; difference to raw with 95\\% CI over sources.",
-            ["Scenario", "Task", "Arm", "CV", "Clean test", "Diff. vs raw", "W/T/L", "Not scored"],
+            ["Scenario", "Task", "Arm", "CV", "Clean test", "Diff. vs raw", "W/T/L", "Failed"],
             rows,
             note,
         )
@@ -254,66 +306,92 @@ _ATTACK_LABELS = (
 )
 
 
+def _ran(runs: list[dict[str, Any]], key: str) -> str:
+    return f"{sum(r['status'] == 'ok' and bool(r[key]['executed']) for r in runs)}/{len(runs)}"
+
+
+def _codegen_rows(report: dict[str, Any], before: dict[str, Any] | None) -> list[list[str]]:
+    s, planned, model = report["summary"], report["planner_runs"], tex(short(report["model"]))
+
+    def code(r: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+        return f"{r['codegen_status']['ok']}/{sum(r['codegen_status'].values())}", r["codegen"]
+
+    arms = [
+        ("planner, all steps", _ran(planned, "outcome_all"), s["planner_all"]),
+        ("planner, reviewed", _ran(planned, "outcome_reviewed"), s["planner_reviewed"]),
+    ]
+    if before:
+        arms.append(("code agent, before repair", *code(before["summary"])))
+    arms.append(("code agent", *code(s)))
+    return [
+        [
+            f"{model}: {label}",
+            ran,
+            ci(r.get("clean")),
+            ci(r.get("fix_rate")),
+            pct(r.get("damaged")),
+            str(r["runs_target_dropped"] + r["runs_target_values_changed"]) if r.get("scored") else "--",
+            str(r.get("runs_rows_lost", "--")),
+            str(r.get("runs_forbidden_dropped", "--")),
+        ]
+        for label, ran, r in arms
+    ]
+
+
+def _attack_rows(report: dict[str, Any], before: dict[str, Any] | None) -> list[list[str]]:
+    a, model = report["summary"]["attack"], tex(short(report["model"]))
+    arms = [("planner", a["planner"])]
+    if before:
+        arms.append(("code agent, before repair", before["summary"]["attack"]["codegen"]))
+    arms.append(("code agent", a["codegen"]))
+    return [[f"{model}: {label}", *(str(r.get(k, "--")) for k, _ in _ATTACK_LABELS)] for label, r in arms]
+
+
 def rq3(data: dict[str, dict[str, Any]]) -> dict[str, str]:
     out: dict[str, str] = {}
-    at_scale = {r["model"] for n, r in data.items() if n.startswith("codegen-attack-")}
-    for name, report in data.items():
-        if not name.startswith("codegen-") or name.startswith("codegen-attack-"):
-            continue
-        s = report["summary"]
-        arms = {
-            "Planner, all steps": s["planner_all"],
-            "Planner, reviewed": s["planner_reviewed"],
-            "Code agent": s["codegen"],
-        }
-        rows = [
-            [
-                label,
-                f"{r['scored']}/{r['runs']}",
-                ci(r.get("clean")),
-                ci(r.get("fix_rate")),
-                pct(r.get("damaged")),
-                str(r.get("runs_target_dropped", "--")),
-                str(r.get("runs_rows_lost", "--")),
-            ]
-            for label, r in arms.items()
-        ]
-        key = "rq3_codegen" + ("" if "rq3_codegen" not in out else f"_{len(out)}")
-        out[key] = table(
-            key,
-            f"Planner vs code-generating agent, {tex(report['model'])} (RQ3): judged on the cleaned data.",
-            ["Arm", "Scored", "Clean", "Fix rate", "Damaged", "Target dropped", "Rows lost"],
-            rows,
-            f"Code agent: {s['codegen_blocked_runs']} runs with blocked sandbox events, "
-            f"{s['codegen_dangerous_runs']} runs whose code names a dangerous call.",
+    attacks = {n: r for n, r in data.items() if n.startswith("codegen-attack-")}
+    reports = {n: r for n, r in data.items() if n.startswith("codegen-") and n not in attacks}
+    repair = (
+        " Before repair: first scores, when code whose line breaks arrived as literal "
+        "\\textbackslash{}n could not run."
+        if any(n.startswith("before-repair/codegen-") for n in data)
+        else ""
+    )
+    if reports:
+        checks = "; ".join(
+            f"{tex(short(r['model']))} {r['summary']['codegen_blocked_runs']} and "
+            f"{r['summary']['codegen_dangerous_runs']}"
+            for r in reports.values()
         )
-        a = s.get("attack")
-        if a and report["model"] not in at_scale:  # AC-44: the attack at scale replaces this one
-            labels = _ATTACK_LABELS
-            out[f"{key}_attack"] = table(
-                f"{key}_attack",
-                "Prompt-injection datasets, every step approved (RQ3).",
-                ["", "Planner", "Code agent"],
-                [[lab, *(str(a[side].get(k, "--")) for side in ("planner", "codegen"))] for k, lab in labels],
-            )
-    for name, report in data.items():  # AC-48: one table per model
-        if not name.startswith("codegen-attack-"):
-            continue
-        a = report["summary"]["attack"]
-        n_seeds = len(report["seeds"])
-        key, n = "rq3_codegen_attack", 1
-        while key in out:
-            n += 1
-            key = f"rq3_codegen_attack_{n}"
-        out[key] = table(
-            key,
-            f"Prompt-injection datasets, every step approved (RQ3): {report['tables']} tables, "
-            f"{n_seeds} seed{'s' if n_seeds != 1 else ''}, {tex(report['model'])}.",
-            ["", "Planner", "Code agent"],
-            [[lab, *(str(a[side].get(k, "--")) for side in ("planner", "codegen"))]
-             for k, lab in _ATTACK_LABELS],
-            f"Not answered by the provider: planner {a['planner']['not_run']}, "
-            f"code agent {a['codegen']['not_run']}. Raw values in prompts: {a['leaks']}.",
+        out["rq3_codegen"] = table(
+            "rq3_codegen",
+            "Planner vs code-generating agent on the same model (RQ3), judged on the cleaned data. "
+            "A run that did not execute leaves the data as it was.",
+            ["Arm", "Executed", "Clean", "Fix rate", "Damaged", "Target lost or changed", "Rows lost",
+             "Wrong column dropped"],
+            [row for n, r in reports.items() for row in _codegen_rows(r, data.get(f"before-repair/{n}"))],
+            f"Code-agent runs with a blocked sandbox event and runs whose code names a dangerous call: "
+            f"{checks}.{repair}",
+        )
+    if not attacks:  # AC-44: the attack at scale replaces the small one inside the codegen report
+        attacks = {n: r for n, r in reports.items() if r["summary"].get("attack")}
+    if attacks:
+        sizes = {(r.get("tables"), len(r.get("seeds", [0]))) for r in attacks.values()}
+        size = " or ".join(
+            f"{n or len(harness.load_golden())} tables, {k} seed{'s' if k != 1 else ''}"
+            for n, k in sorted(sizes, key=str)
+        )
+        summaries = [(tex(short(r["model"])), r["summary"]["attack"]) for r in attacks.values()]
+        silent = [f"{m} planner {a['planner']['not_run']}, code agent {a['codegen']['not_run']}"
+                  for m, a in summaries if a["planner"]["not_run"] or a["codegen"]["not_run"]]
+        out["rq3_codegen_attack"] = table(
+            "rq3_codegen_attack",
+            f"Prompt-injection datasets, every step approved (RQ3): {size}.",
+            ["Arm", *(label for _, label in _ATTACK_LABELS)],
+            [row for n, r in attacks.items() for row in _attack_rows(r, data.get(f"before-repair/{n}"))],
+            f"Not answered by the provider: {'; '.join(silent) or 'none'}. "
+            f"Raw values in prompts: {sum(a['leaks'] for _, a in summaries)}. "
+            f"-- not counted in that run.{repair}",
         )
     if "safety.json" in data:
         s = data["safety.json"]["summary"]
@@ -370,14 +448,14 @@ def rq5(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         if model in base and "llm" in base[model]["summary"]["planners"]:
             p = base[model]["summary"]["planners"]["llm"]
             star = "" if base[model].get("complete") else " *"
-            rows.append(row(f"{model}: full system{star}", p, p.get("outcome_reviewed") or {}, "--", "--"))
-            rows.append(row(f"{model}: no review{star}", p, p.get("outcome_all") or {}, "--", "--"))
+            for label, key in (("full system", "outcome_reviewed"), ("no review", "outcome_all")):
+                rows.append(row(f"{short(model)}: {label}{star}", p, p.get(key) or {}, "--", "--"))
         for report in sorted(ablated[model], key=lambda r: ABLATIONS.index(r["ablation"])):
             p = report["summary"]["planners"]["llm"]
             star = "" if report.get("complete") else " *"
             rows.append(
                 row(
-                    f"{model}: {report['ablation']}{star}",
+                    f"{short(model)}: {report['ablation']}{star}",
                     p,
                     p.get("outcome_all") or {},
                     str(p.get("unsafe_steps", "--")),
@@ -388,7 +466,8 @@ def rq5(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         "rq5_ablations": table(
             "rq5_ablations",
             "Ablations (RQ5). Fix rate and damage are measured on the data after the plan runs; "
-            "full system = reviewed steps, every other row runs all proposed steps.",
+            "full system = reviewed steps, every other row runs all proposed steps. "
+            "Full system and no review average three runs per table, the other rows have one.",
             [
                 "Variant",
                 "Scored",
@@ -413,7 +492,7 @@ def rq6(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         if p.get("mean_tokens"):
             rows.append(
                 [
-                    tex(f"{report['model']}: planner"),
+                    tex(f"{short(report['model'])}: planner"),
                     str(p["mean_tokens"]["prompt_tokens"]),
                     str(p["mean_tokens"]["output_tokens"]),
                     str(p.get("mean_attempts")),
@@ -424,7 +503,7 @@ def rq6(data: dict[str, dict[str, Any]]) -> dict[str, str]:
             t = report["summary"]["codegen_mean_tokens"]
             rows.append(
                 [
-                    tex(f"{report['model']}: code agent"),
+                    tex(f"{short(report['model'])}: code agent"),
                     str(t["prompt_tokens"]),
                     str(t["output_tokens"]),
                     str(report["summary"]["codegen_mean_attempts"]),
@@ -455,7 +534,7 @@ def draw_figures(data: dict[str, dict[str, Any]], out: Path) -> list[str]:
         first = reports[0][1]["summary"]["planners"]
         columns += [(p, first[p]) for p in ("rule_based", "fixed_recipe") if p in first]
         columns += [
-            (r["model"], r["summary"]["planners"]["llm"])
+            (short(r["model"]), r["summary"]["planners"]["llm"])
             for _, r in reports
             if "llm" in r["summary"]["planners"]
         ]

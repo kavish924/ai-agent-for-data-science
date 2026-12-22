@@ -192,8 +192,8 @@ On another machine, pull and rerun the same command with `--replay-only`: it nee
 reproduce the result. The machine needs the same benchmark files (Part 3, step 4).
 
 Results are named after the model, for example `plan-quality-qwen2.5-14b-instruct-q4_K_M.json`, so they
-never overwrite the Gemini ones. `python -m eval.paper` adds each model to the RQ1, RQ3, RQ5 and RQ6 tables;
-the RQ2 table still shows only the Gemini run.
+never overwrite the Gemini ones. `python -m eval.paper` adds each model to every table;
+in the RQ2 table a failed run counts as raw, so its means differ from the ones the eval prints.
 
 ## Troubleshooting
 
