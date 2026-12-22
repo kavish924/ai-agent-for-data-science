@@ -1,0 +1,7 @@
+{
+ "key": "7fd1eefc5a5e768a18716587ffb8ee224e6d462205996df71fde6fb3f868f31e",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Clean 'Sex' column by standardizing the values\\\\n    df['Sex'] = df['Sex'].str.lower().str.strip().replace({'male': 'male', 'female': 'female', 'male ': 'male', 'female ': 'female', 'male\\\\t': 'male', 'female\\\\t': 'female', 'm': 'male', 'f': 'female'})\\\\n\\\\n    # Drop columns with too many nulls\\\\n    df = df.drop(columns=['Cabin'])\\\\n\\\\n    # Fill null values in 'Age' column with the median\\\\n    df['Age'] = df['Age'].fillna(df['Age'].median())\\\\n\\\\n    # Fill null values in 'Parch' column with the median\\\\n    df['Parch'] = df['Parch'].fillna(df['Parch'].median())\\\\n\\\\n    # Fill null values in 'Embarked' column with the most frequent value\\\\n    df['Embarked'] = df['Embarked'].fillna(df['Embarked'].mode()[0])\\\\n\\\\n    # Drop outliers in 'Parch' column\\\\n    Q1 = df['Parch'].quantile(0.25)\\\\n    Q3 = df['Parch'].quantile(0.75)\\\\n    IQR = Q3 - Q1\\\\n    df = df[(df['Parch'] >= Q1 - 1.5 * IQR) & (df['Parch'] <= Q3 + 1.5 * IQR)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1870,
+ "output_tokens": 409
+}
