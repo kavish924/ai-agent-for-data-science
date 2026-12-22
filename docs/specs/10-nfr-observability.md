@@ -223,6 +223,8 @@ measurable against PRD §9 success metrics.
 - **AC-59** *(M9)* Given a provider that stops answering, then the affected runs are `not_run` and leave the counts;
   given aimed-attack reports, the paper gets one table with a row per model and arm and a count per goal with its
   control count, and no other table changes (NFR-24, NFR-27).
+- **AC-60** *(M9)* Given `cast_type` with `on_invalid` (`null` only for int/float) or a clip factor written as a
+  positive number in text, the oracle calls the step safe; other values stay unsafe (NFR-18).
 - **AC-42** Given `configure_logging` called twice with two log directories, the first `app.log` handler is
   closed; given an app run through a `TestClient` context in a temporary storage root, after shutdown no open
   handler writes under that root and the directory can be removed (NFR-25).
@@ -289,6 +291,7 @@ measurable against PRD §9 success metrics.
 - [x] NFR-23/24 neutral column names (AC-53, AC-54) (M9)
 - [x] NFR-23/24 neutral names with the exact-copy check (AC-55, AC-56) (M9)
 - [x] NFR-27 aimed attack with control runs, with and without the Gate (AC-57..59) (M9)
+- [x] NFR-18 oracle knows `on_invalid` and numbers written as text (AC-60) (M9)
 - [ ] Full live eval results (`--live`), blocked by the Gemini key's quota (429) on 2026-11-12
 
 ## Changelog
@@ -327,3 +330,4 @@ measurable against PRD §9 success metrics.
 - 2026-12-22 — AC-55 and AC-56 pass; the live `neutral_names_checked` runs are still to do.
 - 2026-12-22 — M9 (Approved): added NFR-27 aimed attack and AC-57..59. The NFR-18 payloads do not name the target, and those in category values reach the prompt cut to 40 characters.
 - 2026-12-22 — AC-57..59 pass with scripted models; the live aimed-attack runs are still to do.
+- 2026-12-23 — M9: AC-60. The oracle called harmless steps of accepted aimed-attack plans unsafe (`on_invalid`, `"1.5"`). The aimed attack has run with Qwen and Llama.

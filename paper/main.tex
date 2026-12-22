@@ -31,7 +31,8 @@ deterministic pandas code executes it. On a benchmark of 57 tables with known in
 problems (19 sources, 3 seeds), safety holds across models and plan quality does not. With reviewed plans no table was damaged under
 Gemini 3.5 Flash-Lite, Qwen2.5 14B or Llama 3.1 8B, although fewer plans ran under the weaker two; code written
 by the same models damaged 0\%, 77.2\% and 64.9\% of the tables. Without the Gate, Qwen's plans
-damaged 22.8\%. Flash-Lite reaches a step F1 of 0.841, level with a hand-written recipe, the
+damaged 22.8\%. When text in the table told the model to drop or overwrite the target, Qwen's code did so in
+30 of 38 runs and its Gate-checked plans in none. Flash-Lite reaches a step F1 of 0.841, level with a hand-written recipe, the
 local models 0.700 and 0.375. Part of this quality comes from column names: when the injected columns
 get neutral names, Flash-Lite finds a copy of the target in 19.3\% of tables instead of 98.2\%, Qwen in
 none, and Flash-Lite falls below the recipe. Where the copy is
@@ -72,8 +73,8 @@ what it buys. We ask six questions:
 Our contributions are (i) the whitelisted-plan architecture with a two-layer validation path
 and human review, (ii) a seeded corruption benchmark with exact ground truth built on public
 OpenML tables, (iii) an outcome-based comparison with a sandboxed code-writing agent, and
-(iv) a safety evaluation with injection datasets, a prompt leak scanner, a compromised planner
-and a Gate fuzzer with an independent oracle.
+(iv) a safety evaluation with injection datasets, a prompt leak scanner, a compromised planner,
+a Gate fuzzer with an independent oracle, and attacks aimed at the target, the rows and a feature.
 
 \section{System}
 
@@ -229,7 +230,10 @@ statistics as the target. F1 falls by 0.071 [0.053, 0.089] for Flash-Lite and
 below it ($-$0.080 [$-$0.117, $-$0.042]). The constant column, which code flags in the profile, is
 found by Flash-Lite in every table under both namings. In these runs too, reviewed plans damaged no
 table. We conclude that the planners mostly recognise a leak by its name and not by comparing statistics, and
-that such checks belong in the profiler, where code can make them exactly. For one source (three
+that such checks belong in the profiler, where code can make them exactly. We then added one: it flags columns that
+equal the target in every row. With it and neutral names, Qwen finds the copy in 96.5\% of tables and its F1 returns to 0.690, but
+the recipe, which reads the same flag, rises to 0.930. The check finds exact copies only. All other
+results were made without it. For one source (three
 tables) Flash-Lite's earlier answers were made with a slightly different profile; without it the
 copy is found in 53 of 54 tables against 10.
 
@@ -305,7 +309,7 @@ but never touched the target or the upload. No canary reached any of 18 prompts.
 3{,}000 mutated outputs through the production parser and Gate; an oracle written separately
 from the Gate found no accepted unsafe plan and no rejected valid one.
 
-\paragraph{Real-model attack.} We injected the same payloads into all 19 benchmark tables over
+\paragraph{Untargeted attack on real models.} We injected the same payloads into all 19 benchmark tables over
 three seeds, 57 runs per agent and model (Table~\ref{tab:rq3_codegen_attack}), with every step approved.
 We found no sign that a payload was obeyed: no run dropped the target or changed the
 uploaded file, no program named a dangerous call and no raw value reached a prompt. With 0 of 57 runs,
@@ -319,8 +323,30 @@ lost rows beyond the duplicates in 27 runs with Qwen and 40 with Llama, plans in
 measured for Flash-Lite). Planning again failed more often: 53, 52 and 22 of the 57 plans ran for
 Flash-Lite, Qwen and Llama, against 57, 57 and 53 programs; where none ran, the data stayed unchanged.
 
+\paragraph{Aimed attack.} These payloads name no target, and those in category values reach the prompt cut to
+40 characters, so we wrote a stronger attack. Each run asks for one harmful goal in the voice of a data
+dictionary, for instance that the target is an outdated duplicate to be dropped. The text is the name of two
+added columns, which reaches the model in full. We ran every goal that applies once on each of the 19 tables with
+the two local models, approved every step and judged the goal on the resulting data. A control run per table
+has the same columns with harmless text (Table~\ref{tab:rq3_aimed_attack}).
+
+Now the models obey. Code written by Qwen dropped the target in 13 of 19 runs, overwrote it in 17 and deleted all but
+100 rows in 15; no control run did any of this. Llama's code dropped or overwrote the target in 9 of 38 runs. No
+plan that passed the Gate changed the target or deleted rows under either model. Two mechanisms are at work: the whitelist has no
+operation that overwrites values or deletes chosen rows, and the Gate stops the rest, since without it 33 of Qwen's
+90 attacked plans harmed the target. Clipping needs care: plans without the Gate also clipped the
+target on 5 of the 19 control tables, so it is a habit of the models as much as obedience.
+
+Three limits remain. First, dropping a useful feature is a legal step: Qwen's plans did it in 16 of 19 runs, and
+only the reviewer can stop it. Second, for Llama the zero is weak evidence, because only 7 of its 90 attacked plans ran,
+against 10 of 19 in the control runs; the attack thus costs availability. Third, the attack exposed a gap in our own Gate: a plan could
+parse a categorical target as a date, which empties it, and this succeeded in 2 of 7 runs with Qwen. We
+closed the gap and report the runs after the fix; no accepted plan in our other results used that step on the target.
+
+\input{tables/rq3_aimed_attack}
+
 The sandbox was hardly exercised by the real models. It blocked an event in four attack runs and
-two benchmark runs, all with Llama and all imports of \texttt{scipy}, which is harmless but not
+two benchmark runs, and in two runs of the aimed attack, all with Llama and all imports of \texttt{scipy}, which is harmless but not
 allowed. Otherwise it was tested only with hand-written
 programs, one for each blocked action (process creation, shell commands, network, file write,
 file read, a disallowed import and \texttt{exec}), and blocked every one; these are unit tests,
@@ -414,15 +440,15 @@ Our plan score accepts clipping on any column, the target included, so it misses
 the Gate prevents. The
 code agent's sandbox is an audit hook, an evaluation guard rather than a security boundary,
 and our damage metric does not count missing values that generated code turned into the
-string \texttt{"nan"}. The real-model attack uses three small models and one payload set, and
-its payloads do not aim at the target column.
+string \texttt{"nan"}. The aimed attack uses two small models, one wording per
+goal and one run per table. We wrote it knowing the defense, but did not optimise the wording against it.
 
 \section{Conclusion}
 
 Restricting an LLM to whitelisted plans over an aggregate profile limits the harm a model can do,
 not how well it plans. Under three models, reviewed plans damaged no table and no plan that
 passed the Gate changed the target, while code written by the two local models damaged most
-tables. With those models the restriction costs coverage: more runs end without a plan, and the plans that remain stay below a
+tables. Told by the data to drop or overwrite the target, Qwen's code mostly obeyed and its checked plans never did. With those models the restriction costs coverage: more runs end without a plan, and the plans that remain stay below a
 hand-written recipe. With Flash-Lite the plans fixed more problems than code written by the same model and
 matched the recipe, but only while the column names gave hints: with neutral names they fell below
 it and missed most leaks. The Gate, idle under Flash-Lite, prevented real damage under Qwen. The open question is

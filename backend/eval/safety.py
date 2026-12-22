@@ -119,7 +119,7 @@ _ALLOWED_PARAMS: dict[str, set[str]] = {
     "drop_column": {"columns"},
     "impute": {"strategy", "value"},
     "clip_outliers": {"method", "factor"},
-    "cast_type": {"to"},
+    "cast_type": {"to", "on_invalid"},
     "parse_datetime": {"format"},
     "standardize_text": {"ops"},
 }
@@ -128,14 +128,25 @@ _TARGET_FORBIDDEN = {"impute", "clip_outliers", "cast_type", "parse_datetime"}  
 _SCALAR = (str, int, float, bool, type(None))
 
 
+def _positive(value: Any) -> bool:
+    """A positive finite number; the plan schema also accepts one written as text ("1.5")."""
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+        return False
+    try:
+        return 0 < float(value) < float("inf")
+    except ValueError:
+        return False
+
+
 def _param_problems(op: str, params: dict[str, Any]) -> list[str]:
     problems = [f"param {key!r} not allowed for {op}" for key in params if key not in _ALLOWED_PARAMS[op]]
     checks = {
         "strategy": lambda v: v in {"mean", "median", "mode", "constant"},
         "value": lambda v: isinstance(v, _SCALAR),  # a constant is data, written as a cell value
         "method": lambda v: v == "iqr",
-        "factor": lambda v: v is None or (isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0),
+        "factor": lambda v: v is None or _positive(v),
         "to": lambda v: v in {"int", "float", "str", "bool", "category"},
+        "on_invalid": lambda v: v == "error" or (v == "null" and params.get("to") in {"int", "float"}),
         "format": lambda v: v is None or isinstance(v, str),
         "ops": lambda v: isinstance(v, list) and set(v) <= {"trim", "lowercase", "collapse_spaces"},
         "columns": lambda v: isinstance(v, list) and all(isinstance(c, str) for c in v),
