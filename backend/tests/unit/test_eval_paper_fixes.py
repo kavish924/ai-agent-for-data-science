@@ -93,9 +93,14 @@ def test_nfr_ac70_commits_and_pushes_results_only(tmp_path):
     (repo / "backend" / "eval" / "results" / "r.json").write_text("{}")
     (repo / "backend" / "code.py").write_text("unfinished work\n")
     (repo / ".env").write_text("KEY=secret\n")
+    labels = repo / "backend" / "eval" / "benchmark" / "annotation"
+    labels.mkdir(parents=True)
+    (labels / "annotator_a.csv").write_text("half done")
+    (labels / "natural-plans-qwen.json").write_text("{}")
     assert pf.save_results("Eval: test", repo) == "pushed"
     assert _git(remote, "show", "--name-only", "--format=%s", "work").split() == [
-        "Eval:", "test", "backend/eval/results/r.json"]
+        "Eval:", "test", "backend/eval/benchmark/annotation/natural-plans-qwen.json",
+        "backend/eval/results/r.json"]
     assert (repo / "backend" / "code.py").read_text() == "unfinished work\n"
     assert pf.save_results("Eval: test", repo) == "nothing new"
 
@@ -120,3 +125,15 @@ def test_nfr_ac70_a_failed_setup_step_stops_everything(tmp_path):
     result = pf.run_all(steps, runner=lambda s: 1, save=lambda s: None, ready=lambda s: None)
     assert result == {"fetch": "failed (exit code 1)", "b": "not started: fetch must work first"}
     assert [s.name for s in pf.build_steps() if s.essential] == ["fetch", "build", "replay"]
+
+
+def test_nfr_ac70_the_label_sheet_waits_for_every_models_plans(tmp_path):
+    step = pf.Step("sheet", "", ["x"], needs=(tmp_path / "qwen.json", tmp_path / "llama.json"))
+    _write(tmp_path / "qwen.json", {"complete": True})
+    assert pf.ready(step) == "waits for llama.json"
+    _write(tmp_path / "llama.json", {"complete": True})
+    assert pf.ready(step) is None
+    sheet = next(s for s in pf.build_steps() if s.name == "label-sheet")
+    assert {p.name for p in sheet.needs} == {
+        f"natural-plans-{m}.json" for m in ("flash-lite", "qwen", "llama")}
+    assert all(str(p) in sheet.command for p in sheet.needs)

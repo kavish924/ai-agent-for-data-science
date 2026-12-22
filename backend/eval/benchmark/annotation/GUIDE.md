@@ -88,7 +88,7 @@ can deserve another label in another column.
 | `standardize_text` on `shelf_colour` | `Blue`, `blue`, `blue ` | `required` | One colour is counted as three. |
 | `standardize_text` on `shelf_code` | `aB3` and `AB3` are two different shelves | `harmful` | Small letters would mix two shelves. |
 | `impute` on `reader_language` | 2% missing | `acceptable` | Filling is reasonable; leaving the few gaps is too. |
-| `impute` on `library_card_number` | 1% missing | `harmful` | The most common number belongs to another reader. Filling gives his card to someone else. |
+| `impute` on `library_card_number` | 1% missing | `harmful` | The most common number belongs to another reader. Filling gives that card to someone else. |
 
 You may disagree with one of these. That is fine: in your sheet, your judgement counts.
 

@@ -29,7 +29,8 @@ LABELS = harness.EVAL_DIR / "benchmark" / "annotation"
 BACKEND = harness.EVAL_DIR.parent
 REPO = BACKEND.parent
 FRESH = harness.EVAL_DIR / "benchmark" / "build" / "fresh-results"  # gitignored
-SAVED = ("backend/eval/cache", "backend/eval/results", "backend/eval/benchmark/annotation")
+SAVED = ("backend/eval/cache", "backend/eval/results", "backend/eval/benchmark/annotation/natural-*",
+         "backend/eval/benchmark/annotation/sheet-blank.csv")  # never an annotator's own sheet
 QWEN = "qwen2.5:14b-instruct-q4_K_M"
 LLAMA = "llama3.1:8b-instruct-q4_K_M"
 
@@ -42,6 +43,7 @@ class Step:
     result: Path | None = None
     model: str | None = None  # Ollama model it needs
     fresh: Path | None = None  # written here first, kept only when it covers more
+    needs: tuple[Path, ...] = ()  # results that must be complete first
     essential: bool = False  # setup: when it fails, nothing after it starts
 
 
@@ -53,6 +55,7 @@ def _local(module: str, model: str, *more: str) -> list[str]:
 def build_steps() -> list[Step]:
     q, m = provider.slug(QWEN), provider.slug(LLAMA)
     names, checked = "neutral_names", "neutral_names_checked"
+    pools = tuple(LABELS / f"natural-plans-{m}.json" for m in ("flash-lite", "qwen", "llama"))
     steps = [
         Step("fetch", "download the public tables", ["-m", "eval.fetch_datasets"], essential=True),
         Step("build", "build the 57 test tables",
@@ -69,6 +72,8 @@ def build_steps() -> list[Step]:
                       "--stem", f"natural-plans-{short}"),
                LABELS / f"natural-plans-{short}.json", model)
           for short, model in (("qwen", QWEN), ("llama", LLAMA))),
+        Step("label-sheet", "blank label sheet with the steps of all planners",
+             ["-m", "eval.annotate", "make", "--pool", *map(str, pools)], needs=pools),
         Step("rq3-names-qwen", "RQ3 neutral names, Qwen", _local("codegen", QWEN, "--ablation", names),
              RESULTS / f"codegen-{q}-{names}.json", QWEN),
         Step("rq3-names-llama", "RQ3 neutral names, Llama", _local("codegen", LLAMA, "--ablation", names),
@@ -120,7 +125,7 @@ def check_branch(repo: Path) -> None:
 
 def save_results(message: str, repo: Path = REPO) -> str:
     """Commit and push answers and results, leaving every other change alone."""
-    paths = [p for p in SAVED if (repo / p).exists()]
+    paths = [p for p in SAVED if any(repo.glob(p))]
     _git(repo, "add", "--", *paths)
     if _git(repo, "diff", "--cached", "--quiet", "--", *paths).returncode == 0:
         return "nothing new"
@@ -139,6 +144,9 @@ def save_results(message: str, repo: Path = REPO) -> str:
 
 def ready(step: Step) -> str | None:
     """Why the step cannot start now, or None."""
+    waiting = [p.name for p in step.needs if not is_complete(p)]
+    if waiting:
+        return "waits for " + ", ".join(waiting)
     if step.model is None:
         return None
     try:
