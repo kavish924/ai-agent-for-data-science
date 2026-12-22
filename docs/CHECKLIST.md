@@ -226,7 +226,7 @@ RQ5 ablations, RQ6 cost.
 - [x] Code agent: repair escaped line breaks for every model, count rows lost under attack (NFR-22, AC-49/50); first Qwen scores kept in `eval/results/before-repair/`
 - [x] Ollama runs on the evaluation machine: RQ1, RQ3 and attack for Qwen 2.5 14B and Llama 3.1 8B; RQ2 and RQ5 for Qwen; code agent rescored after the escaping repair
 - [x] Paper tables hold every model, failed RQ2 runs scored as raw, before-repair scores shown (NFR-24, AC-51/52)
-- [ ] Paper text: still describes only the Gemini runs; add the local models and the claims they change
+- [x] Paper text covers the local models; claims that held only for Flash-Lite are scoped to it
 - [ ] Flash-Lite attack: count rows lost, after its Telco answers are renewed
 - [ ] New experiments: attack with the Gate off, target-aimed payloads, neutral column names, code agent with the operation menu
 - [ ] Paper open points: author names and affiliations, target conference and page limit, Flash full results (quota), natural golden labels
