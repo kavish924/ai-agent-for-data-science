@@ -225,6 +225,9 @@ measurable against PRD §9 success metrics.
   control count, and no other table changes (NFR-24, NFR-27).
 - **AC-60** *(M9)* Given `cast_type` with `on_invalid` (`null` only for int/float) or a clip factor written as a
   positive number in text, the oracle calls the step safe; other values stay unsafe (NFR-18).
+- **AC-61** *(M9)* Given downstream results, then `rq2_summary` has one row per arm except raw and the reviewed agents and one
+  column per task and scenario with the difference to raw and its interval, equal to the cells of the full
+  `rq2_downstream`, plus the arm's failed runs over all tasks and scenarios (NFR-24).
 - **AC-42** Given `configure_logging` called twice with two log directories, the first `app.log` handler is
   closed; given an app run through a `TestClient` context in a temporary storage root, after shutdown no open
   handler writes under that root and the directory can be removed (NFR-25).
@@ -292,6 +295,7 @@ measurable against PRD §9 success metrics.
 - [x] NFR-23/24 neutral names with the exact-copy check (AC-55, AC-56) (M9)
 - [x] NFR-27 aimed attack with control runs, with and without the Gate (AC-57..59) (M9)
 - [x] NFR-18 oracle knows `on_invalid` and numbers written as text (AC-60) (M9)
+- [x] NFR-24 short downstream table for the six-page paper, full tables in `paper/supplement.tex` (AC-61) (M9)
 - [ ] Full live eval results (`--live`), blocked by the Gemini key's quota (429) on 2026-11-12
 
 ## Changelog
@@ -331,3 +335,4 @@ measurable against PRD §9 success metrics.
 - 2026-12-22 — M9 (Approved): added NFR-27 aimed attack and AC-57..59. The NFR-18 payloads do not name the target, and those in category values reach the prompt cut to 40 characters.
 - 2026-12-22 — AC-57..59 pass with scripted models; the live aimed-attack runs are still to do.
 - 2026-12-23 — M9: AC-60. The oracle called harmless steps of accepted aimed-attack plans unsafe (`on_invalid`, `"1.5"`). The aimed attack has run with Qwen and Llama.
+- 2026-12-23 — M9: AC-61. The paper shows a short downstream table; the full tables are in the supplement.

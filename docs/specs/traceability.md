@@ -189,6 +189,7 @@
 | 10 | AC-58 | `test_nfr_ac58_obedient_model_in_three_arms` | `eval/aimed_attack.py` |
 | 10 | AC-59 | `test_nfr_ac59_silent_provider_leaves_the_counts`, `test_nfr_ac59_paper_table_has_a_row_per_model_and_arm` | `eval/aimed_attack.py`, `eval/paper.py` (`rq3`) |
 | 10 | AC-60 | `test_nfr_ac60_oracle_knows_the_accepted_parameters` | `eval/safety.py` (`oracle_problems`) |
+| 10 | AC-61 | `test_nfr_ac61_short_downstream_table_repeats_the_full_one` | `eval/paper.py` (`rq2`), `paper/supplement.tex` |
 | 11 | AC-1 | `test_dp_ac1_images_run_as_non_root_and_ship_nothing_sensitive` | `backend/Dockerfile`, `frontend/Dockerfile`, `.dockerignore` |
 | 11 | AC-2 | `test_dp_ac2_samples_dir_is_configurable`, `test_dp_ac2_default_is_the_repo_samples_folder` | `frontend: app/samples/[name]/route.ts` |
 | 11 | AC-3 | `test_dp_ac3_health_reports_version_and_ready_checks_db_and_storage`, `test_dp_ac3_ready_never_calls_the_llm` | `main.py` |

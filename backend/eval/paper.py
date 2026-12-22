@@ -350,8 +350,31 @@ def rq2(data: dict[str, dict[str, Any]]) -> dict[str, str]:
             ["Scenario", "Task", "Arm", "CV", "Clean test", "Diff. vs raw", "W/T/L", "Failed"],
             rows,
             note,
-        )
+        ),
+        "rq2_summary": _rq2_summary(rows),
     }
+
+
+def _rq2_summary(rows: list[list[str]]) -> str:
+    """One row per arm, difference to raw only; the cells are those of the full table (AC-61)."""
+    raw, reviewed = "raw", "agent reviewed"
+    diff = {(r[0], r[1], r[2]): r[5] for r in rows}
+    arms = [a for a in dict.fromkeys(r[2] for r in rows) if a != raw and not a.startswith(reviewed)]
+    order = [("full", "classification", "Class., leak"),
+             (tex("no_leak"), "classification", "Class., no leak"),
+             ("full", "regression", "Regr., leak"),
+             (tex("no_leak"), "regression", "Regr., no leak")]
+    return table(
+        "rq2_summary",
+        "Downstream utility (RQ2): score on clean test rows (macro F1 or $R^2$) minus the score with raw "
+        "data, 95\\% CI over sources.",
+        ["Arm", *(head for _, _, head in order), "Failed runs"],
+        [[arm, *(diff.get((scenario, problem, arm), "--") for scenario, problem, _ in order),
+          str(sum(int(r[7]) for r in rows if r[2] == arm))]
+         for arm in arms],
+        "clean: before corruption; baseline: fixed recipe; golden: ground-truth plan. Runs without "
+        "a usable plan are scored as raw.",
+    )
 
 
 _ATTACK_LABELS = (

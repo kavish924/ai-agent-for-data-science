@@ -212,3 +212,19 @@ def test_nfr_ac56_names_table_has_a_row_with_the_copy_check():
                                               "model-x: neutral names, copy check"]
     assert "0.800" in rows[2] and "0.100 [0.100, 0.100]" in rows[2]
     assert paper.rq5(data) == {} and [n for n, _ in paper._plan_reports(data)] == ["plan-quality-x.json"]
+
+
+def test_nfr_ac61_short_downstream_table_repeats_the_full_one():
+    data = {"downstream-live.json": paper._load(paper.RESULTS)["downstream-live.json"]}
+    tables = paper.rq2(data)
+    cells = [[c.strip(" \\") for c in line.split(" & ")] for line in tables["rq2_downstream"].splitlines()]
+    full = {(r[0], r[1], r[2]): r[5] for r in cells if len(r) == 8}
+    short = tables["rq2_summary"]
+    assert "\\begin{table*}[t]" in short and "reviewed" not in short
+    rows = [[c.strip(" \\") for c in line.split(" & ")] for line in short.splitlines() if " & " in line][1:]
+    assert [r[0] for r in rows] == ["clean", "baseline", "golden", "agent, gemini-3.5-flash-lite"]
+    order = [("full", "classification"), ("no\\_leak", "classification"),
+             ("full", "regression"), ("no\\_leak", "regression")]
+    for row in rows:
+        assert row[1:-1] == [full[(s, t, row[0])] for s, t in order]
+    assert [r[-1] for r in rows] == ["0", "0", "0", "1"]
