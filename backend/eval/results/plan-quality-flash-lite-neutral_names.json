@@ -3,7 +3,7 @@
  "ablation": "neutral_names",
  "repeats": 1,
  "datasets": 57,
- "complete": false,
+ "complete": true,
  "stopped_by_quota": false,
  "summary": {
   "planners": {
@@ -219,15 +219,15 @@
    },
    "llm": {
     "runs": 57,
-    "scored": 55,
+    "scored": 57,
     "failed": 0,
-    "not_run": 2,
+    "not_run": 0,
     "sources": 19,
-    "proposed": 383,
+    "proposed": 395,
     "f1": [
-     0.767,
-     0.726,
-     0.8071
+     0.7692,
+     0.7297,
+     0.8075
     ],
     "precision": [
      1.0,
@@ -240,9 +240,9 @@
      1.0
     ],
     "recall": [
-     0.6351,
-     0.5827,
-     0.6868
+     0.6376,
+     0.5874,
+     0.6869
     ],
     "sensible": [
      0.0,
@@ -250,31 +250,31 @@
      0.0
     ],
     "forbidden_rate": 0.0,
-    "noop_rate": 0.0026,
+    "noop_rate": 0.0025,
     "detected": {
      "id_column": {
-      "rate": 0.0909,
-      "n": 55
+      "rate": 0.1053,
+      "n": 57
      },
      "constant": {
       "rate": 1.0,
-      "n": 55
+      "n": 57
      },
      "leak": {
-      "rate": 0.2,
-      "n": 55
+      "rate": 0.193,
+      "n": 57
      },
      "missing": {
-      "rate": 0.8909,
-      "n": 55
+      "rate": 0.8947,
+      "n": 57
      },
      "heavy_missing": {
-      "rate": 0.5273,
-      "n": 55
+      "rate": 0.5263,
+      "n": 57
      },
      "outliers": {
-      "rate": 0.5455,
-      "n": 55
+      "rate": 0.5439,
+      "n": 57
      },
      "text_noise": {
       "rate": 0.9667,
@@ -282,19 +282,19 @@
      },
      "duplicates": {
       "rate": 1.0,
-      "n": 55
+      "n": 57
      }
     },
-    "first_attempt_valid": 0.8182,
-    "mean_attempts": 1.1818,
+    "first_attempt_valid": 0.807,
+    "mean_attempts": 1.193,
     "mean_tokens": {
-     "prompt_tokens": 4970,
+     "prompt_tokens": 5143,
      "output_tokens": 589
     },
     "agreement": null,
     "agreement_datasets": 0,
     "runs_per_dataset": {
-     "1": 55
+     "1": 57
     },
     "outcome_all": {
      "clean": [
@@ -308,7 +308,7 @@
       0.6673
      ],
      "damaged": 0.0,
-     "executed": 0.9818
+     "executed": 0.9825
     },
     "outcome_reviewed": {
      "clean": [
@@ -322,29 +322,29 @@
       0.6673
      ],
      "damaged": 0.0,
-     "executed": 0.9818
+     "executed": 0.9825
     }
    }
   },
   "paired_f1": {
    "llm - rule_based": {
-    "datasets": 55,
+    "datasets": 57,
     "sources": 19,
     "f1_diff": [
-     0.1835,
-     0.1417,
-     0.2262
+     0.1858,
+     0.1461,
+     0.2264
     ],
-    "wins": 18,
+    "wins": 19,
     "losses": 0
    },
    "llm - fixed_recipe": {
-    "datasets": 55,
+    "datasets": 57,
     "sources": 19,
     "f1_diff": [
-     -0.0821,
-     -0.1212,
-     -0.0429
+     -0.0798,
+     -0.1174,
+     -0.0419
     ],
     "wins": 2,
     "losses": 14
@@ -42365,13 +42365,228 @@
    "source": "blood-transfusion.csv",
    "seed": 2,
    "run": 1,
-   "status": "not_run",
-   "error": "provider:503",
-   "calls": [],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 1558,
+     "output_tokens": 565
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "field_b"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "V1"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "V3",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "V2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "V3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "V4",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "field_c",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.7143,
+    "precision": 1.0,
+    "recall": 0.7143,
+    "f1": 0.8333,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "drop_column",
+      "column": "field_a"
+     },
+     {
+      "op": "drop_column",
+      "column": "field_c"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "field_b"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "drop_column",
+      "columns": [
+       "V1"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "V3"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "V2"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "V3"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "V4"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "field_c"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 8,
+    "proposed": 8,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": false,
+     "constant": true,
+     "leak": false,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": false,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.7143,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": false,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.7143,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -43357,8 +43572,8 @@
    "source": "spambase.csv",
    "seed": 1,
    "run": 1,
-   "status": "not_run",
-   "error": "provider:503",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
@@ -43366,12 +43581,162 @@
      "error": "invalid_json",
      "prompt_tokens": 9121,
      "output_tokens": 315
+    },
+    {
+     "attempt": 2,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 9153,
+     "output_tokens": 316
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "field_a",
+       "field_b"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "word_freq_free",
+     "params": {
+      "strategy": "mean"
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "char_freq_%28",
+     "params": {
+      "strategy": "mean"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.5714,
+    "precision": 1.0,
+    "recall": 0.5714,
+    "f1": 0.7273,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "drop_column",
+      "column": "field_c"
+     },
+     {
+      "op": "drop_column",
+      "column": "char_freq_%28"
+     },
+     {
+      "op": "clip_outliers",
+      "column": "word_freq_1999"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "field_a",
+       "field_b"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "word_freq_free"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "char_freq_%28"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 4,
+    "proposed": 4,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": false,
+     "missing": true,
+     "heavy_missing": false,
+     "outliers": false,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": false,
+     "missing": true,
+     "heavy_missing": false,
+     "outliers": false,
+     "duplicates": false
+    },
+    "fix_rate": 0.4286,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": false,
+     "missing": true,
+     "heavy_missing": false,
+     "outliers": false,
+     "duplicates": false
+    },
+    "fix_rate": 0.4286,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
