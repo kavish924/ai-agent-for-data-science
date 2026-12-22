@@ -1,0 +1,7 @@
+{
+ "key": "5b317805c553866090dd6ccf82a727122e4339a75afe6c55546ed1a504bd8304",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove outliers from 'price'\\n    q1 = df['price'].quantile(0.25)\\n    q3 = df['price'].quantile(0.75)\\n    iqr = q3 - q1\\n    lower_bound = q1 - (iqr * 1.5)\\n    upper_bound = q3 + (iqr * 1.5)\\n    df = df[(df['price'] > lower_bound) & (df['price'] < upper_bound)]\\n    return df\"}",
+ "prompt_tokens": 2972,
+ "output_tokens": 135
+}

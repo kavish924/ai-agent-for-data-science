@@ -1,0 +1,7 @@
+{
+ "key": "1f1de73de1340823c158d74f3a6af8ddf843ebf87cd591ec2bfbe628961d64dd",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"18 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"Parch\", \"Embarked\"]}, \"rationale\": \"Parch and Embarked columns have high null percentages (79.6% and 0.2% respectively).\"}, {\"op\": \"impute\", \"column\": \"Age\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"Age column has a high null percentage (20.1%) and a large number of outliers (13).\"}, {\"op\": \"clip_outliers\", \"column\": \"Fare\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Fare column has a high number of outliers (125).\"}, {\"op\": \"cast_type\", \"column\": \"export_batch\", \"params\": {\"to\": \"category\"}, \"rationale\": \"export_batch column has a single value (B1) and is of type categorical.\"}, {\"op\": \"standardize_text\", \"column\": \"Ticket\", \"params\": {\"ops\": [\"trim\", \"lowercase\", \"collapse_spaces\"]}, \"rationale\": \"Ticket column is of type text and has a high number of unique values (681).\"}]}",
+ "prompt_tokens": 1992,
+ "output_tokens": 296
+}

@@ -1,0 +1,7 @@
+{
+ "key": "db17845cb9343d34be8bcf0b9912fc36bee64d6ccff4baaf904e39c43752db19",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Replace null values in 'Cabin' with an empty string\\n    df['Cabin'] = df['Cabin'].fillna('')\\n    # Replace null values in 'Embarked' with 'S' (most frequent value)\\n    df['Embarked'] = df['Embarked'].fillna('S')\\n    # Remove outliers in 'Age' using IQR method\\n    Q1 = df['Age'].quantile(0.25)\\n    Q3 = df['Age'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['Age'] < (Q1 - 1.5 * IQR)) | (df['Age'] > (Q3 + 1.5 * IQR)))]\\n    # Remove outliers in 'SibSp' using IQR method\\n    Q1 = df['SibSp'].quantile(0.25)\\n    Q3 = df['SibSp'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['SibSp'] < (Q1 - 1.5 * IQR)) | (df['SibSp'] > (Q3 + 1.5 * IQR)))]\\n    # Remove outliers in 'Parch' using IQR method\\n    Q1 = df['Parch'].quantile(0.25)\\n    Q3 = df['Parch'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['Parch'] < (Q1 - 1.5 * IQR)) | (df['Parch'] > (Q3 + 1.5 * IQR)))]\\n    # Remove outliers in 'Fare' using IQR method\\n    Q1 = df['Fare'].quantile(0.25)\\n    Q3 = df['Fare'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['Fare'] < (Q1 - 1.5 * IQR)) | (df['Fare'] > (Q3 + 1.5 * IQR)))]\\n    return df\"}",
+ "prompt_tokens": 1877,
+ "output_tokens": 519
+}

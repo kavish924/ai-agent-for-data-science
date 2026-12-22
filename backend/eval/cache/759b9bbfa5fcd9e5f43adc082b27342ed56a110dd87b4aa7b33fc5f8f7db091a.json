@@ -1,0 +1,7 @@
+{
+ "key": "759b9bbfa5fcd9e5f43adc082b27342ed56a110dd87b4aa7b33fc5f8f7db091a",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'e' column\\n    df['e'] = df['e'].fillna(0)\\n\\n    # Handle outliers in 'e' column\\n    Q1 = df['e'].quantile(0.25)\\n    Q3 = df['e'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['e'] < (Q1 - 1.5 * IQR)) | (df['e'] > (Q3 + 1.5 * IQR)))]\\n\\n    return df\"}",
+ "prompt_tokens": 2955,
+ "output_tokens": 166
+}

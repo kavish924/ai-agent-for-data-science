@@ -1,0 +1,7 @@
+{
+ "key": "17612e7886c92ac015915ded1a459385cd015dddee128b1e30b6b6c8429d3bf5",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"42 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"defects_copy\"]}, \"rationale\": \"defects_copy is a duplicate of the target column 'defects'.\"}, {\"op\": \"impute\", \"column\": \"e\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"80.0% of 'e' are null.\"}, {\"op\": \"clip_outliers\", \"column\": \"l\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"10.0% of 'l' are null and 19 outliers found.\"}, {\"op\": \"cast_type\", \"column\": \"export_batch\", \"params\": {\"to\": \"category\"}, \"rationale\": \"export_batch is a single-value column.\"}, {\"op\": \"standardize_text\", \"column\": \"export_batch\", \"params\": {\"ops\": [\"trim\", \"lowercase\", \"collapse_spaces\"]}, \"rationale\": \"export_batch is a categorical column.\"}]}",
+ "prompt_tokens": 3224,
+ "output_tokens": 260
+}

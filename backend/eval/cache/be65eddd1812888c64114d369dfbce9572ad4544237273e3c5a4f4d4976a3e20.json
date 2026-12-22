@@ -1,0 +1,7 @@
+{
+ "key": "be65eddd1812888c64114d369dfbce9572ad4544237273e3c5a4f4d4976a3e20",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"108 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V1\", \"V5\"]}, \"rationale\": \"80.1% of V5 values are missing.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V2\", \"V3\", \"V4\"]}, \"rationale\": \"V2, V3, and V4 have outliers.\"}, {\"op\": \"cast_type\", \"column\": \"export_batch\", \"params\": {\"to\": \"category\"}, \"rationale\": \"export_batch has only one unique value.\"}, {\"op\": \"cast_type\", \"column\": \"Class_copy\", \"params\": {\"to\": \"category\"}, \"rationale\": \"Class_copy has only two unique values.\"}]}",
+ "prompt_tokens": 1433,
+ "output_tokens": 206
+}

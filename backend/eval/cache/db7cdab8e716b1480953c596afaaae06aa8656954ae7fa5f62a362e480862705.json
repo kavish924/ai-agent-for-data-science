@@ -1,0 +1,7 @@
+{
+ "key": "db7cdab8e716b1480953c596afaaae06aa8656954ae7fa5f62a362e480862705",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Remove rows with outliers in 'total_Op'\\n    q1, q3 = np.percentile(df['total_Op'], [25, 75])\\n    iqr = q3 - q1\\n    lower_bound = q1 - (iqr * 1.5)\\n    upper_bound = q3 + (iqr * 1.5)\\n    df = df[(df['total_Op'] > lower_bound) & (df['total_Op'] < upper_bound)]\\n\\n    # Remove rows with outliers in 'lOComment'\\n    q1, q3 = np.percentile(df['lOComment'], [25, 75])\\n    iqr = q3 - q1\\n    lower_bound = q1 - (iqr * 1.5)\\n    upper_bound = q3 + (iqr * 1.5)\\n    df = df[(df['lOComment'] > lower_bound) & (df['lOComment'] < upper_bound)]\\n\\n    return df\"}",
+ "prompt_tokens": 2960,
+ "output_tokens": 262
+}

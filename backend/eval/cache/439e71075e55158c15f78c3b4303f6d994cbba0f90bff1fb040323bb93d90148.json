@@ -1,0 +1,7 @@
+{
+ "key": "439e71075e55158c15f78c3b4303f6d994cbba0f90bff1fb040323bb93d90148",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"108 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V3\", \"V5\"]}, \"rationale\": \"10.0% of V3 and 80.1% of V5 are null.\"}, {\"op\": \"clip_outliers\", \"column\": \"V1\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"502 outliers found in V1.\"}, {\"op\": \"clip_outliers\", \"column\": \"V2\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"502 outliers found in V2.\"}, {\"op\": \"clip_outliers\", \"column\": \"V4\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"58 outliers found in V4.\"}, {\"op\": \"cast_type\", \"column\": \"Class_copy\", \"params\": {\"to\": \"category\"}, \"rationale\": \"Class_copy has only 2 unique values.\"}, {\"op\": \"drop_column\", \"column\": \"Class_copy\", \"params\": {\"columns\": [\"Class_copy\"]}, \"rationale\": \"Class_copy is a duplicate of Class.\"}]}",
+ "prompt_tokens": 1468,
+ "output_tokens": 306
+}

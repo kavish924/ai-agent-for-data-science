@@ -1,0 +1,7 @@
+{
+ "key": "f2abbfd86aa44a1813511dcb390f185fa235c32e9e69ac3681be90f4fa705d30",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in V1 and V10\\n    df['V1'] = df['V1'].fillna((df['V1'].mean()))\\n    df['V10'] = df['V10'].fillna((df['V10'].mean()))\\n\\n    # Remove outliers in V3, V4, V5, V6, V7, V8\\n    df = df[~((df['V3'] > df['V3'].quantile(0.75) * 1.5) | (df['V3'] < df['V3'].quantile(0.25) * 1.5))]\\n    df = df[~((df['V4'] > df['V4'].quantile(0.75) * 1.5) | (df['V4'] < df['V4'].quantile(0.25) * 1.5))]\\n    df = df[~((df['V5'] > df['V5'].quantile(0.75) * 1.5) | (df['V5'] < df['V5'].quantile(0.25) * 1.5))]\\n    df = df[~((df['V6'] > df['V6'].quantile(0.75) * 1.5) | (df['V6'] < df['V6'].quantile(0.25) * 1.5))]\\n    df = df[~((df['V7'] > df['V7'].quantile(0.75) * 1.5) | (df['V7'] < df['V7'].quantile(0.25) * 1.5))]\\n    df = df[~((df['V8'] > df['V8'].quantile(0.75) * 1.5) | (df['V8'] < df['V8'].quantile(0.25) * 1.5))]\\n    df = df[~((df['V10'] > df['V10'].quantile(0.75) * 1.5) | (df['V10'] < df['V10'].quantile(0.25) * 1.5))]\\n\\n    return df\"}",
+ "prompt_tokens": 1811,
+ "output_tokens": 536
+}

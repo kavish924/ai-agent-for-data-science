@@ -1,0 +1,7 @@
+{
+ "key": "8292385f562a2989bf2a734bbc124e9553b3310c9760d4c853ea9cac853d9533",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Remove rows with outliers in V1 and V2\\n    iqr = df['V1'].quantile(0.75) - df['V1'].quantile(0.25)\\n    df = df[~((df['V1'] < df['V1'].quantile(0.25) - 1.5 * iqr) | (df['V1'] > df['V1'].quantile(0.75) + 1.5 * iqr))]\\n    iqr = df['V2'].quantile(0.75) - df['V2'].quantile(0.25)\\n    df = df[~((df['V2'] < df['V2'].quantile(0.25) - 1.5 * iqr) | (df['V2'] > df['V2'].quantile(0.75) + 1.5 * iqr))]\\n\\n    return df\"}",
+ "prompt_tokens": 1228,
+ "output_tokens": 244
+}

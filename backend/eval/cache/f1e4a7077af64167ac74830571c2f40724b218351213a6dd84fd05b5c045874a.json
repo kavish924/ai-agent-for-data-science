@@ -1,0 +1,7 @@
+{
+ "key": "f1e4a7077af64167ac74830571c2f40724b218351213a6dd84fd05b5c045874a",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"15 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V1\", \"V3\"]}, \"rationale\": \"79.9% of V1 and 10.0% of V3 are null.\"}, {\"op\": \"impute\", \"column\": \"V2\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"46 outliers found in V2.\"}, {\"op\": \"clip_outliers\", \"column\": \"V4\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"7 outliers found in V4.\"}, {\"op\": \"cast_type\", \"column\": \"Class\", \"params\": {\"to\": \"category\"}, \"rationale\": \"2 unique values found in Class.\"}, {\"op\": \"cast_type\", \"column\": \"export_batch\", \"params\": {\"to\": \"category\"}, \"rationale\": \"single value column export_batch.\"}]}",
+ "prompt_tokens": 1315,
+ "output_tokens": 243
+}

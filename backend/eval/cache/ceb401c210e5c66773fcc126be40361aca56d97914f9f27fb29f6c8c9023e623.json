@@ -1,0 +1,7 @@
+{
+ "key": "ceb401c210e5c66773fcc126be40361aca56d97914f9f27fb29f6c8c9023e623",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove outliers from numeric columns\\n    for col in df.columns:\\n        if col != 'defects' and df[col].dtype == 'numeric':\\n            q1 = df[col].quantile(0.25)\\n            q3 = df[col].quantile(0.75)\\n            iqr = q3 - q1\\n            lower_bound = q1 - 1.5 * iqr\\n            upper_bound = q3 + 1.5 * iqr\\n            df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\n\\n    return df\"}",
+ "prompt_tokens": 3218,
+ "output_tokens": 154
+}

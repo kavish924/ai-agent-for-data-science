@@ -1,0 +1,7 @@
+{
+ "key": "5b67fc5c1a2e22159e85316a4328ca6d4fe2c32983b7b5498a58970bddb52799",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Handle missing values in 'Age'\\n    df['Age'] = df['Age'].interpolate(method='linear', limit_direction='both')\\n\\n    # Handle missing values in 'Cabin'\\n    df['Cabin'] = df['Cabin'].fillna('U')\\n\\n    # Handle missing values in 'Embarked'\\n    df['Embarked'] = df['Embarked'].fillna('S')\\n\\n    return df\"}",
+ "prompt_tokens": 1876,
+ "output_tokens": 119
+}

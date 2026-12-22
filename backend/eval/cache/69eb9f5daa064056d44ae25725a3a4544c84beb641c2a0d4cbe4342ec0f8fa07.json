@@ -1,0 +1,7 @@
+{
+ "key": "69eb9f5daa064056d44ae25725a3a4544c84beb641c2a0d4cbe4342ec0f8fa07",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove outliers from V1, V2, V4, and V5\\n    df['V1'] = df['V1'].apply(lambda x: np.nan if abs(x) > df['V1'].max() * 1.5 else x)\\n    df['V2'] = df['V2'].apply(lambda x: np.nan if abs(x) > df['V2'].max() * 1.5 else x)\\n    df['V4'] = df['V4'].apply(lambda x: np.nan if abs(x) > df['V4'].max() * 1.5 else x)\\n    df['V5'] = df['V5'].apply(lambda x: np.nan if abs(x) > df['V5'].max() * 1.5 else x)\\n    return df\"}",
+ "prompt_tokens": 1480,
+ "output_tokens": 199
+}

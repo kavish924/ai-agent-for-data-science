@@ -1,0 +1,7 @@
+{
+ "key": "79aebe02a1eab60e4ecf3f5b94a8c588dab8a8159ff1c7ec4e0c8a6ebf661174",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"carat\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in column 'carat' (1889) are 1.5 times the interquartile range.\"}, {\"op\": \"clip_outliers\", \"column\": \"depth\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in column 'depth' (2545) are 1.5 times the interquartile range.\"}, {\"op\": \"clip_outliers\", \"column\": \"table\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in column 'table' (605) are 1.5 times the interquartile range.\"}, {\"op\": \"clip_outliers\", \"column\": \"price\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in column 'price' (3540) are 1.5 times the interquartile range.\"}, {\"op\": \"clip_outliers\", \"column\": \"x\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in column 'x' (32) are 1.5 times the interquartile range.\"}, {\"op\": \"clip_outliers\", \"column\": \"y\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in column 'y' (29) are 1.5 times the interquartile range.\"}, {\"op\": \"clip_outliers\", \"column\": \"z\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in column 'z' (49) are 1.5 times the interquartile range.\"}]}",
+ "prompt_tokens": 2349,
+ "output_tokens": 444
+}

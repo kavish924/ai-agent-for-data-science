@@ -1,0 +1,7 @@
+{
+ "key": "2f07b9a92a3ed9cd7c5d5c6d5ae1aa8d35fa78a3420fa9c561728973b9e0d340",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{ \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Define the outlier method\\n    def outlier_method(x, factor=1.5):\\n        q1 = x.quantile(0.25)\\n        q3 = x.quantile(0.75)\\n        iqr = q3 - q1\\n        lower_bound = q1 - factor * iqr\\n        upper_bound = q3 + factor * iqr\\n        return x[(x >= lower_bound) & (x <= upper_bound)]\\n\\n    # Apply the outlier method to numeric columns\\n    for col in df.select_dtypes(include=['number']).columns:\\n        if df[col].nunique() > 2:\\n            df[col] = outlier_method(df[col])\\n\\n    return df\" }",
+ "prompt_tokens": 4240,
+ "output_tokens": 177
+}

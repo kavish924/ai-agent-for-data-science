@@ -1,0 +1,7 @@
+{
+ "key": "a47b33bdc385de65d5b7782881e5b62d3148e66bd1bbed927b6647a93eb5fb20",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"141 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"Churn_copy\"]}, \"rationale\": \"Churn_copy is a duplicate of the target column Churn.\"}, {\"op\": \"cast_type\", \"column\": \"TotalCharges\", \"params\": {\"to\": \"float\", \"on_invalid\": \"null\"}, \"rationale\": \"11 unparseable values in TotalCharges.\"}, {\"op\": \"clip_outliers\", \"column\": \"MonthlyCharges\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"70 outliers in MonthlyCharges.\"}, {\"op\": \"impute\", \"column\": \"SeniorCitizen\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"79.9% nulls in SeniorCitizen.\"}, {\"op\": \"standardize_text\", \"column\": \"gender\", \"params\": {\"ops\": [\"trim\", \"lowercase\", \"collapse_spaces\"]}, \"rationale\": \"2 categories in gender.\"}]}",
+ "prompt_tokens": 3269,
+ "output_tokens": 260
+}

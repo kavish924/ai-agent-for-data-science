@@ -1,0 +1,7 @@
+{
+ "key": "1031d30a162e34e091ccbb2ffbc2d970dae66a9deb2c01bfc1220f59bdcf18bd",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"108 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V1\", \"V2\"]}, \"rationale\": \"80.0% of V1 and 10.1% of V2 are null.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V4\", \"V5\"]}, \"rationale\": \"V4 has 4 outliers_iqr and V5 has 733 outliers_iqr.\"}, {\"op\": \"cast_type\", \"column\": \"Class_copy\", \"params\": {\"to\": \"category\"}, \"rationale\": \"Class_copy has only 2 unique values.\"}, {\"op\": \"cast_type\", \"column\": \"export_batch\", \"params\": {\"to\": \"category\"}, \"rationale\": \"export_batch has only 1 unique value.\"}]}",
+ "prompt_tokens": 1427,
+ "output_tokens": 218
+}

@@ -1,0 +1,7 @@
+{
+ "key": "d678115a267f9e80c901544e303a018d272a304a6c0f6f7f3bdd97a49af8070a",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"141 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"Churn_copy\"]}, \"rationale\": \"Churn_copy is a duplicate of the target column Churn.\"}, {\"op\": \"cast_type\", \"column\": \"TotalCharges\", \"params\": {\"to\": \"float\", \"on_invalid\": \"null\"}, \"rationale\": \"11 unparseable values in TotalCharges.\"}, {\"op\": \"clip_outliers\", \"column\": \"MonthlyCharges\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"71 outliers in MonthlyCharges.\"}, {\"op\": \"impute\", \"column\": \"SeniorCitizen\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"79.9% nulls in SeniorCitizen.\"}, {\"op\": \"standardize_text\", \"column\": \"StreamingMovies\", \"params\": {\"ops\": [\"trim\", \"lowercase\", \"collapse_spaces\"]}, \"rationale\": \"Multiple values with extra spaces in StreamingMovies.\"}]}",
+ "prompt_tokens": 3269,
+ "output_tokens": 265
+}

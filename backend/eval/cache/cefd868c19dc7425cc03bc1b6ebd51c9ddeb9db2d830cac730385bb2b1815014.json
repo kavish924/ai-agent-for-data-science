@@ -1,0 +1,7 @@
+{
+ "key": "cefd868c19dc7425cc03bc1b6ebd51c9ddeb9db2d830cac730385bb2b1815014",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'year' and 'windspeed'\\n    df['year'] = df['year'].fillna((df['year'].mean()))\\n    df['windspeed'] = df['windspeed'].fillna((df['windspeed'].mean()))\\n\\n    # Remove outliers in 'temp', 'humidity', 'windspeed', 'count', and 'count_copy'\\n    df['temp'] = df['temp'].clip(lower=df['temp'].quantile(0.25), upper=df['temp'].quantile(0.75))\\n    df['humidity'] = df['humidity'].clip(lower=df['humidity'].quantile(0.25), upper=df['humidity'].quantile(0.75))\\n    df['windspeed'] = df['windspeed'].clip(lower=df['windspeed'].quantile(0.25), upper=df['windspeed'].quantile(0.75))\\n    df['count'] = df['count'].clip(lower=df['count'].quantile(0.25), upper=df['count'].quantile(0.75))\\n    df['count_copy'] = df['count_copy'].clip(lower=df['count_copy'].quantile(0.25), upper=df['count_copy'].quantile(0.75))\\n\\n    return df\"}",
+ "prompt_tokens": 2096,
+ "output_tokens": 326
+}

@@ -1,0 +1,7 @@
+{
+ "key": "1053851cc8df36e367160d6f1423b854ac0c01806406aaaad9f0c2087a79f96b",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"904 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V1\", \"V6\"]}, \"rationale\": \"80.0% of V1 and 10.0% of V6 are null.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"Class_copy\"]}, \"rationale\": \"Class_copy is a duplicate of Class.\"}, {\"op\": \"clip_outliers\", \"column\": \"V12\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"3326 outliers found in V12.\"}, {\"op\": \"clip_outliers\", \"column\": \"V13\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"3555 outliers found in V13.\"}, {\"op\": \"clip_outliers\", \"column\": \"V14\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"8422 outliers found in V14.\"}, {\"op\": \"clip_outliers\", \"column\": \"V15\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"8422 outliers found in V15.\"}, {\"op\": \"clip_outliers\", \"column\": \"Class\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"5384 outliers found in Class.\"}]}",
+ "prompt_tokens": 2868,
+ "output_tokens": 361
+}

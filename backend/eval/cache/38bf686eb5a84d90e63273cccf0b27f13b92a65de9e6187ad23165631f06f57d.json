@@ -1,0 +1,7 @@
+{
+ "key": "38bf686eb5a84d90e63273cccf0b27f13b92a65de9e6187ad23165631f06f57d",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Remove rows with null values in columns V22 and V27\\n    df = df.dropna(subset=['V22', 'V27'])\\n\\n    # Remove outliers in columns V1 to V30\\n    for col in df.columns:\\n        if col not in ['Class', 'export_batch', 'V22', 'V27']:\\n            q1 = df[col].quantile(0.25)\\n            q3 = df[col].quantile(0.75)\\n            iqr = q3 - q1\\n            lower_bound = q1 - 1.5 * iqr\\n            upper_bound = q3 + 1.5 * iqr\\n            df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\n\\n    return df\"}",
+ "prompt_tokens": 3958,
+ "output_tokens": 210
+}

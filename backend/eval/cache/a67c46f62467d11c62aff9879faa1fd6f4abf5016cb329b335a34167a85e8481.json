@@ -1,0 +1,7 @@
+{
+ "key": "a67c46f62467d11c62aff9879faa1fd6f4abf5016cb329b335a34167a85e8481",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in columns V22 and V27\\n    df['V22'] = df['V22'].fillna(df['V22'].mean())\\n    df['V27'] = df['V27'].fillna(df['V27'].mean())\\n\\n    # Handle outliers in columns V1 to V30\\n    for col in df.columns:\\n        if col not in ['Class', 'export_batch', 'V22', 'V27']:\\n            Q1 = df[col].quantile(0.25)\\n            Q3 = df[col].quantile(0.75)\\n            IQR = Q3 - Q1\\n            df = df[~((df[col] < (Q1 - 1.5 * IQR)) | (df[col] > (Q3 + 1.5 * IQR)))]\\n\\n    return df\"}",
+ "prompt_tokens": 3994,
+ "output_tokens": 225
+}

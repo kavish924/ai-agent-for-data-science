@@ -1,0 +1,7 @@
+{
+ "key": "3e23aae76b751818423245600828f53e55d5606b1fea3012e0b686fbe5e07a92",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'insu' and 'mass' columns\\n    df['insu'] = df['insu'].fillna(df['insu'].mean())\\n    df['mass'] = df['mass'].fillna(df['mass'].mean())\\n\\n    # Remove outliers in 'preg', 'plas', 'pres', 'skin', 'insu', 'mass', 'pedi', 'age' columns\\n    iqr = 1.5\\n    for col in ['preg', 'plas', 'pres', 'skin', 'insu', 'mass', 'pedi', 'age']:\\n        Q1 = df[col].quantile(0.25)\\n        Q3 = df[col].quantile(0.75)\\n        IQR = Q3 - Q1\\n        df = df[~((df[col] < (Q1 - iQR)) | (df[col] > (Q3 + iQR)))]\\n\\n    return df\"}",
+ "prompt_tokens": 1546,
+ "output_tokens": 249
+}

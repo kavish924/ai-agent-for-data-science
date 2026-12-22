@@ -1,0 +1,7 @@
+{
+ "key": "a0ced15858e39f0536c2c1d745f5bbe4c102d71c284fe87b89a725faaee5be46",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in MAX.LENGTH_RECTANGULARITY\\n    df['MAX.LENGTH_RECTANGULARITY'] = df['MAX.LENGTH_RECTANGULARITY'].fillna(df['MAX.LENGTH_RECTANGULARITY'].mean())\\n\\n    # Handle missing values in KURTOSIS_ABOUT_MAJOR\\n    df['KURTOSIS_ABOUT_MAJOR'] = df['KURTOSIS_ABOUT_MAJOR'].fillna(df['KURTOSIS_ABOUT_MAJOR'].mean())\\n\\n    return df\"}",
+ "prompt_tokens": 2754,
+ "output_tokens": 140
+}

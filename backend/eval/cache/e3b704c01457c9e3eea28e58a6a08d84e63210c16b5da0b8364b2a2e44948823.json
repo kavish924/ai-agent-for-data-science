@@ -1,0 +1,7 @@
+{
+ "key": "e3b704c01457c9e3eea28e58a6a08d84e63210c16b5da0b8364b2a2e44948823",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove outliers from 'total_bedrooms'\\n    q1, q3 = df['total_bedrooms'].quantile([0.25, 0.75])\\n    iqr = q3 - q1\\n    lower_bound = q1 - (iqr * 1.5)\\n    upper_bound = q3 + (iqr * 1.5)\\n    df = df[(df['total_bedrooms'] > lower_bound) & (df['total_bedrooms'] < upper_bound)]\\n    \\n    # Remove outliers from 'median_house_value'\\n    q1, q3 = df['median_house_value'].quantile([0.25, 0.75])\\n    iqr = q3 - q1\\n    lower_bound = q1 - (iqr * 1.5)\\n    upper_bound = q3 + (iqr * 1.5)\\n    df = df[(df['median_house_value'] > lower_bound) & (df['median_house_value'] < upper_bound)]\\n    \\n    return df\"}",
+ "prompt_tokens": 2001,
+ "output_tokens": 253
+}

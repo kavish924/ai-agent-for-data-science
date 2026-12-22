@@ -1,0 +1,7 @@
+{
+ "key": "5eb63460263012f3612d7b418f25d39d1e5439a5f64e8c641b2b4a6102436914",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nfrom numpy import inf\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Remove rows with null values in 'class' column\\n    df = df.dropna(subset=['class'])\\n\\n    # Remove rows with outliers in 'word_freq_free' column\\n    q1, q3 = df['word_freq_free'].quantile([0.25, 0.75])\\n    iqr = q3 - q1\\n    lower_bound = q1 - (iqr * 1.5)\\n    upper_bound = q3 + (iqr * 1.5)\\n    df = df[(df['word_freq_free'] > lower_bound) & (df['word_freq_free'] < upper_bound)]\\n\\n    # Remove rows with outliers in 'char_freq_%28' column\\n    q1, q3 = df['char_freq_%28'].quantile([0.25, 0.75])\\n    iqr = q3 - q1\\n    lower_bound = q1 - (iqr * 1.5)\\n    upper_bound = q3 + (iqr * 1.5)\\n    df = df[(df['char_freq_%28'] > lower_bound) & (df['char_freq_%28'] < upper_bound)]\\n\\n    return df\"}",
+ "prompt_tokens": 7054,
+ "output_tokens": 301
+}

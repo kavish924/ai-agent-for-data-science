@@ -1,0 +1,7 @@
+{
+ "key": "5e319a2f4b283fa9f2f93f7ef4930793c0eabd2c67a0a7de553c16bfde4a605b",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in V3 and V5\\n    df['V3'] = df['V3'].fillna((df['V3'].quantile(0.75) - (df['V3'].quantile(0.75) - df['V3'].quantile(0.25)) / 1.5))\\n    df['V5'] = df['V5'].fillna((df['V5'].quantile(0.75) - (df['V5'].quantile(0.75) - df['V5'].quantile(0.25)) / 1.5))\\n\\n    return df\"}",
+ "prompt_tokens": 1809,
+ "output_tokens": 175
+}

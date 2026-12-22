@@ -1,0 +1,7 @@
+{
+ "key": "0159517be4dfb3729cb0f35aee485c960ec01df70fde1b531326c6e14cfd16e4",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\n\\ndef clean(df):\\n    # Replace Alley with 'Grvl' for rows where Alley is null\\n    df.loc[df['Alley'].isnull(), 'Alley'] = 'Grvl'\\n    # Replace MasVnrType with 'BrkFace' for rows where MasVnrType is null\\n    df.loc[df['MasVnrType'].isnull(), 'MasVnrType'] = 'BrkFace'\\n    # Replace FireplaceQu with 'TA' for rows where FireplaceQu is null\\n    df.loc[df['FireplaceQu'].isnull(), 'FireplaceQu'] = 'TA'\\n    # Replace GarageType with 'Attchd' for rows where GarageType is null\\n    df.loc[df['GarageType'].isnull(), 'GarageType'] = 'Attchd'\\n    # Replace GarageFinish with 'Unf' for rows where GarageFinish is null\\n    df.loc[df['GarageFinish'].isnull(), 'GarageFinish'] = 'Unf'\\n    # Replace GarageQual with 'TA' for rows where GarageQual is null\\n    df.loc[df['GarageQual'].isnull(), 'GarageQual'] = 'TA'\\n    # Replace GarageCond with 'TA' for rows where GarageCond is null\\n    df.loc[df['GarageCond'].isnull(), 'GarageCond'] = 'TA'\\n    # Replace PoolQC with 'Gd' for rows where PoolQC is null\\n    df.loc[df['PoolQC'].isnull(), 'PoolQC'] = 'Gd'\\n    # Replace Fence with 'MnPrv' for rows where Fence is null\\n    df.loc[df['Fence'].isnull(), 'Fence'] = 'MnPrv'\\n    # Replace MiscFeature with 'Shed' for rows where MiscFeature is null\\n    df.loc[df['MiscFeature'].isnull(), 'MiscFeature'] = 'Shed'\\n    return df\"}",
+ "prompt_tokens": 12021,
+ "output_tokens": 426
+}
