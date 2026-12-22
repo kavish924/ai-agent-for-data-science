@@ -224,11 +224,12 @@ def _by_dataset(report: dict[str, Any], run: int = 1) -> dict[str, dict[str, Any
     }
 
 
-def _source_means(runs: list[dict[str, Any]], value: Callable[[dict[str, Any]], float]) -> list[float]:
+def _source_ci(runs: list[dict[str, Any]], value: Callable[[dict[str, Any]], float]) -> list[float]:
+    """Mean and CI over sources, ordered and rounded as in eval.plan_quality, so both tables agree."""
     by: dict[str, list[float]] = {}
     for r in runs:
         by.setdefault(r["source"], []).append(value(r))
-    return [sum(v) / len(v) for v in by.values()]
+    return [round(v, 4) for v in metrics.bootstrap_ci([sum(by[k]) / len(by[k]) for k in sorted(by)])]
 
 
 def rq1_names(data: dict[str, dict[str, Any]]) -> dict[str, str]:
@@ -251,13 +252,13 @@ def rq1_names(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         for label, runs, diff in (
             ("telling names", [telling[d] for d in shared], "--"),
             ("neutral names", [neutral[d] for d in shared],
-             ci(metrics.bootstrap_ci(_source_means(pairs, lambda p: p["diff"])))),
+             ci(_source_ci(pairs, lambda p: p["diff"]))),
         ):
             found = []
             for kind in corrupt.NAMED_KINDS:
                 hits = [r["score"]["detected"][kind] for r in runs if kind in r["score"]["detected"]]
                 found.append(pct(sum(hits) / len(hits)) if hits else "--")
-            f1 = ci(metrics.bootstrap_ci(_source_means(runs, lambda r: r["score"]["f1"])))
+            f1 = ci(_source_ci(runs, lambda r: r["score"]["f1"]))
             rows.append([tex(f"{short(report['model'])}: {label}"), str(len(shared)), *found, f1, diff])
     if not rows:
         return {}

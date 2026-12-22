@@ -189,3 +189,10 @@ def test_nfr_ac54_neutral_names_table_pairs_run_one_and_stays_out_of_the_others(
     assert paper.rq1_names({"plan-quality-x.json": base}) == {}
     assert paper.rq5(data) == {}
     assert [n for n, _ in paper._plan_reports(data)] == ["plan-quality-x.json"]
+
+
+def test_nfr_ac54_names_table_gives_the_same_interval_as_the_report():
+    values = {"s3": 0.9, "s1": 0.2, "s2": 0.55, "s4": 0.7}
+    runs = [_named(1, name, f1, True) for name, f1 in values.items()]
+    expected = plan_quality._ci([(r["source"], r["score"]["f1"]) for r in runs])
+    assert paper._source_ci(runs, lambda r: r["score"]["f1"]) == expected
