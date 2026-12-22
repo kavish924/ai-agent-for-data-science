@@ -13,7 +13,8 @@ from app.llm.client import LLMError
 from app.llm.fake import RuleBasedLLM, ScriptedLLM
 from app.llm.prompts import PROFILE_MARKER
 from app.services.profiler import llm_profile, profile_dataframe
-from eval import codegen, corrupt, outcome, plan_quality
+from eval import codegen, corrupt, outcome
+from eval.llm_cache import PatientLLM
 
 
 @pytest.fixture(autouse=True)
@@ -136,7 +137,7 @@ def test_nfr_ac35_provider_down_is_not_run(corrupted):
         def generate_json(self, *, system, prompt):
             raise LLMError("down", status=503)
 
-    run = codegen.run_codegen(plan_quality.PatientLLM(Down(), waits=(1,)), "toy.csv", frame, golden)
+    run = codegen.run_codegen(PatientLLM(Down(), waits=(1,)), "toy.csv", frame, golden)
     assert run["status"] == "not_run" and run["outcome"] is None
 
 

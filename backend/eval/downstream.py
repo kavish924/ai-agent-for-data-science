@@ -36,8 +36,8 @@ from app.services.executor import StepError, apply_step
 from app.services.numeric import parse_numeric
 from app.services.profiler import profile_dataframe
 
-from . import build_benchmark, corrupt, harness, metrics
-from .llm_cache import PatientLLM, ProviderUnavailable
+from . import build_benchmark, corrupt, harness, metrics, provider
+from .llm_cache import CachingLLM, ProviderUnavailable
 
 Steps = list[dict[str, Any]]
 
@@ -394,9 +394,10 @@ def to_markdown(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def write_results(report: dict[str, Any], out_dir: Path) -> tuple[Path, Path]:
+def write_results(report: dict[str, Any], out_dir: Path, tag: str = "") -> tuple[Path, Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = "downstream-offline" if report["planner"] == RuleBasedLLM.model else "downstream-live"
+    stem += f"-{tag}" if tag else ""
     json_path, md_path = out_dir / f"{stem}.json", out_dir / f"{stem}.md"
     json_path.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     md_path.write_text(to_markdown(report), encoding="utf-8")
@@ -412,7 +413,8 @@ def load_sources(only: list[str] | None = None) -> list[SourceData]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--live", action="store_true", help="plan with real Gemini")
+    parser.add_argument("--live", action="store_true", help="plan with a real LLM")
+    provider.add_arguments(parser)
     parser.add_argument("--only", nargs="+", help="source names without .csv")
     parser.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
     parser.add_argument("--scenarios", nargs="+", choices=SCENARIOS, default=list(SCENARIOS))
@@ -427,16 +429,12 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     llm: Any = RuleBasedLLM()
     if args.live:
-        if not settings.gemini_configured:
-            print("--live needs a configured Gemini (see .env.example)")
+        try:
+            llm = provider.live_llm(args)
+        except provider.SetupError as exc:
+            print(exc)
             return 2
-        from app.llm.gemini import GeminiClient
-
-        settings.llm_retry_backoff_s = 0.0  # PatientLLM does the waiting
-        llm = PatientLLM(GeminiClient.from_settings(settings))
     if args.cache:
-        from .llm_cache import CachingLLM
-
         llm = CachingLLM(llm, args.cache, run_tag=args.run_tag, replay_only=args.replay_only,
                          min_interval_s=args.min_interval)
     sources = load_sources(args.only)
@@ -445,7 +443,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     report = run_suite(sources, llm, seeds=args.seeds, scenarios=args.scenarios,
                        max_rows=args.max_rows, progress=True)
-    paths = write_results(report, args.out)
+    local = args.live and args.provider == "ollama"
+    paths = write_results(report, args.out, provider.slug(args.model) if local else "")
     print(to_markdown(report))
     print(f"wrote {paths[0]} and {paths[1]}")
     return 0

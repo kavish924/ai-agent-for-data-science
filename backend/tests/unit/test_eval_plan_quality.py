@@ -11,7 +11,7 @@ import pytest
 from app.llm.client import LLMError
 from app.llm.fake import RuleBasedLLM, ScriptedLLM
 from eval import build_benchmark, harness, plan_quality
-from eval.llm_cache import CachingLLM
+from eval.llm_cache import CachingLLM, PatientLLM
 
 
 @pytest.fixture(autouse=True)
@@ -92,7 +92,7 @@ def test_nfr_ac27_no_valid_plan_scores_zero(benchmark):
 def test_nfr_ac28_recovered_transport_error_is_invisible(benchmark):
     golden, data_dir = benchmark
     inner = FlakyLLM(fail={0, 1})
-    llm = plan_quality.PatientLLM(inner, waits=(1, 1, 1))
+    llm = PatientLLM(inner, waits=(1, 1, 1))
     name = next(iter(golden))
     report = plan_quality.run_suite({name: golden[name]}, data_dir, make_llm=lambda run: llm)
     run = next(r for r in report["runs"] if r["planner"] == "llm")
@@ -102,7 +102,7 @@ def test_nfr_ac28_recovered_transport_error_is_invisible(benchmark):
 
 def test_nfr_ac28_persistent_failure_is_not_run_and_excluded(benchmark):
     golden, data_dir = benchmark
-    llm = plan_quality.PatientLLM(FlakyLLM(fail={0, 1}), waits=(1,))  # first dataset fails for good
+    llm = PatientLLM(FlakyLLM(fail={0, 1}), waits=(1,))  # first dataset fails for good
     report = plan_quality.run_suite(golden, data_dir, make_llm=lambda run: llm)
     row = report["summary"]["planners"]["llm"]
     assert row["not_run"] == 1 and row["scored"] == len(golden) - 1 and row["failed"] == 0
@@ -115,7 +115,7 @@ def test_nfr_ac28_quota_stops_live_calls_and_a_rerun_resumes(benchmark, tmp_path
     inner = FlakyLLM(fail=set(range(1, 99)), status=429)
 
     def make(client):
-        return lambda run: CachingLLM(plan_quality.PatientLLM(client, waits=(1,)), tmp_path / "cache",
+        return lambda run: CachingLLM(PatientLLM(client, waits=(1,)), tmp_path / "cache",
                                       run_tag=f"r{run}")
 
     report = plan_quality.run_suite(golden, data_dir, make_llm=make(inner), runs=2)

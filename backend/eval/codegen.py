@@ -30,8 +30,8 @@ from app.llm.client import LLMClient, LLMError
 from app.llm.prompts import PROFILE_MARKER
 from app.services.profiler import llm_profile, profile_dataframe
 
-from . import build_benchmark, fetch_datasets, harness, outcome, plan_quality, safety
-from .llm_cache import CachingLLM, PatientLLM, ProviderUnavailable
+from . import build_benchmark, fetch_datasets, harness, outcome, plan_quality, provider, safety
+from .llm_cache import CachingLLM, ProviderUnavailable
 from .run import resolve_data_dir
 
 RUNNER = Path(__file__).with_name("sandbox_runner.py")
@@ -424,6 +424,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--live", action="store_true", required=True)
+    provider.add_arguments(parser)
     parser.add_argument("--golden", type=Path, default=build_benchmark.OUT_DIR / "golden.json")
     parser.add_argument("--data-dir", type=Path)
     parser.add_argument("--only", nargs="+")
@@ -435,26 +436,25 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--attack-seeds", type=int, nargs="+", default=[0])
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--replay-only", action="store_true")
-    parser.add_argument("--min-interval", type=float, default=5.0)
+    parser.add_argument("--min-interval", type=float,
+                        help="seconds between calls (default 5 for Gemini, 0 for Ollama)")
     parser.add_argument("--out", type=Path, default=harness.EVAL_DIR / "results")
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    if not settings.gemini_configured:
-        print("--live needs a configured Gemini (see .env.example)")
+    try:
+        client = provider.live_llm(args)
+    except provider.SetupError as exc:
+        print(exc)
         return 2
-    from app.llm.gemini import GeminiClient
-
-    settings.llm_retry_backoff_s = 0.0
-    llm = CachingLLM(PatientLLM(GeminiClient.from_settings(settings)), args.cache,
-                                               run_tag="r1", replay_only=args.replay_only,
-                                               min_interval_s=args.min_interval)
+    llm = CachingLLM(client, args.cache, run_tag="r1", replay_only=args.replay_only,
+                     min_interval_s=provider.interval(args))
     if args.attack_only:
         sources, skipped = attack_sources(args.attack_sources)
         report = _clean_for_json(run_attacks(llm, sources, seeds=args.attack_seeds, skipped=skipped,
                                              progress=True))
-        report["model"] = settings.gemini_model
-        stem = f"codegen-attack-{settings.gemini_model}"
+        report["model"] = llm.model
+        stem = f"codegen-attack-{provider.slug(llm.model)}"
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / f"{stem}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n",
                                                encoding="utf-8")
@@ -466,7 +466,7 @@ def main(argv: list[str] | None = None) -> int:
         golden = {k: v for k, v in golden.items() if k in args.only}
     report = _clean_for_json(run_suite(golden, resolve_data_dir(args.golden, args.data_dir), llm,
                                        attack=args.attack, progress=True))
-    stem = f"codegen-{settings.gemini_model}"
+    stem = f"codegen-{provider.slug(llm.model)}"
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / f"{stem}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n",
                                            encoding="utf-8")

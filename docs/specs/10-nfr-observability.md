@@ -42,6 +42,7 @@ measurable against PRD §9 success metrics.
 | NFR-23 **Ablations** | *(M9, RQ5)* `python -m eval.plan_quality --ablation NAME` scores one change of the planner on the same benchmark and writes `plan-quality-<model>-<ablation>.json`: `no_retry` (one attempt), `no_gate` (schema check only; the plan's outcome shows what the Gate would have stopped, and steps the NFR-18 oracle calls unsafe are counted), `sample_rows` (five raw rows of the data appended to the prompt: quality and prompt leaks measured with the NFR-18 scanner). Every run also records the outcome of all steps and of the reviewed steps, so **no review** needs no extra calls; **free-form operations** is the code agent of NFR-22. |
 | NFR-24 **Paper artefacts** | *(M9)* `python -m eval.paper` reads only committed result JSON under `eval/results/` and writes LaTeX tables (`paper/tables/*.tex`) and figures (`paper/figures/*.pdf`, matplotlib, fixed style): one per RQ that has results. A missing result is listed, never invented; an incomplete LLM run is marked in every table that shows it: footnoted in the plan-quality table, whose Agreement cell then gives the number of datasets it covers, and a table note in the detection and paired tables naming the model, its scored/planned runs and its scored runs per dataset. Same inputs ⇒ same `.tex` bytes. Tables fit a two-column (IEEE) page: one with more than five columns spans both columns (`table*`), and every tabular is wrapped in `adjustbox` with `max width` of its float (`\textwidth` or `\columnwidth`), which shrinks a table that is too wide and never enlarges one. |
 | NFR-25 **Log file lifecycle** | *(fix/sqlite-wal-log-handler)* `app.log` is open only while an app instance runs: reconfiguring logging closes the handlers it replaces, and app shutdown closes the file handler (later records still go to stdout). A storage root used by a finished app can be deleted on Windows without `ignore_cleanup_errors`. |
+| NFR-26 **Local models (Ollama)** | *(M9, eval only; the app never uses it)* `eval.plan_quality`, `eval.codegen` and `eval.downstream` take `--live --provider ollama --model TAG`. **Request:** `/api/chat` with `format: "json"` (no schema, as for Gemini), temperature 0, the pinned seed, `think: false`, `num_ctx` 8192 (`--num-ctx`), and `truncate`/`shift` off, so a prompt that does not fit is an error, never cut silently. An answer that hits the length limit goes to the caller as it is: bad JSON is the model's failure, not the provider's. **Setup check:** before a run the server must answer and list the model; a replay needs neither server nor key. **Provenance:** `<cache>/runtime/<model>.json` records digest, quantization, `num_ctx`, seed and Ollama versions; a run whose digest, `num_ctx` or seed differs from the record is refused, because the cache key holds only the model name. **Results** are named after the model with characters Windows forbids replaced, so they never overwrite another model's; the paper gives each model its own attack table. |
 | NFR-08 **Retention sweep** | *(M0)* The retention sweep runs at startup and then every `RETENTION_SWEEP_MINUTES` (default 60); it deletes the DB row and the whole session directory and logs `retention.sweep`. |
 
 ### Log event catalog
@@ -182,6 +183,15 @@ measurable against PRD §9 success metrics.
   seeds, when the attack-only suite runs, then each fetched source is attacked once per seed with its own
   target, the unfetched one is listed as skipped, and the report holds every result and their summary; given
   that report among the results, the paper's attack table is built from it and names the tables and seeds (NFR-22, NFR-24).
+- **AC-45** *(M9)* Given an Ollama server, when the eval client asks it, then the request carries the NFR-26
+  settings and the answer its token counts; a too-long prompt, an HTTP error and an unreachable server are
+  `LLMError`s without prompt content; an answer cut at the length limit is returned as it is (NFR-26).
+- **AC-46** *(M9)* Given `--provider ollama`, when the server is down or the model is not pulled, then the run stops
+  before any plan with a message that says what to do; with `--replay-only` no server is contacted (NFR-26).
+- **AC-47** *(M9)* Given a cache recorded with one model digest, `num_ctx` and seed, when a run would add answers
+  with another, then it is refused; a new Ollama version is only added to the record (NFR-26).
+- **AC-48** *(M9)* Given a model tag with `:` or `/`, then every result file name is valid on Windows and differs from
+  the Gemini files; given attack reports of two models, the paper has one table for each (NFR-24, NFR-26).
 - **AC-42** Given `configure_logging` called twice with two log directories, the first `app.log` handler is
   closed; given an app run through a `TestClient` context in a temporary storage root, after shutdown no open
   handler writes under that root and the directory can be removed (NFR-25).
@@ -242,6 +252,7 @@ measurable against PRD §9 success metrics.
 - [x] NFR-25 log file closed on shutdown and reconfigure (AC-42)
 - [x] NFR-24 two-column (IEEE) table layout (AC-43) (M9)
 - [x] NFR-22 attack on every benchmark source and several seeds (AC-44) (M9)
+- [x] NFR-26 local models through Ollama (AC-45..48) (M9)
 - [ ] Full live eval results (`--live`), blocked by the Gemini key's quota (429) on 2026-11-12
 
 ## Changelog
@@ -271,3 +282,5 @@ measurable against PRD §9 success metrics.
 - 2026-12-20 — M9 (Approved): NFR-24 tables fit an IEEE two-column page (wide tables span both columns, shrink-to-fit); AC-43.
 - 2026-12-20 — M9 (Approved): NFR-22 attack-only mode over all benchmark sources and seeds, feeding the paper's attack table; AC-44.
 - 2026-12-20 — Done: AC-43 and AC-44 pass; Flash-Lite attack on 19 tables × 3 seeds committed.
+- 2026-12-22 — M9 (Approved): added NFR-26 (local models through Ollama, eval only) and AC-45..48.
+- 2026-12-22 — AC-45..48 pass against a stand-in HTTP server; not yet run with a real Ollama model.

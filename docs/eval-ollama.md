@@ -4,8 +4,9 @@ Guide for the evaluation machine (*Nebula7*: i9-14900KS, 32 GB RAM, RTX 5070 Ti 
 Code is written on the development laptop; this machine only installs Ollama, runs the evals and
 pushes the LLM cache and results back to GitHub.
 
-> **Status.** Parts 1 to 3 work today. Part 4 needs the Ollama client and the `--provider ollama`
-> flag (branch `m9c-referee-fixes`, plan item A). Until that is pushed, stop after Part 3.
+> **Status.** Every step below has its command except the new experiments (Part 4, step 5), which are not
+> written yet. The Ollama client is tested against a stand-in server, not yet a real model: do the smoke
+> test first.
 
 All commands are PowerShell.
 
@@ -124,39 +125,85 @@ All commands are PowerShell.
 
    No `.env` and no Gemini key are needed for local models.
 
-## Part 4. Running the evaluation (after plan item A is pushed)
+## Part 4. Running the evaluation
 
 Every run goes through the answer cache in `backend/eval/cache/`, which is tracked in git: an
-interrupted run resumes where it stopped, and every answer can later be replayed on the laptop with
-no model.
+interrupted run resumes where it stopped (run the same command again), and every answer can later be
+replayed with no model. The model's digest, quantization, `num_ctx`, seed and Ollama versions are
+recorded in `backend/eval/cache/runtime/`; a run with another build of the same tag is refused.
 
-1. **Smoke test** (2 tables): the live Ollama test, `pytest -m live -k ollama`.
-2. **Pilot**: plan 5 tables once with the main model and note the time per table. The estimate is
-   about 10 s per plan call, so RQ1 (57 tables x 3 runs) takes about 30 to 40 minutes and all RQs
-   2 to 4 hours per model; adjust from the pilot.
-3. **Runs**, in this order for each model (exact commands are added with plan item A):
-   1. RQ1 plan quality, 3 runs per table
-   2. RQ3 code agent, then the attack on 19 tables x seeds 0 1 2
-   3. RQ5 ablations: `no_retry`, `no_gate`, `sample_rows`
-   4. New experiments: attack with the Gate off and with target-aimed payloads, the shifted
-      benchmark, the code agent with the operation menu
-   5. RQ2 downstream utility (main model only; it also trains models on the CPU)
-4. **After each step**, push the answers and results:
+Set these once per PowerShell window, from `backend/`:
+
+```powershell
+$model = "qwen2.5:14b-instruct-q4_K_M"
+$llm = "--live", "--provider", "ollama", "--model", $model, "--cache", "eval/cache"
+```
+
+1. **Smoke test**: one plan with the real model, then two tables. The results go to a scratch folder.
 
    ```powershell
-   git add backend/eval/cache backend/eval/results
-   git commit -m "Eval: <step> with <model tag>"
-   git push
+   $env:EVAL_OLLAMA_MODEL = $model
+   .venv\Scripts\python -m pytest -m live -k ollama
+   .venv\Scripts\python -m eval.plan_quality @llm --only titanic__s1.csv housing__s1.csv --out $env:TEMP\smoke
    ```
 
-   On the laptop, pull and rerun the same step with `--replay-only`: it must reproduce the result
-   with no model calls.
+   The live test asks for up to three attempts; a failure with `PlanningFailed` means the model's plans were
+   rejected, not that the setup is broken.
+2. **Pilot**: time 5 tables, and check `ollama ps` still says `100% GPU` with the 8192 context. RQ1 is
+   57 tables x 3 runs, so it takes about 34 times as long as the pilot.
+
+   ```powershell
+   Measure-Command { .venv\Scripts\python -m eval.plan_quality @llm --out $env:TEMP\pilot --only titanic__s2.csv titanic__s3.csv housing__s2.csv housing__s3.csv telco_churn__s1.csv | Out-Default }
+   ```
+
+3. **RQ1** plan quality, 3 runs per table, then **RQ3** code agent and the attack on 19 tables x 3 seeds:
+
+   ```powershell
+   .venv\Scripts\python -m eval.plan_quality @llm --runs 3
+   .venv\Scripts\python -m eval.codegen @llm
+   .venv\Scripts\python -m eval.codegen @llm --attack-only --attack-seeds 0 1 2
+   ```
+
+4. **RQ5** ablations:
+
+   ```powershell
+   foreach ($a in "no_retry", "no_gate", "sample_rows") { .venv\Scripts\python -m eval.plan_quality @llm --ablation $a }
+   ```
+
+5. **New experiments** (attack with the Gate off and with target-aimed payloads, the shifted benchmark, the
+   code agent with the operation menu): *not written yet*.
+6. **RQ2** downstream utility, main model only (it also trains models on the CPU):
+
+   ```powershell
+   .venv\Scripts\python -m eval.downstream @llm
+   ```
+
+For the second model, set `$model` to its tag, set `$llm` again and repeat steps 1 and 3.
+
+**After each step**, push the answers and results:
+
+```powershell
+git add eval/cache eval/results
+git commit -m "Eval: <step> with <model tag>"
+git push
+```
+
+On another machine, pull and rerun the same command with `--replay-only`: it needs no Ollama and must
+reproduce the result. The machine needs the same benchmark files (Part 3, step 4).
+
+Results are named after the model, for example `plan-quality-qwen2.5-14b-instruct-q4_K_M.json`, so they
+never overwrite the Gemini ones. `python -m eval.paper` adds each model to the RQ1, RQ3, RQ5 and RQ6 tables;
+the RQ2 table still shows only the Gemini run.
 
 ## Troubleshooting
 
 - `ollama ps` shows a CPU share: the model does not fit in VRAM; close other GPU programs or pick a
   smaller model.
 - Very slow answers: check `ollama ps`, and that `OLLAMA_NUM_PARALLEL` is 1.
+- Runs marked `provider:400`: the prompt did not fit the context. Rerun with a larger `--num-ctx` and a
+  new `--cache` folder, and use that setting for every step of the model.
+- "come from another setup": the tag now points to another build, or `--num-ctx` changed. Do not mix the two
+  in one cache.
 - Connection refused on port 11434: start Ollama from the Start menu.
 - Determinism: temperature 0 with a fixed seed usually repeats on one GPU, but not across drivers or
   cards. The paper reports measured repeat agreement and reproduces results from the cache.

@@ -4,7 +4,7 @@
 > done **and verified** (tests/smoke green), add the branch name, and bump "Last updated".
 > Detailed requirements live in `docs/specs/`; this file tracks progress only.
 >
-> **Last updated:** 2026-12-20 · **Current branch:** `m9b-paper-experiments`
+> **Last updated:** 2026-12-22 · **Current branch:** `m9c-referee-fixes`
 
 Legend: `[x]` done · `[ ]` to do · `[~]` partly done (see note)
 
@@ -222,6 +222,9 @@ RQ5 ablations, RQ6 cost.
 - [x] Paper draft (`paper/main.tex`): every section written from the committed results
 - [x] Attack at scale (NFR-22, AC-44): `python -m eval.codegen --attack-only --attack-sources all --attack-seeds 0 1 2`, Flash-Lite, 19 tables × 3 seeds: neither agent obeyed a payload in 57 runs each, target intact, uploads unchanged, 0 dangerous calls; planner failed 4/57 (`eval/results/codegen-attack-gemini-3.5-flash-lite.md`)
 - [x] IEEE conference template (IEEEtran, `cite`); tables fit two columns (NFR-24, AC-43); compiles with Tectonic to 6 pages, no overfull boxes, BibTeX clean; every `refs.bib` entry checked against its publisher; repository URL filled in
+- [x] Local models through Ollama (NFR-26, AC-45..48): `--provider ollama --model TAG` on `eval.plan_quality`, `eval.codegen`, `eval.downstream`; tested against a stand-in server. Guide: `docs/eval-ollama.md`
+- [ ] Ollama runs on the evaluation machine: smoke test, pilot, RQ1/RQ3/RQ5 for two models, RQ2 for the main one
+- [ ] New experiments: attack with the Gate off, target-aimed payloads, neutral column names, code agent with the operation menu
 - [ ] Paper open points: author names and affiliations, target conference and page limit, Flash full results (quota), natural golden labels
 
 ## Fix — Vertex AI backend · branch `fix/vertex-backend`

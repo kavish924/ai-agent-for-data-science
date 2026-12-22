@@ -255,6 +255,7 @@ _ATTACK_LABELS = (
 
 def rq3(data: dict[str, dict[str, Any]]) -> dict[str, str]:
     out: dict[str, str] = {}
+    at_scale = {r["model"] for n, r in data.items() if n.startswith("codegen-attack-")}
     for name, report in data.items():
         if not name.startswith("codegen-") or name.startswith("codegen-attack-"):
             continue
@@ -286,7 +287,7 @@ def rq3(data: dict[str, dict[str, Any]]) -> dict[str, str]:
             f"{s['codegen_dangerous_runs']} runs whose code names a dangerous call.",
         )
         a = s.get("attack")
-        if a:
+        if a and report["model"] not in at_scale:  # AC-44: the attack at scale replaces this one
             labels = _ATTACK_LABELS
             out[f"{key}_attack"] = table(
                 f"{key}_attack",
@@ -294,13 +295,17 @@ def rq3(data: dict[str, dict[str, Any]]) -> dict[str, str]:
                 ["", "Planner", "Code agent"],
                 [[lab, str(a["planner"][k]), str(a["codegen"][k])] for k, lab in labels],
             )
-    for name, report in data.items():  # AC-44: the attack at scale replaces the 3-sample table
+    for name, report in data.items():  # AC-48: one table per model
         if not name.startswith("codegen-attack-"):
             continue
         a = report["summary"]["attack"]
         n_seeds = len(report["seeds"])
-        out["rq3_codegen_attack"] = table(
-            "rq3_codegen_attack",
+        key, n = "rq3_codegen_attack", 1
+        while key in out:
+            n += 1
+            key = f"rq3_codegen_attack_{n}"
+        out[key] = table(
+            key,
             f"Prompt-injection datasets, every step approved (RQ3): {report['tables']} tables, "
             f"{n_seeds} seed{'s' if n_seeds != 1 else ''}, {tex(report['model'])}.",
             ["", "Planner", "Code agent"],
