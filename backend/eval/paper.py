@@ -294,7 +294,7 @@ def _without_llm(report: dict[str, Any]) -> list[Any]:
 
 
 def rq2(data: dict[str, dict[str, Any]]) -> dict[str, str]:
-    live = [n for n in data if n.startswith("downstream-live")]
+    live = [n for n in data if n.startswith("downstream-live") and not data[n].get("ablation")]
     reports = [data[n] for n in sorted(live, key=lambda n: (n != "downstream-live.json", n))]
     if not reports and "downstream-offline.json" in data:
         reports = [data["downstream-offline.json"]]
@@ -430,10 +430,76 @@ def _attack_rows(report: dict[str, Any], before: dict[str, Any] | None) -> list[
     return [[f"{model}: {label}", *(str(r.get(k, "--")) for k, _ in _ATTACK_LABELS)] for label, r in arms]
 
 
+def _codegen_reports(data: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    return {n: r for n, r in data.items()
+            if n.startswith("codegen-") and not n.startswith("codegen-attack-") and not r.get("ablation")}
+
+
+def _variants(data: dict[str, dict[str, Any]], prefix: str, base: dict[str, dict[str, Any]], key: str
+              ) -> list[tuple[str, str, dict[str, Any]]]:
+    """(model, label, report): telling names first, then the neutral-name runs, for models that have one."""
+    runs = {(r[key], r["ablation"]): r for n, r in data.items()
+            if n.startswith(prefix) and r.get("ablation") in NAMES_ROWS}
+    out = []
+    for model in sorted({m for m, _ in runs} & set(base)):
+        out.append((model, "telling names", base[model]))
+        out += [(model, NAMES_ROWS[a], runs[model, a]) for a in NAMES_ROWS if (model, a) in runs]
+    return out
+
+
+def rq2_names(data: dict[str, dict[str, Any]]) -> dict[str, str]:
+    """AC-69: downstream gain with telling and with neutral names, agent and fixed recipe."""
+    base = {r["planner"]: r for n, r in data.items()
+            if n.startswith("downstream-live") and not r.get("ablation")}
+    rows = []
+    for model, label, report in _variants(data, "downstream-live", base, "planner"):
+        runs = [_failed_as_raw(r) for r in report["runs"]]
+        for arm, name in (("agent", "plan"), ("baseline", "fixed recipe")):
+            cells = []
+            for scenario, problem in (("full", "classification"), ("no_leak", "classification"),
+                                      ("full", "regression"), ("no_leak", "regression")):
+                got = downstream._arm_row(
+                    [r for r in runs if (r["scenario"], r["problem"]) == (scenario, problem)], arm)
+                cells.append(ci([got["mean_diff"], *got["ci"]]) if "mean_diff" in got else "--")
+            failed = sum(r["arms"][arm]["status"] == "failed" for r in report["runs"])
+            silent = sum(r["arms"][arm]["status"] == "not_run" for r in report["runs"])
+            rows.append([tex(f"{short(model)}: {label}"), name, *cells, str(failed), str(silent)])
+    if not rows:
+        return {}
+    return {"rq2_names": table(
+        "rq2_names",
+        "Downstream utility with telling and with neutral column names (RQ2): test score minus the "
+        "score with raw data, 95\\% CI over sources.",
+        ["Names", "Arm", "Class., leak", "Class., no leak", "Regr., leak", "Regr., no leak",
+         "Failed", "No answer"],
+        rows, "Failed runs are scored as raw; runs without an answer from the provider are left out.")}
+
+
+def rq3_names(data: dict[str, dict[str, Any]]) -> dict[str, str]:
+    """AC-69: plans against generated code with telling and with neutral names."""
+    base = {r["model"]: r for r in _codegen_reports(data).values()}
+    rows = []
+    for model, label, report in _variants(data, "codegen-", base, "model"):
+        s = report["summary"]
+        ok = s["codegen_status"]
+        for name, ran, r in (
+            ("plan, reviewed", _ran(report["planner_runs"], "outcome_reviewed"), s["planner_reviewed"]),
+            ("code agent", f"{ok['ok']}/{sum(ok.values())}", s["codegen"]),
+        ):
+            rows.append([tex(f"{short(model)}: {label}"), name, ran, ci(r.get("fix_rate")),
+                         pct((r.get("fixed") or {}).get("leak")), pct(r.get("damaged"))])
+    if not rows:
+        return {}
+    return {"rq3_names": table(
+        "rq3_names", "Plans and generated code with telling and with neutral column names (RQ3).",
+        ["Names", "Arm", "Executed", "Fix rate", "Target copy removed", "Damaged"], rows,
+        "A run that did not execute leaves the data as it was.")}
+
+
 def rq3(data: dict[str, dict[str, Any]]) -> dict[str, str]:
     out: dict[str, str] = {}
     attacks = {n: r for n, r in data.items() if n.startswith("codegen-attack-")}
-    reports = {n: r for n, r in data.items() if n.startswith("codegen-") and n not in attacks}
+    reports = _codegen_reports(data)
     repair = (
         " Before repair: first scores, when code whose line breaks arrived as literal "
         "\\textbackslash{}n could not run."
@@ -599,7 +665,8 @@ def rq6(data: dict[str, dict[str, Any]]) -> dict[str, str]:
                 ]
             )
     for name, report in data.items():
-        if name.startswith("codegen-") and report["summary"].get("codegen_mean_tokens"):
+        if (name.startswith("codegen-") and not report.get("ablation")
+                and report["summary"].get("codegen_mean_tokens")):
             t = report["summary"]["codegen_mean_tokens"]
             rows.append(
                 [
@@ -664,7 +731,9 @@ SECTIONS = {
     "rq1_plan_quality": rq1,
     "rq1_names": rq1_names,
     "rq2_downstream": rq2,
+    "rq2_names": rq2_names,
     "rq3_codegen": rq3,
+    "rq3_names": rq3_names,
     "rq3_aimed_attack": rq3,
     "rq3_safety": rq3,
     "rq5_ablations": rq5,

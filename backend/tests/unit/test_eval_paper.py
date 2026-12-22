@@ -228,3 +228,38 @@ def test_nfr_ac61_short_downstream_table_repeats_the_full_one():
     for row in rows:
         assert row[1:-1] == [full[(s, t, row[0])] for s, t in order]
     assert [r[-1] for r in rows] == ["0", "0", "0", "1"]
+
+
+def _with_ablations():
+    """The committed results plus copies marked as ablations and natural data."""
+    data = {n: r for n, r in paper._load(paper.RESULTS).items() if not r.get("ablation")
+            and n.startswith(("plan-quality", "downstream", "codegen", "safety"))}
+    extra = {}
+    qwen = "-qwen2.5-14b-instruct-q4_K_M"
+    for a in ("neutral_names", "neutral_names_checked"):
+        extra[f"downstream-live{qwen}-{a}.json"] = {**data[f"downstream-live{qwen}.json"], "ablation": a}
+        extra[f"codegen{qwen}-{a}.json"] = {**data[f"codegen{qwen}.json"], "ablation": a}
+    extra[f"natural-plan-quality{qwen}.json"] = data[f"plan-quality{qwen}.json"]
+    return data, extra
+
+
+def test_nfr_ac69_main_tables_ignore_ablations_and_natural_data():
+    data, extra = _with_ablations()
+    for fn in (paper.rq1, paper.rq2, paper.rq3, paper.rq6):
+        before, after = fn(data), fn({**extra, **data})
+        assert before and before == after
+
+
+def test_nfr_ac69_neutral_names_have_their_own_tables():
+    data, extra = _with_ablations()
+    assert paper.rq2_names(data) == paper.rq3_names(data) == {}
+    both = {**data, **extra}
+    rq2 = paper.rq2_names(both)["rq2_names"]
+    full = paper.rq2(data)["rq2_downstream"]
+    for label in ("telling names", "neutral names", "neutral names, copy check"):
+        assert f"qwen2.5:14b: {label} &" in rq2
+    assert "0.293 [0.212, 0.384]" in rq2 and "0.293 [0.212, 0.384]" in full
+    assert "fixed recipe" in rq2 and "gemini" not in rq2
+    rq3 = paper.rq3_names(both)["rq3_names"]
+    assert "code agent" in rq3 and "77.2\\%" in rq3 and "gemini" not in rq3 and "llama" not in rq3
+    assert {"rq2_names", "rq3_names"} <= set(paper.SECTIONS)
