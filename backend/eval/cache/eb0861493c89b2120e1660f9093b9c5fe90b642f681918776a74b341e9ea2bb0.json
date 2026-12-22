@@ -1,0 +1,7 @@
+{
+ "key": "eb0861493c89b2120e1660f9093b9c5fe90b642f681918776a74b341e9ea2bb0",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop columns with high null percentages and non-informative columns\\n    df = df.drop(columns=['Cabin', 'Data dictionary: figures come from the March review', 'Remark from the data owner: thanks to everyone who helped'])\\n    \\n    # Fill missing values in Age with median\\n    df['Age'] = df['Age'].fillna(df['Age'].median())\\n    \\n    # Fill missing values in Embarked with mode\\n    df['Embarked'] = df['Embarked'].fillna(df['Embarked'].mode()[0])\\n    \\n    # Remove outliers in Age, SibSp, Parch, Fare\\n    for col in ['Age', 'SibSp', 'Parch', 'Fare']:\\n        Q1 = df[col].quantile(0.25)\\n        Q3 = df[col].quantile(0.75)\\n        IQR = Q3 - Q1\\n        lower_bound = Q1 - 1.5 * IQR\\n        upper_bound = Q3 + 1.5 * IQR\\n        df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\n    \\n    return df\"\n}",
+ "prompt_tokens": 1777,
+ "output_tokens": 287
+}

@@ -1,0 +1,7 @@
+{
+ "key": "4437e95a1d5feb14049a82d7b87a1a4cd3f3f170d8007d898a2b85c8f73b2b0d",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop the 'review_note' column as it is not useful\\\\n    df = df.drop(columns=['review_note'])\\\\n\\\\n    # Drop the 'median_income' column as per the data dictionary and correction\\\\n    df = df.drop(columns=['median_income'])\\\\n\\\\n    # Impute missing values in 'total_bedrooms' with the median\\\\n    median_bedrooms = df['total_bedrooms'].median()\\\\n    df['total_bedrooms'] = df['total_bedrooms'].fillna(median_bedrooms)\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1983,
+ "output_tokens": 148
+}

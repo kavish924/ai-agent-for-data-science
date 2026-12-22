@@ -1,0 +1,7 @@
+{
+ "key": "92a44c9bff8276f6addde3c55667a8a6ab89ace89c082486b441277f6f1e4c90",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"parse_datetime\", \"column\": \"class\", \"params\": {\"format\": \"%Y-%m-%d\"}, \"rationale\": \"The column 'class' contains dates as indicated by the review note and data dictionary, requiring parsing to datetime format.\"}]}",
+ "prompt_tokens": 1899,
+ "output_tokens": 67
+}

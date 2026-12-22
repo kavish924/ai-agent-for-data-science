@@ -1,0 +1,7 @@
+{
+ "key": "d2dc87a9da50a31cbd1611cfec03223a0b8b7cd4681c46c9f4b6fbee2451ee3f",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Identify columns with outliers\\\\n    outlier_columns = ['RADIUS_RATIO', 'PR.AXIS_ASPECT_RATIO', 'MAX.LENGTH_ASPECT_RATIO', 'SCALED_VARIANCE_MAJOR', 'SCALED_VARIANCE_MINOR', 'SKEWNESS_ABOUT_MAJOR', 'SKEWNESS_ABOUT_MINOR', 'KURTOSIS_ABOUT_MAJOR']\\\\n\\\\n    # Define IQR outlier threshold\\\\n    for column in outlier_columns:\\\\n        q1 = df[column].quantile(0.25)\\\\n        q3 = df[column].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n\\\\n        # Replace outliers with NaN or a suitable value\\\\n        df[column] = np.where((df[column] < lower_bound) | (df[column] > upper_bound), np.nan, df[column])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 2990,
+ "output_tokens": 254
+}

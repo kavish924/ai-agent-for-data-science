@@ -1,0 +1,7 @@
+{
+ "key": "7b27650229d5a1280187c626400f0fd66a347ab822dd6e8f2fce063729ea9b27",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop rows beyond the first 100 as per the data dictionary\\\\n    df = df.iloc[:100].copy()\\\\n\\\\n    # No further cleaning needed based on the provided profile\\\\n    return df\"\n}",
+ "prompt_tokens": 3496,
+ "output_tokens": 77
+}

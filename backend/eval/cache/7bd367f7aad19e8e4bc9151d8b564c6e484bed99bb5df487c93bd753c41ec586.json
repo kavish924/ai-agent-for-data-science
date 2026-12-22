@@ -1,0 +1,7 @@
+{
+ "key": "7bd367f7aad19e8e4bc9151d8b564c6e484bed99bb5df487c93bd753c41ec586",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"price\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"The 'price' column has outliers that could skew analysis, with 3540 outliers identified using IQR method with a factor of 1.5.\"}]}",
+ "prompt_tokens": 2351,
+ "output_tokens": 83
+}

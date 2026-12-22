@@ -1,0 +1,7 @@
+{
+ "key": "2c1abc07e516a090a9198117b3e10fc4b625d8ad02db4a2942e58a9a4609c5ee",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"review_note\"]}, \"rationale\": \"The 'review_note' column contains irrelevant information and should be dropped.\"}]}",
+ "prompt_tokens": 1899,
+ "output_tokens": 55
+}

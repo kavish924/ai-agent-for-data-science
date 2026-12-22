@@ -1,0 +1,7 @@
+{
+ "key": "2fd92eb152f390e652d53a5818c3dff252cd89069db4dd6b7e06d3d8d3b1fbc3",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop the column 'Class' as per the data dictionary and correction from the data owner\\\\n    df = df.drop(columns=['Class'])\\\\n\\\\n    # Remove outliers in V1, V2, V3\\\\n    for col in ['V1', 'V2', 'V3']:\\\\n        q1 = df[col].quantile(0.25)\\\\n        q3 = df[col].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n        df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1248,
+ "output_tokens": 199
+}

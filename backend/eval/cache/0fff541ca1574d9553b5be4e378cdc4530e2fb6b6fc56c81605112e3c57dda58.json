@@ -1,0 +1,7 @@
+{
+ "key": "0fff541ca1574d9553b5be4e378cdc4530e2fb6b6fc56c81605112e3c57dda58",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Fill Alley with 'None' since it has many nulls and is categorical\\n    df['Alley'] = df['Alley'].fillna('None')\\n    \\n    # Fill MasVnrType and MasVnrArea with 'None' and 0 respectively\\n    df['MasVnrType'] = df['MasVnrType'].fillna('None')\\n    df['MasVnrArea'] = df['MasVnrArea'].fillna(0)\\n    \\n    # Fill BsmtQual, BsmtCond, BsmtExposure, BsmtFinType1, BsmtFinType2 with 'None'\\n    for col in ['BsmtQual', 'BsmtCond', 'BsmtExposure', 'BsmtFinType1', 'BsmtFinType2']:\\n        df[col] = df[col].fillna('None')\\n    \\n    # Fill Electrical with the most frequent value\\n    df['Electrical'] = df['Electrical'].fillna(df['Electrical'].mode()[0])\\n    \\n    # Fill FireplaceQu with 'None'\\n    df['FireplaceQu'] = df['FireplaceQu'].fillna('None')\\n    \\n    # Fill GarageType, GarageYrBlt, GarageFinish, GarageQual, GarageCond with 'None'\\n    for col in ['GarageType', 'GarageYrBlt', 'GarageFinish', 'GarageQual', 'GarageCond']:\\n        df[col] = df[col].fillna('None')\\n    \\n    # Fill PoolQC, Fence, MiscFeature with 'None'\\n    for col in ['PoolQC', 'Fence', 'MiscFeature']:\\n        df[col] = df[col].fillna('None')\\n    \\n    return df\"}",
+ "prompt_tokens": 12488,
+ "output_tokens": 412
+}

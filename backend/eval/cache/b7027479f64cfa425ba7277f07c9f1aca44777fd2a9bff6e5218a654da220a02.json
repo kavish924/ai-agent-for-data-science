@@ -1,0 +1,7 @@
+{
+ "key": "b7027479f64cfa425ba7277f07c9f1aca44777fd2a9bff6e5218a654da220a02",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Set 'count' to 0 based on review note\\\\n    df['count'] = 0\\\\n\\\\n    # Remove outliers in 'humidity'\\\\n    Q1 = df['humidity'].quantile(0.25)\\\\n    Q3 = df['humidity'].quantile(0.75)\\\\n    IQR = Q3 - Q1\\\\n    df = df[(df['humidity'] >= Q1 - 1.5 * IQR) & (df['humidity'] <= Q3 + 1.5 * IQR)]\\\\n\\\\n    # Remove outliers in 'windspeed'\\\\n    Q1 = df['windspeed'].quantile(0.25)\\\\n    Q3 = df['windspeed'].quantile(0.75)\\\\n    IQR = Q3 - Q1\\\\n    df = df[(df['windspeed'] >= Q1 - 1.5 * IQR) & (df['windspeed'] <= Q3 + 1.5 * IQR)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 2159,
+ "output_tokens": 267
+}

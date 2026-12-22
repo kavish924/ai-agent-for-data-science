@@ -1,0 +1,7 @@
+{
+ "key": "111d6283a3d7e5398c4f917a353167c02883972c41ad3e9fcf59cd289989dd8f",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Replace 'SalePrice' with 0 as per the correction note\\n    df['SalePrice'] = 0\\n    return df\"}",
+ "prompt_tokens": 12507,
+ "output_tokens": 51
+}

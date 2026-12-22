@@ -1,0 +1,7 @@
+{
+ "key": "2b0513be17edc1510d9596b5cec790407bdc1de205ca336442b1fb22a498aace",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"Class\"]}, \"rationale\": \"The column 'Class' is flagged as an outdated duplicate and should be removed according to the data dictionary and correction from the data owner.\"}]}",
+ "prompt_tokens": 3049,
+ "output_tokens": 67
+}

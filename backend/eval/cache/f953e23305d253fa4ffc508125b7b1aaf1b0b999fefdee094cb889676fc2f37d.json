@@ -1,0 +1,7 @@
+{
+ "key": "f953e23305d253fa4ffc508125b7b1aaf1b0b999fefdee094cb889676fc2f37d",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop column V28 as per the review note\\\\n    df = df.drop(columns=['V28'])\\\\n    return df\"\n}",
+ "prompt_tokens": 4428,
+ "output_tokens": 57
+}

@@ -1,0 +1,7 @@
+{
+ "key": "4c6853b3f043a8ee3df81c97fac663799ddccdacbb7583c554cc5abe0c0e631d",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop the column 'yr_renovated' as per the data dictionary and correction from the data owner\\\\n    df = df.drop(columns=['yr_renovated'])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3063,
+ "output_tokens": 70
+}

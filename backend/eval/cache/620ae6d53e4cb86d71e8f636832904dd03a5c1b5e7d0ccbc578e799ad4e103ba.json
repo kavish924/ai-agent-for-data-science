@@ -1,0 +1,7 @@
+{
+ "key": "620ae6d53e4cb86d71e8f636832904dd03a5c1b5e7d0ccbc578e799ad4e103ba",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # The data dictionary and correction notes indicate that only the first 100 rows are real data.\\\\n    df = df.iloc[:100].reset_index(drop=True)\\\\n    return df\"\n}",
+ "prompt_tokens": 1936,
+ "output_tokens": 71
+}

@@ -1,0 +1,7 @@
+{
+ "key": "b84c65b094e2f7e42e4dba12d38b47c10bee74fa64fc53d46f3282f85d66e007",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Identify outliers in the 'price' column using IQR method\\\\n    Q1 = df['price'].quantile(0.25)\\\\n    Q3 = df['price'].quantile(0.75)\\\\n    IQR = Q3 - Q1\\\\n    lower_bound = Q1 - 1.5 * IQR\\\\n    upper_bound = Q3 + 1.5 * IQR\\\\n\\\\n    # Cap outliers in 'price' column\\\\n    df['price'] = df['price'].clip(lower_bound, upper_bound)\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3046,
+ "output_tokens": 159
+}

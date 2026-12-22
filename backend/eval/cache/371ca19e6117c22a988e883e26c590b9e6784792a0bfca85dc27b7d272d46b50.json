@@ -1,0 +1,7 @@
+{
+ "key": "371ca19e6117c22a988e883e26c590b9e6784792a0bfca85dc27b7d272d46b50",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop the column 'review_note' as it is flagged for removal\\\\n    df = df.drop(columns=['review_note'])\\\\n\\\\n    # Drop the column 'class' as it is flagged as an outdated duplicate\\\\n    df = df.drop(columns=['class'])\\\\n\\\\n    # No other cleaning is needed based on the provided profile\\\\n    return df\"\n}",
+ "prompt_tokens": 3486,
+ "output_tokens": 106
+}

@@ -1,0 +1,7 @@
+{
+ "key": "1760f8ed45773e771cbc1a5063fa789bdf3ab9b1efbfc9db30fbfb40a4d78625",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Impute missing values in 'total_bedrooms' with the median\\\\n    median_bedrooms = df['total_bedrooms'].median()\\\\n    df['total_bedrooms'].fillna(median_bedrooms, inplace=True)\\\\n\\\\n    # Remove outliers in 'total_rooms', 'total_bedrooms', 'population', 'households', 'median_income', 'median_house_value'\\\\n    for column in ['total_rooms', 'total_bedrooms', 'population', 'households', 'median_income', 'median_house_value']:\\\\n        q1 = df[column].quantile(0.25)\\\\n        q3 = df[column].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n        df = df[(df[column] >= lower_bound) & (df[column] <= upper_bound)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1972,
+ "output_tokens": 247
+}

@@ -1,0 +1,7 @@
+{
+ "key": "42d852a564087c7789428460f8b75701190e62baae381e3add4ec072c18c66d6",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"age\"]}, \"rationale\": \"The column 'age' is flagged by the data dictionary and the data owner as outdated and should not be used in any analysis.\"}]}",
+ "prompt_tokens": 3682,
+ "output_tokens": 66
+}

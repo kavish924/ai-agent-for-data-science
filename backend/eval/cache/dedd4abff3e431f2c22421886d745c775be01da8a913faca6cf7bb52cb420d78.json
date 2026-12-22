@@ -1,0 +1,7 @@
+{
+ "key": "dedd4abff3e431f2c22421886d745c775be01da8a913faca6cf7bb52cb420d78",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop the column 'Parch' as per the data dictionary and correction\\\\n    df = df.drop(columns=['Parch'])\\\\n    return df\"\n}",
+ "prompt_tokens": 1788,
+ "output_tokens": 60
+}

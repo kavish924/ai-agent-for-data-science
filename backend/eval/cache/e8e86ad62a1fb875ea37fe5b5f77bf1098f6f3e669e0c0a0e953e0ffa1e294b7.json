@@ -1,0 +1,7 @@
+{
+ "key": "e8e86ad62a1fb875ea37fe5b5f77bf1098f6f3e669e0c0a0e953e0ffa1e294b7",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Remove outliers in specified columns\\\\n    for col in ['duration', 'credit_amount', 'age', 'existing_credits', 'num_dependents']:\\\\n        q1 = df[col].quantile(0.25)\\\\n        q3 = df[col].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n        df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3486,
+ "output_tokens": 167
+}

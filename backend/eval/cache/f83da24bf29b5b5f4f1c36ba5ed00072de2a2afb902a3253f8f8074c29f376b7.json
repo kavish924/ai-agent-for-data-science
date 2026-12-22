@@ -1,0 +1,7 @@
+{
+ "key": "f83da24bf29b5b5f4f1c36ba5ed00072de2a2afb902a3253f8f8074c29f376b7",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop the column 'lOCode' as per the data dictionary instructions\\\\n    df = df.drop(columns=['lOCode'])\\\\n    return df\"\n}",
+ "prompt_tokens": 3288,
+ "output_tokens": 61
+}

@@ -1,0 +1,7 @@
+{
+ "key": "37563edffeb0823e55b90a92cbe0393217ba259d928ed6b1acb31d97fcd92c05",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Drop all rows after the first 100 as per the data dictionary\\n    df = df.iloc[:100]\\n\\n    return df\"\n}",
+ "prompt_tokens": 7743,
+ "output_tokens": 72
+}

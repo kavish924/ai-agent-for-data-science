@@ -1,0 +1,7 @@
+{
+ "key": "26353cd5cbab7b5cb9f868a85e1d963d0718d148b409e485ab8346c1a36dddc3",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Identify outliers in the specified columns\\\\n    outlier_columns = ['V1', 'V2', 'V3', 'Class']\\\\n\\\\n    # Define the IQR outlier threshold\\\\n    for column in outlier_columns:\\\\n        q1 = df[column].quantile(0.25)\\\\n        q3 = df[column].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n\\\\n        # Replace outliers with the nearest non-outlier value\\\\n        outliers = (df[column] < lower_bound) | (df[column] > upper_bound)\\\\n        non_outliers = df[~outliers][column]\\\\n        if non_outliers.empty:\\\\n            continue\\\\n\\\\n        # Replace outliers with the nearest non-outlier value\\\\n        df.loc[outliers, column] = non_outliers.iloc[np.argmin(np.abs(non_outliers - df.loc[outliers, column].values.reshape(-1, 1))), 0]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1237,
+ "output_tokens": 279
+}

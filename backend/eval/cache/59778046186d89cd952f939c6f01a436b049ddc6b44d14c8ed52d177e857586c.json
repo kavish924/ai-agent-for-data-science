@@ -1,0 +1,7 @@
+{
+ "key": "59778046186d89cd952f939c6f01a436b049ddc6b44d14c8ed52d177e857586c",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Remove outliers in numeric columns\\\\n    numeric_cols = [col['name'] for col in df.columns if col['type'] == 'numeric']\\\\n    for col in numeric_cols:\\\\n        q1 = df[col].quantile(0.25)\\\\n        q3 = df[col].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n        df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 2799,
+ "output_tokens": 175
+}
