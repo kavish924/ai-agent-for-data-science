@@ -34,7 +34,6 @@ from app.llm.fake import RuleBasedLLM
 from app.services import analyst, planner
 from app.services.executor import StepError, apply_step
 from app.services.numeric import parse_numeric
-from app.services.profiler import profile_dataframe
 
 from . import build_benchmark, corrupt, harness, metrics, provider
 from .llm_cache import CachingLLM, ProviderUnavailable
@@ -152,7 +151,8 @@ def baseline_steps(profile: dict, target: str) -> Steps:
     """A fixed one-size-fits-all recipe; uses no ground truth and no LLM."""
     columns = [c for c in profile["columns"] if c["name"] != target]
     drops = [c["name"] for c in columns
-             if c.get("null_pct", 0) > HEAVY_NULL_PCT or c.get("unique", 2) <= 1]
+             if c.get("null_pct", 0) > HEAVY_NULL_PCT or c.get("unique", 2) <= 1
+             or target in c.get("identical_to", ())]  # present only with the copy check (NFR-23)
     kept = [c for c in columns if c["name"] not in drops]
     steps = [_step("drop_duplicates", None, {})]
     if drops:
@@ -259,7 +259,7 @@ def run_one(name: str, df: pd.DataFrame, target: str, *, seed: int, scenario: st
             golden: dict[str, Any] | None = None, max_rows: int = MAX_ROWS) -> dict[str, Any]:
     started = time.perf_counter()
     p = prepare(df, target, seed=seed, scenario=scenario, max_rows=max_rows, golden=golden)
-    profile = profile_dataframe("downstream", p.train)
+    profile = harness.profile_without_copy_check("downstream", p.train)
     plans: dict[str, Steps] = {"clean": [], "raw": [], "baseline": baseline_steps(profile, target),
                                "golden": golden_steps(p.golden, profile)}
     arms: dict[str, dict[str, Any]] = {}

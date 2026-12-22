@@ -245,3 +245,30 @@ def test_nfr_ac53_neutral_names_reach_the_prompt_and_offline_scores_do_not_move(
         assert neutral["summary"]["planners"][name] == telling["summary"]["planners"][name]
     assert "`field_a`" in plan_quality.to_markdown(neutral)
     assert "telling names" in plan_quality.to_markdown(telling)
+
+
+def test_nfr_ac55_checked_run_flags_the_copy_and_the_recipe_uses_it_too(benchmark):
+    golden, data_dir = benchmark
+    seen = FlakyLLM(fail=())
+    checked = plan_quality.run_suite(golden, data_dir, make_llm=lambda run: seen,
+                                     ablation="neutral_names_checked")
+    assert seen.prompts
+    for prompt in seen.prompts:
+        assert '"target_copies": [\n   "field_c"\n  ]' in prompt and "label_copy" not in prompt
+    telling, planners = plan_quality.run_suite(golden, data_dir), checked["summary"]["planners"]
+    assert planners["rule_based"] == telling["summary"]["planners"]["rule_based"]
+    assert telling["summary"]["planners"]["fixed_recipe"]["detected"]["leak"]["rate"] == 0.0
+    assert planners["fixed_recipe"]["detected"]["leak"]["rate"] == 1.0
+    assert "copy check" in plan_quality.to_markdown(checked)
+
+
+@pytest.mark.parametrize("ablation", [None, "neutral_names", "no_retry", "sample_rows"])
+def test_nfr_ac55_other_runs_keep_the_profile_without_the_check(benchmark, ablation):
+    golden, data_dir = benchmark
+    seen = FlakyLLM(fail=())
+
+    def make_llm(run):
+        return plan_quality.SampleRowsLLM(seen) if ablation == "sample_rows" else seen
+
+    plan_quality.run_suite(golden, data_dir, make_llm=make_llm, ablation=ablation)
+    assert seen.prompts and not any("target_cop" in p or "identical" in p for p in seen.prompts)

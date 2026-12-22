@@ -229,7 +229,8 @@ RQ5 ablations, RQ6 cost.
 - [x] Paper text covers the local models; claims that held only for Flash-Lite are scoped to it
 - [ ] Flash-Lite attack: count rows lost, after its Telco answers are renewed
 - [x] Neutral column names (NFR-23, AC-53/54): leak found with telling / neutral names in 98.2% / 19.3% (Flash-Lite), 89.5% / 0% (Qwen), 50.9% / 31.6% (Llama) of 57 tables; paper corrected
-- [ ] Profiler flags exact copies of the target; rerun the affected evals (needs a spec change, prompts change)
+- [x] Profiler flags exact copies of the target for the planner (Spec 02 FR-PR-14); older evals keep the profile they were run with (NFR-23, AC-55)
+- [ ] Run `--ablation neutral_names_checked` for Flash-Lite, Qwen and Llama, then add the row to the paper (AC-56)
 - [ ] New experiments: attack with the Gate off, target-aimed payloads, code agent with the operation menu
 - [ ] Paper open points: author names and affiliations, target conference and page limit, Flash full results (quota), natural golden labels
 

@@ -232,34 +232,35 @@ def _source_ci(runs: list[dict[str, Any]], value: Callable[[dict[str, Any]], flo
     return [round(v, 4) for v in metrics.bootstrap_ci([sum(by[k]) / len(by[k]) for k in sorted(by)])]
 
 
+NAMES_ROWS = {"neutral_names": "neutral names", "neutral_names_checked": "neutral names, copy check"}
+
+
+def _names_row(label: str, runs: list[dict[str, Any]], telling: list[dict[str, Any]] | None) -> list[str]:
+    found = []
+    for kind in corrupt.NAMED_KINDS:
+        hits = [r["score"]["detected"][kind] for r in runs if kind in r["score"]["detected"]]
+        found.append(pct(sum(hits) / len(hits)) if hits else "--")
+    pairs = [{"source": t["source"], "diff": r["score"]["f1"] - t["score"]["f1"]}
+             for t, r in zip(telling or [], runs, strict=False)]
+    return [tex(label), str(len(runs)), *found, ci(_source_ci(runs, lambda r: r["score"]["f1"])),
+            ci(_source_ci(pairs, lambda p: p["diff"])) if pairs else "--"]
+
+
 def rq1_names(data: dict[str, dict[str, Any]]) -> dict[str, str]:
-    """AC-54: telling against neutral names of the injected columns, paired on the first run."""
+    """AC-54, AC-56: telling against neutral names, without and with the copy check, on the first run."""
     base = {r["model"]: r for _, r in _plan_reports(data)}
+    reports = {(r["model"], r.get("ablation")): r for n, r in data.items() if n.startswith("plan-quality")}
     rows = []
-    for name, report in data.items():
-        if not name.startswith("plan-quality") or report.get("ablation") != "neutral_names":
-            continue
-        if report["model"] not in base:
-            continue
-        telling, neutral = _by_dataset(base[report["model"]]), _by_dataset(report)
-        shared = [d for d in telling if d in neutral]
+    for model in sorted(m for m, a in reports if a == "neutral_names" and m in base):
+        runs = {a: _by_dataset(reports[model, a]) for a in NAMES_ROWS if (model, a) in reports}
+        telling = _by_dataset(base[model])
+        shared = [d for d in telling if all(d in r for r in runs.values())]
         if not shared:
             continue
-        pairs = [
-            {"source": telling[d]["source"], "diff": neutral[d]["score"]["f1"] - telling[d]["score"]["f1"]}
-            for d in shared
-        ]
-        for label, runs, diff in (
-            ("telling names", [telling[d] for d in shared], "--"),
-            ("neutral names", [neutral[d] for d in shared],
-             ci(_source_ci(pairs, lambda p: p["diff"]))),
-        ):
-            found = []
-            for kind in corrupt.NAMED_KINDS:
-                hits = [r["score"]["detected"][kind] for r in runs if kind in r["score"]["detected"]]
-                found.append(pct(sum(hits) / len(hits)) if hits else "--")
-            f1 = ci(_source_ci(runs, lambda r: r["score"]["f1"]))
-            rows.append([tex(f"{short(report['model'])}: {label}"), str(len(shared)), *found, f1, diff])
+        before = [telling[d] for d in shared]
+        rows.append(_names_row(f"{short(model)}: telling names", before, None))
+        rows += [_names_row(f"{short(model)}: {NAMES_ROWS[a]}", [r[d] for d in shared], before)
+                 for a, r in runs.items()]
     if not rows:
         return {}
     return {

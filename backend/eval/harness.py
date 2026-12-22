@@ -13,10 +13,12 @@ import time
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
 from fastapi.testclient import TestClient
 
 from app.config import settings
 from app.db import session_store
+from app.services.profiler import profile_dataframe
 
 from . import metrics
 
@@ -37,6 +39,13 @@ class StageFailed(Exception):
             detail = response.text[:300]
         super().__init__(f"{stage}: HTTP {response.status_code}")
         self.stage, self.status_code, self.detail = stage, response.status_code, detail
+
+
+def profile_without_copy_check(session_id: str, df: pd.DataFrame) -> dict[str, Any]:
+    """The profile without FR-PR-14, which is newer than the stored answers of these evals (NFR-23)."""
+    profile = profile_dataframe(session_id, df)
+    return {**profile, "columns": [{k: v for k, v in c.items() if k != "identical_to"}
+                                   for c in profile["columns"]]}
 
 
 def load_golden(path: Path = EVAL_DIR / "golden.json") -> dict[str, Any]:

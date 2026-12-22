@@ -177,6 +177,12 @@ $llm = "--live", "--provider", "ollama", "--model", $model, "--cache", "eval/cac
    .venv\Scripts\python -m eval.plan_quality @llm --ablation neutral_names
    ```
 
+   The same with the profiler's exact-copy check on (Spec 02 FR-PR-14):
+
+   ```powershell
+   .venv\Scripts\python -m eval.plan_quality @llm --ablation neutral_names_checked
+   ```
+
    Not written yet: the attack with the Gate off and with target-aimed payloads, and the code agent with
    the operation menu.
 6. **RQ2** downstream utility, main model only (it also trains models on the CPU):

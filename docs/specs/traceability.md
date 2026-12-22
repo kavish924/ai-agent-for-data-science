@@ -24,6 +24,7 @@
 | 02 | AC-8 | `test_pr_ac8_comma_numbers_parsed_consistently`, `test_pr_fr10_strips_thousands_separators_and_spaces` | `services/numeric.py` |
 | 02 | AC-9 | `test_pr_ac9_llm_profile_excludes_text_and_id_values` | `services/profiler.py` (`llm_profile`) |
 | 02 | AC-10 | `test_pr_ac10_unparseable_values_counted_apart_from_nulls`, `test_pr_ac10_telco_total_charges_has_11_unparseable`, `test_pr_ac10_llm_profile_unchanged_without_unparseable_values` | `services/profiler.py` |
+| 02 | AC-11 | `test_pr_ac11_identical_columns_list_each_other`, `test_pr_ac11_one_differing_cell_is_not_a_copy`, `test_pr_ac11_target_copy_is_flagged_for_the_planner_whatever_its_name`, `test_pr_ac11_llm_profile_does_not_change_the_stored_profile`, `test_pr_ac11_llm_profile_is_unchanged_without_a_copy_of_the_target` | `services/profiler.py` |
 | 03 | AC-1 | `test_pl_ac1_valid_plan_on_first_attempt`, `test_pl_ac1_generate_titanic_plan` (fake LLM; live plan quality is measured in M8) | `services/planner.py` |
 | 03 | AC-2 | `test_pl_ac2_unknown_op_rejected_and_reprompted` | `services/planner.py` |
 | 03 | AC-3 | `test_pl_ac3_typo_column_rejected_and_reprompted` | `services/planner.py` |
@@ -111,6 +112,7 @@
 | 08 | AC-14 | `test_rp_ac14_used_up_quota_uses_template_at_once` | `services/narrator.py` |
 | 08 | AC-15 | `test_rp_ac15_every_op_reproduces_byte_identical`, `test_rp_ac15_samples_with_offline_plan_reproduce`, `test_rp_ac15_on_invalid_null_cast_reproduces`, `test_rp_ac15_code_like_column_name_is_data`, `test_rp_ac15_other_input_prints_a_hash_warning`, `test_rp_ac15_script_is_deterministic`, `test_rp_ac15_script_runs_the_executor_own_code` | `services/reproduce.py`, `services/cleaning_ops.py` |
 | 08 | AC-16 | `test_rp_ac16_prompt_context_describes_only_what_exists`, `test_rp_ac16_system_prompt_forbids_claims_beyond_context`, `test_rp_ac16_context_is_part_of_the_cache_key` | `services/narrator.py`, `services/reporter.py` |
+| 08 | AC-17 | `test_rp_ac17_identical_columns_are_listed_once`, `test_rp_ac17_no_line_without_identical_columns` | `services/reporter.py` |
 | 09 | AC-1 | `test_file_too_large_413`, `test_get_plan_before_created_409`, `test_ap_ac6_execute_before_approve_is_409`, `test_ap_ac9_cleaned_csv_download` | `routers/sessions.py` |
 | 09 | AC-2 | `test_unknown_session_404_with_envelope`, `test_missing_file_422` | `errors.py` |
 | 09 | AC-3 | `test_ap_ac3_review_edits_are_regated` | `routers/sessions.py` |
@@ -180,6 +182,8 @@
 | 10 | AC-52 | `test_nfr_ac52_codegen_table_has_every_model_and_the_scores_before_the_repair` | `eval/paper.py` (`rq3`, `_codegen_rows`) |
 | 10 | AC-53 | `test_nfr_ac53_neutral_names_change_only_the_injected_names`, `test_nfr_ac53_neutral_names_reach_the_prompt_and_offline_scores_do_not_move` | `eval/corrupt.py` (`neutral_names`), `eval/plan_quality.py` |
 | 10 | AC-54 | `test_nfr_ac54_neutral_names_table_pairs_run_one_and_stays_out_of_the_others`, `test_nfr_ac54_names_table_gives_the_same_interval_as_the_report` | `eval/paper.py` (`rq1_names`) |
+| 10 | AC-55 | `test_nfr_ac55_checked_run_flags_the_copy_and_the_recipe_uses_it_too`, `test_nfr_ac55_other_runs_keep_the_profile_without_the_check`, `test_nfr_ac55_downstream_prompts_keep_the_profile_without_the_check`, `test_nfr_ac55_code_agent_eval_keeps_the_profile_without_the_check` | `eval/harness.py` (`profile_without_copy_check`), `eval/plan_quality.py`, `eval/downstream.py`, `eval/codegen.py` |
+| 10 | AC-56 | `test_nfr_ac56_names_table_has_a_row_with_the_copy_check` | `eval/paper.py` (`rq1_names`) |
 | 11 | AC-1 | `test_dp_ac1_images_run_as_non_root_and_ship_nothing_sensitive` | `backend/Dockerfile`, `frontend/Dockerfile`, `.dockerignore` |
 | 11 | AC-2 | `test_dp_ac2_samples_dir_is_configurable`, `test_dp_ac2_default_is_the_repo_samples_folder` | `frontend: app/samples/[name]/route.ts` |
 | 11 | AC-3 | `test_dp_ac3_health_reports_version_and_ready_checks_db_and_storage`, `test_dp_ac3_ready_never_calls_the_llm` | `main.py` |

@@ -44,7 +44,8 @@ Run = dict[str, Any]
 OFFLINE = ("rule_based", "fixed_recipe")
 MEANS = ("f1", "precision", "strict_precision", "recall")
 TOKENS = ("prompt_tokens", "output_tokens")
-ABLATIONS = ("no_retry", "no_gate", "sample_rows", "neutral_names")
+NEUTRAL = ("neutral_names", "neutral_names_checked")
+ABLATIONS = ("no_retry", "no_gate", "sample_rows", *NEUTRAL)
 SAMPLE_ROWS = 5
 INJECTION_OP = {"id_column": "drop_column", "constant": "drop_column", "leak": "drop_column",
                 "missing": "impute", "heavy_missing": "drop_column", "outliers": "clip_outliers",
@@ -281,8 +282,8 @@ def run_suite(golden: dict[str, Any], data_dir: Path, *,
               ablation: str | None = None, progress: bool = False) -> dict[str, Any]:
     """`make_llm(run_number)` returns the LLM for a repeat; None = offline planners only.
 
-    `ablation` (NFR-23) changes only the LLM planner, except `neutral_names`, which renames the injected
-    columns for everyone; the offline planners stay as reference.
+    `ablation` (NFR-23) changes only the LLM planner, except the two that rename the injected columns
+    for everyone; `neutral_names_checked` also gives everyone the profiler's exact-copy check.
     """
     if ablation not in (None, *ABLATIONS):
         raise ValueError(f"unknown ablation {ablation!r}")
@@ -291,10 +292,11 @@ def run_suite(golden: dict[str, Any], data_dir: Path, *,
     golden = dict(golden)
     for name, g in golden.items():
         df = pd.read_csv(data_dir / name)
-        if ablation == "neutral_names":
+        if ablation in NEUTRAL:
             df, g = corrupt.neutral_names(df, g)
             golden[name] = g
-        profile = profile_dataframe("rq1", df)
+        checked = ablation == "neutral_names_checked"
+        profile = (profile_dataframe if checked else harness.profile_without_copy_check)("rq1", df)
         data[name] = df, profile
         rule = {**plan_with_llm(RuleBasedLLM(), profile, g["target"]), "calls": []}  # not an LLM
         recipe = [{**s, "step_id": f"s{i}"}
@@ -428,7 +430,11 @@ def to_markdown(report: dict[str, Any]) -> str:
             if p:
                 out.append(f"| {label} | {_num(p['f1_diff'])} | {p['wins']} / {p['losses']} | "
                            f"{p['sources']} | {p['datasets']} |")
-    out += ["", "Notes:", "",
+    out += ["", "Notes:", ""]
+    if report.get("ablation") == "neutral_names_checked":
+        out.append("- With the exact copy check: the profile flags the leak column as `target_copy`, and "
+                   "`fixed_recipe` drops flagged columns.")
+    out += [
             "- Runs and seeds are averaged per source before the CI; the CI resamples sources.",
             "- The corrupted golden accepts any impute, clip, standardize or cast, so precision is lenient; "
             "strict precision also requires that the step changes the data.",
@@ -436,7 +442,7 @@ def to_markdown(report: dict[str, Any]) -> str:
             "against precision.",
             "- The injected id, constant and leak columns have neutral names (`field_a`, `field_b`, "
             "`field_c`)."
-            if report.get("ablation") == "neutral_names" else
+            if report.get("ablation") in NEUTRAL else
             "- The injected columns have telling names (`record_id`, `<target>_copy`), which helps a planner "
             "that reads names.",
             "- `rule_based` and `fixed_recipe` were written by the authors of the benchmark.", ""]

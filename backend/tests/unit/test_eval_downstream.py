@@ -122,3 +122,15 @@ def test_nfr_ac39_provider_down_makes_agent_arms_not_run(source, monkeypatch):
     assert all(arms[n]["status"] == "ok" for n in ("clean", "raw", "baseline", "golden"))
     row = downstream.aggregate([run])["no_leak"]["classification"]["agent"]
     assert row["not_run"] == 1 and row["failed_runs"] == 0
+
+
+def test_nfr_ac55_downstream_prompts_keep_the_profile_without_the_check(source):
+    prompts = []
+
+    class Recorder(RuleBasedLLM):
+        def generate_json(self, *, system, prompt):
+            prompts.append(prompt)
+            return super().generate_json(system=system, prompt=prompt)
+
+    downstream.run_one("toy", source, "label", seed=1, scenario="full", llm=Recorder())
+    assert prompts and all("label_copy" in p and "target_cop" not in p for p in prompts)

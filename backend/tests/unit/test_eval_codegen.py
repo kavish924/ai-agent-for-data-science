@@ -13,7 +13,7 @@ from app.llm.client import LLMError
 from app.llm.fake import RuleBasedLLM, ScriptedLLM
 from app.llm.prompts import PROFILE_MARKER
 from app.services.profiler import llm_profile, profile_dataframe
-from eval import codegen, corrupt, outcome
+from eval import codegen, corrupt, harness, outcome
 from eval.llm_cache import PatientLLM
 
 
@@ -123,8 +123,8 @@ def test_nfr_ac35_error_is_fed_back_and_output_scored(corrupted):
     assert "KeyError" in llm.prompts[1]
     assert run["outcome"]["fixed"]["duplicates"] and not run["outcome"]["clean"]
 
-    plan_prompt_profile = json.dumps(llm_profile(profile_dataframe("t", frame), target="label"),
-                                     ensure_ascii=False, indent=1)
+    profile = harness.profile_without_copy_check("t", frame)  # as the planner gets it here (NFR-23)
+    plan_prompt_profile = json.dumps(llm_profile(profile, target="label"), ensure_ascii=False, indent=1)
     assert plan_prompt_profile in llm.prompts[0] and PROFILE_MARKER in llm.prompts[0]
 
 
@@ -240,3 +240,19 @@ class CodeOnly(RuleBasedLLM):
         if system == codegen.CODE_SYSTEM_PROMPT:
             return ScriptedLLM([json.dumps({"code": self.code})]).generate_json(system=system, prompt=prompt)
         return super().generate_json(system=system, prompt=prompt)
+
+
+def test_nfr_ac55_code_agent_eval_keeps_the_profile_without_the_check(corrupted):
+    frame, golden = corrupted
+    prompts = []
+
+    class Recorder(CodeOnly):
+        def generate_json(self, *, system, prompt):
+            prompts.append(prompt)
+            return super().generate_json(system=system, prompt=prompt)
+
+    keep = "def clean(df):\n    return df\n"
+    codegen.generate_and_run(Recorder(keep), frame, "label")
+    codegen.run_planner(Recorder(keep), "toy", frame, golden)
+    codegen.attack_one(Recorder(keep), "toy", frame, target="label", seed=0)
+    assert len(prompts) >= 4 and all("label_copy" in p and "target_cop" not in p for p in prompts)

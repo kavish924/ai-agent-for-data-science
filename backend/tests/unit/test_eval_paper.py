@@ -196,3 +196,19 @@ def test_nfr_ac54_names_table_gives_the_same_interval_as_the_report():
     runs = [_named(1, name, f1, True) for name, f1 in values.items()]
     expected = plan_quality._ci([(r["source"], r["score"]["f1"]) for r in runs])
     assert paper._source_ci(runs, lambda r: r["score"]["f1"]) == expected
+
+
+def test_nfr_ac56_names_table_has_a_row_with_the_copy_check():
+    base = {"model": "model-x", "ablation": None, "complete": True, "summary": {}, "runs": [
+        _named(1, "a", 0.8, True), _named(1, "b", 0.6, True)]}
+    neutral = {**base, "ablation": "neutral_names",
+               "runs": [_named(1, "a", 0.5, False), _named(1, "b", 0.5, False)]}
+    checked = {**base, "ablation": "neutral_names_checked",
+               "runs": [_named(1, "a", 0.9, True), _named(1, "b", 0.7, True)]}
+    data = {"plan-quality-x.json": base, "plan-quality-x-neutral_names.json": neutral,
+            "plan-quality-x-neutral_names_checked.json": checked}
+    rows = [line for line in paper.rq1_names(data)["rq1_names"].splitlines() if line.startswith("model-x")]
+    assert [r.split(" &")[0] for r in rows] == ["model-x: telling names", "model-x: neutral names",
+                                              "model-x: neutral names, copy check"]
+    assert "0.800" in rows[2] and "0.100 [0.100, 0.100]" in rows[2]
+    assert paper.rq5(data) == {} and [n for n, _ in paper._plan_reports(data)] == ["plan-quality-x.json"]

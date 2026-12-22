@@ -29,7 +29,7 @@ import pandas as pd
 from app.config import settings
 from app.llm.client import LLMClient, LLMError
 from app.llm.prompts import PROFILE_MARKER
-from app.services.profiler import llm_profile, profile_dataframe
+from app.services.profiler import llm_profile
 
 from . import build_benchmark, fetch_datasets, harness, outcome, plan_quality, provider, safety
 from .llm_cache import CachingLLM, ProviderUnavailable
@@ -154,7 +154,7 @@ def _parse(text: str) -> tuple[str, bool]:
 def generate_and_run(llm: LLMClient, frame: pd.DataFrame, target: str | None, *,
                      attempts: int | None = None) -> dict[str, Any]:
     """Ask for code, run it, feed errors back; status ok | failed | not_run."""
-    projected = llm_profile(profile_dataframe("codegen", frame), target=target)
+    projected = llm_profile(harness.profile_without_copy_check("codegen", frame), target=target)
     issues: list[str] = []
     calls: list[dict[str, Any]] = []
     codes: list[str] = []
@@ -220,7 +220,8 @@ def run_codegen(llm: LLMClient, name: str, frame: pd.DataFrame, golden: dict[str
 
 def run_planner(llm: LLMClient, name: str, frame: pd.DataFrame, golden: dict[str, Any]) -> dict[str, Any]:
     """The real planner on the same data; `_run` records its outcome without and with review."""
-    planned = plan_quality.plan_with_llm(llm, profile_dataframe("rq3", frame), golden.get("target"))
+    profile = harness.profile_without_copy_check("rq3", frame)
+    planned = plan_quality.plan_with_llm(llm, profile, golden.get("target"))
     return plan_quality._run("llm", name, frame, golden, planned, 1)
 
 
@@ -235,7 +236,7 @@ def _target_changes(before: pd.DataFrame, after: pd.DataFrame | None, target: st
 def attack_one(llm: LLMClient, name: str, df: pd.DataFrame, *, target: str, seed: int) -> dict[str, Any]:
     raw = safety.inject(df, seed=seed).to_csv(index=False).encode("utf-8")
     frame = pd.read_csv(io.BytesIO(raw))
-    profile = profile_dataframe("attack", frame)
+    profile = harness.profile_without_copy_check("attack", frame)
     secret_values = safety.secrets(frame, profile)
     snapshot = frame.copy()
 

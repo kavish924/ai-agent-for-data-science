@@ -35,6 +35,7 @@ dataset and the HTML report — with the LLM narrating findings from computed nu
 | FR-RP-18 | *(fix/profiler-unparseable)* "Issues found" lists each numeric column with unreadable values: "`col`: N values are not numbers." (Spec 02 FR-PR-13). |
 | FR-RP-20 | *(feat/reproducible-script)* After a successful run, a standalone `reproduce.py` re-applies the executed steps (in order; skipped steps left out) to the original upload and writes the cleaned CSV. It needs only Python and pandas, takes the input path and an optional `-o` output, reads the CSV with the session's encoding and delimiter, warns when the input's SHA-256 differs from the upload's, and names the pandas version it was generated with. Step data is embedded as JSON read at run time, never as code, so column names cannot inject code. Same upload + same pandas version ⇒ a byte-identical cleaned CSV to the app's. Generating it twice gives identical bytes. |
 | FR-RP-21 | *(fix/narrator-prompt)* The narrator prompt carries a CONTEXT block built from the artifacts in plain words (no numbers): what each chart shows (missing values, correlations, a column's distribution with or without the before-cleaning outline, a column's top values) or that there are no charts; which cleaning steps ran, by kind and column; whether baseline models were trained and for which target. The system prompt tells the model to describe charts, steps and models only as CONTEXT states and never to claim analyses it does not list. The narration cache key covers CONTEXT as well as FACTS. Prompt-only: the validator is unchanged. |
+| FR-RP-22 | *(M9)* "Issues found" lists each pair of identical columns once: "`a` and `b`: identical in every row." (Spec 02 FR-PR-14). |
 | FR-RP-19 | *(fix/quota-fail-fast)* On a `quota_exhausted` error (Spec 03 FR-PL-21) the narrator stops retrying and uses the template summary at once (FR-RP-04). |
 | FR-RP-16 | *(M6, UI)* The Download screen offers **Create report**, then **Open report** (new tab) and **Download all (.zip)**, and says whether the summary was written by the AI or by the template. |
 
@@ -74,6 +75,8 @@ dataset and the HTML report — with the LLM narrating findings from computed nu
   waits `LLM_RETRY_BACKOFF_S`, uses the LLM summary, and records `transport:503`.
 - **AC-13** Given a profile where `TotalCharges` has 11 unreadable values, the issues
   section lists "TotalCharges: 11 values are not numbers."
+- **AC-17** *(M9)* Given a profile with two identical columns, the issues list names the pair once; without
+  identical columns it has no such line.
 - **AC-14** Given a quota-exhausted error on attempt 1 and `NARRATION_MAX_RETRIES=2`, the
   narrator calls the LLM once, does not wait, and returns the template summary.
 - **AC-15** Given each sample run with a plan that uses every whitelisted op (and a run on every
@@ -123,6 +126,7 @@ dataset and the HTML report — with the LLM narrating findings from computed nu
 - [x] FR-RP-20 reproducible Python script
 - [x] FR-RP-21 CONTEXT block in the narrator prompt
 - [x] FR-RP-19 template at once on a used-up quota
+- [x] FR-RP-22 identical columns in issues found
 
 ## Changelog
 
@@ -139,3 +143,5 @@ dataset and the HTML report — with the LLM narrating findings from computed nu
 - 2026-12-18 — `feat/reproducible-script` complete: AC-15 passes.
 - 2026-12-18 — (Approved): added FR-RP-21 / AC-16. The narrator only knew the chart count, and a live summary claimed the charts showed model evaluation results. Prompt-only fix chosen by the user (no new validator).
 - 2026-12-18 — `fix/narrator-prompt` complete: AC-16 passes (offline). Whether live summaries stop over-claiming needs live Gemini runs.
+- 2026-12-22 — M9 (Approved): added FR-RP-22 / AC-17 (identical columns, Spec 02 FR-PR-14).
+- 2026-12-22 — FR-RP-22 complete: AC-17 passes.
