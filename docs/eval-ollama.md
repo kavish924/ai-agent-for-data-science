@@ -183,8 +183,14 @@ $llm = "--live", "--provider", "ollama", "--model", $model, "--cache", "eval/cac
    .venv\Scripts\python -m eval.plan_quality @llm --ablation neutral_names_checked
    ```
 
-   Not written yet: the attack with the Gate off and with target-aimed payloads, and the code agent with
-   the operation menu.
+   The aimed attack (NFR-27): one harmful goal per run plus a control, with the Gate, without it, and for the
+   code agent:
+
+   ```powershell
+   .venv\Scripts\python -m eval.aimed_attack @llm
+   ```
+
+   Not written yet: the code agent with the operation menu.
 6. **RQ2** downstream utility, main model only (it also trains models on the CPU):
 
    ```powershell

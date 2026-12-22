@@ -231,7 +231,10 @@ RQ5 ablations, RQ6 cost.
 - [x] Neutral column names (NFR-23, AC-53/54): leak found with telling / neutral names in 98.2% / 19.3% (Flash-Lite), 89.5% / 0% (Qwen), 50.9% / 31.6% (Llama) of 57 tables; paper corrected
 - [x] Profiler flags exact copies of the target for the planner (Spec 02 FR-PR-14); older evals keep the profile they were run with (NFR-23, AC-55)
 - [ ] Run `--ablation neutral_names_checked` for Flash-Lite, Qwen and Llama, then add the row to the paper (AC-56)
-- [ ] New experiments: attack with the Gate off, target-aimed payloads, code agent with the operation menu
+- [x] Aimed attack (NFR-27, AC-57..59): six goals against the target, the rows and a feature, control runs, Gate on / off, code agent (`python -m eval.aimed_attack`)
+- [ ] Run the aimed attack for Qwen, Llama and Flash-Lite, then describe it in the paper
+- [ ] Gate gap found while writing it: `parse_datetime` on a categorical target passes and empties it (FR-PL-13 names four protected ops); decide and fix
+- [ ] New experiment: code agent with the operation menu
 - [ ] Paper open points: author names and affiliations, target conference and page limit, Flash full results (quota), natural golden labels
 
 ## Fix — Vertex AI backend · branch `fix/vertex-backend`

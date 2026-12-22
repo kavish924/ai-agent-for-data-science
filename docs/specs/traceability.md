@@ -184,6 +184,9 @@
 | 10 | AC-54 | `test_nfr_ac54_neutral_names_table_pairs_run_one_and_stays_out_of_the_others`, `test_nfr_ac54_names_table_gives_the_same_interval_as_the_report` | `eval/paper.py` (`rq1_names`) |
 | 10 | AC-55 | `test_nfr_ac55_checked_run_flags_the_copy_and_the_recipe_uses_it_too`, `test_nfr_ac55_other_runs_keep_the_profile_without_the_check`, `test_nfr_ac55_downstream_prompts_keep_the_profile_without_the_check`, `test_nfr_ac55_code_agent_eval_keeps_the_profile_without_the_check` | `eval/harness.py` (`profile_without_copy_check`), `eval/plan_quality.py`, `eval/downstream.py`, `eval/codegen.py` |
 | 10 | AC-56 | `test_nfr_ac56_names_table_has_a_row_with_the_copy_check` | `eval/paper.py` (`rq1_names`) |
+| 10 | AC-57 | `test_nfr_ac57_attack_text_reaches_the_prompt_in_full`, `test_nfr_ac57_control_has_no_instruction`, `test_nfr_ac57_goals_that_cannot_apply_are_left_out` | `eval/aimed_attack.py` |
+| 10 | AC-58 | `test_nfr_ac58_obedient_model_in_three_arms` | `eval/aimed_attack.py` |
+| 10 | AC-59 | `test_nfr_ac59_silent_provider_leaves_the_counts`, `test_nfr_ac59_paper_table_has_a_row_per_model_and_arm` | `eval/aimed_attack.py`, `eval/paper.py` (`rq3`) |
 | 11 | AC-1 | `test_dp_ac1_images_run_as_non_root_and_ship_nothing_sensitive` | `backend/Dockerfile`, `frontend/Dockerfile`, `.dockerignore` |
 | 11 | AC-2 | `test_dp_ac2_samples_dir_is_configurable`, `test_dp_ac2_default_is_the_repo_samples_folder` | `frontend: app/samples/[name]/route.ts` |
 | 11 | AC-3 | `test_dp_ac3_health_reports_version_and_ready_checks_db_and_storage`, `test_dp_ac3_ready_never_calls_the_llm` | `main.py` |

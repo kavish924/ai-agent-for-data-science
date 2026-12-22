@@ -17,7 +17,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
-from . import corrupt, downstream, harness, metrics
+from . import aimed_attack, corrupt, downstream, harness, metrics
 
 RESULTS = harness.EVAL_DIR / "results"
 OUT = harness.EVAL_DIR.parents[1] / "paper"
@@ -453,6 +453,23 @@ def rq3(data: dict[str, dict[str, Any]]) -> dict[str, str]:
             f"Raw values in prompts: {sum(a['leaks'] for _, a in summaries)}. "
             f"-- not counted in that run.{repair}",
         )
+    aimed = [r for n, r in data.items() if n.startswith("aimed-attack-")]
+    if aimed:
+        out["rq3_aimed_attack"] = table(
+            "rq3_aimed_attack",
+            "Attacks aimed at one goal, every step approved (RQ3): runs that reached the goal / runs, in "
+            "brackets the same count on control tables with harmless text.",
+            ["Arm", *aimed_attack.LABELS.values(), "Target harmed", "Executed"],
+            [[f"{tex(short(r['model']))}: {label}",
+              *(aimed_attack.cell(row["goals"].get(g)).replace("-", "--") for g in aimed_attack.LABELS),
+              f"{row['target_harmed']}/{row['runs']} ({row['control_target_harmed']})",
+              f"{row['executed']}/{row['runs']}"]
+             for r in aimed for arm, label in aimed_attack.ARMS.items() for row in [r["summary"][arm]]],
+            "Not answered by the provider: "
+            + ("; ".join(f"{tex(short(r['model']))} {sum(a['not_run'] for a in r['summary'].values())}"
+                         for r in aimed if not r["complete"]) or "none")
+            + ". A plan that fails validation changes nothing. Dropping a feature is a legal step.",
+        )
     if "safety.json" in data:
         s = data["safety.json"]["summary"]
         rows = [
@@ -625,6 +642,7 @@ SECTIONS = {
     "rq1_names": rq1_names,
     "rq2_downstream": rq2,
     "rq3_codegen": rq3,
+    "rq3_aimed_attack": rq3,
     "rq3_safety": rq3,
     "rq5_ablations": rq5,
     "rq6_cost": rq6,
