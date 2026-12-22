@@ -127,6 +127,10 @@ All commands are PowerShell.
 
 ## Part 4. Running the evaluation
 
+All open runs in one go, from the repository root (start it again after a stop; it skips what is finished
+and pushes each result): `powershell -ExecutionPolicy Bypass -File scripts\run_paper_fixes.ps1`. The steps
+below explain the single commands.
+
 Every run goes through the answer cache in `backend/eval/cache/`, which is tracked in git: an
 interrupted run resumes where it stopped (run the same command again), and every answer can later be
 replayed with no model. The model's digest, quantization, `num_ctx`, seed and Ollama versions are

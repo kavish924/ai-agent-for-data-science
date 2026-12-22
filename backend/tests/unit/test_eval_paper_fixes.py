@@ -137,3 +137,37 @@ def test_nfr_ac70_the_label_sheet_waits_for_every_models_plans(tmp_path):
     assert {p.name for p in sheet.needs} == {
         f"natural-plans-{m}.json" for m in ("flash-lite", "qwen", "llama")}
     assert all(str(p) in sheet.command for p in sheet.needs)
+
+
+def test_nfr_ac70_flash_step_picks_its_own_model_and_protects_the_stored_result(monkeypatch):
+    step = pf.build_steps()[-1]
+    assert step.name == "flash" and step.env == {"GEMINI_MODEL": "gemini-3.5-flash"}
+    assert step.result.name == "plan-quality-flash.json" and step.fresh.name == step.result.name
+    assert step.fresh.parent != step.result.parent
+    assert step.command[step.command.index("--out") + 1] == str(step.fresh.parent)
+    seen = {}
+
+    class Done:
+        returncode = 0
+
+    def fake_run(command, cwd, env):
+        seen.update(env)
+        return Done()
+
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    monkeypatch.setattr(pf.subprocess, "run", fake_run)
+    monkeypatch.setattr(pf, "keep_better", lambda new, stored: None)
+    pf.execute(step)
+    assert seen["GEMINI_MODEL"] == "gemini-3.5-flash" and "PATH" in seen
+
+
+def test_nfr_ac70_flash_step_is_skipped_without_a_key(monkeypatch):
+    monkeypatch.setattr(pf, "gemini_configured", lambda: False)
+    assert "key" in pf.ready(pf.build_steps()[-1])
+
+
+def test_nfr_ac70_rq2_runs_with_neutral_names_and_with_the_copy_check():
+    steps = {s.name: s for s in pf.build_steps()}
+    for name, ablation in (("rq2-names", "neutral_names"), ("rq2-checked", "neutral_names_checked")):
+        assert steps[name].command[1] == "eval.downstream" and steps[name].command[-1] == ablation
+        assert steps[name].result.name == f"downstream-live-{pf.provider.slug(pf.QWEN)}-{ablation}.json"

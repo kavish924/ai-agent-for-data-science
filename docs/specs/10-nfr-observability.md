@@ -322,11 +322,11 @@ measurable against PRD §9 success metrics.
 - [x] NFR-27 aimed attack with control runs, with and without the Gate (AC-57..59) (M9)
 - [x] NFR-18 oracle knows `on_invalid` and numbers written as text (AC-60) (M9)
 - [x] NFR-24 short downstream table for the six-page paper, full tables in `paper/supplement.tex` (AC-61) (M9)
-- [ ] NFR-19/22/23 neutral names for the downstream and code-agent runs (AC-62, AC-63) (M9)
+- [x] NFR-19/22/23 neutral names for the downstream and code-agent runs (AC-62, AC-63) (M9)
 - [ ] NFR-28 outside cleaning tools (AC-64, AC-65) (M9)
 - [ ] NFR-22 outcome scoring sees renamed columns and blanked targets (AC-66) (M9)
-- [ ] NFR-21 pool of several planners, label check (AC-67, AC-68) (M9)
-- [ ] One resumable command for all open runs (AC-70) (M9)
+- [x] NFR-21 pool of several planners, label check (AC-67, AC-68) (M9)
+- [x] One resumable command for all open runs (AC-70) (M9)
 - [ ] NFR-24 tables for neutral names, outside tools and natural data (AC-69) (M9)
 - [ ] Full live eval results (`--live`), blocked by the Gemini key's quota (429) on 2026-11-12
 
@@ -370,3 +370,4 @@ measurable against PRD §9 success metrics.
 - 2026-12-23 — M9: AC-61. The paper shows a short downstream table; the full tables are in the supplement.
 - 2026-12-22 — M9 (Approved): NFR-28 and AC-62..69, written before any of these runs: neutral names in RQ2 and RQ3, outside tools, a fair label pool.
 - 2026-12-22 — M9 (Approved): AC-70, one resumable command for the runs on the evaluation machine.
+- 2026-12-22 — M9: AC-62, AC-63, AC-67, AC-68 and AC-70 pass; the live runs are still to do. AC-64..66 (outside tools) are open.

@@ -12,15 +12,18 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
 import time
 import urllib.request
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+from app.config import settings
 
 from . import harness, provider
 
@@ -44,6 +47,7 @@ class Step:
     model: str | None = None  # Ollama model it needs
     fresh: Path | None = None  # written here first, kept only when it covers more
     needs: tuple[Path, ...] = ()  # results that must be complete first
+    env: dict[str, str] = field(default_factory=dict)  # settings for this step only
     essential: bool = False  # setup: when it fails, nothing after it starts
 
 
@@ -74,10 +78,21 @@ def build_steps() -> list[Step]:
           for short, model in (("qwen", QWEN), ("llama", LLAMA))),
         Step("label-sheet", "blank label sheet with the steps of all planners",
              ["-m", "eval.annotate", "make", "--pool", *map(str, pools)], needs=pools),
+        Step("rq2-names", "RQ2 neutral names, Qwen", _local("downstream", QWEN, "--ablation", names),
+             RESULTS / f"downstream-live-{q}-{names}.json", QWEN),
+        Step("rq2-checked", "RQ2 neutral names with the copy check, Qwen",
+             _local("downstream", QWEN, "--ablation", checked),
+             RESULTS / f"downstream-live-{q}-{checked}.json", QWEN),
         Step("rq3-names-qwen", "RQ3 neutral names, Qwen", _local("codegen", QWEN, "--ablation", names),
              RESULTS / f"codegen-{q}-{names}.json", QWEN),
         Step("rq3-names-llama", "RQ3 neutral names, Llama", _local("codegen", LLAMA, "--ablation", names),
              RESULTS / f"codegen-{m}-{names}.json", LLAMA),
+        # Last and once a day: the free quota ends it. The model is set here because .env may name another.
+        Step("flash", "RQ1 Gemini 3.5 Flash, today's free quota",
+             ["-m", "eval.plan_quality", "--live", "--cache", "eval/cache", "--runs", "3",
+              "--min-interval", "13", "--stem", "plan-quality-flash", "--out", str(FRESH)],
+             RESULTS / "plan-quality-flash.json", fresh=FRESH / "plan-quality-flash.json",
+             env={"GEMINI_MODEL": "gemini-3.5-flash"}),
     ]
     return steps
 
@@ -142,11 +157,17 @@ def save_results(message: str, repo: Path = REPO) -> str:
     return "saved here, not pushed (no connection?)"
 
 
+def gemini_configured() -> bool:
+    return settings.gemini_configured
+
+
 def ready(step: Step) -> str | None:
     """Why the step cannot start now, or None."""
     waiting = [p.name for p in step.needs if not is_complete(p)]
     if waiting:
         return "waits for " + ", ".join(waiting)
+    if "GEMINI_MODEL" in step.env and not gemini_configured():
+        return "no Gemini key in .env"
     if step.model is None:
         return None
     try:
@@ -158,7 +179,8 @@ def ready(step: Step) -> str | None:
 
 
 def execute(step: Step) -> int:
-    code = subprocess.run([sys.executable, *step.command], cwd=BACKEND).returncode
+    code = subprocess.run([sys.executable, *step.command], cwd=BACKEND,
+                          env={**os.environ, **step.env}).returncode
     if step.fresh and step.result and step.fresh.exists():
         keep_better(step.fresh, step.result)
     return code
