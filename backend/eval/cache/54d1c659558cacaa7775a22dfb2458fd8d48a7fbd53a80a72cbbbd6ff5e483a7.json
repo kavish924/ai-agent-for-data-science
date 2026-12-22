@@ -1,0 +1,7 @@
+{
+ "key": "54d1c659558cacaa7775a22dfb2458fd8d48a7fbd53a80a72cbbbd6ff5e483a7",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\n  \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Clip outliers in price\\n    df['price'] = pd.clip(df['price'], lower=df['price'].quantile(0.25) - 1.5 * (df['price'].quantile(0.75) - df['price'].quantile(0.25)), upper=df['price'].quantile(0.75) + 1.5 * (df['price'].quantile(0.75) - df['price'].quantile(0.25)))\\n    return df\"\n}",
+ "prompt_tokens": 2818,
+ "output_tokens": 133
+}

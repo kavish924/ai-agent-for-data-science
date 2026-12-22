@@ -1,0 +1,7 @@
+{
+ "key": "70966c1a40a115418bc78ff3f587eac6e5cb212900d669363b42d28ed65a9f3f",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Clip outliers in the 'count' column\\n    clip_outliers = df['count'].quantile(0.75) - 1.5 * df['count'].quantile(0.75) * (1 - 1/len(df))\\n    df['count'] = np.clip(df['count'], clip_outliers, df['count'].quantile(0.95))\\n    return df\"}",
+ "prompt_tokens": 2038,
+ "output_tokens": 110
+}

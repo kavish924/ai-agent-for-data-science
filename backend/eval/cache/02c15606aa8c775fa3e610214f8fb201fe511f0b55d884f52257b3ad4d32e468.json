@@ -1,0 +1,7 @@
+{
+ "key": "02c15606aa8c775fa3e610214f8fb201fe511f0b55d884f52257b3ad4d32e468",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"parse_datetime\", \"column\": \"defects\", \"params\": {\"format\": \"%Y-%m-%d\"}, \"rationale\": \"The data dictionary indicates that 'defects' holds dates.\"}]}",
+ "prompt_tokens": 3274,
+ "output_tokens": 57
+}

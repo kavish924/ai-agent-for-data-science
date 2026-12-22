@@ -1,0 +1,7 @@
+{
+ "key": "587d2a9e89729394a92683c777d48f31637d549b07e3a97b79fb603706fd1b16",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove columns with outliers\\n    outlier_columns = ['V1', 'V6', 'V12', 'V13', 'V14', 'V15', 'Class']\\n    df = df.drop(columns=outlier_columns)\\n\\n    return df\"}",
+ "prompt_tokens": 2612,
+ "output_tokens": 77
+}

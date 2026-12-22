@@ -1,0 +1,7 @@
+{
+ "key": "2e34d31595e4cd5d2fa19893ad022cfb2c3e3348d3a29c7b5dde5fdb5dc53c9e",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"price\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"price has sensor errors; 3540 outliers_iqr\"}]}",
+ "prompt_tokens": 2203,
+ "output_tokens": 61
+}

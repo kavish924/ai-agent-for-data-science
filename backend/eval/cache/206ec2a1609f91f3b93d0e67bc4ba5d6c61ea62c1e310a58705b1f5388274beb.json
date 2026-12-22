@@ -1,0 +1,7 @@
+{
+ "key": "206ec2a1609f91f3b93d0e67bc4ba5d6c61ea62c1e310a58705b1f5388274beb",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"median_house_value\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"median_house_value has outliers_iqr of 1071, indicating a need for outlier removal.\"}]}",
+ "prompt_tokens": 2093,
+ "output_tokens": 71
+}

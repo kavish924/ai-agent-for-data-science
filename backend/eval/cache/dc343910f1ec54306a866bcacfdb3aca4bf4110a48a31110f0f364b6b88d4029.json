@@ -1,0 +1,7 @@
+{
+ "key": "dc343910f1ec54306a866bcacfdb3aca4bf4110a48a31110f0f364b6b88d4029",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove outliers from 'price'\\n    iqr = 1.5 * (df['price'].quantile(0.75) - df['price'].quantile(0.25))\\n    df = df[~((df['price'] < df['price'].quantile(0.25) - iqr) | (df['price'] > df['price'].quantile(0.75) + iqr))]\\n    return df\"}",
+ "prompt_tokens": 2788,
+ "output_tokens": 120
+}

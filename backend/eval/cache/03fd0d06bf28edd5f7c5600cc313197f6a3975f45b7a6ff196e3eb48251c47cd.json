@@ -1,0 +1,7 @@
+{
+ "key": "03fd0d06bf28edd5f7c5600cc313197f6a3975f45b7a6ff196e3eb48251c47cd",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"count\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"The count column has 505 outliers according to the profile.\"}]}",
+ "prompt_tokens": 2237,
+ "output_tokens": 62
+}

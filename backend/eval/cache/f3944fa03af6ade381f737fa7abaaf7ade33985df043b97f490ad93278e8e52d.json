@@ -1,0 +1,7 @@
+{
+ "key": "f3944fa03af6ade381f737fa7abaaf7ade33985df043b97f490ad93278e8e52d",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove columns with null values\\n    null_cols = df.columns[df.isnull().any()].tolist()\\n    df = df.drop(columns=null_cols)\\n\\n    # Remove columns with outliers\\n    iqr = 1.5\\n    for col in df.columns:\\n        if df[col].dtype == 'object':\\n            continue\\n        Q1 = df[col].quantile(0.25)\\n        Q3 = df[col].quantile(0.75)\\n        IQR = Q3 - Q1\\n        df = df[~((df[col] < (Q1 - IQR * iqr)) | (df[col] > (Q3 + IQR * iqr)))]\\n\\n    return df\"}",
+ "prompt_tokens": 3084,
+ "output_tokens": 178
+}

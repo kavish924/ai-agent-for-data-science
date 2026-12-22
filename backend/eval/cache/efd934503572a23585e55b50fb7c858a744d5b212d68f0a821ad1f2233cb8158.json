@@ -1,0 +1,7 @@
+{
+ "key": "efd934503572a23585e55b50fb7c858a744d5b212d68f0a821ad1f2233cb8158",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Remove outliers in numeric columns\\n    for col in df.columns:\\n        if col != 'defects' and df[col].dtype == 'float64':\\n            Q1 = df[col].quantile(0.25)\\n            Q3 = df[col].quantile(0.75)\\n            IQR = Q3 - Q1\\n            df = df[~((df[col] < (Q1 - 1.5 * IQR)) | (df[col] > (Q3 + 1.5 * IQR)))]\\n\\n    # Convert categorical columns to categorical type\\n    for col in df.columns:\\n        if df[col].dtype == 'object' and col != 'defects':\\n            df[col] = pd.Categorical(df[col])\\n\\n    return df\"}",
+ "prompt_tokens": 3035,
+ "output_tokens": 211
+}

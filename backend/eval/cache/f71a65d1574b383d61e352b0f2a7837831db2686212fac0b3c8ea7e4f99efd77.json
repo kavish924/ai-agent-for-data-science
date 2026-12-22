@@ -1,0 +1,7 @@
+{
+ "key": "f71a65d1574b383d61e352b0f2a7837831db2686212fac0b3c8ea7e4f99efd77",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove columns that are not the target column and have no unique values\\n    df = df.drop(columns=[col['name'] for col in df.columns if col['type'] == 'numeric' and col['unique'] == 1 and col['name'] != 'class'])\\n    # Remove columns that are not the target column and have no outliers\\n    df = df.drop(columns=[col['name'] for col in df.columns if col['type'] == 'numeric' and col['outliers_iqr'] == 0 and col['name'] != 'class'])\\n    return df\"}",
+ "prompt_tokens": 1628,
+ "output_tokens": 147
+}

@@ -1,0 +1,7 @@
+{
+ "key": "54ba6a387c0a85b3fc2194828513d35e8318152c38e9854d9a7a46f9dc109bb5",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"parse_datetime\", \"column\": \"class\", \"params\": {\"format\": \"%Y%m%d\"}, \"rationale\": \"The data dictionary indicates that the 'class' column holds dates, which should be parsed as datetime.\"}]}",
+ "prompt_tokens": 3499,
+ "output_tokens": 62
+}

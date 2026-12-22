@@ -1,0 +1,7 @@
+{
+ "key": "6e993b6a9f29396f5f9addef430c2eb6631b488b29c0f40e27f5f55c1f7cfdfc",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop column V28 as per the data dictionary\\n    df = df.drop('V28', axis=1)\\n    return df\"}",
+ "prompt_tokens": 4027,
+ "output_tokens": 51
+}

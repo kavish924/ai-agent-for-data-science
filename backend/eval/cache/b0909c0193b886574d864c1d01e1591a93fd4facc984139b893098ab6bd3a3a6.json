@@ -1,0 +1,7 @@
+{
+ "key": "b0909c0193b886574d864c1d01e1591a93fd4facc984139b893098ab6bd3a3a6",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove columns with null values\\n    df = df.drop(columns=['total_bedrooms'])\\n    # Remove columns with outliers\\n    columns_to_remove = ['total_rooms', 'population', 'households', 'median_income', 'median_house_value']\\n    df = df.drop(columns=columns_to_remove)\\n    return df\"}",
+ "prompt_tokens": 1821,
+ "output_tokens": 92
+}

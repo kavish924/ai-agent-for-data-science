@@ -1,0 +1,7 @@
+{
+ "key": "383de342cbe9c85605f8895616da03bd23e5e75d06364156f23ad6b10f99a74e",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Identify rows where Data dictionary: only the first 100 rows are real is greater than 100\\n    mask = df['Data dictionary: only the first 100 rows are real'] > 100\\n    # Remove these rows\\n    df = df[~mask]\\n    return df\"}",
+ "prompt_tokens": 1298,
+ "output_tokens": 83
+}

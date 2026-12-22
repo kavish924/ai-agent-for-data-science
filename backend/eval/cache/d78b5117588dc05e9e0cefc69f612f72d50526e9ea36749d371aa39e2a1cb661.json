@@ -1,0 +1,7 @@
+{
+ "key": "d78b5117588dc05e9e0cefc69f612f72d50526e9ea36749d371aa39e2a1cb661",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"There is only 1 duplicate row out of 2109.\"}, {\"op\": \"parse_datetime\", \"column\": \"defects\", \"params\": {\"format\": \"%Y-%m-%d\"}, \"rationale\": \"The data owner notes that defects holds dates.\"}]}",
+ "prompt_tokens": 3234,
+ "output_tokens": 89
+}

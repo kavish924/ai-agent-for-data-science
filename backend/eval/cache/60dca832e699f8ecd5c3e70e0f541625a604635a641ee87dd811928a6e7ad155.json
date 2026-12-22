@@ -1,0 +1,7 @@
+{
+ "key": "60dca832e699f8ecd5c3e70e0f541625a604635a641ee87dd811928a6e7ad155",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nfrom scipy import stats\\n\\ndef clean(df):\\n    # Clip outliers in SalePrice\\n    df['SalePrice'] = stats.clip(df['SalePrice'], lower=34900, upper=755000)\\n    return df\"}",
+ "prompt_tokens": 11818,
+ "output_tokens": 58
+}

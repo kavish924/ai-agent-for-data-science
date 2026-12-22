@@ -1,0 +1,7 @@
+{
+ "key": "b948c0c1dd9a985dd600abc2a00a26cb2f5a9c2ea00e880a0c39e94a80349362",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Handle unparseable values in TotalCharges\\n    df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')\\n    # Remove rows with missing TotalCharges\\n    df = df.dropna(subset=['TotalCharges'])\\n    return df\"}",
+ "prompt_tokens": 2904,
+ "output_tokens": 86
+}

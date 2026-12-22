@@ -1,0 +1,7 @@
+{
+ "key": "ca3e5deb5c462565da61ba9e9111a53b15fd363eb100e852350947666b8a9221",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove outliers from 'defects' column\\n    df['defects'] = df['defects'].apply(lambda x: x if x else np.nan)\\n    df['defects'] = df['defects'].replace([True, False], [1, 0])\\n    df['defects'] = df['defects'].apply(lambda x: 0 if x > 0.5 else 1)\\n    # Remove 'lOCode' column\\n    df = df.drop('lOCode', axis=1)\\n    return df\"}",
+ "prompt_tokens": 3038,
+ "output_tokens": 141
+}

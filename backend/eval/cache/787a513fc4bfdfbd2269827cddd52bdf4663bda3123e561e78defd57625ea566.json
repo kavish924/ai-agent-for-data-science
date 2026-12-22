@@ -1,0 +1,7 @@
+{
+ "key": "787a513fc4bfdfbd2269827cddd52bdf4663bda3123e561e78defd57625ea566",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"parse_datetime\", \"column\": \"Class\", \"params\": {\"format\": \"%Y-%m-%d\"}, \"rationale\": \"The 'Class' column has a high unique value count (4) and the top values are 'bus', 'saab', 'opel', and 'van', suggesting it may contain dates.\"}]}",
+ "prompt_tokens": 3024,
+ "output_tokens": 84
+}

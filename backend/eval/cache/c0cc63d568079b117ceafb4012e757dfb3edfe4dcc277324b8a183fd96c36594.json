@@ -1,0 +1,7 @@
+{
+ "key": "c0cc63d568079b117ceafb4012e757dfb3edfe4dcc277324b8a183fd96c36594",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Replace outliers in 'age' with the 75th percentile\\n    df['age'] = np.where(df['age'] > df['age'].quantile(0.75), df['age'].quantile(0.75), df['age'])\\n\\n    # Replace outliers in 'fnlwgt' with the 75th percentile\\n    df['fnlwgt'] = np.where(df['fnlwgt'] > df['fnlwgt'].quantile(0.75), df['fnlwgt'].quantile(0.75), df['fnlwgt'])\\n\\n    # Replace outliers in 'education-num' with the 75th percentile\\n    df['education-num'] = np.where(df['education-num'] > df['education-num'].quantile(0.75), df['education-num'].quantile(0.75), df['education-num'])\\n\\n    # Replace outliers in 'capital-gain' with the 75th percentile\\n    df['capital-gain'] = np.where(df['capital-gain'] > df['capital-gain'].quantile(0.75), df['capital-gain'].quantile(0.75), df['capital-gain'])\\n\\n    # Replace outliers in 'capital-loss' with the 75th percentile\\n    df['capital-loss'] = np.where(df['capital-loss'] > df['capital-loss'].quantile(0.75), df['capital-loss'].quantile(0.75), df['capital-loss'])\\n\\n    # Replace outliers in 'hours-per-week' with the 75th percentile\\n    df['hours-per-week'] = np.where(df['hours-per-week'] > df['hours-per-week'].quantile(0.75), df['hours-per-week'].quantile(0.75), df['hours-per-week'])\\n\\n    return df\"}",
+ "prompt_tokens": 3130,
+ "output_tokens": 415
+}

@@ -1,0 +1,7 @@
+{
+ "key": "1d50bd38583e8c537a7a116dc8aee2f233e66dde89bb28a7dd9b3bc5639317c1",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Identify columns with outliers\\n    outliers = df.columns[df.apply(lambda x: (x - x.mean()).abs() > (x.quantile(0.75) - x.quantile(0.25)) * 1.5).any(axis=0)].tolist()\\n\\n    # Remove outliers\\n    for col in outliers:\\n        df[col] = np.where(df[col] > (df[col].quantile(0.75) - (df[col].quantile(0.75) - df[col].quantile(0.25)) * 1.5), np.nan, df[col])\\n\\n    return df\"}",
+ "prompt_tokens": 4016,
+ "output_tokens": 156
+}

@@ -1,0 +1,7 @@
+{
+ "key": "d1897135acd1ee9f197e3f53cce65252e061b48e100eae64a88b49468d2c7584",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Identify and remove rows where TotalCharges is unparseable\\n    df = df[df['TotalCharges'].notna()]\\n    return df\"}",
+ "prompt_tokens": 2907,
+ "output_tokens": 55
+}

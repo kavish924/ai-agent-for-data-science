@@ -1,0 +1,7 @@
+{
+ "key": "b3a60ab9c1bab9703f72d4579bfe0b9778203ee060ea04a500edc0a351744b8b",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"V1\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in V1 (7) are 1.5 times the interquartile range.\"}, {\"op\": \"clip_outliers\", \"column\": \"V2\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in V2 (45) are 1.5 times the interquartile range.\"}, {\"op\": \"clip_outliers\", \"column\": \"V3\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in V3 (45) are 1.5 times the interquartile range.\"}, {\"op\": \"clip_outliers\", \"column\": \"Class\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in Class (178) are 1.5 times the interquartile range.\"}, {\"op\": \"cast_type\", \"column\": \"review_note\", \"params\": {\"to\": \"category\"}, \"rationale\": \"review_note is a categorical column with only 2 unique values.\"}]}",
+ "prompt_tokens": 1410,
+ "output_tokens": 292
+}

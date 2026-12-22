@@ -1,0 +1,7 @@
+{
+ "key": "659ce59520b6576df64a76beaac030e80ace8d4469686757f39f4e7f02663ad5",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove columns with high null percentage\\n    null_threshold = 5\\n    null_cols = df.columns[df.isnull().mean() > null_threshold / 100]\\n    df = df.drop(columns=null_cols)\\n\\n    # Remove columns with outliers\\n    iqr = 1.5\\n    for col in df.select_dtypes(include=[np.number]).columns:\\n        Q1 = df[col].quantile(0.25)\\n        Q3 = df[col].quantile(0.75)\\n        IQR = Q3 - Q1\\n        df = df[~((df[col] < (Q1 - IQR * iqr)) | (df[col] > (Q3 + IQR * iqr)))]\\n\\n    return df\"}",
+ "prompt_tokens": 3120,
+ "output_tokens": 185
+}

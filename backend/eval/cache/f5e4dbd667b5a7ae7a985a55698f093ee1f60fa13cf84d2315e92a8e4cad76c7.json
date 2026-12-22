@@ -1,0 +1,7 @@
+{
+ "key": "f5e4dbd667b5a7ae7a985a55698f093ee1f60fa13cf84d2315e92a8e4cad76c7",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Identify columns with outliers\\n    outlier_columns = df.columns[df.apply(lambda x: (x != x.astype(float)).any() | (x == x.astype(float))].tolist()\\n\\n    # Remove outliers from these columns\\n    for col in outlier_columns:\\n        Q1 = df[col].quantile(0.25)\\n        Q3 = df[col].quantile(0.75)\\n        IQR = Q3 - Q1\\n        df = df[~((df[col] < (Q1 - 1.5 * IQR)) | (df[col] > (Q3 + 1.5 * IQR)))]\\n\\n    # Identify columns with categorical values\\n    categorical_columns = df.select_dtypes(include=['object']).columns\\n\\n    # Remove rows with missing values in these columns\\n    for col in categorical_columns:\\n        df = df.dropna(subset=[col])\\n\\n    return df\"}",
+ "prompt_tokens": 3039,
+ "output_tokens": 237
+}

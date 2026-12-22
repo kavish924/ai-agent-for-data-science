@@ -1,0 +1,7 @@
+{
+ "key": "760232bf92e0c65aa612859c7023e48a6a70a57fa93da14f6954915ff07fc05b",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Clip outliers in price\\n    price_column = df['price']\\n    Q1 = np.percentile(price_column, 25)\\n    Q3 = np.percentile(price_column, 75)\\n    IQR = Q3 - Q1\\n    lower_bound = Q1 - 1.5 * IQR\\n    upper_bound = Q3 + 1.5 * IQR\\n    df['price'] = np.clip(price_column, lower_bound, upper_bound)\\n    return df\"}",
+ "prompt_tokens": 1996,
+ "output_tokens": 128
+}

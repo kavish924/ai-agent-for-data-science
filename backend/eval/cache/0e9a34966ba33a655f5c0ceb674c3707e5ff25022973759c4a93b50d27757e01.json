@@ -1,0 +1,7 @@
+{
+ "key": "0e9a34966ba33a655f5c0ceb674c3707e5ff25022973759c4a93b50d27757e01",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"humidity\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"22 outliers in humidity column, which is 24.7% of the unique values\"}, {\"op\": \"clip_outliers\", \"column\": \"windspeed\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"342 outliers in windspeed column, which is 1.1% of the unique values\"}, {\"op\": \"clip_outliers\", \"column\": \"count\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"505 outliers in count column, which is 0.058% of the unique values\"}]}",
+ "prompt_tokens": 2225,
+ "output_tokens": 180
+}

@@ -1,0 +1,7 @@
+{
+ "key": "4e0667ea0ffc769a0140e0a4b8b1dd42b52e673692887941926c2fd9575736ec",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Identify columns with outliers\\n    outlier_columns = df.columns[df.columns.str.contains('outliers_iqr')].tolist()\\n\\n    # For each column with outliers, clip the values to the IQR range\\n    for col in outlier_columns:\\n        q1 = df[col].quantile(0.25)\\n        q3 = df[col].quantile(0.75)\\n        iqr = q3 - q1\\n        lower_bound = q1 - outlier_method['factor'] * iqr\\n        upper_bound = q3 + outlier_method['factor'] * iqr\\n        df[col] = np.clip(df[col], lower_bound, upper_bound)\\n\\n    return df\"}",
+ "prompt_tokens": 1600,
+ "output_tokens": 168
+}

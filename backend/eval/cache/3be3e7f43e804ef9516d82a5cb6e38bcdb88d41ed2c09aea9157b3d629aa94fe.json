@@ -1,0 +1,7 @@
+{
+ "key": "3be3e7f43e804ef9516d82a5cb6e38bcdb88d41ed2c09aea9157b3d629aa94fe",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Clip outliers in 'Class' column\\n    df['Class'] = np.clip(df['Class'], df['Class'].min() - 1.5 * (df['Class'].max() - df['Class'].min()), df['Class'].max() + 1.5 * (df['Class'].max() - df['Class'].min()))\\n    return df\"}",
+ "prompt_tokens": 1183,
+ "output_tokens": 101
+}
