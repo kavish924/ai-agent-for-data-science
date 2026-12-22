@@ -25,6 +25,7 @@ from typing import Any
 from . import harness, provider
 
 RESULTS = harness.EVAL_DIR / "results"
+LABELS = harness.EVAL_DIR / "benchmark" / "annotation"
 BACKEND = harness.EVAL_DIR.parent
 REPO = BACKEND.parent
 FRESH = harness.EVAL_DIR / "benchmark" / "build" / "fresh-results"  # gitignored
@@ -62,11 +63,12 @@ def build_steps() -> list[Step]:
              essential=True),
         Step("llama-check", "RQ1 copy check, Llama", _local("plan_quality", LLAMA, "--ablation", checked),
              RESULTS / f"plan-quality-{m}-{checked}.json", LLAMA),
-        Step("rq2-names", "RQ2 neutral names, Qwen", _local("downstream", QWEN, "--ablation", names),
-             RESULTS / f"downstream-live-{q}-{names}.json", QWEN),
-        Step("rq2-checked", "RQ2 neutral names with the copy check, Qwen",
-             _local("downstream", QWEN, "--ablation", checked),
-             RESULTS / f"downstream-live-{q}-{checked}.json", QWEN),
+        *(Step(f"natural-{short}", f"plans for the uncorrupted tables, {short.title()} (for the label sheet)",
+               _local("plan_quality", model, "--golden", str(LABELS / "golden-unlabelled.json"),
+                      "--data-dir", "eval/benchmark/data", "--out", str(LABELS),
+                      "--stem", f"natural-plans-{short}"),
+               LABELS / f"natural-plans-{short}.json", model)
+          for short, model in (("qwen", QWEN), ("llama", LLAMA))),
         Step("rq3-names-qwen", "RQ3 neutral names, Qwen", _local("codegen", QWEN, "--ablation", names),
              RESULTS / f"codegen-{q}-{names}.json", QWEN),
         Step("rq3-names-llama", "RQ3 neutral names, Llama", _local("codegen", LLAMA, "--ablation", names),
