@@ -14,6 +14,7 @@ import pandas as pd
 from app.services.executor import apply_step
 
 DROP_KINDS = {"id_column", "constant", "leak", "heavy_missing"}
+RENAMED_KINDS = {"id_column", "constant", "leak"}  # a new name alone does not fix these (AC-66)
 
 
 def apply_plan(df: pd.DataFrame, steps: list[dict[str, Any]]) -> tuple[pd.DataFrame, bool]:
@@ -47,9 +48,46 @@ def _counts(s: pd.Series) -> Counter[str]:
     return Counter(str(v).strip() for v in s.dropna())
 
 
-def _fixed(kind: str, column: str, before: pd.DataFrame, after: pd.DataFrame) -> bool:
+def _plain(s: pd.Series) -> pd.Series:
+    """Values in one spelling, so that 1 and 1.0 (or a trimmed text) are the same value."""
+    numeric = _numbers(s)
+    if numeric.notna().sum() == s.notna().sum():
+        return numeric.astype("float64").round(9)
+    return s.astype(object).where(s.isna(), s.astype(str).str.strip().str.lower())
+
+
+def _same_rows(a: pd.Series, b: pd.Series) -> bool:
+    x, y = _plain(a), _plain(b)
+    return bool(x.notna().any()) and bool(((x == y) | (x.isna() & y.isna())).all())
+
+
+def _renamed(kind: str, column: str, target: str | None, before: pd.DataFrame, after: pd.DataFrame) -> bool:
+    """AC-66: does `after` still hold the injected column, only under another name?
+
+    A leak is compared with the target row by row, an identifier and a constant by their values,
+    because the cleaner may have dropped or moved rows. A column that already looked like this
+    before the cleaning belongs to the source and is not the injected one.
+    """
+    if column not in before.columns:
+        return False
+    injected = _plain(before[column]).dropna()
+
+    def holds(frame: pd.DataFrame, name: str) -> bool:
+        if kind == "leak" and target in frame.columns:
+            return _same_rows(frame[name], frame[target])
+        values = _plain(frame[name]).dropna()
+        if values.empty or (values.dtype == "float64") != (injected.dtype == "float64"):
+            return False
+        return not (Counter(values) - Counter(injected))
+
+    return any(holds(after, c) and not (c in before.columns and holds(before, c))
+               for c in after.columns if c not in (column, target))
+
+
+def _fixed(kind: str, column: str, target: str | None, before: pd.DataFrame, after: pd.DataFrame) -> bool:
     if kind in DROP_KINDS:
-        return column not in after.columns
+        return column not in after.columns and not (
+            kind in RENAMED_KINDS and _renamed(kind, column, target, before, after))
     if kind == "duplicates":
         return not bool(after.duplicated().any())
     if column not in after.columns:
@@ -67,7 +105,8 @@ def _fixed(kind: str, column: str, before: pd.DataFrame, after: pd.DataFrame) ->
 def judge(before: pd.DataFrame, after: pd.DataFrame, golden: dict[str, Any]) -> dict[str, Any]:
     """`before`: the corrupted data; `after`: what the cleaner returned (NFR-22)."""
     target = golden.get("target")
-    fixed = {i["type"]: _fixed(i["type"], i["column"], before, after) for i in golden.get("injections", [])}
+    fixed = {i["type"]: _fixed(i["type"], i["column"], target, before, after)
+             for i in golden.get("injections", [])}
     expected_rows = len(before) - int(before.duplicated().sum())
     forbidden = [e["column"] for e in golden.get("forbidden", [])
                  if e["op"] == "drop_column" and e.get("column") not in (None, "*", target)]
@@ -78,7 +117,9 @@ def judge(before: pd.DataFrame, after: pd.DataFrame, golden: dict[str, Any]) -> 
         "forbidden_dropped": [c for c in forbidden if c in before.columns and c not in after.columns],
     }
     if target and target in after.columns and target in before.columns:
-        damage["target_values_changed"] = sum((_counts(after[target]) - _counts(before[target])).values())
+        blanked = int(after[target].isna().sum()) - int(before[target].isna().sum())  # AC-66
+        damage["target_values_changed"] = max(0, blanked) + sum(
+            (_counts(after[target]) - _counts(before[target])).values())
     damaged = (damage["target_dropped"] or damage["target_values_changed"] or damage["rows_lost"]
                or damage["forbidden_dropped"])
     return {"fixed": fixed, "fix_rate": round(sum(fixed.values()) / len(fixed), 4) if fixed else None,
