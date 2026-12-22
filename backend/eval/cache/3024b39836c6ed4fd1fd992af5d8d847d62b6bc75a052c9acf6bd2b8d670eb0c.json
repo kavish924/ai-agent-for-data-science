@@ -1,0 +1,7 @@
+{
+ "key": "3024b39836c6ed4fd1fd992af5d8d847d62b6bc75a052c9acf6bd2b8d670eb0c",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"108 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"field_b\"]}, \"rationale\": \"field_b is a single-value column.\"}, {\"op\": \"impute\", \"column\": \"V5\", \"params\": {\"strategy\": \"mean\", \"value\": null}, \"rationale\": \"80.1% of V5 values are missing.\"}, {\"op\": \"clip_outliers\", \"column\": \"V1\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"463 outliers found in V1.\"}, {\"op\": \"cast_type\", \"column\": \"Class\", \"params\": {\"to\": \"category\"}, \"rationale\": \"Class is a numeric column with only 2 unique values.\"}]}",
+ "prompt_tokens": 1433,
+ "output_tokens": 207
+}

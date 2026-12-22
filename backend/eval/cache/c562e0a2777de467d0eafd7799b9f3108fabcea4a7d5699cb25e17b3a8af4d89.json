@@ -1,0 +1,7 @@
+{
+ "key": "c562e0a2777de467d0eafd7799b9f3108fabcea4a7d5699cb25e17b3a8af4d89",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"15 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"field_b\"]}, \"rationale\": \"field_b is a single-value column.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"field_c\"]}, \"rationale\": \"field_c has only 2 unique values.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V2\"]}, \"rationale\": \"V2 has 47 outliers.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V4\"]}, \"rationale\": \"V4 has 7 outliers.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V3\"]}, \"rationale\": \"V3 has 42 outliers.\"}, {\"op\": \"impute\", \"column\": \"Class\", \"params\": {\"strategy\": \"mean\", \"value\": null}, \"rationale\": \"Class has 180 outliers.\"}, {\"op\": \"cast_type\", \"column\": \"Class\", \"params\": {\"to\": \"category\"}, \"rationale\": \"Class has only 2 unique values.\"}, {\"op\": \"cast_type\", \"column\": \"V1\", \"params\": {\"to\": \"category\"}, \"rationale\": \"V1 has 79.6% nulls.\"}, {\"op\": \"clip_outliers\", \"column\": \"V1\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"V1 has 79.6% nulls.\"}]}",
+ "prompt_tokens": 1386,
+ "output_tokens": 387
+}

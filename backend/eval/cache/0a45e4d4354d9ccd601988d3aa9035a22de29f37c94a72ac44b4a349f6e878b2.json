@@ -1,0 +1,7 @@
+{
+ "key": "0a45e4d4354d9ccd601988d3aa9035a22de29f37c94a72ac44b4a349f6e878b2",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"15 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"field_b\"]}, \"rationale\": \"field_b is a single-value column.\"}, {\"op\": \"impute\", \"column\": \"V1\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"79.9% nulls in V1.\"}, {\"op\": \"clip_outliers\", \"column\": \"V1\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"46 outliers in V1.\"}, {\"op\": \"cast_type\", \"column\": \"Class\", \"params\": {\"to\": \"category\"}, \"rationale\": \"Class has only 2 unique values.\"}]}",
+ "prompt_tokens": 1315,
+ "output_tokens": 196
+}
