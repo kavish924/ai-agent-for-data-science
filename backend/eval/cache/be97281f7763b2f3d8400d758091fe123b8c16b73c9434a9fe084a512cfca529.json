@@ -1,0 +1,7 @@
+{
+ "key": "be97281f7763b2f3d8400d758091fe123b8c16b73c9434a9fe084a512cfca529",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset contains 20 duplicate rows that should be removed.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"field_b\"\n    ]\n   },\n   \"rationale\": \"Column 'field_b' has a single unique value across all 1020 rows and provides no information.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"housing\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"Column 'housing' has inconsistent casing and spacing issues resulting in multiple representations of the same categories.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"age\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column 'age' has 80.0% nulls (816 null values); impute with median to preserve record count.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"num_dependents\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column 'num_dependents' has 10.0% nulls (102 null values); impute with median.\"\n  }\n ]\n}",
+ "prompt_tokens": 4289,
+ "output_tokens": 385
+}

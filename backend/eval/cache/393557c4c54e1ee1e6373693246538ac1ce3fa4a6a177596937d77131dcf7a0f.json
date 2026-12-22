@@ -1,0 +1,7 @@
+{
+ "key": "393557c4c54e1ee1e6373693246538ac1ce3fa4a6a177596937d77131dcf7a0f",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"field_b\"\n    ]\n   },\n   \"rationale\": \"field_b has a single unique value across all 46115 rows and carries no useful information.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"V3\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\"\n    ]\n   },\n   \"rationale\": \"V3 contains variations in case and whitespace (e.g. 'MARRIED', ' married  ', 'married') that should be unified.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"V1\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"V1 has 80.0% null values (36912 missing); median imputation will preserve its numeric distribution without dropping rows.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"V6\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"V6 has 10.0% null values (4628 missing); median imputation is robust to the skewness and outliers present.\"\n  }\n ]]\n}",
+ "prompt_tokens": 3520,
+ "output_tokens": 343
+}

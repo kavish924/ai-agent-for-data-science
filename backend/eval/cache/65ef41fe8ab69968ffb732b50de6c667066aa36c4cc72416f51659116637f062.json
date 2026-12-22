@@ -1,0 +1,7 @@
+{
+ "key": "65ef41fe8ab69968ffb732b50de6c667066aa36c4cc72416f51659116637f062",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"There are 432 duplicate rows in the dataset.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"field_b\",\n     \"floors\"\n    ]\n   },\n   \"rationale\": \"field_b has a single unique value across all rows, and floors has 80.0% null values.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"zipcode\",\n   \"params\": {\n    \"strategy\": \"mode\"\n   },\n   \"rationale\": \"zipcode has 10.0% null values and is numeric/categorical identifier.\"\n  }\n]}",
+ "prompt_tokens": 3650,
+ "output_tokens": 215
+}

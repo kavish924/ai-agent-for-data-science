@@ -1,0 +1,7 @@
+{
+ "key": "6eaa40739134e161ac7f888454100118f5cc4bcf0bab41aa95c4545cdb34e47f",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset contains 977 duplicate rows.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"field_b\"\n    ]\n   },\n   \"rationale\": \"Column 'field_b' is flagged as a single_value column.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"sex\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"Column 'sex' has messy casing and spacing variations across its values.\"\n  }\n}\n]\n}",
+ "prompt_tokens": 4069,
+ "output_tokens": 216
+}

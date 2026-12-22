@@ -1,0 +1,7 @@
+{
+ "key": "cc8dbea826fae70822e160325f66ad7f5a811dc935886345eb3fefa43d599414",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset profile indicates 29 duplicate rows.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"field_b\"\n    ]\n   },\n   \"rationale\": \"Column 'field_b' has a single unique value across all 1489 rows.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"Condition2\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"Column 'Condition2' has variations in casing and whitespace ('Norm', 'NORM', ' Norm  ').\"\n  }\n}\n]\n}",
+ "prompt_tokens": 14577,
+ "output_tokens": 230
+}

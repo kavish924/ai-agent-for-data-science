@@ -1,0 +1,7 @@
+{
+ "key": "7cd084d3446141f76c2d117369629515d7d64733fd18f3803932b2a124b3a680",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset contains 20 duplicate rows.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"field_b\"\n    ]\n   },\n   \"rationale\": \"Column 'field_b' has a single unique value across all 1020 rows.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"residence_since\"\n    ]\n   },\n   \"rationale\": \"Column 'residence_since' has 814 nulls (79.8%), which is too high to reliably impute.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"duration\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column 'duration' has 101 nulls (9.9%) and is numeric, so we impute using the median.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"purpose\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"Column 'purpose' has messy casing and whitespace leading to inflated unique values.\"\n  }\n]}",
+ "prompt_tokens": 4160,
+ "output_tokens": 377
+}
