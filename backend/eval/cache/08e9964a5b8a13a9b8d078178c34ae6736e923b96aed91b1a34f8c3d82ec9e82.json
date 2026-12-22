@@ -1,0 +1,7 @@
+{
+ "key": "08e9964a5b8a13a9b8d078178c34ae6736e923b96aed91b1a34f8c3d82ec9e82",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Standardize 'Sex' column values\\\\n    df['Sex'] = df['Sex'].str.lower().str.strip().replace({'male': 'male', 'female': 'female'})\\\\n\\\\n    # Fill missing values in 'Age' with median\\\\n    median_age = df['Age'].median()\\\\n    df['Age'] = df['Age'].fillna(median_age)\\\\n\\\\n    # Fill missing values in 'Parch' with median\\\\n    median_parch = df['Parch'].median()\\\\n    df['Parch'] = df['Parch'].fillna(median_parch)\\\\n\\\\n    # Fill missing values in 'Embarked' with mode\\\\n    mode_embarked = df['Embarked'].mode()[0]\\\\n    df['Embarked'] = df['Embarked'].fillna(mode_embarked)\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1837,
+ "output_tokens": 259
+}

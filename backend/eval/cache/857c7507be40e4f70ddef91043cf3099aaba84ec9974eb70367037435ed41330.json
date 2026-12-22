@@ -1,0 +1,7 @@
+{
+ "key": "857c7507be40e4f70ddef91043cf3099aaba84ec9974eb70367037435ed41330",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop columns with single value\\n    df = df.drop(columns=['export_batch'])\\n    \\n    # Drop columns with too many nulls\\n    df = df.drop(columns=['duration'])\\n    \\n    # Impute nulls in existing_credits with the mean\\n    df['existing_credits'] = df['existing_credits'].fillna(df['existing_credits'].mean())\\n    \\n    # Standardize personal_status values\\n    df['personal_status'] = df['personal_status'].str.lower().str.strip()\\n    df['personal_status'] = df['personal_status'].replace({'male single': 'male single', 'female div/dep/mar': 'female div/dep/mar', 'male mar/wid': 'male mar/wid', 'male div/sep': 'male div/sep'})\\n    \\n    return df\"\n}",
+ "prompt_tokens": 3546,
+ "output_tokens": 226
+}

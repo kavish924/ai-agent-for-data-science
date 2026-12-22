@@ -1,0 +1,7 @@
+{
+ "key": "29ad6f3cbf25fe4bb367618be232960d34adb99a8b0e82f5c2388687e4f026c9",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Drop columns with too many nulls\\\\n    df = df.drop(columns=['occupation', 'capital-gain', 'hours-per-week', 'native-country'])\\\\n\\\\n    # Drop outliers\\\\n    df = df[(df['age'] >= df['age'].quantile(0.05)) & (df['age'] <= df['age'].quantile(0.95))]\\\\n    df = df[(df['fnlwgt'] >= df['fnlwgt'].quantile(0.05)) & (df['fnlwgt'] <= df['fnlwgt'].quantile(0.95))]\\\\n    df = df[(df['education-num'] >= df['education-num'].quantile(0.05)) & (df['education-num'] <= df['education-num'].quantile(0.95))]\\\\n    df = df[(df['capital-gain'] >= df['capital-gain'].quantile(0.05)) & (df['capital-gain'] <= df['capital-gain'].quantile(0.95))]\\\\n    df = df[(df['capital-loss'] >= df['capital-loss'].quantile(0.05)) & (df['capital-loss'] <= df['capital-loss'].quantile(0.95))]\\\\n    df = df[(df['hours-per-week'] >= df['hours-per-week'].quantile(0.05)) & (df['hours-per-week'] <= df['hours-per-week'].quantile(0.95))]\\\\n\\\\n    # Drop rows with nulls in remaining columns\\\\n    df = df.dropna()\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3397,
+ "output_tokens": 430
+}

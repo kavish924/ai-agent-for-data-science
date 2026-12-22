@@ -1,0 +1,7 @@
+{
+ "key": "fa5efa5ec87eaf81993fffc29e4dfea95d779eac3393ddaeee369d8c358e9abc",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Drop columns with more than 80% null values\\\\n    df = df.drop(columns=['V22'])\\\\n\\\\n    # Drop columns with null values if they have less than 10% null values\\\\n    df = df.drop(columns=['V6'])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 4374,
+ "output_tokens": 135
+}

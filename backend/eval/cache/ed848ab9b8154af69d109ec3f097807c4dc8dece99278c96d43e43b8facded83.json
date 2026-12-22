@@ -1,0 +1,7 @@
+{
+ "key": "ed848ab9b8154af69d109ec3f097807c4dc8dece99278c96d43e43b8facded83",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n  \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop columns with single value\\n    df = df.drop(columns=['export_batch'])\\n    \\n    # Drop columns with high null percentage\\n    df = df.drop(columns=['word_freq_report'])\\n    \\n    # Replace null values in 'word_freq_our' with the mean\\n    df['word_freq_our'] = df['word_freq_our'].fillna(df['word_freq_our'].mean())\\n    \\n    # Remove outliers using IQR method\\n    for col in df.columns:\\n        if col.startswith('word_freq') or col.startswith('char_freq') or col.startswith('capital_run_length'):\\n            q1 = df[col].quantile(0.25)\\n            q3 = df[col].quantile(0.75)\\n            iqr = q3 - q1\\n            lower_bound = q1 - 1.5 * iqr\\n            upper_bound = q3 + 1.5 * iqr\\n            df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\n    \\n    return df\"\n}",
+ "prompt_tokens": 7644,
+ "output_tokens": 280
+}

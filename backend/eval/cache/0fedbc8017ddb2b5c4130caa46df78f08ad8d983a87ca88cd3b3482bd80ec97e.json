@@ -1,0 +1,7 @@
+{
+ "key": "0fedbc8017ddb2b5c4130caa46df78f08ad8d983a87ca88cd3b3482bd80ec97e",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove outliers in the 'price' column\\n    Q1 = df['price'].quantile(0.25)\\n    Q3 = df['price'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    lower_bound = Q1 - 1.5 * IQR\\n    upper_bound = Q3 + 1.5 * IQR\\n    df = df[(df['price'] >= lower_bound) & (df['price'] <= upper_bound)]\\n    \\n    # Remove outliers in other numeric columns\\n    numeric_columns = ['bedrooms', 'bathrooms', 'sqft_living', 'sqft_lot', 'view', 'condition', 'grade', 'sqft_above', 'sqft_basement', 'yr_renovated', 'lat', 'long', 'sqft_living15', 'sqft_lot15']\\n    for col in numeric_columns:\\n        Q1 = df[col].quantile(0.25)\\n        Q3 = df[col].quantile(0.75)\\n        IQR = Q3 - Q1\\n        lower_bound = Q1 - 1.5 * IQR\\n        upper_bound = Q3 + 1.5 * IQR\\n        df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\n    \\n    return df\"}",
+ "prompt_tokens": 3255,
+ "output_tokens": 327
+}

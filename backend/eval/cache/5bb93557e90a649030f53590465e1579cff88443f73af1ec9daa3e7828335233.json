@@ -1,0 +1,7 @@
+{
+ "key": "5bb93557e90a649030f53590465e1579cff88443f73af1ec9daa3e7828335233",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n  \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop columns with single value\\n    df = df.drop(columns=['export_batch'])\\n    \\n    # Drop columns with too many nulls\\n    df = df.drop(columns=['z'])\\n    \\n    # Drop columns that are copies of the target\\n    df = df.drop(columns=['price_copy'])\\n    \\n    # Drop outliers in numeric columns\\n    numeric_cols = ['carat', 'depth', 'table', 'price', 'x', 'y']\\n    for col in numeric_cols:\\n        q1 = df[col].quantile(0.25)\\n        q3 = df[col].quantile(0.75)\\n        iqr = q3 - q1\\n        lower_bound = q1 - 1.5 * iqr\\n        upper_bound = q3 + 1.5 * iqr\\n        df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\n    \\n    return df\"\n}",
+ "prompt_tokens": 2131,
+ "output_tokens": 257
+}

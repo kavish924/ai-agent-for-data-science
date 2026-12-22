@@ -1,0 +1,7 @@
+{
+ "key": "cd1e213e9101921dd3cf2c728551b84db2281a0b5e9666d1632b25dd5919ea65",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Standardize 'Sex' column values\\\\n    df['Sex'] = df['Sex'].str.lower().str.strip().replace({'male': 'male', 'female': 'female', 'male ': 'male', ' female ': 'female', 'male\\\\t': 'male', 'female\\\\t': 'female', 'male\\\\n': 'male', 'female\\\\n': 'female', 'male\\\\r': 'male', 'female\\\\r': 'female', 'male\\\\r\\\\n': 'male', 'female\\\\r\\\\n': 'female', 'male\\\\t ': 'male', ' female\\\\t': 'female'})\\\\n\\\\n    # Drop columns with too many nulls\\\\n    df = df.drop(columns=['Parch', 'Cabin'])\\\\n\\\\n    # Drop outliers\\\\n    df = df[(df['PassengerId'] >= df['PassengerId'].quantile(0.01)) & (df['PassengerId'] <= df['PassengerId'].quantile(0.99)) &\\\\n             (df['Age'] >= df['Age'].quantile(0.01)) & (df['Age'] <= df['Age'].quantile(0.99)) &\\\\n             (df['SibSp'] >= df['SibSp'].quantile(0.01)) & (df['SibSp'] <= df['SibSp'].quantile(0.99)) &\\\\n             (df['Parch'] >= df['Parch'].quantile(0.01)) & (df['Parch'] <= df['Parch'].quantile(0.99)) &\\\\n             (df['Fare'] >= df['Fare'].quantile(0.01)) & (df['Fare'] <= df['Fare'].quantile(0.99))]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1843,
+ "output_tokens": 479
+}

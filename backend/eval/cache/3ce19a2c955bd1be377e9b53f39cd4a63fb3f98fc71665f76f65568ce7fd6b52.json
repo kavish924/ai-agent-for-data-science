@@ -1,0 +1,7 @@
+{
+ "key": "3ce19a2c955bd1be377e9b53f39cd4a63fb3f98fc71665f76f65568ce7fd6b52",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Drop columns with single value\\n    df = df.drop(columns=['export_batch'])\\n\\n    # Drop columns with high percentage of null values\\n    df = df.drop(columns=['sqft_basement'])\\n\\n    # Fill null values in 'sqft_above' with the mean\\n    df['sqft_above'] = df['sqft_above'].fillna(df['sqft_above'].mean())\\n\\n    return df\"\n}",
+ "prompt_tokens": 3024,
+ "output_tokens": 131
+}

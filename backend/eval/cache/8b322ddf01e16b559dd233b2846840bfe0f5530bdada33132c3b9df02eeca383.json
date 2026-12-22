@@ -1,0 +1,7 @@
+{
+ "key": "8b322ddf01e16b559dd233b2846840bfe0f5530bdada33132c3b9df02eeca383",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop columns with too many nulls\\n    df = df.drop(columns=['table'])\\n    \\n    # Clean 'clarity' column by removing leading/trailing spaces\\n    df['clarity'] = df['clarity'].str.strip()\\n    \\n    # Drop single value column\\n    df = df.drop(columns=['export_batch'])\\n    \\n    return df\"\n}",
+ "prompt_tokens": 2115,
+ "output_tokens": 124
+}

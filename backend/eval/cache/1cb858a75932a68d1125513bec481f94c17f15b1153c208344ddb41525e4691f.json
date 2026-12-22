@@ -1,0 +1,7 @@
+{
+ "key": "1cb858a75932a68d1125513bec481f94c17f15b1153c208344ddb41525e4691f",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Remove duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Standardize gender column V2\\\\n    df['V2'] = df['V2'].str.strip().str.title().replace({'Male': 'Male', 'Female': 'Female'})\\\\n\\\\n    # Drop single value column\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Drop duplicate target column\\\\n    df = df.drop(columns=['Class_copy'])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1962,
+ "output_tokens": 137
+}

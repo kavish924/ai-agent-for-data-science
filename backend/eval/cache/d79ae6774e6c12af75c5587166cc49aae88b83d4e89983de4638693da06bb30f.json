@@ -1,0 +1,7 @@
+{
+ "key": "d79ae6774e6c12af75c5587166cc49aae88b83d4e89983de4638693da06bb30f",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Drop columns with too many nulls\\\\n    columns_to_drop = ['fnlwgt', 'hours-per-week']\\\\n    df = df.drop(columns=columns_to_drop)\\\\n\\\\n    # Clean 'sex' column by standardizing values\\\\n    df['sex'] = df['sex'].str.strip().str.lower().replace({'male': 'Male', 'female': 'Female'})\\\\n\\\\n    # Drop columns with very few unique values\\\\n    columns_to_drop = ['workclass', 'occupation', 'native-country']\\\\n    df = df.drop(columns=columns_to_drop)\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3390,
+ "output_tokens": 204
+}

@@ -1,0 +1,7 @@
+{
+ "key": "70a89b1a2d3660e0a972f040ec67489956bf73a0550c5dbd866a1225527b25d3",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Standardize 'Sex' column values\\\\n    df['Sex'] = df['Sex'].str.lower().str.strip()\\\\n\\\\n    # Drop single value column\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Drop Survived_copy column as it is redundant\\\\n    df = df.drop(columns=['Survived_copy'])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1880,
+ "output_tokens": 129
+}

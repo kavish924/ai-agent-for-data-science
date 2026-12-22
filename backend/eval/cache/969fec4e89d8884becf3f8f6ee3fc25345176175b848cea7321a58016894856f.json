@@ -1,0 +1,7 @@
+{
+ "key": "969fec4e89d8884becf3f8f6ee3fc25345176175b848cea7321a58016894856f",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"cast_type\", \"column\": \"TotalCharges\", \"params\": {\"to\": \"float\", \"on_invalid\": \"null\"}, \"rationale\": \"The column 'TotalCharges' has 11 unparseable values, which will be cast to null.\"}]}",
+ "prompt_tokens": 3511,
+ "output_tokens": 72
+}

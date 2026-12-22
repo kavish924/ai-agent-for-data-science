@@ -1,0 +1,7 @@
+{
+ "key": "c98346362dd5cd326fa148537c69a429e8f89225a1434078a310bc26f82312e0",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop columns with single value\\n    df.drop(columns=['export_batch'], inplace=True)\\n    \\n    # Drop columns with too many nulls\\n    columns_to_drop = ['MasVnrType', 'MasVnrArea', 'BsmtQual', 'BsmtCond', 'BsmtExposure', 'BsmtFinType1', 'BsmtFinSF1', 'BsmtFinType2', 'BsmtFinSF2', 'BsmtUnfSF', 'TotalBsmtSF', 'BsmtFullBath', 'BsmtHalfBath', 'Electrical', 'FullBath', 'FireplaceQu', 'GarageType', 'GarageYrBlt', 'GarageFinish', 'GarageQual', 'GarageCond', 'PoolQC', 'Fence', 'MiscFeature']\\n    df.drop(columns=columns_to_drop, inplace=True)\\n    \\n    # Drop duplicate rows\\n    df.drop_duplicates(inplace=True)\\n    \\n    # Drop columns with too many outliers\\n    columns_to_drop = ['MSSubClass', 'LotFrontage', 'LotArea', 'OverallQual', 'OverallCond', 'YearBuilt', 'MasVnrArea', 'BsmtFinSF1', 'BsmtFinSF2', 'BsmtUnfSF', 'TotalBsmtSF', '1stFlrSF', '2ndFlrSF', 'LowQualFinSF', 'GrLivArea', 'BsmtFullBath', 'BsmtHalfBath', 'BedroomAbvGr', 'KitchenAbvGr', 'TotRmsAbvGrd', 'Fireplaces', 'GarageYrBlt', 'GarageCars', 'GarageArea', 'WoodDeckSF', 'OpenPorchSF', 'EnclosedPorch', '3SsnPorch', 'ScreenPorch', 'PoolArea', 'MiscVal', 'SalePrice', 'SalePrice_copy']\\n    df.drop(columns=columns_to_drop, inplace=True)\\n    \\n    return df\"}",
+ "prompt_tokens": 12631,
+ "output_tokens": 456
+}

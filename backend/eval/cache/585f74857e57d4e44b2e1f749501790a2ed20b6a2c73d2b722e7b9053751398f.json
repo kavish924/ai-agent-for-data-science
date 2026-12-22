@@ -1,0 +1,7 @@
+{
+ "key": "585f74857e57d4e44b2e1f749501790a2ed20b6a2c73d2b722e7b9053751398f",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Drop columns with too many nulls\\\\n    columns_to_drop = ['Cell_Size_Uniformity', 'Bare_Nuclei', 'Mitoses']\\\\n    df = df.drop(columns=columns_to_drop)\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1739,
+ "output_tokens": 122
+}

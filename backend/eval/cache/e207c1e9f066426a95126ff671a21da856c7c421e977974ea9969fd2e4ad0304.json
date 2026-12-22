@@ -1,0 +1,7 @@
+{
+ "key": "e207c1e9f066426a95126ff671a21da856c7c421e977974ea9969fd2e4ad0304",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop columns with single value\\n    df = df.drop(columns=['export_batch'])\\n    \\n    # Clean 'OnlineSecurity' column by standardizing values\\n    df['OnlineSecurity'] = df['OnlineSecurity'].replace({' No  ': 'No', 'NO': 'No', 'YES': 'Yes', ' Yes  ': 'Yes', 'NO INTERNET SERVICE': 'No internet service'})\\n    \\n    # Drop columns with too many nulls\\n    df = df.drop(columns=['SeniorCitizen', 'tenure'])\\n    \\n    # Drop rows with unparseable values in 'TotalCharges'\\n    df = df.dropna(subset=['TotalCharges'])\\n    \\n    return df\"\n}",
+ "prompt_tokens": 3125,
+ "output_tokens": 199
+}

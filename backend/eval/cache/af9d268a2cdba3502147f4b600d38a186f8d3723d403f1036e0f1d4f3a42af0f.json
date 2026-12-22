@@ -1,0 +1,7 @@
+{
+ "key": "af9d268a2cdba3502147f4b600d38a186f8d3723d403f1036e0f1d4f3a42af0f",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n  \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Fill missing values in 'workclass' and 'occupation' with the mode\\n    df['workclass'].fillna(df['workclass'].mode()[0], inplace=True)\\n    df['occupation'].fillna(df['occupation'].mode()[0], inplace=True)\\n    \\n    # Fill missing values in 'native-country' with the mode\\n    df['native-country'].fillna(df['native-country'].mode()[0], inplace=True)\\n    \\n    # Return the cleaned DataFrame\\n    return df\"\n}",
+ "prompt_tokens": 3536,
+ "output_tokens": 131
+}

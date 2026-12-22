@@ -1,0 +1,7 @@
+{
+ "key": "1b5eec8afb9a58416e8656883c699d73a5063ce68bfe2f774bc5ef5e01a341d1",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    columns_with_outliers = ['RADIUS_RATIO', 'PR.AXIS_ASPECT_RATIO', 'MAX.LENGTH_ASPECT_RATIO', 'SCALED_VARIANCE_MAJOR', 'SCALED_VARIANCE_MINOR', 'SKEWNESS_ABOUT_MAJOR', 'SKEWNESS_ABOUT_MINOR', 'KURTOSIS_ABOUT_MAJOR']\\\\n    for column in columns_with_outliers:\\\\n        q1 = df[column].quantile(0.25)\\\\n        q3 = df[column].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n        df[column] = np.where((df[column] < lower_bound) | (df[column] > upper_bound), df[column].median(), df[column])\\\\n    return df\"\n}",
+ "prompt_tokens": 3194,
+ "output_tokens": 225
+}

@@ -1,0 +1,7 @@
+{
+ "key": "4a2e23f9c73d2427e0e02ad6134f5e0998b05fd0ba92dd4b0aa936dedee317af",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Fix unparseable 'TotalCharges' entries\\\\n    df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')\\\\n    df['TotalCharges'].fillna(0, inplace=True)\\\\n\\\\n    return df\"}",
+ "prompt_tokens": 3286,
+ "output_tokens": 84
+}
