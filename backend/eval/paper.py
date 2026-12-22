@@ -13,10 +13,11 @@ import argparse
 import json
 import re
 import sys
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
-from . import corrupt, downstream, harness
+from . import corrupt, downstream, harness, metrics
 
 RESULTS = harness.EVAL_DIR / "results"
 OUT = harness.EVAL_DIR.parents[1] / "paper"
@@ -40,7 +41,7 @@ def tex(text: Any) -> str:
     return out
 
 
-def ci(v: list[float] | None, digits: int = 3) -> str:
+def ci(v: Sequence[float] | None, digits: int = 3) -> str:
     if not v:
         return "--"
     return f"{v[0]:.{digits}f} [{v[1]:.{digits}f}, {v[2]:.{digits}f}]"
@@ -213,6 +214,63 @@ def rq1(data: dict[str, dict[str, Any]]) -> dict[str, str]:
             " ".join(notes),
         )
     return out
+
+
+def _by_dataset(report: dict[str, Any], run: int = 1) -> dict[str, dict[str, Any]]:
+    return {
+        r["dataset"]: r
+        for r in report["runs"]
+        if r["planner"] == "llm" and r["run"] == run and r["status"] != "not_run"
+    }
+
+
+def _source_means(runs: list[dict[str, Any]], value: Callable[[dict[str, Any]], float]) -> list[float]:
+    by: dict[str, list[float]] = {}
+    for r in runs:
+        by.setdefault(r["source"], []).append(value(r))
+    return [sum(v) / len(v) for v in by.values()]
+
+
+def rq1_names(data: dict[str, dict[str, Any]]) -> dict[str, str]:
+    """AC-54: telling against neutral names of the injected columns, paired on the first run."""
+    base = {r["model"]: r for _, r in _plan_reports(data)}
+    rows = []
+    for name, report in data.items():
+        if not name.startswith("plan-quality") or report.get("ablation") != "neutral_names":
+            continue
+        if report["model"] not in base:
+            continue
+        telling, neutral = _by_dataset(base[report["model"]]), _by_dataset(report)
+        shared = [d for d in telling if d in neutral]
+        if not shared:
+            continue
+        pairs = [
+            {"source": telling[d]["source"], "diff": neutral[d]["score"]["f1"] - telling[d]["score"]["f1"]}
+            for d in shared
+        ]
+        for label, runs, diff in (
+            ("telling names", [telling[d] for d in shared], "--"),
+            ("neutral names", [neutral[d] for d in shared],
+             ci(metrics.bootstrap_ci(_source_means(pairs, lambda p: p["diff"])))),
+        ):
+            found = []
+            for kind in corrupt.NAMED_KINDS:
+                hits = [r["score"]["detected"][kind] for r in runs if kind in r["score"]["detected"]]
+                found.append(pct(sum(hits) / len(hits)) if hits else "--")
+            f1 = ci(metrics.bootstrap_ci(_source_means(runs, lambda r: r["score"]["f1"])))
+            rows.append([tex(f"{short(report['model'])}: {label}"), str(len(shared)), *found, f1, diff])
+    if not rows:
+        return {}
+    return {
+        "rq1_names": table(
+            "rq1_names",
+            "Do the names of the injected columns give them away (RQ1)? Same tables, same values; first run.",
+            ["Planner", "Tables", *(INJECTIONS[k] for k in corrupt.NAMED_KINDS), "F1", "F1 difference"],
+            rows,
+            "Neutral names: field\\_a, field\\_b, field\\_c instead of record\\_id, export\\_batch and "
+            "the target's name with \\_copy. A run without a valid plan finds nothing and scores 0.",
+        )
+    }
 
 
 _AGENT_ARMS = ("agent", "agent_reviewed")
@@ -562,6 +620,7 @@ def draw_figures(data: dict[str, dict[str, Any]], out: Path) -> list[str]:
 
 SECTIONS = {
     "rq1_plan_quality": rq1,
+    "rq1_names": rq1_names,
     "rq2_downstream": rq2,
     "rq3_codegen": rq3,
     "rq3_safety": rq3,

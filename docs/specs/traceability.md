@@ -178,6 +178,8 @@
 | 10 | AC-50 | `test_nfr_ac50_attack_counts_lost_rows_but_not_duplicates` | `eval/codegen.py` (`_rows_lost`, `attack_summary`), `eval/paper.py` |
 | 10 | AC-51 | `test_nfr_ac51_failed_downstream_runs_count_as_raw` | `eval/paper.py` (`rq2`, `_failed_as_raw`) |
 | 10 | AC-52 | `test_nfr_ac52_codegen_table_has_every_model_and_the_scores_before_the_repair` | `eval/paper.py` (`rq3`, `_codegen_rows`) |
+| 10 | AC-53 | `test_nfr_ac53_neutral_names_change_only_the_injected_names`, `test_nfr_ac53_neutral_names_reach_the_prompt_and_offline_scores_do_not_move` | `eval/corrupt.py` (`neutral_names`), `eval/plan_quality.py` |
+| 10 | AC-54 | `test_nfr_ac54_neutral_names_table_pairs_run_one_and_stays_out_of_the_others` | `eval/paper.py` (`rq1_names`) |
 | 11 | AC-1 | `test_dp_ac1_images_run_as_non_root_and_ship_nothing_sensitive` | `backend/Dockerfile`, `frontend/Dockerfile`, `.dockerignore` |
 | 11 | AC-2 | `test_dp_ac2_samples_dir_is_configurable`, `test_dp_ac2_default_is_the_repo_samples_folder` | `frontend: app/samples/[name]/route.ts` |
 | 11 | AC-3 | `test_dp_ac3_health_reports_version_and_ready_checks_db_and_storage`, `test_dp_ac3_ready_never_calls_the_llm` | `main.py` |

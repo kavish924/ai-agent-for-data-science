@@ -167,3 +167,25 @@ def test_nfr_ac52_codegen_table_has_every_model_and_the_scores_before_the_repair
     assert "0.300" in lines["model-y: code agent, before repair"] and "0.600" in lines["model-y: code agent"]
     assert "model-x: code agent, before repair" not in lines
     assert "& 2 &" in lines["model-x: planner, reviewed"]  # target dropped or changed
+
+
+def _named(run, dataset, f1, leak, planner="llm", status="ok"):
+    return {"planner": planner, "dataset": dataset, "source": dataset, "run": run, "status": status,
+            "score": None if status == "not_run" else
+            {"f1": f1, "detected": {"id_column": False, "constant": True, "leak": leak}}}
+
+
+def test_nfr_ac54_neutral_names_table_pairs_run_one_and_stays_out_of_the_others():
+    base = {"model": "model-x", "ablation": None, "complete": True, "summary": {}, "runs": [
+        _named(1, "a", 0.8, True), _named(1, "b", 0.6, True), _named(2, "a", 0.0, False),
+        _named(1, "c", 0.1, False), _named(1, "a", 0.0, False, planner="rule_based")]}
+    neutral = {**base, "ablation": "neutral_names", "runs": [
+        _named(1, "a", 0.5, False), _named(1, "b", 0.5, True), _named(1, "c", 0, False, status="not_run")]}
+    data = {"plan-quality-x.json": base, "plan-quality-x-neutral_names.json": neutral}
+    tex = paper.rq1_names(data)["rq1_names"]
+    (telling, plain) = [line for line in tex.splitlines() if line.startswith("model-x")]
+    assert "0.700" in telling and "100.0\\%" in telling
+    assert "0.500" in plain and "50.0\\%" in plain and "-0.200 [-0.300, -0.100]" in plain and "& 2 " in plain
+    assert paper.rq1_names({"plan-quality-x.json": base}) == {}
+    assert paper.rq5(data) == {}
+    assert [n for n, _ in paper._plan_reports(data)] == ["plan-quality-x.json"]

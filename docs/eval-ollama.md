@@ -170,15 +170,22 @@ $llm = "--live", "--provider", "ollama", "--model", $model, "--cache", "eval/cac
    foreach ($a in "no_retry", "no_gate", "sample_rows") { .venv\Scripts\python -m eval.plan_quality @llm --ablation $a }
    ```
 
-5. **New experiments** (attack with the Gate off and with target-aimed payloads, the shifted benchmark, the
-   code agent with the operation menu): *not written yet*.
+5. **Neutral column names**: the same tables, but the injected columns are called `field_a`, `field_b` and
+   `field_c`. Shows whether the model finds the leak or only reads its name. One run per table:
+
+   ```powershell
+   .venv\Scripts\python -m eval.plan_quality @llm --ablation neutral_names
+   ```
+
+   Not written yet: the attack with the Gate off and with target-aimed payloads, and the code agent with
+   the operation menu.
 6. **RQ2** downstream utility, main model only (it also trains models on the CPU):
 
    ```powershell
    .venv\Scripts\python -m eval.downstream @llm
    ```
 
-For the second model, set `$model` to its tag, set `$llm` again and repeat steps 1 and 3.
+For the second model, set `$model` to its tag, set `$llm` again and repeat steps 1, 3 and 5.
 
 **After each step**, push the answers and results:
 

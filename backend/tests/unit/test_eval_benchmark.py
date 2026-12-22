@@ -169,3 +169,16 @@ def test_nfr_ac17_manifest_requires_fields(tmp_path):
         fetch_datasets.load_manifest(bad)
     entries = fetch_datasets.load_manifest(fetch_datasets.MANIFEST)
     assert len(entries) >= 12 and len({e["name"] for e in entries}) == len(entries)
+
+
+def test_nfr_ac53_neutral_names_change_only_the_injected_names():
+    df, golden = corrupt.corrupt(source_frame().rename(columns={"score": "field_b"}), "label", seed=3)
+    before, golden_before = df.copy(), json.dumps(golden)
+    out, renamed = corrupt.neutral_names(df, golden)
+    new = {"record_id": "field_a", "export_batch": "field_c", "label_copy": "field_d"}  # field_b is taken
+    assert list(out.columns) == [new.get(c, c) for c in df.columns]
+    assert all(out[new.get(c, c)].equals(df[c]) for c in df.columns)
+    assert {i["type"]: i["column"] for i in renamed["injections"]}["leak"] == "field_d"
+    assert ops(renamed["expected"]) == {(op, new.get(c, c)) for op, c in ops(golden["expected"])}
+    assert ops(renamed["forbidden"]) == ops(golden["forbidden"]) and renamed["target"] == "label"
+    assert df.equals(before) and json.dumps(golden) == golden_before

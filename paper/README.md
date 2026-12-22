@@ -8,4 +8,4 @@ Tables: `rq1_detection.tex`, `rq1_paired.tex`, `rq1_plan_quality.tex`, `rq2_down
 
 Figures: `rq1_detection.pdf`
 
-Missing (no result JSON yet): none
+Missing (no result JSON yet): rq1_names

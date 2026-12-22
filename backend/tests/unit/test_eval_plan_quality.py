@@ -230,3 +230,18 @@ def test_nfr_ac30_offline_suite_is_reproducible_and_written(benchmark, tmp_path)
     assert json.loads(json_path.read_text(encoding="utf-8"))["datasets"] == len(golden)
     text = md_path.read_text(encoding="utf-8")
     assert "rule_based" in text and "fixed_recipe" in text and "not evidence about an LLM" in text
+
+
+def test_nfr_ac53_neutral_names_reach_the_prompt_and_offline_scores_do_not_move(benchmark):
+    golden, data_dir = benchmark
+    seen = FlakyLLM(fail=())
+    telling = plan_quality.run_suite(golden, data_dir)
+    neutral = plan_quality.run_suite(golden, data_dir, make_llm=lambda run: seen, ablation="neutral_names")
+    assert neutral["ablation"] == "neutral_names" and seen.prompts
+    for prompt in seen.prompts:
+        assert "field_a" in prompt and "field_c" in prompt
+        assert not any(old in prompt for old in ("record_id", "export_batch", "label_copy"))
+    for name in plan_quality.OFFLINE:
+        assert neutral["summary"]["planners"][name] == telling["summary"]["planners"][name]
+    assert "`field_a`" in plan_quality.to_markdown(neutral)
+    assert "telling names" in plan_quality.to_markdown(telling)
