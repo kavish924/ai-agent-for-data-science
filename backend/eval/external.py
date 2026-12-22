@@ -130,6 +130,14 @@ def _kill_tree(proc: subprocess.Popen[bytes]) -> None:
     proc.wait()
 
 
+def without_home(text: str) -> str:
+    """Tracebacks name the user's folders; the saved report must not."""
+    home = str(Path.home())
+    for form in (home.replace("\\", "\\\\"), home, home.replace("\\", "/")):
+        text = text.replace(form, "~")
+    return text
+
+
 def _start(python: str, runner: Path, argument: str, work: str, limit: float) -> tuple[int | None, str, str]:
     """Exit code (None = killed at the limit), stdout and stderr. Output goes to files, not pipes, so a
     grandchild that keeps a pipe open cannot block us."""
@@ -148,7 +156,7 @@ def _start(python: str, runner: Path, argument: str, work: str, limit: float) ->
             if proc.poll() is None:
                 _kill_tree(proc)
     texts = [(logs / n).read_text(encoding="utf-8", errors="replace") for n in ("out.txt", "err.txt")]
-    return code, texts[0], texts[1]
+    return code, texts[0], without_home(texts[1])
 
 
 def probe(tool: Tool, python: str) -> dict[str, Any]:

@@ -171,3 +171,45 @@ def test_nfr_ac70_rq2_runs_with_neutral_names_and_with_the_copy_check():
     for name, ablation in (("rq2-names", "neutral_names"), ("rq2-checked", "neutral_names_checked")):
         assert steps[name].command[1] == "eval.downstream" and steps[name].command[-1] == ablation
         assert steps[name].result.name == f"downstream-live-{pf.provider.slug(pf.QWEN)}-{ablation}.json"
+
+
+def test_nfr_ac70_code_agent_reports_without_answers_are_incomplete(tmp_path):
+    _write(tmp_path / "r.json", {"planner_runs": [{"status": "ok"}], "codegen_runs": [{"status": "not_run"}],
+                                 "summary": {"codegen_status": {"not_run": 1}}})
+    assert pf.is_complete(tmp_path / "r.json") is False
+    _write(tmp_path / "r.json", {"planner_runs": [{"status": "ok"}], "codegen_runs": [{"status": "failed"}],
+                                 "summary": {"codegen_status": {"not_run": 0}}})
+    assert pf.is_complete(tmp_path / "r.json") is True
+
+
+def test_nfr_ac70_recheck_reports_every_changed_score():
+    old = {"planner_runs": [{"dataset": "a", "status": "ok", "outcome_all": {"fix_rate": 1.0}, "seconds": 1}],
+           "codegen_runs": [{"dataset": "a", "status": "ok", "outcome": {"fix_rate": 0.5}}]}
+    new = json.loads(json.dumps(old))
+    new["planner_runs"][0]["seconds"] = 9
+    assert pf.compare_scores(old, new) == {"complete": True, "compared": 2, "differences": []}
+    new["codegen_runs"][0]["outcome"]["fix_rate"] = 0.25
+    got = pf.compare_scores(old, new)
+    assert got["complete"] is False
+    assert [d["run"] for d in got["differences"]] == ["codegen_runs a"]
+    new["codegen_runs"] = []
+    assert pf.compare_scores(old, new)["complete"] is False
+
+
+def test_nfr_ac70_tool_environment_stays_in_the_project_and_out_of_git():
+    ignored = (pf.REPO / ".gitignore").read_text(encoding="utf-8").splitlines()
+    assert pf.TOOLS_DIR.parent == pf.REPO and f"/{pf.TOOLS_DIR.name}/" in ignored
+    names = [s.name for s in pf.build_steps()]
+    assert names.index("rq3-names-llama") < names.index("autoclean") < names.index("flash")
+
+
+def test_nfr_ac70_failed_tool_setup_starts_no_run(monkeypatch, tmp_path):
+    calls = []
+
+    class Failed:
+        returncode = 1
+
+    monkeypatch.setattr(pf, "TOOLS_DIR", tmp_path / "tools")
+    monkeypatch.setattr(pf.subprocess, "run", lambda command, **kw: calls.append(command) or Failed())
+    assert pf.run_tool("autoclean") != 0
+    assert len(calls) == 1 and "eval.external" not in calls[0]

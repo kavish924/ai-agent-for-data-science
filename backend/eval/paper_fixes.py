@@ -32,10 +32,12 @@ LABELS = harness.EVAL_DIR / "benchmark" / "annotation"
 BACKEND = harness.EVAL_DIR.parent
 REPO = BACKEND.parent
 FRESH = harness.EVAL_DIR / "benchmark" / "build" / "fresh-results"  # gitignored
+TOOLS_DIR = REPO / ".eval-tools"  # gitignored; the outside tools' own Python environments
 SAVED = ("backend/eval/cache", "backend/eval/results", "backend/eval/benchmark/annotation/natural-*",
          "backend/eval/benchmark/annotation/sheet-blank.csv")  # never an annotator's own sheet
 QWEN = "qwen2.5:14b-instruct-q4_K_M"
 LLAMA = "llama3.1:8b-instruct-q4_K_M"
+TOOL_ENV = {"autoclean": "autoclean", "autoclean_auto": "autoclean"}  # tool -> its environment
 
 
 @dataclass(frozen=True)
@@ -87,6 +89,13 @@ def build_steps() -> list[Step]:
              RESULTS / f"codegen-{q}-{names}.json", QWEN),
         Step("rq3-names-llama", "RQ3 neutral names, Llama", _local("codegen", LLAMA, "--ablation", names),
              RESULTS / f"codegen-{m}-{names}.json", LLAMA),
+        *(Step(f"recheck-{short}", f"check that {short.title()}'s stored RQ3 scores did not change",
+               ["-m", "eval.paper_fixes", "--recheck", model],
+               RESULTS / f"recheck-codegen-{provider.slug(model)}.json")
+          for short, model in (("qwen", QWEN), ("llama", LLAMA))),
+        *(Step(tool.replace("_", "-"), f"outside tool {tool}", ["-m", "eval.paper_fixes", "--tool", tool],
+               RESULTS / f"external-{tool}.json")
+          for tool in TOOL_ENV),
         # Last and once a day: the free quota ends it. The model is set here because .env may name another.
         Step("flash", "RQ1 Gemini 3.5 Flash, today's free quota",
              ["-m", "eval.plan_quality", "--live", "--cache", "eval/cache", "--runs", "3",
@@ -110,7 +119,52 @@ def is_complete(path: Path) -> bool:
             return node.get("status") == "not_run" or any(silent(v) for v in node.values())
         return isinstance(node, list) and any(silent(v) for v in node)
 
-    return not silent(report.get("runs", []))
+    return not silent(report)
+
+
+def compare_scores(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
+    """Stored RQ3 runs against the same answers scored again (AC-66)."""
+    def scores(report: dict[str, Any]) -> dict[str, Any]:
+        return {f"{part} {r['dataset']}": {k: r.get(k) for k in ("status", "outcome", "outcome_all",
+                                                                 "outcome_reviewed")}
+                for part in ("planner_runs", "codegen_runs") for r in report[part]}
+
+    a, b = scores(old), scores(new)
+    changed = [{"run": k, "stored": a.get(k), "now": b.get(k)} for k in sorted(set(a) | set(b))
+               if a.get(k) != b.get(k)]
+    return {"complete": not changed, "compared": len(a), "differences": changed}
+
+
+def recheck(model: str) -> int:
+    """Score the stored answers again, with no model, and compare with the stored result."""
+    name = f"codegen-{provider.slug(model)}.json"
+    code = subprocess.run([sys.executable, *_local("codegen", model, "--replay-only", "--out", str(FRESH))],
+                          cwd=BACKEND).returncode
+    if code or not (FRESH / name).exists():
+        return code or 1
+    old, new = (json.loads((d / name).read_text(encoding="utf-8")) for d in (RESULTS, FRESH))
+    result = compare_scores(old, new)
+    (RESULTS / f"recheck-{name}").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+    print(f"{result['compared']} runs compared, {len(result['differences'])} differ")
+    return 0 if result["complete"] else 1
+
+
+def run_tool(tool: str) -> int:
+    """Set up the tool's own environment once, inside the project folder, then score the tool."""
+    env = TOOL_ENV[tool]
+    folder = TOOLS_DIR / env
+    python = folder / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
+    ready_mark = folder / "ready.txt"
+    if not ready_mark.exists():
+        needs = harness.EVAL_DIR / "external_tools" / f"requirements-{env}.txt"
+        for command in ([sys.executable, "-m", "venv", str(folder)],
+                        [str(python), "-m", "pip", "install", "-r", str(needs)]):
+            code = subprocess.run(command, cwd=BACKEND).returncode
+            if code:
+                return code
+        ready_mark.write_text("installed\n", encoding="utf-8")
+    return subprocess.run([sys.executable, "-m", "eval.external", "--tool", tool, "--python", str(python)],
+                          cwd=BACKEND).returncode
 
 
 def _scored(path: Path) -> int:
@@ -224,7 +278,13 @@ def main(argv: list[str] | None = None) -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--list", action="store_true", help="show the steps and stop")
     parser.add_argument("--only", nargs="+", help="step names")
+    parser.add_argument("--recheck", metavar="MODEL", help=argparse.SUPPRESS)  # used by the steps
+    parser.add_argument("--tool", choices=list(TOOL_ENV), help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    if args.recheck:
+        return recheck(args.recheck)
+    if args.tool:
+        return run_tool(args.tool)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     steps = [s for s in build_steps() if not args.only or s.name in args.only]

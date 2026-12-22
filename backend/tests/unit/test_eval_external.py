@@ -188,3 +188,9 @@ def test_nfr_ac65_a_broken_setup_is_no_failure_of_the_tool(bench, tmp_path, caps
                           str(tmp_path / "data" / "golden.json"), "--out", str(bench.out)])
     assert code == 2 and "no_such_module" in capsys.readouterr().out
     assert not (bench.out / "external-stand-in.json").exists()
+
+
+def test_nfr_ac65_saved_errors_do_not_name_the_users_folders(monkeypatch, tmp_path):
+    monkeypatch.setattr(external.Path, "home", classmethod(lambda cls: tmp_path / "someone"))
+    text = f'File "{tmp_path / "someone"}/project/x.py", line 1'
+    assert "someone" not in external.without_home(text) and "x.py" in external.without_home(text)

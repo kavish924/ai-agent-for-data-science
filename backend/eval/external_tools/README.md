@@ -1,6 +1,7 @@
 # Outside cleaning tools (Spec 10 NFR-28)
 
 Each tool gets a Python environment of its own, outside the project, so its packages never enter the app.
+`python -m eval.paper_fixes` (the run script) does the AutoClean setup and runs by itself, in `.eval-tools/`.
 The commands are for PowerShell. Run them from the `backend` folder. Both tools need Python 3.11 (64 bit).
 
 ## AutoClean 1.1.3

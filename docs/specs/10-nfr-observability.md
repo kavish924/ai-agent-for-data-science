@@ -371,3 +371,4 @@ measurable against PRD §9 success metrics.
 - 2026-12-22 — M9 (Approved): NFR-28 and AC-62..69, written before any of these runs: neutral names in RQ2 and RQ3, outside tools, a fair label pool.
 - 2026-12-22 — M9 (Approved): AC-70, one resumable command for the runs on the evaluation machine.
 - 2026-12-22 — M9: AC-62, AC-63, AC-67, AC-68 and AC-70 pass; the live runs are still to do. AC-64..66 (outside tools) are open.
+- 2026-12-22 — M9: AC-64..66 pass; AutoClean is ready to run. Pilot: with its 18 actions Learn2Clean exceeds the 600 s limit on small tables, so its action set is open. The stored RQ3 scores are the same on the 9 sample tables; the run script rechecks all 57.
