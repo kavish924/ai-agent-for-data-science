@@ -1,0 +1,7 @@
+{
+ "key": "3e896880c9882d3e98cff2bafe107b8d0b910d83ad17d774217df81ea6c27f1a",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"duration\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"20.9% of rows have outliers in duration (outliers_iqr = 70)\"}, {\"op\": \"clip_outliers\", \"column\": \"credit_amount\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"20.9% of rows have outliers in credit_amount (outliers_iqr = 72)\"}, {\"op\": \"clip_outliers\", \"column\": \"age\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"23.0% of rows have outliers in age (outliers_iqr = 23)\"}, {\"op\": \"clip_outliers\", \"column\": \"existing_credits\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"6.0% of rows have outliers in existing_credits (outliers_iqr = 6)\"}, {\"op\": \"clip_outliers\", \"column\": \"num_dependents\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"155.0% of rows have outliers in num_dependents (outliers_iqr = 155)\"}]}",
+ "prompt_tokens": 3170,
+ "output_tokens": 307
+}

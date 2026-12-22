@@ -1,0 +1,7 @@
+{
+ "key": "7132e0468408fd864e1db48f87aa839da250fd99f836496491c677605c7c0c55",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"9 duplicate rows found.\"}, {\"op\": \"clip_outliers\", \"column\": \"V1\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"491 outliers found in V1.\"}, {\"op\": \"clip_outliers\", \"column\": \"V2\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"4 outliers found in V2.\"}, {\"op\": \"clip_outliers\", \"column\": \"V4\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"4 outliers found in V4.\"}, {\"op\": \"clip_outliers\", \"column\": \"V5\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"730 outliers found in V5.\"}]}",
+ "prompt_tokens": 1159,
+ "output_tokens": 223
+}
