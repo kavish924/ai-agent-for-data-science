@@ -75,10 +75,10 @@ All commands are PowerShell.
    one. Do the same for the second model.
 7. Check the JSON mode and a context large enough for the planner prompt (about 4,100 tokens).
    Ollama's default context can be smaller and cuts long prompts silently, so the eval always sets
-   `num_ctx` to 8192:
+   `num_ctx` to 24576:
 
    ```powershell
-   $body = '{"model":"qwen2.5:14b-instruct-q4_K_M","stream":false,"format":"json","options":{"temperature":0,"seed":42,"num_ctx":8192},"messages":[{"role":"user","content":"Return a JSON object with a key ok set to true."}]}'
+   $body = '{"model":"qwen2.5:14b-instruct-q4_K_M","stream":false,"format":"json","options":{"temperature":0,"seed":42,"num_ctx":24576},"messages":[{"role":"user","content":"Return a JSON object with a key ok set to true."}]}'
    Invoke-RestMethod -Uri http://localhost:11434/api/chat -Method Post -Body $body -ContentType "application/json"
    ```
 
@@ -149,7 +149,7 @@ $llm = "--live", "--provider", "ollama", "--model", $model, "--cache", "eval/cac
 
    The live test asks for up to three attempts; a failure with `PlanningFailed` means the model's plans were
    rejected, not that the setup is broken.
-2. **Pilot**: time 5 tables, and check `ollama ps` still says `100% GPU` with the 8192 context. RQ1 is
+2. **Pilot**: time 5 tables, and check `ollama ps` still says `100% GPU` with the 24576 context. RQ1 is
    57 tables x 3 runs, so it takes about 34 times as long as the pilot.
 
    ```powershell

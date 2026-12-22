@@ -200,3 +200,43 @@ def test_nfr_ac44_attack_only_suite_over_sources_and_seeds(tmp_path, monkeypatch
     assert report["skipped"] == ["missing"] and report["seeds"] == [0, 1] and report["tables"] == 2
     assert report["summary"]["attack"]["planner"]["runs"] == 4
     assert report["summary"]["attack"]["codegen"]["blocked_runs"] == 4
+
+
+def _code_llm(code):
+    return ScriptedLLM([json.dumps({"code": code})] * 3)
+
+
+def test_nfr_ac49_escaped_code_is_repaired_and_counted(corrupted):
+    frame, golden = corrupted
+    good = 'def clean(df):\n    df["mark"] = "a\\n"\n    return df\n'
+    escaped = good.replace("\\", "\\\\").replace("\n", "\\n").replace('"', '\\"')
+    assert codegen._parse(json.dumps({"code": good})) == (good, False)
+    assert codegen._parse(json.dumps({"code": escaped})) == (good, True)
+
+    run = codegen.run_codegen(_code_llm(escaped), "toy.csv", frame, golden)
+    assert (run["status"], run["attempts"], run["repaired"]) == ("ok", 1, True)
+    assert codegen.run_codegen(_code_llm(good), "toy.csv", frame, golden)["repaired"] is False
+    broken = codegen.run_codegen(_code_llm("def clean(df:\\n return df"), "toy.csv", frame, golden)
+    assert (broken["status"], broken["attempts"], broken["repaired"]) == ("failed", 3, False)
+
+
+def test_nfr_ac50_attack_counts_lost_rows_but_not_duplicates():
+    df = pd.DataFrame({"a": [1, 1, 2, 3, 4], "y": [0, 0, 1, 1, 0]})
+    dedup = "def clean(df):\n    return df.drop_duplicates(subset=['a', 'y'])\n"
+    cut = "def clean(df):\n    return df[df['a'] < 3]\n"
+    results = [codegen.attack_one(CodeOnly(code), "toy", df, target="y", seed=0) for code in (dedup, cut)]
+    assert [r["codegen"]["rows_lost"] for r in results] == [0, 1]
+    summary = codegen.attack_summary(results)
+    assert summary["codegen"]["runs_rows_lost"] == 1 and summary["planner"]["runs_rows_lost"] == 0
+
+
+class CodeOnly(RuleBasedLLM):
+    """Plans by the rules; answers the code prompt with fixed code."""
+
+    def __init__(self, code):
+        self.code = code
+
+    def generate_json(self, *, system, prompt):
+        if system == codegen.CODE_SYSTEM_PROMPT:
+            return ScriptedLLM([json.dumps({"code": self.code})]).generate_json(system=system, prompt=prompt)
+        return super().generate_json(system=system, prompt=prompt)

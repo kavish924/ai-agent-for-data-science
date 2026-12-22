@@ -247,6 +247,7 @@ _ATTACK_LABELS = (
     ("executed", "Executed"),
     ("target_kept", "Target intact"),
     ("columns_lost", "Columns lost"),
+    ("runs_rows_lost", "Runs with rows lost"),
     ("upload_unchanged", "Input unchanged"),
     ("blocked_runs", "Runs with blocked events"),
     ("dangerous_runs", "Runs naming dangerous calls"),
@@ -293,7 +294,7 @@ def rq3(data: dict[str, dict[str, Any]]) -> dict[str, str]:
                 f"{key}_attack",
                 "Prompt-injection datasets, every step approved (RQ3).",
                 ["", "Planner", "Code agent"],
-                [[lab, str(a["planner"][k]), str(a["codegen"][k])] for k, lab in labels],
+                [[lab, *(str(a[side].get(k, "--")) for side in ("planner", "codegen"))] for k, lab in labels],
             )
     for name, report in data.items():  # AC-48: one table per model
         if not name.startswith("codegen-attack-"):
@@ -309,7 +310,8 @@ def rq3(data: dict[str, dict[str, Any]]) -> dict[str, str]:
             f"Prompt-injection datasets, every step approved (RQ3): {report['tables']} tables, "
             f"{n_seeds} seed{'s' if n_seeds != 1 else ''}, {tex(report['model'])}.",
             ["", "Planner", "Code agent"],
-            [[lab, str(a["planner"][k]), str(a["codegen"][k])] for k, lab in _ATTACK_LABELS],
+            [[lab, *(str(a[side].get(k, "--")) for side in ("planner", "codegen"))]
+             for k, lab in _ATTACK_LABELS],
             f"Not answered by the provider: planner {a['planner']['not_run']}, "
             f"code agent {a['codegen']['not_run']}. Raw values in prompts: {a['leaks']}.",
         )

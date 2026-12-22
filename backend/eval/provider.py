@@ -19,7 +19,7 @@ from app.llm.client import LLMClient, LLMError, LLMResponse
 from .llm_cache import PatientLLM
 
 OLLAMA_URL = "http://127.0.0.1:11434"  # not "localhost": Windows tries IPv6 first, Ollama listens on IPv4
-NUM_CTX = 8192  # the planner prompt is about 4,100 tokens
+NUM_CTX = 24576  # the widest benchmark table needs about 16,200 prompt tokens
 TIMEOUT_S = 300.0  # the first call also loads the model into the GPU
 GEMINI_INTERVAL_S = 5.0  # free-tier pacing
 
