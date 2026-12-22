@@ -1,0 +1,7 @@
+{
+ "key": "2e3e731765b4694b1a0967b827316a5912a3509099aa57569439623d0896386b",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"108 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"field_b\"]}, \"rationale\": \"field_b is a single-value column.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"field_c\"]}, \"rationale\": \"field_c is a target copy.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V3\"]}, \"rationale\": \"10.0% of V3 values are missing.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V5\"]}, \"rationale\": \"80.1% of V5 values are missing.\"}, {\"op\": \"clip_outliers\", \"column\": \"V1\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"502 outliers found in V1.\"}, {\"op\": \"clip_outliers\", \"column\": \"V2\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"4 outliers found in V2.\"}, {\"op\": \"clip_outliers\", \"column\": \"V4\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"58 outliers found in V4.\"}, {\"op\": \"cast_type\", \"column\": \"Class\", \"params\": {\"to\": \"category\"}, \"rationale\": \"Class has only 2 unique values.\"}]}",
+ "prompt_tokens": 1489,
+ "output_tokens": 366
+}
