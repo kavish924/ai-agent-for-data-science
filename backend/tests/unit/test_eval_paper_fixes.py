@@ -213,3 +213,24 @@ def test_nfr_ac70_failed_tool_setup_starts_no_run(monkeypatch, tmp_path):
     monkeypatch.setattr(pf.subprocess, "run", lambda command, **kw: calls.append(command) or Failed())
     assert pf.run_tool("autoclean") != 0
     assert len(calls) == 1 and "eval.external" not in calls[0]
+
+
+def test_nfr_ac70_learn2clean_is_installed_from_the_pinned_commit(monkeypatch, tmp_path):
+    calls = []
+
+    class Done:
+        returncode = 0
+
+    def fake_run(command, **kw):
+        calls.append(command)
+        (tmp_path / "tools" / "learn2clean").mkdir(parents=True, exist_ok=True)
+        return Done()
+
+    monkeypatch.setattr(pf, "TOOLS_DIR", tmp_path / "tools")
+    monkeypatch.setattr(pf.subprocess, "run", fake_run)
+    assert pf.run_tool("learn2clean") == 0
+    assert calls[2][-2:] == ["--no-deps", pf.LEARN2CLEAN]
+    assert pf.LEARN2CLEAN.endswith("@d188fcb990f246b39b2fba3eea8ab6528b14e2f1")
+    assert calls[-1][2:5] == ["eval.external", "--tool", "learn2clean"]
+    names = [s.name for s in pf.build_steps()]
+    assert names.index("autoclean-auto") < names.index("learn2clean") < names.index("flash")

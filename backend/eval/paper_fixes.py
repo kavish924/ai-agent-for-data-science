@@ -37,7 +37,9 @@ SAVED = ("backend/eval/cache", "backend/eval/results", "backend/eval/benchmark/a
          "backend/eval/benchmark/annotation/sheet-blank.csv")  # never an annotator's own sheet
 QWEN = "qwen2.5:14b-instruct-q4_K_M"
 LLAMA = "llama3.1:8b-instruct-q4_K_M"
-TOOL_ENV = {"autoclean": "autoclean", "autoclean_auto": "autoclean"}  # tool -> its environment
+TOOL_ENV = {"autoclean": "autoclean", "autoclean_auto": "autoclean",  # tool -> its environment
+            "learn2clean": "learn2clean"}
+LEARN2CLEAN = "git+https://github.com/LaureBerti/Learn2Clean@d188fcb990f246b39b2fba3eea8ab6528b14e2f1"
 
 
 @dataclass(frozen=True)
@@ -157,8 +159,11 @@ def run_tool(tool: str) -> int:
     ready_mark = folder / "ready.txt"
     if not ready_mark.exists():
         needs = harness.EVAL_DIR / "external_tools" / f"requirements-{env}.txt"
-        for command in ([sys.executable, "-m", "venv", str(folder)],
-                        [str(python), "-m", "pip", "install", "-r", str(needs)]):
+        commands = [[sys.executable, "-m", "venv", str(folder)],
+                    [str(python), "-m", "pip", "install", "-r", str(needs)]]
+        if env == "learn2clean":  # --no-deps: it also asks for packages the cleaning never loads
+            commands.append([str(python), "-m", "pip", "install", "--no-deps", LEARN2CLEAN])
+        for command in commands:
             code = subprocess.run(command, cwd=BACKEND).returncode
             if code:
                 return code

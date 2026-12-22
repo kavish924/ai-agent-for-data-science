@@ -1,7 +1,7 @@
 # Outside cleaning tools (Spec 10 NFR-28)
 
 Each tool gets a Python environment of its own, outside the project, so its packages never enter the app.
-`python -m eval.paper_fixes` (the run script) does the AutoClean setup and runs by itself, in `.eval-tools/`.
+`python -m eval.paper_fixes` (the run script) does the setup and all runs by itself, in `.eval-tools/`.
 The commands are for PowerShell. Run them from the `backend` folder. Both tools need Python 3.11 (64 bit).
 
 ## AutoClean 1.1.3
@@ -48,5 +48,4 @@ python -m eval.external --tool learn2clean --python "$HOME\eval-tools\learn2clea
 Each finished run is saved in `external-<tool>-runs`. After a stop, give the same command again: finished
 runs are read back, also failed ones. To repeat one run, delete its file.
 
-Learn2Clean can use a lot of memory on tables with many rows, because one of its actions compares every
-pair of rows. Close other programs, and do not run two tools at once: the time limit is wall-clock time.
+Do not run two tools at once: the time limit is wall-clock time.

@@ -337,8 +337,10 @@ def run_suite(golden: dict[str, Any], data_dir: Path, *,
                 print(f"[llm r{run}] {name}: {result['status']} f1={f1} {result['error'] or ''}", flush=True)
     summary = aggregate(results)
     row = summary["planners"].get("llm")
+    # AC-71: absent when every table has a required step, so benchmark reports stay as they are
+    empty = [name for name, g in golden.items() if not g.get("expected")]
     return {"model": model, "ablation": ablation, "repeats": runs if model else 0,
-            "datasets": len(golden),
+            "datasets": len(golden), **({"no_required": empty} if empty else {}),
             "complete": row["not_run"] == 0 if row else None,
             "stopped_by_quota": stopped, "summary": summary, "runs": results}
 

@@ -32,13 +32,9 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv
 
-# experiments/configs/actions/{deduplication,imputation,outlier_detection,feature_selection}.yaml,
-# each built with its class defaults
-ACTIONS = ("ExactDeduplicator", "ApproximateDeduplicator", "JaccardSimilarityDeduplicator",
-           "EMImputer", "KNNImputer", "MeanImputer", "MedianImputer", "MFImputer", "MICEImputer",
-           "RandomImputer", "IQROutlierCleaner", "LocalOutlierFactorCleaner", "ZScoreOutlierCleaner",
-           "ChiSquareSelector", "LinearCorrelationSelector", "MutualInformationSelector",
-           "RandomForestSelector", "VarianceThresholdSelector")
+# experiments/configs/actions/tutorial_07.yaml, the action list of tutorial 09, without its two scaling
+# actions; each built with its class defaults
+ACTIONS = ("ExactDeduplicator", "MeanImputer", "MFImputer", "IQROutlierCleaner")
 # experiments/configs/agent/ppo_sequential.yaml with the overrides of tutorials/09_sequential_sb3_ppo.yaml
 PPO_PARAMS = {"policy": "MultiInputPolicy", "learning_rate": 0.001, "n_steps": 64, "batch_size": 16,
               "gamma": 0.99, "gae_lambda": 0.95, "ent_coef": 0.05}
@@ -149,7 +145,7 @@ def main(work: Path) -> None:
     job = json.loads((work / "job.json").read_text(encoding="utf-8"))
     X = pd.read_csv(work / "in.csv")
     y = pd.read_csv(work / "target.csv").iloc[:, 0]
-    actions = [RememberedAction(getattr(l2c, name)()) for name in job.get("actions", ACTIONS)]
+    actions = [RememberedAction(getattr(l2c, name)()) for name in ACTIONS]
     env = SequentialCleaningEnv(X=X, y=y, actions=actions, observer=DataStatsObserver(),
                                 reward_calculator=RememberedReward(X, y, job["problem"]))
     model = PPO(env=DummyVecEnv([lambda: Monitor(env)]), seed=job["seed"], verbose=0, device="cpu",

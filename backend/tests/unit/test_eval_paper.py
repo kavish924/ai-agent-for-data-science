@@ -263,3 +263,41 @@ def test_nfr_ac69_neutral_names_have_their_own_tables():
     rq3 = paper.rq3_names(both)["rq3_names"]
     assert "code agent" in rq3 and "77.2\\%" in rq3 and "gemini" not in rq3 and "llama" not in rq3
     assert {"rq2_names", "rq3_names"} <= set(paper.SECTIONS)
+
+
+def _natural(model, f1s, no_required=()):
+    runs = [{"planner": p, "dataset": d, "source": d, "status": "ok", "score": {
+        "precision": f, "recall": f, "f1": f, "proposed": 4, "forbidden_hits": [{}] if p == "llm" else []}}
+        for p, values in f1s.items() for d, f in zip("abc", values, strict=True)]
+    return {"model": model, "no_required": list(no_required), "runs": runs, "summary": {}}
+
+
+def test_nfr_ac71_natural_table_leaves_tables_without_a_required_step_out_of_f1():
+    data = {f"natural-{m}.json": _natural(m, {"rule_based": (.2, .2, 1.0), "fixed_recipe": (.5, .5, 1.0),
+                                              "llm": (.4, .6, 1.0)}, ["c"]) for m in ("m1", "m2")}
+    text = paper.natural(data)["natural"]
+    assert text.count("fixed recipe &") == text.count("rules &") == 1
+    assert "m1 & 3 & 0 & 0.500 [" in text and "m2 & 3 & 0 & 0.500 [" in text
+    assert "25.0\\%" in text and "2 of 3 tables" in text
+    assert paper.natural({}) == {}
+
+
+def test_nfr_ac69_outside_tools_table_puts_all_cleaners_on_the_same_injections():
+    fixed = {"duplicates": True, "missing": True, "leak": False, "constant": False}
+    judged = {"fixed": fixed, "fix_rate": 0.5, "damaged": False, "clean": False}
+    ext = {"name": "autoclean", "setting": "cleaning", "tool": {"tool": "py-AutoClean", "version": "1.1.3"},
+           "limit_s": 600.0, "summary": {"claims": ["duplicates", "missing"], "failures": 1, "runs": 2},
+           "runs": [{"source": s, "status": st, "outcome": judged}
+                    for s, st in (("a", "ok"), ("b", "crashed"))]}
+    plan = {"model": "m1", "runs": [{"planner": "fixed_recipe", "source": s, "status": "ok", "run": 1,
+                                    "outcome_all": judged} for s in "ab"], "summary": {"planners": {}}}
+    code = {"model": "m1", "summary": {}, "planner_runs": [
+        {"source": "a", "status": "ok", "outcome_reviewed": judged}],
+        "codegen_runs": [{"source": "a", "status": "failed", "outcome": {**judged, "fix_rate": 0.0,
+                          "fixed": dict.fromkeys(fixed, False)}}]}
+    text = paper.outside_tools({"external-autoclean.json": ext, "plan-quality-m1.json": plan,
+                                "codegen-m1.json": code})["outside_tools"]
+    assert "AutoClean" in text and "fixed recipe" in text and "m1: code agent" in text
+    assert "0.500 [0.500, 0.500] & 1.000 [1.000, 1.000]" in text and "1/2" in text
+    assert paper.outside_tools({"plan-quality-m1.json": plan}) == {}
+    assert {"outside_tools", "natural"} <= set(paper.SECTIONS)

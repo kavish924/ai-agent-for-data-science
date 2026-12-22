@@ -272,3 +272,13 @@ def test_nfr_ac55_other_runs_keep_the_profile_without_the_check(benchmark, ablat
 
     plan_quality.run_suite(golden, data_dir, make_llm=make_llm, ablation=ablation)
     assert seen.prompts and not any("target_cop" in p or "identical" in p for p in seen.prompts)
+
+
+def test_nfr_ac71_report_lists_tables_without_a_required_step(tmp_path):
+    from eval import plan_quality as pq
+
+    pd.DataFrame({"a": [1, 2, 3], "y": [0, 1, 0]}).to_csv(tmp_path / "t.csv", index=False)
+    entry = {"target": "y", "expected": [], "acceptable": [], "forbidden": []}
+    assert pq.run_suite({"t.csv": entry}, tmp_path)["no_required"] == ["t.csv"]
+    entry = {**entry, "expected": [{"op": "drop_duplicates", "column": "*"}]}
+    assert "no_required" not in pq.run_suite({"t.csv": entry}, tmp_path)  # benchmark reports stay equal

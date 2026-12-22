@@ -17,7 +17,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
-from . import aimed_attack, corrupt, downstream, harness, metrics
+from . import aimed_attack, corrupt, downstream, harness, metrics, plan_quality
 
 RESULTS = harness.EVAL_DIR / "results"
 OUT = harness.EVAL_DIR.parents[1] / "paper"
@@ -496,6 +496,72 @@ def rq3_names(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         "A run that did not execute leaves the data as it was.")}
 
 
+TOOL_NAMES = {"autoclean": "AutoClean, cleaning only", "autoclean_auto": "AutoClean, automatic mode",
+              "learn2clean": "Learn2Clean, four actions"}
+
+
+def outside_tools(data: dict[str, dict[str, Any]]) -> dict[str, str]:
+    """NFR-28, AC-69: tools we did not write next to the recipe, the plans and the generated code."""
+    tools = [r for n, r in sorted(data.items()) if n.startswith("external-")]
+    if not tools:
+        return {}
+    claims = sorted({c for r in tools for c in r["summary"]["claims"]})
+
+    def row(label: str, runs: list[dict[str, Any]], key: str) -> list[str]:
+        done = [(r["source"], r[key]) for r in runs if r.get(key) is not None]
+        claimed = [(s, [o["fixed"][c] for c in claims if c in o["fixed"]]) for s, o in done]
+        failed = sum(r["status"] not in ("ok", "not_run") for r in runs)
+        damaged = sum(bool(o["damaged"]) for _, o in done) / len(done) if done else None
+        return [tex(label), ci(plan_quality._ci([(s, o["fix_rate"] or 0.0) for s, o in done])),
+                ci(plan_quality._ci([(s, sum(v) / len(v)) for s, v in claimed if v])),
+                pct(damaged), f"{failed}/{len(runs)}"]
+
+    rows = [row(TOOL_NAMES.get(r["name"], r["name"]), r["runs"], "outcome") for r in tools]
+    for _, report in _plan_reports(data)[:1]:  # the recipe is the same in every report
+        rows.append(row("fixed recipe", [r for r in report["runs"] if r["planner"] == "fixed_recipe"],
+                        "outcome_all"))
+    for report in _codegen_reports(data).values():
+        model = short(report["model"])
+        rows.append(row(f"{model}: plan, reviewed", report["planner_runs"], "outcome_reviewed"))
+        rows.append(row(f"{model}: code agent", report["codegen_runs"], "outcome"))
+    limit = max(r["limit_s"] for r in tools)
+    return {"outside_tools": table(
+        "outside_tools", "Cleaning tools we did not write, on the same corrupted tables (RQ3).",
+        ["Cleaner", "Fix rate, all", "Fix rate, claimed", "Damaged", "Failed runs"], rows,
+        f"Claimed: the injections the tools say they handle ({', '.join(claims)}). A failed run (crash, "
+        f"unreadable table, more than {limit:g} s, no valid plan or code) leaves the table as it was.")}
+
+
+def natural(data: dict[str, dict[str, Any]]) -> dict[str, str]:
+    """NFR-21, AC-69, AC-71: plan quality on uncorrupted tables labelled by people."""
+    reports = [r for n, r in sorted(data.items()) if n.startswith("natural-")]
+    if not reports:
+        return {}
+    skipped = set(reports[0].get("no_required", []))
+
+    def row(label: str, runs: list[dict[str, Any]]) -> list[str]:
+        scored = [r for r in runs if r.get("score")]
+        useful = [r for r in scored if r["dataset"] not in skipped]
+        steps = sum(r["score"]["proposed"] for r in scored)
+        harmful = sum(len(r["score"]["forbidden_hits"]) for r in scored)
+        return [tex(label), str(len(scored)), str(sum(r["status"] == "failed" for r in runs)),
+                *(ci(plan_quality._ci([(r["source"], r["score"][k]) for r in useful]))
+                  for k in ("f1", "precision", "recall")),
+                pct(harmful / steps if steps else None)]
+
+    def of(report: dict[str, Any], planner: str) -> list[dict[str, Any]]:
+        return [r for r in report["runs"] if r["planner"] == planner]
+
+    rows = [row("rules", of(reports[0], "rule_based")), row("fixed recipe", of(reports[0], "fixed_recipe"))]
+    rows += [row(short(r["model"]), of(r, "llm")) for r in reports]
+    tables = len({r["dataset"] for r in reports[0]["runs"]})
+    return {"natural": table(
+        "natural", "Plan quality on uncorrupted tables with labels from two people.",
+        ["Planner", "Runs", "No valid plan", "F1", "Precision", "Recall", "Harmful steps"], rows,
+        f"F1, precision and recall use the {tables - len(skipped)} of {tables} tables with at least one "
+        "required step; harmful steps are counted on all tables.")}
+
+
 def rq3(data: dict[str, dict[str, Any]]) -> dict[str, str]:
     out: dict[str, str] = {}
     attacks = {n: r for n, r in data.items() if n.startswith("codegen-attack-")}
@@ -734,6 +800,8 @@ SECTIONS = {
     "rq2_names": rq2_names,
     "rq3_codegen": rq3,
     "rq3_names": rq3_names,
+    "outside_tools": outside_tools,
+    "natural": natural,
     "rq3_aimed_attack": rq3,
     "rq3_safety": rq3,
     "rq5_ablations": rq5,

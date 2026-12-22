@@ -83,8 +83,10 @@ TOOLS: dict[str, Tool] = {
             "The tool ships no script for an arbitrary table. The runner follows its PPO tutorial "
             "(`09_sequential_sb3_ppo.py`): same environment, observer, agent settings and 5,000 training "
             "steps, then one greedy episode.",
-            "Actions: all 18 shipped deduplication, imputation, outlier and feature-selection actions with "
-            "their class defaults; no scaling, no schema validation.",
+            "Actions: the four of that tutorial that clean (exact deduplication, mean and most-frequent "
+            "imputation, IQR outliers) with their class defaults; its two scaling actions are left out. The "
+            "tool ships more: with all 18 deduplication, imputation, outlier and feature-selection actions "
+            "a small table (titanic) already took more time than the limit, so the full set was not run.",
             "Reward: the tutorial's Titanic reward made generic, with 5-fold cross-validation instead of one "
             "split and R2 instead of accuracy for a numeric target. It matches the target to the remaining "
             "rows by row number.",

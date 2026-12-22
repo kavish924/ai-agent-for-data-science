@@ -194,3 +194,11 @@ def test_nfr_ac65_saved_errors_do_not_name_the_users_folders(monkeypatch, tmp_pa
     monkeypatch.setattr(external.Path, "home", classmethod(lambda cls: tmp_path / "someone"))
     text = f'File "{tmp_path / "someone"}/project/x.py", line 1'
     assert "someone" not in external.without_home(text) and "x.py" in external.without_home(text)
+
+
+def test_nfr_ac64_learn2clean_uses_the_four_tutorial_actions_and_says_so():
+    source = external.TOOLS["learn2clean"].runner.read_text(encoding="utf-8")
+    four = ("ExactDeduplicator", "MeanImputer", "MFImputer", "IQROutlierCleaner")
+    assert "ACTIONS = (" + ", ".join(f'"{a}"' for a in four) + ")" in source
+    said = " ".join(external.TOOLS["learn2clean"].around)
+    assert "all 18" in said and "time" in said and "four" in said
