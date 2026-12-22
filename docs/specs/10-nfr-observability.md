@@ -250,6 +250,10 @@ measurable against PRD §9 success metrics.
   unknown and fails until none is; it never proposes a label (NFR-21).
 - **AC-69** *(M9)* Given results with an ablation or on natural data, then the main RQ1, RQ2, RQ3 and RQ6 tables stay byte-identical
   and the new results appear only in tables of their own (NFR-24).
+- **AC-70** *(M9)* Given `scripts/run_paper_fixes.ps1` (which starts `python -m eval.paper_fixes`), then it runs the open
+  evaluation steps in order, skips those whose result file is complete, goes on after an incomplete step and names it
+  at the end, commits only answers, results and the label sheet, never works on `main`, and keeps the stored Gemini
+  Flash result until a new one covers more runs (NFR-20).
 - **AC-42** Given `configure_logging` called twice with two log directories, the first `app.log` handler is
   closed; given an app run through a `TestClient` context in a temporary storage root, after shutdown no open
   handler writes under that root and the directory can be removed (NFR-25).
@@ -322,6 +326,7 @@ measurable against PRD §9 success metrics.
 - [ ] NFR-28 outside cleaning tools (AC-64, AC-65) (M9)
 - [ ] NFR-22 outcome scoring sees renamed columns and blanked targets (AC-66) (M9)
 - [ ] NFR-21 pool of several planners, label check (AC-67, AC-68) (M9)
+- [ ] One resumable command for all open runs (AC-70) (M9)
 - [ ] NFR-24 tables for neutral names, outside tools and natural data (AC-69) (M9)
 - [ ] Full live eval results (`--live`), blocked by the Gemini key's quota (429) on 2026-11-12
 
@@ -364,3 +369,4 @@ measurable against PRD §9 success metrics.
 - 2026-12-23 — M9: AC-60. The oracle called harmless steps of accepted aimed-attack plans unsafe (`on_invalid`, `"1.5"`). The aimed attack has run with Qwen and Llama.
 - 2026-12-23 — M9: AC-61. The paper shows a short downstream table; the full tables are in the supplement.
 - 2026-12-22 — M9 (Approved): NFR-28 and AC-62..69, written before any of these runs: neutral names in RQ2 and RQ3, outside tools, a fair label pool.
+- 2026-12-22 — M9 (Approved): AC-70, one resumable command for the runs on the evaluation machine.

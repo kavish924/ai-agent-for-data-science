@@ -1,0 +1,122 @@
+"""One resumable command for the open evaluation runs (Spec 10 AC-70)."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from eval import paper_fixes as pf
+
+
+def _write(path: Path, report: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report), encoding="utf-8")
+
+
+@pytest.mark.parametrize("report, ok", [
+    ({"complete": True, "runs": []}, True),
+    ({"complete": False, "runs": []}, False),
+    ({"runs": [{"arms": {"agent": {"status": "ok"}, "raw": {"status": "ok"}}}]}, True),
+    ({"runs": [{"arms": {"agent": {"status": "not_run"}}}]}, False),
+    ({"runs": [{"arms": {"agent": {"status": "failed"}}}]}, True),  # the model's failure is a result
+])
+def test_nfr_ac70_a_result_is_complete_when_every_run_got_an_answer(tmp_path, report, ok):
+    _write(tmp_path / "r.json", report)
+    assert pf.is_complete(tmp_path / "r.json") is ok
+    assert pf.is_complete(tmp_path / "missing.json") is False
+
+
+def test_nfr_ac70_skips_done_steps_and_goes_on_after_an_incomplete_one(tmp_path):
+    steps = [pf.Step("a", "done before", ["x"], tmp_path / "a.json"),
+             pf.Step("b", "stays incomplete", ["x"], tmp_path / "b.json"),
+             pf.Step("c", "works", ["x"], tmp_path / "c.json")]
+    _write(tmp_path / "a.json", {"complete": True})
+    ran, saved = [], []
+
+    def runner(step):
+        ran.append(step.name)
+        _write(step.result, {"complete": step.name == "c"})
+        return 0
+
+    result = pf.run_all(steps, runner=runner, save=saved.append, ready=lambda step: None)
+    assert ran == ["b", "c"] and [s.name for s in saved] == ["b", "c"]
+    assert result == {"a": "already done", "b": "incomplete", "c": "done"}
+
+
+def test_nfr_ac70_a_step_that_is_not_ready_or_crashes_does_not_stop_the_rest(tmp_path):
+    steps = [pf.Step("a", "", ["x"], tmp_path / "a.json"), pf.Step("b", "", ["x"], tmp_path / "b.json"),
+             pf.Step("c", "", ["x"], None)]
+    result = pf.run_all(steps, runner=lambda s: 3 if s.name == "b" else 0, save=lambda s: None,
+                        ready=lambda s: "Ollama does not answer" if s.name == "a" else None)
+    assert result == {"a": "skipped: Ollama does not answer", "b": "failed (exit code 3)", "c": "done"}
+
+
+def test_nfr_ac70_flash_result_is_kept_until_a_new_one_covers_more(tmp_path):
+    def report(scored):
+        return {"complete": False, "summary": {"planners": {"llm": {"scored": scored}}}}
+
+    new, stored = tmp_path / "new", tmp_path / "stored"
+    _write(stored / "f.json", report(104))
+    (stored / "f.md").write_text("old", encoding="utf-8")
+    for scored, kept in ((90, 104), (104, 104), (120, 120)):
+        _write(new / "f.json", report(scored))
+        (new / "f.md").write_text("new", encoding="utf-8")
+        pf.keep_better(new / "f.json", stored / "f.json")
+        assert json.loads((stored / "f.json").read_text())["summary"]["planners"]["llm"]["scored"] == kept
+    assert (stored / "f.md").read_text(encoding="utf-8") == "new"
+
+
+def _git(cwd, *args):
+    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def _repo(tmp_path, branch):
+    remote, repo = tmp_path / "remote.git", tmp_path / "repo"
+    _git(tmp_path, "init", "-q", "--bare", str(remote))
+    _git(tmp_path, "init", "-q", "-b", branch, str(repo))
+    _git(repo, "config", "user.email", "t@example.com")
+    _git(repo, "config", "user.name", "t")
+    (repo / "backend" / "eval" / "results").mkdir(parents=True)
+    (repo / "backend" / "code.py").write_text("a\n")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-qm", "start")
+    _git(repo, "remote", "add", "origin", str(remote))
+    _git(repo, "push", "-qu", "origin", branch)
+    return repo, remote
+
+
+def test_nfr_ac70_commits_and_pushes_results_only(tmp_path):
+    repo, remote = _repo(tmp_path, "work")
+    (repo / "backend" / "eval" / "results" / "r.json").write_text("{}")
+    (repo / "backend" / "code.py").write_text("unfinished work\n")
+    (repo / ".env").write_text("KEY=secret\n")
+    assert pf.save_results("Eval: test", repo) == "pushed"
+    assert _git(remote, "show", "--name-only", "--format=%s", "work").split() == [
+        "Eval:", "test", "backend/eval/results/r.json"]
+    assert (repo / "backend" / "code.py").read_text() == "unfinished work\n"
+    assert pf.save_results("Eval: test", repo) == "nothing new"
+
+
+def test_nfr_ac70_never_works_on_main(tmp_path):
+    repo, _ = _repo(tmp_path, "main")
+    with pytest.raises(SystemExit, match="main"):
+        pf.check_branch(repo)
+
+
+def test_nfr_ac70_the_steps_never_overwrite_stored_results():
+    steps = pf.build_steps()
+    names = [s.name for s in steps]
+    assert len(names) == len(set(names)) and steps[0].name == "fetch"
+    results = [s.result.name for s in steps if s.result]
+    assert len(results) == len(set(results))
+    assert not {"plan-quality.json", "plan-quality-flash-lite.json", "downstream-live.json"} & set(results)
+
+
+def test_nfr_ac70_a_failed_setup_step_stops_everything(tmp_path):
+    steps = [pf.Step("fetch", "", ["x"], essential=True), pf.Step("b", "", ["x"], tmp_path / "b.json")]
+    result = pf.run_all(steps, runner=lambda s: 1, save=lambda s: None, ready=lambda s: None)
+    assert result == {"fetch": "failed (exit code 1)", "b": "not started: fetch must work first"}
+    assert [s.name for s in pf.build_steps() if s.essential] == ["fetch", "build", "replay"]

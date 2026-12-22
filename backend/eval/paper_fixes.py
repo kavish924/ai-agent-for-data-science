@@ -1,0 +1,222 @@
+"""Run every open evaluation step of the paper in one resumable go (Spec 10 AC-70).
+
+    python -m eval.paper_fixes            # all open steps, in order
+    python -m eval.paper_fixes --list     # show what is done and what is open
+    python -m eval.paper_fixes --only rq2-names
+
+Start it again after a stop: finished steps are skipped and every model answer is cached. After each step
+the new answers and results are committed and pushed, nothing else.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from . import harness, provider
+
+RESULTS = harness.EVAL_DIR / "results"
+BACKEND = harness.EVAL_DIR.parent
+REPO = BACKEND.parent
+FRESH = harness.EVAL_DIR / "benchmark" / "build" / "fresh-results"  # gitignored
+SAVED = ("backend/eval/cache", "backend/eval/results", "backend/eval/benchmark/annotation")
+QWEN = "qwen2.5:14b-instruct-q4_K_M"
+LLAMA = "llama3.1:8b-instruct-q4_K_M"
+
+
+@dataclass(frozen=True)
+class Step:
+    name: str
+    title: str
+    command: list[str]  # arguments of this Python, or of `python` when given
+    result: Path | None = None
+    model: str | None = None  # Ollama model it needs
+    fresh: Path | None = None  # written here first, kept only when it covers more
+    essential: bool = False  # setup: when it fails, nothing after it starts
+
+
+def _local(module: str, model: str, *more: str) -> list[str]:
+    return ["-m", f"eval.{module}", "--live", "--provider", "ollama", "--model", model,
+            "--cache", "eval/cache", *more]
+
+
+def build_steps() -> list[Step]:
+    q, m = provider.slug(QWEN), provider.slug(LLAMA)
+    names, checked = "neutral_names", "neutral_names_checked"
+    steps = [
+        Step("fetch", "download the public tables", ["-m", "eval.fetch_datasets"], essential=True),
+        Step("build", "build the 57 test tables",
+             ["-m", "eval.build_benchmark", "--samples", "--manifest", "--seeds", "1", "2", "3"],
+             essential=True),
+        Step("replay", "check the setup: repeat a saved run from its stored answers",
+             _local("plan_quality", QWEN, "--ablation", names, "--replay-only", "--out", str(FRESH)),
+             essential=True),
+        Step("llama-check", "RQ1 copy check, Llama", _local("plan_quality", LLAMA, "--ablation", checked),
+             RESULTS / f"plan-quality-{m}-{checked}.json", LLAMA),
+        Step("rq2-names", "RQ2 neutral names, Qwen", _local("downstream", QWEN, "--ablation", names),
+             RESULTS / f"downstream-live-{q}-{names}.json", QWEN),
+        Step("rq2-checked", "RQ2 neutral names with the copy check, Qwen",
+             _local("downstream", QWEN, "--ablation", checked),
+             RESULTS / f"downstream-live-{q}-{checked}.json", QWEN),
+        Step("rq3-names-qwen", "RQ3 neutral names, Qwen", _local("codegen", QWEN, "--ablation", names),
+             RESULTS / f"codegen-{q}-{names}.json", QWEN),
+        Step("rq3-names-llama", "RQ3 neutral names, Llama", _local("codegen", LLAMA, "--ablation", names),
+             RESULTS / f"codegen-{m}-{names}.json", LLAMA),
+    ]
+    return steps
+
+
+def is_complete(path: Path) -> bool:
+    """Every run got an answer from the provider. A model's own failure is a result, not a gap."""
+    if not path.exists():
+        return False
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if "complete" in report:
+        return bool(report["complete"])
+
+    def silent(node: Any) -> bool:
+        if isinstance(node, dict):
+            return node.get("status") == "not_run" or any(silent(v) for v in node.values())
+        return isinstance(node, list) and any(silent(v) for v in node)
+
+    return not silent(report.get("runs", []))
+
+
+def _scored(path: Path) -> int:
+    if not path.exists():
+        return -1
+    report = json.loads(path.read_text(encoding="utf-8"))
+    return int(report["summary"]["planners"].get("llm", {}).get("scored") or 0)
+
+
+def keep_better(new: Path, stored: Path) -> None:
+    if _scored(new) > _scored(stored):
+        for suffix in (".json", ".md"):
+            shutil.copyfile(new.with_suffix(suffix), stored.with_suffix(suffix))
+
+
+def _git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, encoding="utf-8",
+                          errors="replace")
+
+
+def check_branch(repo: Path) -> None:
+    branch = _git(repo, "branch", "--show-current").stdout.strip()
+    if branch in ("", "main", "master"):
+        raise SystemExit(f"This never runs on '{branch or 'no branch'}' (not on main). "
+                         "Run: git checkout m9c-referee-fixes")
+
+
+def save_results(message: str, repo: Path = REPO) -> str:
+    """Commit and push answers and results, leaving every other change alone."""
+    paths = [p for p in SAVED if (repo / p).exists()]
+    _git(repo, "add", "--", *paths)
+    if _git(repo, "diff", "--cached", "--quiet", "--", *paths).returncode == 0:
+        return "nothing new"
+    made = _git(repo, "commit", "-m", message, "--", *paths)
+    if made.returncode:
+        return "commit failed: " + (made.stderr or made.stdout).strip()[-300:]
+    for _ in range(2):
+        if _git(repo, "push").returncode == 0:
+            return "pushed"
+        pulled = _git(repo, "pull", "--rebase", "--autostash")
+        if pulled.returncode:
+            _git(repo, "rebase", "--abort")
+            return "saved here, not pushed: " + (pulled.stderr or pulled.stdout).strip()[-300:]
+    return "saved here, not pushed (no connection?)"
+
+
+def ready(step: Step) -> str | None:
+    """Why the step cannot start now, or None."""
+    if step.model is None:
+        return None
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=10) as answer:
+            installed = {m["name"] for m in json.load(answer)["models"]}
+    except (OSError, ValueError, KeyError):
+        return "Ollama does not answer; start it from the Start menu"
+    return None if step.model in installed else f"model missing; run: ollama pull {step.model}"
+
+
+def execute(step: Step) -> int:
+    code = subprocess.run([sys.executable, *step.command], cwd=BACKEND).returncode
+    if step.fresh and step.result and step.fresh.exists():
+        keep_better(step.fresh, step.result)
+    return code
+
+
+def run_all(steps: list[Step], *, runner: Callable[[Step], int], save: Callable[[Step], Any],
+            ready: Callable[[Step], str | None]) -> dict[str, str]:
+    outcome: dict[str, str] = {}
+    broken = ""
+    for i, step in enumerate(steps, 1):
+        if step.result and is_complete(step.result):
+            outcome[step.name] = "already done"
+            continue
+        if broken:
+            outcome[step.name] = f"not started: {broken} must work first"
+            continue
+        reason = ready(step)
+        if reason:
+            outcome[step.name] = f"skipped: {reason}"
+            print(f"\n=== {i}/{len(steps)} {step.title}: {outcome[step.name]}", flush=True)
+            continue
+        print(f"\n=== {i}/{len(steps)} {step.title} (started {time.strftime('%H:%M')})", flush=True)
+        started = time.monotonic()
+        code = runner(step)
+        if step.result:
+            done = is_complete(step.result)
+            state = ("done" if done else "incomplete" if step.result.exists()
+                     else f"failed (exit code {code})")
+        else:
+            state = "done" if code == 0 else f"failed (exit code {code})"
+        outcome[step.name] = state
+        if step.essential and state != "done":
+            broken = step.name
+        print(f"=== {step.title}: {state} after {(time.monotonic() - started) / 60:.0f} min", flush=True)
+        save(step)
+    return outcome
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--list", action="store_true", help="show the steps and stop")
+    parser.add_argument("--only", nargs="+", help="step names")
+    args = parser.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    steps = [s for s in build_steps() if not args.only or s.name in args.only]
+    if not steps:
+        print("no such step; see --list")
+        return 2
+    if args.list:
+        for s in steps:
+            print(f"{s.name:18} {'done' if s.result and is_complete(s.result) else 'open':5} {s.title}")
+        return 0
+    check_branch(REPO)
+
+    def save(step: Step) -> None:
+        print(f"    results: {save_results(f'Eval: {step.title}')}", flush=True)
+
+    outcome = run_all(steps, runner=execute, save=save, ready=ready)
+    print("\nSummary")
+    for name, state in outcome.items():
+        print(f"  {name:18} {state}")
+    left = [n for n, s in outcome.items() if s not in ("done", "already done")]
+    print("\nEverything is finished." if not left
+          else "\nStart the script again later to finish: " + ", ".join(left))
+    return 1 if left else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
