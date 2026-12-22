@@ -1,12 +1,14 @@
 """Annotation kit for natural golden plans (Spec 10 NFR-21, RQ1).
 
-    python -m eval.annotate make [--pool eval/results/plan-quality-natural.json]
+    python -m eval.annotate make [--pool natural-plans-a.json natural-plans-b.json ...]
+    python -m eval.annotate check annotator_a.csv
     python -m eval.annotate score annotator_a.csv annotator_b.csv
     python -m eval.annotate golden adjudicated.csv
 
 `make` writes a blank sheet for the fetched OpenML datasets plus `golden-unlabelled.json`
-(targets only), so planners can run on the same data to fill the pool. People fill in the
-labels: required | acceptable | harmful. Nothing here ever fills in a label.
+(targets only), so planners can run on the same data to fill the pool. Rows already in the
+sheet stay. People fill in the labels: required | acceptable | harmful. Nothing here ever
+fills in a label.
 """
 
 from __future__ import annotations
@@ -15,6 +17,7 @@ import argparse
 import csv
 import json
 import sys
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -47,8 +50,11 @@ def _evidence(c: dict[str, Any], rows: int) -> str:
 
 
 def candidates(name: str, df: pd.DataFrame, target: str,
-               pool: dict[str, Any] | None = None) -> list[Row]:
-    """Candidate steps from fixed profile rules, plus pooled planner proposals (not attributed)."""
+               pool: dict[str, Any] | None = None, kept: Iterable[Row] = ()) -> list[Row]:
+    """Candidate steps from fixed profile rules, plus pooled planner proposals (not attributed).
+
+    `kept` are rows of an earlier sheet: they stay as they are.
+    """
     profile = profile_dataframe("annotate", df)
     columns = {c["name"]: c for c in profile["columns"]}
     found: set[tuple[str, str]] = {("drop_duplicates", "*")}
@@ -67,12 +73,54 @@ def candidates(name: str, df: pd.DataFrame, target: str,
     for run in (pool or {}).get("runs", []):
         if run["dataset"] == name:
             found |= {(s["op"], col) for s in run["plan"] for col in (metrics.step_columns(s) or ["*"])}
-    return [{"dataset": name, "target": target, "op": op, "column": column,
-             "evidence": (f"{profile['duplicate_rows']} duplicate rows of {profile['n_rows']}"
-                          if column == "*" else _evidence(columns[column], profile["n_rows"])),
-             "label": "", "note": ""}
-            for op, column in sorted(found, key=lambda k: (k[1] != "*", list(columns).index(k[1])
-                                                           if k[1] in columns else -1, k[0]))]
+    old = {(r["op"], r["column"]): r for r in kept}
+    unknown = sorted({c for op, c in found - set(old) if c != "*" and c not in columns})
+    if unknown:
+        raise SheetError(f"{name}: the pool has steps on columns this table does not have: {unknown}")
+    order = {c: i for i, c in enumerate(columns)}
+
+    def row(op: str, column: str) -> Row:
+        evidence = (f"{profile['duplicate_rows']} duplicate rows of {profile['n_rows']}" if column == "*"
+                    else _evidence(columns[column], profile["n_rows"]))
+        return {"dataset": name, "target": target, "op": op, "column": column, "evidence": evidence,
+                "label": "", "note": ""}
+
+    return [old.get(key) or row(*key)
+            for key in sorted(found | set(old), key=lambda k: (k[1] != "*", order.get(k[1], -1), k))]
+
+
+def read_pool(paths: Iterable[Path]) -> dict[str, Any]:
+    """The runs of all reports, whichever planner made them (AC-67)."""
+    runs: list[dict[str, Any]] = []
+    for path in paths:
+        report = json.loads(path.read_text(encoding="utf-8"))
+        found = (report.get("runs") if isinstance(report, dict) else None) or []
+        if not any(r.get("plan") for r in found) or not all("plan" in r for r in found):
+            raise SheetError(f"{path.name} has no stored plans: make it with python -m eval.plan_quality")
+        silent = sum(r.get("status") == "not_run" for r in found)
+        if silent:
+            print(f"[warning] {path.name}: {silent} run(s) got no answer, so their steps are not in the "
+                  "sheet. Finish that report before labelling starts.")
+        runs += found
+    return {"runs": runs}
+
+
+def make_sheet(sources: list[build_benchmark.Source], pool: dict[str, Any], kept: list[Row]) -> list[Row]:
+    """The rows of `kept` plus every new candidate; does not depend on the order of the pool."""
+    if any((r["label"] or "").strip() for r in kept):
+        raise SheetError("the blank sheet has labels in it: move it to an annotator's own file first")
+    tables = {s.path.name: s for s in sources}
+    absent = sorted({r["dataset"] for r in pool["runs"]} - set(tables))
+    if absent:
+        raise SheetError(f"the pool has plans for tables that are not in the fetched data: {absent}")
+    old: dict[str, list[Row]] = {name: [] for name in tables}
+    for r in kept:
+        old.setdefault(r["dataset"], []).append(r)
+    rows: list[Row] = []
+    for name, mine in old.items():
+        source = tables.get(name)  # None: in the sheet, but not fetched on this machine
+        rows += candidates(name, pd.read_csv(source.path), source.target, pool, mine) if source else mine
+    return rows
 
 
 def write_sheet(rows: list[Row], path: Path) -> None:
@@ -83,14 +131,48 @@ def write_sheet(rows: list[Row], path: Path) -> None:
         writer.writerows(rows)
 
 
+def load_rows(path: Path) -> list[Row]:
+    """The rows as they are, labelled or not."""
+    try:
+        with path.open(newline="", encoding="utf-8-sig") as f:
+            reader = csv.DictReader(f)
+            rows, header = list(reader), list(reader.fieldnames or [])
+    except (OSError, UnicodeDecodeError) as exc:
+        raise SheetError(f"{path.name} cannot be read ({type(exc).__name__}): "
+                         "is the path right, and was it saved as CSV UTF-8?") from exc
+    lost = [c for c in FIELDS if c not in header]
+    if lost:
+        raise SheetError(f"{path.name} has no column {lost}: was it saved with commas between the columns?")
+    if not rows:
+        raise SheetError(f"{path.name} has no rows")
+    return rows
+
+
+def _label(r: Row) -> str:
+    return (r["label"] or "").strip().lower()
+
+
 def read_sheet(path: Path) -> list[Row]:
-    with path.open(newline="", encoding="utf-8-sig") as f:
-        rows = list(csv.DictReader(f))
+    rows = load_rows(path)
     for i, r in enumerate(rows, 2):
-        r["label"] = (r.get("label") or "").strip().lower()
+        r["label"] = _label(r)
         if r["label"] not in LABELS:
             raise SheetError(f"{path.name} line {i}: label {r['label']!r} is not one of {LABELS}")
     return rows
+
+
+def check(rows: list[Row]) -> tuple[bool, str]:
+    """Complete or not, and the missing and unknown labels per table (AC-68). Proposes nothing."""
+    tables: dict[str, list[str]] = {}
+    for r in rows:
+        tables.setdefault(r["dataset"], []).append(_label(r))
+    tables["total"] = [label for labels in tables.values() for label in labels]
+    lines = []
+    for name, labels in tables.items():
+        missing, unknown = labels.count(""), sum(bool(x) and x not in LABELS for x in labels)
+        lines.append(f"{name}: {missing} missing, {unknown} unknown, "
+                     f"{len(labels)} row{'' if len(labels) == 1 else 's'}")
+    return all(x in LABELS for x in tables["total"]), "\n".join(lines)
 
 
 def _key(r: Row) -> tuple[str, str, str]:
@@ -131,8 +213,11 @@ def main(argv: list[str] | None = None) -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     make = commands.add_parser("make")
-    make.add_argument("--pool", type=Path, help="plan-quality JSON whose proposed steps join the sheet")
+    make.add_argument("--pool", type=Path, nargs="+", default=[],
+                      help="plan-quality JSON files; the steps of all their planners join the sheet")
     make.add_argument("--out", type=Path, default=OUT_DIR)
+    checked = commands.add_parser("check", help="count missing and unknown labels; exit 1 until none is left")
+    checked.add_argument("sheet", type=Path)
     score = commands.add_parser("score")
     score.add_argument("a", type=Path)
     score.add_argument("b", type=Path)
@@ -143,21 +228,26 @@ def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-    if args.command == "make":
-        pool = json.loads(args.pool.read_text(encoding="utf-8")) if args.pool else None
-        sources = build_benchmark.manifest_sources(fetch_datasets.DATA_DIR)
-        rows = [r for s in sources
-                for r in candidates(s.path.name, pd.read_csv(s.path), s.target, pool)]
-        write_sheet(rows, args.out / "sheet-blank.csv")
-        skeleton = {"_doc": "Targets only, no labels: for collecting planner proposals.",
-                    "datasets": {s.path.name: {"target": s.target, "expected": [], "acceptable": [],
-                                               "forbidden": []} for s in sources}}
-        (args.out / "golden-unlabelled.json").write_text(json.dumps(skeleton, indent=1) + "\n",
-                                                         encoding="utf-8")
-        print(f"wrote {len(rows)} blank rows for {len(sources)} datasets to {args.out}")
-        return 0
     try:
-        if args.command == "score":
+        if args.command == "make":
+            path = args.out / "sheet-blank.csv"
+            kept = load_rows(path) if path.exists() else []
+            rows = make_sheet(build_benchmark.manifest_sources(fetch_datasets.DATA_DIR),
+                              read_pool(args.pool), kept)
+            write_sheet(rows, path)
+            targets = {r["dataset"]: r["target"] for r in rows}
+            skeleton = {"_doc": "Targets only, no labels: for collecting planner proposals.",
+                        "datasets": {name: {"target": target, "expected": [], "acceptable": [],
+                                            "forbidden": []} for name, target in targets.items()}}
+            (args.out / "golden-unlabelled.json").write_text(json.dumps(skeleton, indent=1) + "\n",
+                                                             encoding="utf-8")
+            print(f"wrote {len(rows)} blank rows ({len(rows) - len(kept)} new) for {len(targets)} datasets "
+                  f"to {args.out}")
+        elif args.command == "check":
+            complete, text = check(load_rows(args.sheet))
+            print(text)
+            return 0 if complete else 1
+        elif args.command == "score":
             print(json.dumps(compare(read_sheet(args.a), read_sheet(args.b)), indent=1))
         else:
             args.out.write_text(json.dumps(to_golden(read_sheet(args.sheet)), indent=1) + "\n",
