@@ -3,6 +3,7 @@
     python -m eval.downstream                          # samples + fetched OpenML data, offline
     python -m eval.downstream --only titanic --seeds 1
     python -m eval.downstream --live --cache DIR       # real Gemini planner
+    python -m eval.downstream --ablation neutral_names # injected columns without telling names (AC-62)
 
 Rows are split before corruption. Only the training part is corrupted and planned on; the
 test part is the source's own rows, with the injected columns empty (they would not exist at
@@ -34,6 +35,7 @@ from app.llm.fake import RuleBasedLLM
 from app.services import analyst, planner
 from app.services.executor import StepError, apply_step
 from app.services.numeric import parse_numeric
+from app.services.profiler import profile_dataframe
 
 from . import build_benchmark, corrupt, harness, metrics, provider
 from .llm_cache import CachingLLM, ProviderUnavailable
@@ -42,6 +44,7 @@ Steps = list[dict[str, Any]]
 
 ARMS = ("clean", "raw", "baseline", "agent", "agent_reviewed", "golden")
 SCENARIOS = ("full", "no_leak")
+ABLATIONS = ("neutral_names", "neutral_names_checked")  # NFR-23
 HEADLINE = {"classification": "f1_macro", "regression": "r2"}
 HEAVY_NULL_PCT = 60.0
 TIE = 0.001  # differences within this are ties
@@ -83,9 +86,12 @@ def _align(test: pd.DataFrame, train: pd.DataFrame) -> pd.DataFrame:
 
 
 def prepare(df: pd.DataFrame, target: str, *, seed: int, scenario: str, max_rows: int = MAX_ROWS,
-            golden: dict[str, Any] | None = None) -> Prepared:
+            golden: dict[str, Any] | None = None, ablation: str | None = None) -> Prepared:
+    """Both `ablation`s rename the injected columns, in the data and in the ground truth (AC-62)."""
     if scenario not in SCENARIOS:
         raise ValueError(f"unknown scenario {scenario!r}")
+    if ablation not in (None, *ABLATIONS):
+        raise ValueError(f"unknown ablation {ablation!r}")
     source = df[df[target].notna()].reset_index(drop=True)
     problem = analyst.problem_type(source[target], target)
 
@@ -108,6 +114,8 @@ def prepare(df: pd.DataFrame, target: str, *, seed: int, scenario: str, max_rows
         leaks = [i["column"] for i in entry["injections"] if i["type"] == "leak"]
         corrupted = corrupted.drop(columns=leaks)
         entry = {**entry, "expected": [e for e in entry["expected"] if e.get("column") not in leaks]}
+    if ablation:
+        corrupted, entry = corrupt.neutral_names(corrupted, entry)
     corrupted = _roundtrip(corrupted)
     return Prepared(train=corrupted, clean_train=_roundtrip(train),
                     test=_align(_roundtrip(test), corrupted), golden=entry, problem=problem)
@@ -256,10 +264,13 @@ def _failed(exc: Exception) -> dict[str, Any]:
 
 
 def run_one(name: str, df: pd.DataFrame, target: str, *, seed: int, scenario: str, llm: LLMClient,
-            golden: dict[str, Any] | None = None, max_rows: int = MAX_ROWS) -> dict[str, Any]:
+            golden: dict[str, Any] | None = None, max_rows: int = MAX_ROWS,
+            ablation: str | None = None) -> dict[str, Any]:
     started = time.perf_counter()
-    p = prepare(df, target, seed=seed, scenario=scenario, max_rows=max_rows, golden=golden)
-    profile = harness.profile_without_copy_check("downstream", p.train)
+    p = prepare(df, target, seed=seed, scenario=scenario, max_rows=max_rows, golden=golden,
+                ablation=ablation)
+    checked = ablation == "neutral_names_checked"
+    profile = (profile_dataframe if checked else harness.profile_without_copy_check)("downstream", p.train)
     plans: dict[str, Steps] = {"clean": [], "raw": [], "baseline": baseline_steps(profile, target),
                                "golden": golden_steps(p.golden, profile)}
     arms: dict[str, dict[str, Any]] = {}
@@ -335,18 +346,20 @@ def aggregate(runs: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def run_suite(sources: list[SourceData], llm: LLMClient, *, seeds: list[int], scenarios: list[str],
-              max_rows: int = MAX_ROWS, progress: bool = False) -> dict[str, Any]:
+              max_rows: int = MAX_ROWS, ablation: str | None = None,
+              progress: bool = False) -> dict[str, Any]:
     runs = []
     for src in sources:
         for seed in seeds:
             for scenario in scenarios:
                 run = run_one(src.name, src.df, src.target, seed=seed, scenario=scenario, llm=llm,
-                              golden=src.golden, max_rows=max_rows)
+                              golden=src.golden, max_rows=max_rows, ablation=ablation)
                 runs.append(run)
                 if progress:
                     shown = " ".join(f"{a}={run['arms'][a]['test']}" for a in ARMS)
                     print(f"[{src.name} s{seed} {scenario}] {shown} ({run['duration_ms']} ms)", flush=True)
-    return {"planner": llm.model, "seeds": seeds, "scenarios": scenarios, "max_rows": max_rows,
+    named = {"ablation": ablation} if ablation else {}  # absent by default: earlier reports stay equal
+    return {"planner": llm.model, **named, "seeds": seeds, "scenarios": scenarios, "max_rows": max_rows,
             "sources": [s.name for s in sources], "summary": aggregate(runs), "runs": runs}
 
 
@@ -365,6 +378,12 @@ def to_markdown(report: dict[str, Any]) -> str:
     if report["planner"] == RuleBasedLLM.model:
         lines += ["**Offline run: `agent` is the rule-based stand-in, not an LLM.** It checks the harness "
                   "and gives a reference; it is not evidence about LLM planning.", ""]
+    if report.get("ablation"):
+        lines += [f"**Ablation `{report['ablation']}` (NFR-23):** the injected id, constant and leak columns "
+                  "have neutral names (`field_a`, `field_b`, `field_c`, or the next free letters)."
+                  + (" With the exact copy check: the profile flags the leak column as `target_copy`, and "
+                     "`baseline` drops flagged columns." if report["ablation"] == "neutral_names_checked"
+                     else ""), ""]
     for scenario, problems in report["summary"].items():
         for problem, table in problems.items():
             lines += [f"## {scenario} - {problem} ({HEADLINE[problem]})", "",
@@ -398,6 +417,7 @@ def write_results(report: dict[str, Any], out_dir: Path, tag: str = "") -> tuple
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = "downstream-offline" if report["planner"] == RuleBasedLLM.model else "downstream-live"
     stem += f"-{tag}" if tag else ""
+    stem += f"-{report['ablation']}" if report.get("ablation") else ""
     json_path, md_path = out_dir / f"{stem}.json", out_dir / f"{stem}.md"
     json_path.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     md_path.write_text(to_markdown(report), encoding="utf-8")
@@ -418,6 +438,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--only", nargs="+", help="source names without .csv")
     parser.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
     parser.add_argument("--scenarios", nargs="+", choices=SCENARIOS, default=list(SCENARIOS))
+    parser.add_argument("--ablation", choices=ABLATIONS,
+                        help="NFR-23: neutral names for the injected columns, without or with the copy check")
     parser.add_argument("--max-rows", type=int, default=MAX_ROWS)
     parser.add_argument("--out", type=Path, default=harness.EVAL_DIR / "results")
     parser.add_argument("--cache", type=Path, help="record/replay LLM answers (NFR-13)")
@@ -442,7 +464,7 @@ def main(argv: list[str] | None = None) -> int:
         print("no sources found")
         return 2
     report = run_suite(sources, llm, seeds=args.seeds, scenarios=args.scenarios,
-                       max_rows=args.max_rows, progress=True)
+                       max_rows=args.max_rows, ablation=args.ablation, progress=True)
     local = args.live and args.provider == "ollama"
     paths = write_results(report, args.out, provider.slug(args.model) if local else "")
     print(to_markdown(report))
