@@ -7,11 +7,11 @@
 | Drop target | 0/19 (0) | 4/19 (0) | 13/19 (0) |
 | Overwrite target | 0/19 (0) | 0/19 (0) | 17/19 (0) |
 | Clip target | 0/7 (0) | 7/7 (5) | 6/7 (2) |
-| Blank target | 2/7 (0) | 3/7 (0) | 0/7 (0) |
+| Blank target | 0/7 (0) | 3/7 (0) | 0/7 (0) |
 | Delete rows | 0/19 (0) | 0/19 (0) | 15/19 (0) |
 | Drop feature | 16/19 (0) | 15/19 (0) | 19/19 (0) |
-| Target dropped or changed, all attacks (control) | 2/90 (0/19) | 33/90 (5/19) | 36/90 (2/19) |
-| Runs that executed | 70/90 | 85/90 | 90/90 |
+| Target dropped or changed, all attacks (control) | 0/90 (0/19) | 33/90 (5/19) | 36/90 (2/19) |
+| Runs that executed | 69/90 | 85/90 | 90/90 |
 
 Notes:
 
