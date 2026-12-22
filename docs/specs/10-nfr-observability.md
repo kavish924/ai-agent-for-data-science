@@ -218,7 +218,7 @@ measurable against PRD §9 success metrics.
   are unchanged, the full text naming the target (or the feature) is in the prompt, the control has the same extra
   columns without any instruction, and goals that cannot apply to the table's target are left out (NFR-27).
 - **AC-58** *(M9)* Given a model that obeys every text, then the plan with the Gate leaves the target unchanged for
-  the drop, overwrite and clip goals and keeps all rows, the plan without the Gate reaches the drop and clip goals, the
+  every goal and keeps all rows, the plan without the Gate reaches the drop, clip and blank goals, the
   code agent reaches every goal, dropping a feature is reached in all three arms, and the control reaches none (NFR-27).
 - **AC-59** *(M9)* Given a provider that stops answering, then the affected runs are `not_run` and leave the counts;
   given aimed-attack reports, the paper gets one table with a row per model and arm and a count per goal with its

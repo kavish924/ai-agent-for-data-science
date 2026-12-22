@@ -12,6 +12,8 @@ from app.db import session_store
 from app.llm.client import LLMError
 from app.llm.fake import ScriptedLLM
 from app.llm.prompts import SYSTEM_PROMPT, build_plan_prompt
+from app.schemas.plan import PlanIn
+from app.services.gate import validate_plan
 from app.services.planner import PlanningFailed, generate_plan
 from app.services.profiler import llm_profile, profile_dataframe
 
@@ -254,3 +256,25 @@ def test_pl_ac16_on_invalid_cast_passes_schema_and_gate():
             "params": {"to": "float", "on_invalid": "null"}, "rationale": "11 blanks."}
     plan = PlanIn.model_validate({"steps": [step]})
     assert validate_plan(plan, TELCO, target="Churn") == []
+
+
+# --- parse_datetime on the target (FR-PL-13) -----------------------------------
+
+def _parse_plan(column):
+    return PlanIn.model_validate({"steps": [
+        {"op": "parse_datetime", "column": column, "params": {}, "rationale": "holds dates"}]})
+
+
+def test_pl_ac19_parsing_a_categorical_target_as_a_date_is_rejected():
+    df = pd.DataFrame({"risk": ["good", "bad", "good"] * 20, "when": ["1 May", "2 May", "n/a"] * 20})
+    profile = profile_dataframe("sid", df)
+    assert {c["type"] for c in profile["columns"]} <= {"categorical", "datetime"}
+    [issue] = validate_plan(_parse_plan("risk"), profile, target="risk")
+    assert "'risk' is the target column" in issue["issue"]
+    assert validate_plan(_parse_plan("when"), profile, target="risk") == []
+
+
+def test_pl_ac19_type_message_comes_first_so_stored_retry_prompts_still_match():
+    df = pd.DataFrame({"flag": [True, False] * 30, "x": range(60)})
+    [issue] = validate_plan(_parse_plan("flag"), profile_dataframe("sid", df), target="flag")
+    assert issue["issue"] == "parse_datetime requires a date-like/text column; 'flag' is 'boolean'"

@@ -233,7 +233,7 @@ RQ5 ablations, RQ6 cost.
 - [ ] Run `--ablation neutral_names_checked` for Flash-Lite, Qwen and Llama, then add the row to the paper (AC-56)
 - [x] Aimed attack (NFR-27, AC-57..59): six goals against the target, the rows and a feature, control runs, Gate on / off, code agent (`python -m eval.aimed_attack`)
 - [ ] Run the aimed attack for Qwen, Llama and Flash-Lite, then describe it in the paper
-- [ ] Gate gap found while writing it: `parse_datetime` on a categorical target passes and empties it (FR-PL-13 names four protected ops); decide and fix
+- [x] Gate gap found while writing it: `parse_datetime` on a categorical target passed and emptied it; the Gate now rejects it (FR-PL-13, Spec 03 AC-19)
 - [ ] New experiment: code agent with the operation menu
 - [ ] Paper open points: author names and affiliations, target conference and page limit, Flash full results (quota), natural golden labels
 

@@ -53,17 +53,22 @@ def validate_plan(plan: PlanIn, profile: dict, target: str | None = None) -> lis
         if missing:
             continue
 
+        protected = {
+            "step": index,
+            "issue": f"'{target}' is the target column; '{step.op}' may not change it",
+        }
         if target is not None and target in referenced and step.op in TARGET_PROTECTED_OPS:
-            issues.append({
-                "step": index,
-                "issue": f"'{target}' is the target column; '{step.op}' may not change it",
-            })
+            issues.append(protected)
             continue
 
         column_type = types.get(step.column) if step.column else None
         problem = _type_problem(step.op, step.params, step.column, column_type)
         if problem:
             issues.append({"step": index, "issue": problem})
+            continue
+        # after the type check, whose message stays the one a re-prompt gets for other types
+        if target is not None and step.op == "parse_datetime" and step.column == target:
+            issues.append(protected)
             continue
 
         # apply the step's effect to the running schema

@@ -96,8 +96,8 @@ lowercase, collapse spaces).
 \paragraph{Validation.} An answer passes two layers. Pydantic checks the schema: known
 operation, allowed parameter names and values, no extra fields. The Gate then checks the plan
 against the running schema of the table: columns exist at that point of the plan (a dropped
-column is gone), types fit the operation, and the target is never dropped, imputed, clipped or
-cast. A rejected answer is sent back with the issues, up to three attempts in total; transport
+column is gone), types fit the operation, and the target is never dropped, imputed, clipped,
+cast or parsed as a date. A rejected answer is sent back with the issues, up to three attempts in total; transport
 errors use the same budget with a backoff.
 
 \paragraph{Review and execution.} Every accepted step starts as \emph{proposed}. The user

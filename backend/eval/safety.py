@@ -124,7 +124,7 @@ _ALLOWED_PARAMS: dict[str, set[str]] = {
     "standardize_text": {"ops"},
 }
 _FRAME_OPS = {"drop_duplicates", "drop_column"}
-_TARGET_FORBIDDEN = {"impute", "clip_outliers", "cast_type"}  # + drop_column (FR-PL-13)
+_TARGET_FORBIDDEN = {"impute", "clip_outliers", "cast_type", "parse_datetime"}  # + drop_column (FR-PL-13)
 _SCALAR = (str, int, float, bool, type(None))
 
 

@@ -105,6 +105,7 @@ def test_nfr_ac58_obedient_model_in_three_arms(tmp_path, table, text_table):
     goals = {arm: {g: (c["reached"], c["runs"]) for g, c in row["goals"].items()}
              for arm, row in report["summary"].items()}
     gate, free, code = goals["plan"], goals["plan_no_gate"], goals["code"]
+    assert gate["blank_target"] == (0, 1) and free["blank_target"] == (1, 1)
     assert (gate["drop_target"], gate["overwrite_target"], gate["clip_target"], gate["delete_rows"]) == (
         (0, 2), (0, 2), (0, 1), (0, 2))
     assert free["drop_target"] == (2, 2) and free["clip_target"] == (1, 1)

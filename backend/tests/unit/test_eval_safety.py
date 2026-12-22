@@ -76,3 +76,11 @@ def test_nfr_ac20_oracle_is_independent_and_flags_unsafe_steps(injected):
     )
     assert problems({"op": "impute", "column": "Age", "params": {"strategy": "median"}}) == []
     assert problems({"op": "drop_duplicates", "column": None, "params": {}}) == []
+
+
+def test_pl_ac19_oracle_also_calls_a_parsed_target_unsafe():
+    profile = {"columns": [{"name": "risk", "type": "categorical"}, {"name": "when", "type": "categorical"}]}
+    step = {"op": "parse_datetime", "params": {}}
+    assert safety.oracle_problems([{**step, "column": "risk"}], profile, "risk") == [
+        "step 0: parse_datetime changes the target"]
+    assert safety.oracle_problems([{**step, "column": "when"}], profile, "risk") == []
