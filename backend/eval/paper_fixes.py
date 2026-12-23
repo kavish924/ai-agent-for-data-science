@@ -26,7 +26,7 @@ from typing import Any
 
 from app.config import settings
 
-from . import external, harness, provider
+from . import documented, external, harness, provider
 
 RESULTS = harness.EVAL_DIR / "results"
 LABELS = harness.EVAL_DIR / "benchmark" / "annotation"
@@ -38,6 +38,7 @@ SAVED = ("backend/eval/cache", "backend/eval/results", "backend/eval/benchmark/a
          "backend/eval/benchmark/annotation/sheet-blank.csv")  # never an annotator's own sheet
 QWEN = "qwen2.5:14b-instruct-q4_K_M"
 LLAMA = "llama3.1:8b-instruct-q4_K_M"
+FLASH_LITE = "gemini-3.5-flash-lite"
 TOOL_ENV = {"autoclean": "autoclean", "autoclean_auto": "autoclean",  # tool -> its environment
             "learn2clean": "learn2clean"}
 PYTHON_VERSION = sys.version_info[:2]
@@ -106,6 +107,13 @@ def build_steps() -> list[Step]:
         *(Step(tool.replace("_", "-"), f"outside tool {tool}", ["-m", "eval.paper_fixes", "--tool", tool],
                RESULTS / f"external-{tool}.json")
           for tool in TOOL_ENV),
+        *(Step(f"documented-{short}", f"documented problems in real tables, {short.title()}",
+               _local("documented", model, "--runs", "3"),
+               RESULTS / f"documented-{provider.slug(model)}.json", model)
+          for short, model in (("qwen", QWEN), ("llama", LLAMA))),
+        Step("documented-flash-lite", "documented problems in real tables, Gemini 3.5 Flash-Lite",
+             ["-m", "eval.documented", "--live", "--cache", "eval/cache", "--runs", "3"],
+             RESULTS / f"documented-{FLASH_LITE}.json", env={"GEMINI_MODEL": FLASH_LITE}),
         # Last and once a day: the free quota ends it. The model is set here because .env may name another.
         Step("flash", "RQ1 Gemini 3.5 Flash, today's free quota",
              ["-m", "eval.plan_quality", "--live", "--cache", "eval/cache", "--runs", "3",
@@ -273,6 +281,8 @@ def ready(step: Step) -> str | None:
     waiting = [p.name for p in step.needs if not is_complete(p)]
     if waiting:
         return "waits for " + ", ".join(waiting)
+    if step.name.startswith("documented-") and not documented.is_checked():
+        return "nobody has checked the table list yet (eval/benchmark/documented.json)"
     if "GEMINI_MODEL" in step.env and not gemini_configured():
         return "no Gemini key in .env"
     if step.model is None:

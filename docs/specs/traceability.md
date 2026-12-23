@@ -202,6 +202,12 @@
 | 10 | AC-71 | `test_nfr_ac71_report_lists_tables_without_a_required_step`, `test_nfr_ac71_natural_table_leaves_tables_without_a_required_step_out_of_f1` | `eval/plan_quality.py`, `eval/paper.py` |
 | 10 | AC-72 | `test_nfr_ac72_short_downstream_table_shows_the_neutral_names` | `eval/paper.py` (`rq2`) |
 | 10 | AC-73 | `test_nfr_ac73_output_check_rejects_code_that_lost_rows_or_the_target` | `eval/paper.py` (`output_check`) |
+| 10 | AC-74 | `test_nfr_ac74_table_list_has_quotes_links_and_hashes`, `test_nfr_ac74_fetch_refuses_a_changed_file` | `eval/documented.py`, `eval/benchmark/documented.json` |
+| 10 | AC-75 | `test_nfr_ac75_score_counts_documented_and_useful_columns`, `test_nfr_ac75_failed_plan_scores_zero_and_provider_failure_is_left_out`, `test_nfr_ac75_sign_test_is_exact`, `test_nfr_ac75_suite_covers_offline_arms_and_stays_incomplete_without_answers` | `eval/documented.py` |
+| 10 | AC-76 | `test_nfr_ac76_neutral_names_change_every_name_but_the_target`, `test_nfr_ac76_asked_adds_one_sentence_to_the_production_prompt` | `eval/documented.py` |
+| 10 | AC-77 | `test_nfr_ac77_single_column_rule_finds_a_giveaway_only`, `test_nfr_ac77_no_giveaway_means_no_step` | `eval/documented.py` |
+| 10 | AC-78 | `test_nfr_ac78_steps_wait_until_a_person_checked_the_list` | `eval/paper_fixes.py` |
+| 10 | AC-79 | pending | `eval/paper.py` |
 | 11 | AC-1 | `test_dp_ac1_images_run_as_non_root_and_ship_nothing_sensitive` | `backend/Dockerfile`, `frontend/Dockerfile`, `.dockerignore` |
 | 11 | AC-2 | `test_dp_ac2_samples_dir_is_configurable`, `test_dp_ac2_default_is_the_repo_samples_folder` | `frontend: app/samples/[name]/route.ts` |
 | 11 | AC-3 | `test_dp_ac3_health_reports_version_and_ready_checks_db_and_storage`, `test_dp_ac3_ready_never_calls_the_llm` | `main.py` |

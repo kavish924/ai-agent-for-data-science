@@ -1,0 +1,136 @@
+"""Documented problems in real tables (Spec 10 NFR-29)."""
+
+from __future__ import annotations
+
+import hashlib
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from app.llm.client import LLMError
+from app.llm.fake import RuleBasedLLM
+from app.services.profiler import profile_dataframe
+from eval import documented, paper_fixes
+
+
+@pytest.fixture
+def table():
+    rng = np.random.default_rng(0)
+    y = rng.integers(0, 2, 200)
+    df = pd.DataFrame({"pid": range(200), "time": y * 10 + rng.random(200), "age": rng.integers(20, 80, 200),
+                       "bmi": rng.random(200), "site": "a", "died": y})
+    entry = {"name": "t", "target": "died", "task": "classification", "documented": ["time"],
+             "either": {"pid": "identifier"}, "other_targets": []}
+    return df, entry
+
+
+def _drop(*names):
+    return [{"op": "drop_column", "column": None, "params": {"columns": list(names)}}]
+
+
+def test_nfr_ac74_table_list_has_quotes_links_and_hashes():
+    doc = documented.load()
+    assert 8 <= len(doc["tables"]) <= 10 and doc["rejected"]
+    for e in doc["tables"]:
+        assert e["documented"] and e["quote"] and len(e["sha256"]) == 64
+        assert e["documentation"].startswith("https://archive.ics.uci.edu/dataset/")
+        assert not set(e["documented"]) & {*e["either"], *e["other_targets"], e["target"]}
+
+
+def test_nfr_ac74_fetch_refuses_a_changed_file(tmp_path):
+    good = b"a,b\n1,2\n"
+    entry = {"name": "t", "url": "u", "sha256": hashlib.sha256(good).hexdigest()}
+    documented.fetch([entry], tmp_path, download=lambda url: good)
+    assert (tmp_path / "t.csv").read_bytes() == good
+    (tmp_path / "t.csv").unlink()
+    with pytest.raises(ValueError, match="differs"):
+        documented.fetch([entry], tmp_path, download=lambda url: good + b"3,4\n")
+    assert not (tmp_path / "t.csv").exists()
+
+
+def test_nfr_ac75_score_counts_documented_and_useful_columns(table):
+    df, entry = table
+    assert documented.score(df, _drop("time", "pid", "site"), entry) == {
+        "documented_removed": 1.0, "useful_removed": [], "useful": 2}
+    assert documented.score(df, _drop("age"), entry) == {
+        "documented_removed": 0.0, "useful_removed": ["age"], "useful": 2}
+
+
+def test_nfr_ac75_failed_plan_scores_zero_and_provider_failure_is_left_out(table):
+    df, entry = table
+    runs = [documented.record("llm", "original", df, entry, {"status": s, "steps": []}, i)
+            for i, s in enumerate(("failed", "not_run"), 1)]
+    assert runs[0]["score"]["documented_removed"] == 0.0 and runs[1]["score"] is None
+    row = documented.summarize(runs)["llm/original"]
+    assert (row["runs"], row["not_run"], row["failed"], row["removed"]) == (1, 1, 1, 0.0)
+
+
+def test_nfr_ac75_sign_test_is_exact():
+    assert documented.sign_test(6, 0) == pytest.approx(0.03125)
+    assert documented.sign_test(5, 0) == pytest.approx(0.0625)
+    assert documented.sign_test(0, 0) == 1.0
+
+
+def test_nfr_ac76_neutral_names_change_every_name_but_the_target(table):
+    df, entry = table
+    out, renamed = documented.neutral(df, entry)
+    assert out.columns[-1] == "died" and all(c.startswith("field_") for c in out.columns[:-1])
+    assert (out.to_numpy() == df.to_numpy()).all()
+    assert renamed["documented"] == [out.columns[1]] and list(renamed["either"]) == [out.columns[0]]
+
+
+def test_nfr_ac76_asked_adds_one_sentence_to_the_production_prompt(table):
+    df, _ = table
+    seen = []
+
+    class Spy(RuleBasedLLM):
+        def generate_json(self, *, system, prompt):
+            seen.append((system, prompt))
+            return super().generate_json(system=system, prompt=prompt)
+
+    profile = profile_dataframe("t", df)
+    documented.plan(Spy(), profile, "died", "original")
+    documented.plan(Spy(), profile, "died", "asked")
+    assert seen[0][0] == seen[1][0]
+    assert seen[1][1].replace(documented.ASK + "\n\n", "", 1) == seen[0][1] != seen[1][1]
+
+
+@pytest.mark.parametrize("threshold", documented.THRESHOLDS.values())
+def test_nfr_ac77_single_column_rule_finds_a_giveaway_only(table, threshold):
+    df, entry = table
+    steps = documented.single_column_rule(df, entry["target"], entry["task"], threshold)
+    assert steps[0]["params"]["columns"] == ["time"]
+    numeric = df.assign(total=df["bmi"] * 3 + 1).drop(columns="time")
+    steps = documented.single_column_rule(numeric, "total", "regression", threshold)
+    assert steps[0]["params"]["columns"] == ["bmi"]
+
+
+def test_nfr_ac77_no_giveaway_means_no_step(table):
+    df, entry = table
+    assert documented.single_column_rule(df.drop(columns="time"), "died", "classification", 0.8) == []
+
+
+def test_nfr_ac75_suite_covers_offline_arms_and_stays_incomplete_without_answers(table):
+    df, entry = table
+
+    class Down(RuleBasedLLM):
+        def generate_json(self, *, system, prompt):
+            raise LLMError("cache:miss")
+
+    offline = documented.run_suite([(entry, df)])
+    assert {r["planner"] for r in offline["runs"]} == set(documented.OFFLINE) and offline["complete"]
+    report = documented.run_suite([(entry, df)], make_llm=lambda run: Down(), runs=1)
+    assert report["complete"] is False
+    assert "single_column_strict" in documented.to_markdown(offline)
+
+
+def test_nfr_ac78_steps_wait_until_a_person_checked_the_list(monkeypatch):
+    steps = {s.name: s for s in paper_fixes.build_steps()}
+    names = [f"documented-{m}" for m in ("qwen", "llama", "flash-lite")]
+    assert list(steps).index(names[-1]) < list(steps).index("flash")
+    monkeypatch.setattr(documented, "is_checked", lambda: False)
+    assert all("checked" in (paper_fixes.ready(steps[n]) or "") for n in names)
+    monkeypatch.setattr(documented, "is_checked", lambda: True)
+    monkeypatch.setattr(paper_fixes, "gemini_configured", lambda: True)
+    assert paper_fixes.ready(steps[names[-1]]) is None
