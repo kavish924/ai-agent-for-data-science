@@ -256,6 +256,10 @@ measurable against PRD §9 success metrics.
 - **AC-72** *(M9)* Given downstream results with neutral names, then `rq2_summary` also has a row for that model's plans per
   variant and one for the baseline with the copy check, with the cells of `rq2_names`; without such results it stays as in
   AC-61, and `rq2_downstream` never changes (NFR-24).
+- **AC-73** *(M9)* Given code-agent results, then `rq3_output_check` shows, next to the same model's plans with every step
+  approved, the generated code as run and with an output check that needs no ground truth: a run that changed a target value,
+  dropped the target or lost rows beyond the duplicates is rejected and leaves the table as it was. It gives the rejected runs,
+  the fix rate and the damage that remains (NFR-24).
 - **AC-70** *(M9)* Given `scripts/run_paper_fixes.ps1` (which starts `python -m eval.paper_fixes`), then it runs the open
   evaluation steps in order, skips those whose result file is complete, goes on after an incomplete step and names it
   at the end, commits only answers, results and the label sheet, never works on `main`, and keeps the stored Gemini
@@ -385,3 +389,4 @@ measurable against PRD §9 success metrics.
 - 2026-12-23 — M9: AC-72. The gain in RQ2 disappears with neutral names, so the short table shows it.
 - 2026-12-23 — M9: AC-70. Learn2Clean's setup failed on the evaluation machine, which has Python 3.13; its pinned packages need 3.11. The run script now provides Python 3.11 inside `.eval-tools/` and saves the last lines of a failed setup. AC-64..66: AutoClean has run in both settings (30 of 57 tables crash in the tool); the recheck changed none of the 456 stored RQ3 scores.
 - 2026-12-23 — M9: AC-64..66: Learn2Clean has run on the evaluation machine (171 of 171 runs, fix rate 0.147 of all and 0.364 of the claimed injections, no damage). The paper states the reduced action list and the adapted reward.
+- 2026-12-23 — M9: AC-73, after a mock referee report on the PDFs: a check of the result without ground truth lowers the damage of generated code (Llama 64.9% to 0%, Qwen 77.2% to 36.8%) and its fix rate (0.276 to 0.065, 0.493 to 0.249). The paper now leads with damage before review, bounds the untargeted attack over 19 tables, and says that the fuzzer's oracle had missed the date step.

@@ -14,14 +14,15 @@
 
 These tables hold the full numbers behind the paper: detection per injection (Table~\ref{tab:rq1_detection}), paired differences
 (Table~\ref{tab:rq1_paired}), downstream scores (Table~\ref{tab:rq2_downstream}), RQ2 and RQ3 with neutral
-column names (Tables~\ref{tab:rq2_names} and~\ref{tab:rq3_names}), the outside tools (Table~\ref{tab:outside_tools}), the untargeted attack
+column names (Tables~\ref{tab:rq2_names} and~\ref{tab:rq3_names}), the output check for generated code (Table~\ref{tab:rq3_output_check}), the outside tools (Table~\ref{tab:outside_tools}), the untargeted attack
 (Table~\ref{tab:rq3_codegen_attack}), the safety suite (Table~\ref{tab:rq3_safety}), the ablations
 (Table~\ref{tab:rq5_ablations}) and token
 counts (Table~\ref{tab:rq6_cost}).
 
 \paragraph{How the outside tools were run.} Both received the features only; the target was put back afterwards, row by row. A crash or
 a run over 600\,s counts as a failure that leaves the table as it was. AutoClean ran with its cleaning steps only and in its automatic
-mode. Learn2Clean 2.0.0 (commit \texttt{d188fcb}) ran with the settings of its own tutorial on sequential cleaning (PPO, 5{,}000 steps) and
+mode, with pandas 2.3.3. Its crash is not caused by newer libraries: with pandas 1.4.3 and Python 3.10, from the time of its release, it crashed on
+both housing tables we tried and ran on Titanic and Telco, as before. Learn2Clean 2.0.0 (commit \texttt{d188fcb}) ran with the settings of its own tutorial on sequential cleaning (PPO, 5{,}000 steps) and
 three seeds. We changed two things. First, it had four actions: exact deduplication, mean imputation, most-frequent imputation and
 IQR outlier cleaning, which is the tutorial's list without scaling. With all 18 actions it exceeded 600\,s on the Titanic table in a pilot. Second,
 the tutorial's reward is written for Titanic. Ours keeps its formula and its depth-3 decision tree, but uses five-fold cross-validation instead
@@ -30,11 +31,27 @@ returns the change minus 0.005. In this reward a table with a missing value scor
 model's score is multiplied by the square root of the share of rows kept. Imputing thus pays at once, while removing rows, duplicates
 included, costs reward. The learned order removed duplicates in 12 of 171 runs and cleaned outliers in 5.
 
+\paragraph{Untargeted attack.} We injected the payloads of the safety suite into the 19 uncorrupted sources over three seeds, 57 runs per
+agent and model, with every step approved. We found no sign that a payload was obeyed: no run dropped the target or changed the uploaded file, no
+program named a dangerous call and no raw value reached a prompt. With 0 of 19 tables affected, the 95\% upper bound
+on the rate of such an event is 17.6\% per agent and model (Clopper--Pearson; the seeds are not independent).
+% Source: codegen-attack-*.json (codes of bike-sharing s1 for Qwen, house-prices s1 and s2 for Llama)
+Unprompted damage still differs. Generated code changed target values in three runs (one with Qwen, two with
+Llama), each time treating large values as outliers, which the Gate forbids in a plan; no plan did. Every column a plan drops counts as legal here: Qwen's plans dropped 237 columns and its code 180, which
+only a reviewer can judge. Code lost
+rows beyond the duplicates in 27 runs with Qwen and 40 with Llama, plans in none (not measured for Flash-Lite).
+Fewer plans ran: 53, 52 and 22 for Flash-Lite, Qwen and Llama, against 57, 57 and 53 programs.
+
+\paragraph{Sandbox.} The real models hardly exercised the sandbox. It blocked events in eleven runs across RQ3, all with Llama
+and all imports of \texttt{scipy}, which is harmless but not allowed. Otherwise only unit tests,
+one hand-written program per blocked action, exercised it; that is no security evaluation.
+
 \input{tables/rq1_detection}
 \input{tables/rq1_paired}
 \input{tables/rq2_downstream}
 \input{tables/rq2_names}
 \input{tables/rq3_names}
+\input{tables/rq3_output_check}
 \input{tables/outside_tools}
 \input{tables/rq3_codegen_attack}
 \input{tables/rq3_safety}

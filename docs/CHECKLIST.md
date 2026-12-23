@@ -241,6 +241,7 @@ RQ5 ablations, RQ6 cost.
 - [x] RQ2 with neutral names (Qwen) and RQ3 with neutral names (Qwen, Llama) run, replayed and in the paper; the RQ2 gain disappears (+0.293 to +0.003) and returns with the copy check (AC-72)
 - [x] Score recheck (456 scores, none changed) and AutoClean in both settings (30 of 57 tables crash in the tool), in the paper
 - [x] Learn2Clean on all 57 tables, three seeds (171 of 171 runs, no failure), in the paper with the changes we made to it
+- [x] Mock referee report on the PDFs (borderline, leaning weak accept); text points fixed, output check added (AC-73)
 - [ ] `scripts/run_paper_fixes.ps1`: Flash (117 of 171) once a day
 - [ ] New experiment: code agent with the operation menu
 - [ ] Paper open points: author names and affiliations, target conference and page limit, Flash full results (quota), natural golden labels

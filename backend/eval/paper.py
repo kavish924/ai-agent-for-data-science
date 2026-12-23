@@ -81,8 +81,8 @@ def _incomplete(report: dict[str, Any]) -> str:
     row = report["summary"]["planners"].get("llm") or {}
     if report.get("complete") is False:
         return (
-            f"\\footnote{{Incomplete: {row.get('not_run')} of {row.get('runs')} runs of "
-            f"{tex(report['model'])} got no answer from the provider; they are excluded.}}"
+            f"* incomplete: {row.get('not_run')} of {row.get('runs')} runs of "
+            f"{tex(report['model'])} got no answer from the provider; they are excluded."
         )
     return ""
 
@@ -131,6 +131,7 @@ def rq1(data: dict[str, dict[str, Any]]) -> dict[str, str]:
     rows, seen_offline = [], False
     columns: list[tuple[str, dict[str, Any]]] = []
     incomplete: set[int] = set()
+    gaps: list[str] = []
     notes = [n for n in (_incomplete_note(r) for _, r in reports) if n]
     for _, report in reports:
         planners = report["summary"]["planners"]
@@ -140,9 +141,10 @@ def rq1(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         if "llm" in planners:
             if report.get("complete") is False:
                 incomplete.add(len(columns))
-            columns.append((f"{short(report['model'])}{_incomplete(report)}", planners["llm"]))
+                gaps.append(_incomplete(report))
+            columns.append((short(report["model"]), planners["llm"]))
     for i, (label, p) in enumerate(columns):
-        label = label if "\\footnote" in label else tex(label)
+        label = tex(label) + (" *" if i in incomplete else "")
         rows.append(
             [
                 label,
@@ -177,10 +179,11 @@ def rq1(data: dict[str, dict[str, Any]]) -> dict[str, str]:
             "a run with no valid plan scores 0.",
             head,
             rows,
-            f"Local models, run with Ollama: {', '.join(tex(t) for t in tags)}." if tags else "",
+            " ".join([*gaps, *([f"Local models, run with Ollama: {', '.join(tex(t) for t in tags)}."]
+                               if tags else [])]),
         )
     }
-    det_head = ["Injection"] + [c[0].split("\\footnote")[0] for c in columns]
+    det_head = ["Injection"] + [c[0] for c in columns]
     det_rows = []
     for kind in corrupt.INJECTION_ORDER:
         cells = [pct((p["detected"].get(kind) or {}).get("rate")) for _, p in columns]
@@ -513,6 +516,33 @@ def rq3_names(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         "A run that did not execute leaves the data as it was.")}
 
 
+def output_check(data: dict[str, dict[str, Any]]) -> dict[str, str]:
+    """AC-73: would a check of the result, without ground truth, have been enough for generated code?"""
+    rows = []
+    for report in _codegen_reports(data).values():
+        model = tex(short(report["model"]))
+        code = [(r["source"], r["outcome"]) for r in report["codegen_runs"] if r.get("outcome")]
+        plans = [(r["source"], r["outcome_all"]) for r in report["planner_runs"] if r.get("outcome_all")]
+        rejected = [any(o["damage"][k] for k in ("target_dropped", "target_values_changed", "rows_lost"))
+                    for _, o in code]
+        checked = [(s, {"fix_rate": 0.0, "damaged": False} if bad else o)
+                   for (s, o), bad in zip(code, rejected, strict=True)]
+        for name, flagged, runs in (("plan, all steps", "--", plans), ("code agent", "--", code),
+                                    ("code agent, output check", f"{sum(rejected)}/{len(code)}", checked)):
+            if runs:
+                rows.append([model, name, flagged,
+                             ci(plan_quality._ci([(s, o["fix_rate"] or 0.0) for s, o in runs])),
+                             pct(sum(bool(o["damaged"]) for _, o in runs) / len(runs))])
+    if not rows:
+        return {}
+    return {"rq3_output_check": table(
+        "rq3_output_check", "Generated code with a check of its result (RQ3), computed from the same runs.",
+        ["Model", "Arm", "Rejected", "Fix rate", "Damaged"], rows,
+        "The check needs no ground truth: it rejects a result that changed or dropped the target or lost "
+        "rows beyond the duplicates, and the table stays as it was. The damage that remains is dropped "
+        "columns. The code agent got no second attempt after a rejection.")}
+
+
 TOOL_NAMES = {"autoclean": "AutoClean, cleaning only", "autoclean_auto": "AutoClean, automatic mode",
               "learn2clean": "Learn2Clean, four actions"}
 
@@ -817,6 +847,7 @@ SECTIONS = {
     "rq2_names": rq2_names,
     "rq3_codegen": rq3,
     "rq3_names": rq3_names,
+    "rq3_output_check": output_check,
     "outside_tools": outside_tools,
     "natural": natural,
     "rq3_aimed_attack": rq3,

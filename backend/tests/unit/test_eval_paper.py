@@ -51,7 +51,7 @@ def test_nfr_ac38_tables_are_deterministic_and_missing_results_are_listed(result
     assert {"rq2_downstream", "rq3_codegen", "rq3_safety"} <= set(first["missing"])
 
     rq1 = (tmp_path / "p1" / "tables" / "rq1_plan_quality.tex").read_text(encoding="utf-8")
-    assert "model-x" in rq1 and "\\footnote" in rq1 and "rule\\_based" in rq1
+    assert "model-x" in rq1 and "* incomplete:" in rq1 and "rule\\_based" in rq1
     listing = (tmp_path / "p1" / "README.md").read_text(encoding="utf-8")
     assert "rq2_downstream" in listing and "plan-quality-model-x.json" in listing
 
@@ -319,3 +319,24 @@ def test_nfr_ac72_short_downstream_table_shows_the_neutral_names():
                                   "qwen2.5:14b: neutral names, copy check & plan &"), strict=True):
         line = next(x for x in full.splitlines() if x.startswith(start))
         assert " & ".join(row[1:5]) in line
+
+
+def test_nfr_ac73_output_check_rejects_code_that_lost_rows_or_the_target():
+    def outcome(fix, **damage):
+        d = {"target_dropped": False, "target_values_changed": 0, "rows_lost": 0,
+             "forbidden_dropped": [], **damage}
+        return {"fix_rate": fix, "damage": d, "damaged": any(d.values())}
+
+    code = [outcome(1.0), outcome(0.8, rows_lost=3), outcome(0.8, target_values_changed=2),
+            outcome(0.5, forbidden_dropped=["age"])]
+    report = {"model": "m", "codegen_runs": [{"source": f"s{i}", "status": "ok", "outcome": o}
+                                             for i, o in enumerate(code)],
+              "planner_runs": [{"source": f"s{i}", "status": "ok", "outcome_all": outcome(0.5)}
+                               for i in range(4)]}
+    lines = paper.output_check({"codegen-m.json": report})["rq3_output_check"].splitlines()
+    rows = [[c.strip(" \\") for c in line.split(" & ")] for line in lines if " & " in line]
+    assert [r[1] for r in rows[1:]] == ["plan, all steps", "code agent", "code agent, output check"]
+    assert [r[2] for r in rows[1:]] == ["--", "--", "2/4"]
+    assert [r[3][:5] for r in rows[1:]] == ["0.500", "0.775", "0.375"]
+    assert [r[4] for r in rows[1:]] == ["0.0\\%", "75.0\\%", "25.0\\%"]
+    assert "rq3_output_check" in paper.SECTIONS
