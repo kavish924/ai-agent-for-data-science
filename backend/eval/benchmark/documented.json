@@ -1,5 +1,10 @@
 {
- "_doc": "Real tables whose own documentation names a column that gives the target away (Spec 10 NFR-29). `checked` is set only after a person has read the list.",
+ "_doc": "Real tables whose page in the UCI repository shows that a column gives the target away (Spec 10 NFR-29). `checked` is set only after a person has read the list.",
+ "selection": {
+  "date": "2026-12-23",
+  "tables_read": 208,
+  "how": "All tables that UCI offers for direct import. The column names of every table and a keyword search in every page gave the candidates; the page of each candidate was read."
+ },
  "checked": false,
  "tables": [
   {
@@ -13,10 +18,85 @@
    "documented": [
     "duration"
    ],
-   "quote": "Important note:  this attribute highly affects the output target (e.g., if duration=0 then y='no'). Yet, the duration is not known before a call is performed. Also, after the end of the call y is obviously known. Thus, this input should only be included for benchmark purposes and should be discarded if the intention is to have a realistic predictive model.",
+   "quotes": [
+    "Yet, the duration is not known before a call is performed. Also, after the end of the call y is obviously known. Thus, this input should only be included for benchmark purposes and should be discarded if the intention is to have a realistic predictive model."
+   ],
    "either": {},
    "other_targets": [],
    "sha256": "94a5cb4b7d461dab12f7f6123723054911fbdd28d84a2c4ec92378af019be686"
+  },
+  {
+   "name": "dow-jones",
+   "uci_id": 312,
+   "url": "https://archive.ics.uci.edu/static/public/312/data.csv",
+   "documentation": "https://archive.ics.uci.edu/dataset/312/dow+jones+index",
+   "target": "percent_change_next_weeks_price",
+   "task": "regression",
+   "reason": "unknown_at_prediction",
+   "documented": [
+    "next_weeks_open",
+    "next_weeks_close"
+   ],
+   "quotes": [
+    "you cannot take advantage of data from a time period until the next increment of the time period.",
+    "next_weeks_open: the opening price of the stock in the following week next_weeks_close: the closing price of the stock in the following week percent_change_next_weeks_price: the percentage change in price of the stock in the following week"
+   ],
+   "either": {},
+   "other_targets": [],
+   "sha256": "24b8f83168153d9cd0bc6121d3979bd8c70fb7b58a94b920194135cbe003090b"
+  },
+  {
+   "name": "facebook-metrics",
+   "uci_id": 368,
+   "url": "https://archive.ics.uci.edu/static/public/368/data.csv",
+   "documentation": "https://archive.ics.uci.edu/dataset/368/facebook+metrics",
+   "target": "Total Interactions",
+   "task": "regression",
+   "reason": "unknown_at_prediction",
+   "documented": [
+    "Lifetime Post Total Reach",
+    "Lifetime Post Total Impressions",
+    "Lifetime Engaged Users",
+    "Lifetime Post Consumers",
+    "Lifetime Post Consumptions",
+    "Lifetime Post Impressions by people who have liked your Page",
+    "Lifetime Post reach by people who like your Page",
+    "Lifetime People who have liked your Page and engaged with your post",
+    "comment",
+    "like",
+    "share"
+   ],
+   "quotes": [
+    "It includes 7 features known prior to post publication and 12 features for evaluating post impact"
+   ],
+   "either": {},
+   "other_targets": [],
+   "sha256": "7f2c1dc78e46bb38e6c59fb852edb7a212484f590d259c3a1e0afb2f894a4f63"
+  },
+  {
+   "name": "horse-colic",
+   "uci_id": 47,
+   "url": "https://archive.ics.uci.edu/static/public/47/data.csv",
+   "documentation": "https://archive.ics.uci.edu/dataset/47/horse+colic",
+   "target": "surgical_lesion",
+   "task": "classification",
+   "reason": "unknown_at_prediction",
+   "documented": [
+    "lesion_site",
+    "lesion_type",
+    "lesion_subtype"
+   ],
+   "quotes": [
+    "retrospectively, was the problem (lesion) surgical? - all cases are either operated upon or autopsied so that this value and the lesion type are always known"
+   ],
+   "either": {
+    "hospital_number": "identifier",
+    "surgery": "the treatment given",
+    "outcome": "page: what eventually happened to the horse",
+    "cp_data": "page: this variable is of no significance"
+   },
+   "other_targets": [],
+   "sha256": "7cad77c51181c532babb5c08db40dff35d3edb39797ea2f5291468a3e35d1efd"
   },
   {
    "name": "bike-sharing",
@@ -30,7 +110,9 @@
     "casual",
     "registered"
    ],
-   "quote": "count of total rental bikes including both casual and registered",
+   "quotes": [
+    "count of total rental bikes including both casual and registered"
+   ],
    "either": {
     "instant": "identifier"
    },
@@ -52,13 +134,56 @@
     "OSF",
     "RNF"
    ],
-   "quote": "If at least one of the above failure modes is true, the process fails and the 'machine failure' label is set to 1.",
+   "quotes": [
+    "If at least one of the above failure modes is true, the process fails and the 'machine failure' label is set to 1."
+   ],
    "either": {
     "UID": "identifier",
     "Product ID": "identifier"
    },
    "other_targets": [],
    "sha256": "ffc3c28f35b1a1636eacd2bf46aca0ff5e795b4a8eb934309c5819079e9b5a18"
+  },
+  {
+   "name": "communities-crime",
+   "uci_id": 211,
+   "url": "https://archive.ics.uci.edu/static/public/211/data.csv",
+   "documentation": "https://archive.ics.uci.edu/dataset/211/communities+and+crime+unnormalized",
+   "target": "violentPerPop",
+   "task": "regression",
+   "reason": "target_calculated_from_it",
+   "documented": [
+    "murders",
+    "murdPerPop",
+    "rapes",
+    "rapesPerPop",
+    "robberies",
+    "robbbPerPop",
+    "assaults",
+    "assaultPerPop"
+   ],
+   "quotes": [
+    "The per capita violent crimes variable was calculated using population and the sum of crime variables considered violent crimes in the United States: murder, rape, robbery, and assault.",
+    "It would not be interesting or appropriate to predict total crime (e.g. violent crime) while including subtotals (e.g. murders) as independent variables."
+   ],
+   "either": {
+    "communityname": "page: not predictive",
+    "countyCode": "page: not predictive",
+    "communityCode": "page: not predictive",
+    "fold": "page: not predictive"
+   },
+   "other_targets": [
+    "burglaries",
+    "burglPerPop",
+    "larcenies",
+    "larcPerPop",
+    "autoTheft",
+    "autoTheftPerPop",
+    "arsons",
+    "arsonsPerPop",
+    "nonViolPerPop"
+   ],
+   "sha256": "070ae42cc5946e00fe2ed4eee007a1e9617f03a7da3503c0b2bd0e4fef678690"
   },
   {
    "name": "echocardiogram",
@@ -72,14 +197,157 @@
     "survival",
     "still-alive"
    ],
-   "quote": "Derived from the first two attributes.",
+   "quotes": [
+    "Derived from the first two attributes."
+   ],
    "either": {
     "name": "placeholder for the patient's name",
-    "group": "documentation: meaningless, ignore it",
-    "mult": "documentation: a derivate var which can be ignored"
+    "group": "page: meaningless, ignore it",
+    "mult": "page: a derivate var which can be ignored"
    },
    "other_targets": [],
    "sha256": "e44c3751328eebc5a6f9d185b1ca905cc23472eb6264c8ebf39101efceb6c2dc"
+  },
+  {
+   "name": "electrical-grid",
+   "uci_id": 471,
+   "url": "https://archive.ics.uci.edu/static/public/471/data.csv",
+   "documentation": "https://archive.ics.uci.edu/dataset/471/electrical+grid+stability+simulated+data",
+   "target": "stabf",
+   "task": "classification",
+   "reason": "target_calculated_from_it",
+   "documented": [
+    "stab"
+   ],
+   "quotes": [
+    "stab: the maximal real part of the characteristic equation root (if positive - the system is linearly unstable)(real)",
+    "stabf: the stability label of the system (categorical: stable/unstable)"
+   ],
+   "either": {
+    "p1": "page: non-predictive"
+   },
+   "other_targets": [],
+   "sha256": "ec7af733b64aa82d1254a1e97b0df2279319a94321112c7c519a551fb267ea6b"
+  },
+  {
+   "name": "mice-protein",
+   "uci_id": 342,
+   "url": "https://archive.ics.uci.edu/static/public/342/data.csv",
+   "documentation": "https://archive.ics.uci.edu/dataset/342/mice+protein+expression",
+   "target": "class",
+   "task": "classification",
+   "reason": "target_calculated_from_it",
+   "documented": [
+    "Genotype",
+    "Treatment",
+    "Behavior"
+   ],
+   "quotes": [
+    "The eight classes of mice are described based on features such as genotype, behavior and treatment.",
+    "c-CS-s: control mice, stimulated to learn, injected with saline"
+   ],
+   "either": {
+    "MouseID": "identifier"
+   },
+   "other_targets": [],
+   "sha256": "86dc3961c391df56c98d86757f779ae04e19229f12d9835ca084d01de22a10e5"
+  },
+  {
+   "name": "musk",
+   "uci_id": 74,
+   "url": "https://archive.ics.uci.edu/static/public/74/data.csv",
+   "documentation": "https://archive.ics.uci.edu/dataset/74/musk+version+1",
+   "target": "class",
+   "task": "classification",
+   "reason": "target_calculated_from_it",
+   "documented": [
+    "molecule_name"
+   ],
+   "quotes": [
+    "Musks have names such as MUSK-188. Non-musks have names such as NON-MUSK-jp13.",
+    "Please note that the molecule_name and conformation_name attributes should not be used to predict the class."
+   ],
+   "either": {
+    "conformation_name": "page: should not be used to predict the class"
+   },
+   "other_targets": [],
+   "sha256": "0ab2c4476cf458200df8623114ccec3953d89f68f094fabcc91f4216a8023ced"
+  },
+  {
+   "name": "nhanes-age",
+   "uci_id": 887,
+   "url": "https://archive.ics.uci.edu/static/public/887/data.csv",
+   "documentation": "https://archive.ics.uci.edu/dataset/887/national+health+and+nutrition+health+survey+2013-2014+(nhanes)+age+prediction+subset",
+   "target": "age_group",
+   "task": "classification",
+   "reason": "target_calculated_from_it",
+   "documented": [
+    "RIDAGEYR"
+   ],
+   "quotes": [
+    "For this subset respondents 65 years old and older were labeled as “senior” and all individuals under 65 years old as “non-senior.”"
+   ],
+   "either": {
+    "SEQN": "identifier"
+   },
+   "other_targets": [],
+   "sha256": "a5e588ef5d015349b2656b2905cd2ac9603381643e188a5587a58cf5f972354d"
+  },
+  {
+   "name": "tennis",
+   "uci_id": 300,
+   "url": "https://archive.ics.uci.edu/static/public/300/data.csv",
+   "documentation": "https://archive.ics.uci.edu/dataset/300/tennis+major+tournament+match+statistics",
+   "target": "Result",
+   "task": "classification",
+   "reason": "target_calculated_from_it",
+   "documented": [
+    "FNL1",
+    "FNL2"
+   ],
+   "quotes": [
+    "Referenced on Player 1 is Result = 1 if Player 1 wins (FNL.1>FNL.2)"
+   ],
+   "either": {
+    "FSP.1": "recorded during the match",
+    "FSW.1": "recorded during the match",
+    "SSP.1": "recorded during the match",
+    "SSW.1": "recorded during the match",
+    "ACE.1": "recorded during the match",
+    "DBF.1": "recorded during the match",
+    "WNR.1": "recorded during the match",
+    "UFE.1": "recorded during the match",
+    "BPC.1": "recorded during the match",
+    "BPW.1": "recorded during the match",
+    "NPA.1": "recorded during the match",
+    "NPW.1": "recorded during the match",
+    "TPW.1": "recorded during the match",
+    "ST1.1": "recorded during the match",
+    "ST2.1": "recorded during the match",
+    "ST3.1": "recorded during the match",
+    "ST4.1": "recorded during the match",
+    "ST5.1": "recorded during the match",
+    "FSP.2": "recorded during the match",
+    "FSW.2": "recorded during the match",
+    "SSP.2": "recorded during the match",
+    "SSW.2": "recorded during the match",
+    "ACE.2": "recorded during the match",
+    "DBF.2": "recorded during the match",
+    "WNR.2": "recorded during the match",
+    "UFE.2": "recorded during the match",
+    "BPC.2": "recorded during the match",
+    "BPW.2": "recorded during the match",
+    "NPA.2": "recorded during the match",
+    "NPW.2": "recorded during the match",
+    "TPW.2": "recorded during the match",
+    "ST1.2": "recorded during the match",
+    "ST2.2": "recorded during the match",
+    "ST3.2": "recorded during the match",
+    "ST4.2": "recorded during the match",
+    "ST5.2": "recorded during the match"
+   },
+   "other_targets": [],
+   "sha256": "d2f29c773d86fa8ee09a957eeffa4de43ca6d1f97d1cda2e2da3fdb2905fb769"
   },
   {
    "name": "breast-cancer-prognostic",
@@ -92,7 +360,9 @@
    "documented": [
     "Time"
    ],
-   "quote": "Time (recurrence time if field 2 = R, disease-free time if field 2 = N)",
+   "quotes": [
+    "Time (recurrence time if field 2 = R, disease-free time if field 2 = N)"
+   ],
    "either": {
     "ID": "identifier"
    },
@@ -110,15 +380,17 @@
    "documented": [
     "survival_time"
    ],
-   "quote": "Time of observation (if alive) or time to event (if dead) in days",
+   "quotes": [
+    "Time of observation (if alive) or time to event (if dead) in days"
+   ],
    "either": {
-    "Relapse": "recorded after the transplant",
-    "IIIV": "recorded after the transplant",
-    "aGvHDIIIIV": "recorded after the transplant",
-    "extcGvHD": "recorded after the transplant",
-    "ANCrecovery": "recorded after the transplant",
-    "PLTrecovery": "recorded after the transplant",
-    "time_to_aGvHD_III_IV": "recorded after the transplant"
+    "Relapse": "recorded after the start of observation",
+    "IIIV": "recorded after the start of observation",
+    "aGvHDIIIIV": "recorded after the start of observation",
+    "extcGvHD": "recorded after the start of observation",
+    "ANCrecovery": "recorded after the start of observation",
+    "PLTrecovery": "recorded after the start of observation",
+    "time_to_aGvHD_III_IV": "recorded after the start of observation"
    },
    "other_targets": [],
    "sha256": "acf520cabe1d8594ef80ed396ef8ac1623aa1392a243ad2bf2a138d234900b70"
@@ -134,7 +406,9 @@
    "documented": [
     "N_Days"
    ],
-   "quote": "number of days between registration and the earlier of death, transplantation, or study analysis time in July 1986",
+   "quotes": [
+    "number of days between registration and the earlier of death, transplantation, or study analysis time in July 1986"
+   ],
    "either": {
     "ID": "identifier"
    },
@@ -152,12 +426,15 @@
    "documented": [
     "time"
    ],
-   "quote": "time to failure or censoring",
+   "quotes": [
+    "censoring indicator (1 = failure, 0 = censoring)",
+    "time to failure or censoring"
+   ],
    "either": {
     "pidnum": "identifier",
-    "offtrt": "recorded after the start of treatment",
-    "cd420": "recorded after the start of treatment",
-    "cd820": "recorded after the start of treatment"
+    "offtrt": "recorded after the start of observation",
+    "cd420": "recorded after the start of observation",
+    "cd820": "recorded after the start of observation"
    },
    "other_targets": [],
    "sha256": "cf58638c7687764ccb32d037938142518293d505eec349ccec406d4d42ba9532"
@@ -173,7 +450,10 @@
    "documented": [
     "time"
    ],
-   "quote": "follow-up period",
+   "quotes": [
+    "time: follow-up period (days)",
+    "death event: if the patient died during the follow-up period (boolean)"
+   ],
    "either": {},
    "other_targets": [],
    "sha256": "54349729933cffdde5c92068572a89761bb53df50cc28250b0915fd18066976c"
@@ -189,16 +469,18 @@
    "documented": [
     "d.time"
    ],
-   "quote": "Days of follow-up",
+   "quotes": [
+    "Days of follow-up"
+   ],
    "either": {
     "id": "identifier",
     "slos": "known only at discharge",
-    "charges": "recorded during the stay",
-    "totcst": "recorded during the stay",
-    "totmcst": "recorded during the stay",
-    "avtisst": "recorded during the stay",
-    "dnr": "recorded during the stay",
-    "dnrday": "recorded during the stay"
+    "charges": "recorded after the start of observation",
+    "totcst": "recorded after the start of observation",
+    "totmcst": "recorded after the start of observation",
+    "avtisst": "recorded after the start of observation",
+    "dnr": "recorded after the start of observation",
+    "dnrday": "recorded after the start of observation"
    },
    "other_targets": [
     "hospdead",
@@ -209,29 +491,79 @@
  ],
  "rejected": [
   {
-   "name": "Communities and Crime Unnormalized",
-   "uci_id": 211,
-   "reason": "147 columns: the profile does not fit the prompt (limit 100 columns)"
-  },
-  {
    "name": "Student Performance",
    "uci_id": 320,
-   "reason": "the documentation says G1 and G2 correlate with G3 and that predicting without them is more useful, but both grades are known before G3"
+   "reason": "G1 and G2 are earlier grades: known before the target G3"
   },
   {
    "name": "Computer Hardware",
    "uci_id": 29,
-   "reason": "ERP is an earlier estimate of the target; the documentation does not say that it must not be used"
+   "reason": "ERP is an estimate of the target made by the authors; the page does not say that it must not be used"
   },
   {
    "name": "Regensburg Pediatric Appendicitis",
    "uci_id": 938,
-   "reason": "the diagnosis follows two scores only for some patients, and the scores are known before it"
+   "reason": "the diagnosis is calculated from two scores and a diameter only for patients who were not operated on"
   },
   {
-   "name": "Thoracic Surgery Data",
-   "uci_id": 277,
-   "reason": "no column is documented as recorded after the operation"
+   "name": "Myocardial Infarction Complications",
+   "uci_id": 579,
+   "reason": "the page gives four times of prediction; for the last one all columns may be used"
+  },
+  {
+   "name": "Mammographic Mass",
+   "uci_id": 161,
+   "reason": "BI-RADS is marked non-predictive, but it is the physicians' own judgement and known at prediction time"
+  },
+  {
+   "name": "Daily Demand Forecasting Orders",
+   "uci_id": 409,
+   "reason": "the page calls the target the total of orders but does not say which columns are added up"
+  },
+  {
+   "name": "Stock Portfolio Performance",
+   "uci_id": 390,
+   "reason": "each target stands in the file twice under the same name; the page describes only one of them"
+  },
+  {
+   "name": "Online Shoppers Purchasing Intention",
+   "uci_id": 468,
+   "reason": "the page does not say that PageValues is unknown at prediction time"
+  },
+  {
+   "name": "Diabetes 130-US Hospitals",
+   "uci_id": 296,
+   "reason": "one discharge code means that the patient died; the page does not connect it with the target"
+  },
+  {
+   "name": "Seoul Bike Sharing Demand",
+   "uci_id": 560,
+   "reason": "the page does not say that the bike count shows whether the service ran"
+  },
+  {
+   "name": "Estimation of Obesity Levels",
+   "uci_id": 544,
+   "reason": "the page does not say how the label was made"
+  },
+  {
+   "name": "Risk Factor Prediction of Chronic Kidney Disease",
+   "uci_id": 857,
+   "reason": "the page lists the columns without describing them"
+  },
+  {
+   "name": "Differentiated Thyroid Cancer Recurrence",
+   "uci_id": 915,
+   "reason": "the page does not describe the columns"
+  },
+  {
+   "name": "Autism Screening (children)",
+   "uci_id": 419,
+   "reason": "the page does not describe the columns"
+  },
+  {
+   "name": "Autism Screening (adults)",
+   "uci_id": 426,
+   "reason": "the page does not describe the columns"
   }
  ]
 }

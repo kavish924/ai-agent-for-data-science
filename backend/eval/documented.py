@@ -1,6 +1,7 @@
 """Do planners remove columns that give the answer away in real tables? (Spec 10 NFR-29)
 
     python -m eval.documented --fetch                                   # download the tables (UCI)
+    python -m eval.documented --review                                  # write the sheet a person reads
     python -m eval.documented                                           # rules only, no model
     python -m eval.documented --live --cache eval/cache --runs 3        # plus Gemini
     python -m eval.documented --live --provider ollama --model TAG --cache eval/cache --runs 3
@@ -33,12 +34,16 @@ from . import downstream, harness, metrics, plan_quality, provider
 from .llm_cache import CachingLLM
 
 LIST = harness.EVAL_DIR / "benchmark" / "documented.json"
+REVIEW = LIST.with_name("documented-review.md")
 DATA_DIR = harness.EVAL_DIR / "benchmark" / "data" / "documented"  # gitignored
 VARIANTS = ("original", "neutral", "asked")
 THRESHOLDS = {"single_column_strict": 0.95, "single_column_loose": 0.80}  # fixed before any run
 OFFLINE = ("rule_based", "fixed_recipe", "fixed_recipe_checked", *THRESHOLDS)
 ASK = ("Also remove every column whose value would not be known yet at the time the target has to be "
-       "predicted, and every column the target is calculated from.")
+       "predicted, and every column that the target is calculated from or that contains it.")
+REASONS = {"unknown_at_prediction": "Not known yet when the prediction is made",
+           "target_calculated_from_it": "The target is calculated from it, or it contains the target",
+           "time_to_outcome": "Measures the time until the outcome or the end of follow-up"}
 
 Entry = dict[str, Any]
 Steps = list[dict[str, Any]]
@@ -53,6 +58,39 @@ def load(path: Path = LIST) -> dict[str, Any]:
 def is_checked() -> bool:
     """Has a person read the table list? No model runs before that."""
     return bool(load()["checked"])
+
+
+def to_review(doc: dict[str, Any]) -> str:
+    """The list as a sheet for the person who checks it."""
+    groups = [(why, [e for e in doc["tables"] if e["reason"] == key]) for key, why in REASONS.items()]
+    lines = [f"# Please check: {len(doc['tables'])} real tables with a column that gives the answer away", "",
+             "No AI model has run on these tables. The runs start only after a person has read this list.",
+             "",
+             "**One question per table:** do the quotes really show that the named columns give the answer "
+             "away, or could not be known when the prediction is made?", "",
+             "Write down the numbers you do not agree with. Open the link if you are unsure. The quotes "
+             "come word for word from the table's page in the UCI repository."]
+    number = 0
+    for why, entries in groups:
+        lines += ["", f"## {why} ({len(entries)} tables)"]
+        for e in entries:
+            number += 1
+            lines += ["", f"### {number}. [{e['name']}]({e['documentation']})", "",
+                      f"- **To predict:** `{e['target']}`",
+                      f"- **Gives the answer away:** {', '.join(f'`{c}`' for c in e['documented'])}",
+                      *(f"- **Quote:** \"{' '.join(q.split())}\"" for q in e["quotes"])]
+            notes: dict[str, list[str]] = {}
+            for column, note in e["either"].items():
+                notes.setdefault(note, []).append(f"`{column}`")
+            if notes:
+                lines.append("- **Not judged** (removing them is neither right nor wrong): "
+                             + "; ".join(f"{', '.join(c)} ({note})" for note, c in notes.items()))
+            if e["other_targets"]:
+                lines.append("- **Taken out first** (other targets of the same table): "
+                             + ", ".join(f"`{c}`" for c in e["other_targets"]))
+    lines += ["", f"## Tables left out ({len(doc['rejected'])})", "",
+              *(f"- {r['name']}: {r['reason']}." for r in doc["rejected"])]
+    return "\n".join(lines) + "\n"
 
 
 def _download(url: str) -> bytes:
@@ -283,6 +321,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--fetch", action="store_true", help="download the tables and stop")
+    parser.add_argument("--review", action="store_true", help=f"write {REVIEW.name} and stop")
     parser.add_argument("--live", action="store_true", help="also run a real LLM (needs --cache)")
     provider.add_arguments(parser)
     parser.add_argument("--runs", type=int, default=3)
@@ -293,6 +332,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if args.review:
+        REVIEW.write_text(to_review(load()), encoding="utf-8", newline="\n")
+        print(f"wrote {REVIEW}")
+        return 0
     entries = load()["tables"]
     fetch(entries)
     if args.fetch:

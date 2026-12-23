@@ -31,11 +31,18 @@ def _drop(*names):
 
 def test_nfr_ac74_table_list_has_quotes_links_and_hashes():
     doc = documented.load()
-    assert 8 <= len(doc["tables"]) <= 10 and doc["rejected"]
+    assert len(doc["tables"]) >= 8 and doc["rejected"] and doc["selection"]["tables_read"] == 208
     for e in doc["tables"]:
-        assert e["documented"] and e["quote"] and len(e["sha256"]) == 64
+        assert e["documented"] and all(e["quotes"]) and len(e["sha256"]) == 64
         assert e["documentation"].startswith("https://archive.ics.uci.edu/dataset/")
         assert not set(e["documented"]) & {*e["either"], *e["other_targets"], e["target"]}
+
+
+def test_nfr_ac74_the_sheet_a_person_reads_is_the_list_that_runs():
+    doc = documented.load()
+    sheet = documented.REVIEW.read_text(encoding="utf-8")
+    assert sheet == documented.to_review(doc)
+    assert all(" ".join(q.split()) in sheet for e in doc["tables"] for q in e["quotes"])
 
 
 def test_nfr_ac74_fetch_refuses_a_changed_file(tmp_path):
