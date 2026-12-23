@@ -232,6 +232,7 @@ def _source_ci(runs: list[dict[str, Any]], value: Callable[[dict[str, Any]], flo
     return [round(v, 4) for v in metrics.bootstrap_ci([sum(by[k]) / len(by[k]) for k in sorted(by)])]
 
 
+CHECKED = "copy check"
 NAMES_ROWS = {"neutral_names": "neutral names", "neutral_names_checked": "neutral names, copy check"}
 
 
@@ -351,12 +352,12 @@ def rq2(data: dict[str, dict[str, Any]]) -> dict[str, str]:
             rows,
             note,
         ),
-        "rq2_summary": _rq2_summary(rows),
+        "rq2_summary": _rq2_summary(rows, _rq2_names_rows(data)),
     }
 
 
-def _rq2_summary(rows: list[list[str]]) -> str:
-    """One row per arm, difference to raw only; the cells are those of the full table (AC-61)."""
+def _rq2_summary(rows: list[list[str]], names: list[list[str]]) -> str:
+    """One row per arm, difference to raw only; the cells are those of the full tables (AC-61, AC-72)."""
     raw, reviewed = "raw", "agent reviewed"
     diff = {(r[0], r[1], r[2]): r[5] for r in rows}
     arms = [a for a in dict.fromkeys(r[2] for r in rows) if a != raw and not a.startswith(reviewed)]
@@ -364,16 +365,27 @@ def _rq2_summary(rows: list[list[str]]) -> str:
              (tex("no_leak"), "classification", "Class., no leak"),
              ("full", "regression", "Regr., leak"),
              (tex("no_leak"), "regression", "Regr., no leak")]
+    body = [[arm, *(diff.get((scenario, problem, arm), "--") for scenario, problem, _ in order),
+             str(sum(int(r[7]) for r in rows if r[2] == arm))]
+            for arm in arms]
+    recipe = f"baseline, {CHECKED}"
+    for label, arm, *cells, failed, _ in names:
+        model, variant = label.rsplit(": ", 1)
+        if variant == "telling names":
+            continue
+        if arm == "plan":
+            body.append([f"agent, {model}, {variant}", *cells, failed])
+        elif variant == NAMES_ROWS["neutral_names_checked"] and all(r[0] != recipe for r in body):
+            body.insert(arms.index("baseline") + 1, [recipe, *cells, failed])
+    note = (" Copy check: the profile flags exact copies of the target." if len(body) > len(arms) else "")
     return table(
         "rq2_summary",
         "Downstream utility (RQ2): score on clean test rows (macro F1 or $R^2$) minus the score with raw "
         "data, 95\\% CI over sources.",
         ["Arm", *(head for _, _, head in order), "Failed runs"],
-        [[arm, *(diff.get((scenario, problem, arm), "--") for scenario, problem, _ in order),
-          str(sum(int(r[7]) for r in rows if r[2] == arm))]
-         for arm in arms],
+        body,
         "clean: before corruption; baseline: fixed recipe; golden: ground-truth plan. Runs without "
-        "a usable plan are scored as raw.",
+        "a usable plan are scored as raw." + note,
     )
 
 
@@ -447,8 +459,7 @@ def _variants(data: dict[str, dict[str, Any]], prefix: str, base: dict[str, dict
     return out
 
 
-def rq2_names(data: dict[str, dict[str, Any]]) -> dict[str, str]:
-    """AC-69: downstream gain with telling and with neutral names, agent and fixed recipe."""
+def _rq2_names_rows(data: dict[str, dict[str, Any]]) -> list[list[str]]:
     base = {r["planner"]: r for n, r in data.items()
             if n.startswith("downstream-live") and not r.get("ablation")}
     rows = []
@@ -464,6 +475,12 @@ def rq2_names(data: dict[str, dict[str, Any]]) -> dict[str, str]:
             failed = sum(r["arms"][arm]["status"] == "failed" for r in report["runs"])
             silent = sum(r["arms"][arm]["status"] == "not_run" for r in report["runs"])
             rows.append([tex(f"{short(model)}: {label}"), name, *cells, str(failed), str(silent)])
+    return rows
+
+
+def rq2_names(data: dict[str, dict[str, Any]]) -> dict[str, str]:
+    """AC-69: downstream gain with telling and with neutral names, agent and fixed recipe."""
+    rows = _rq2_names_rows(data)
     if not rows:
         return {}
     return {"rq2_names": table(
@@ -712,7 +729,7 @@ def rq5(data: dict[str, dict[str, Any]]) -> dict[str, str]:
             ],
             rows,
             "* incomplete run. -- not measured in that run. Free-form operations are the code agent of "
-            "Table~\\ref{tab:rq3_codegen}.",
+            "RQ3 in the paper.",
         )
     }
 

@@ -9,11 +9,14 @@ Arm & Class., leak & Class., no leak & Regr., leak & Regr., no leak & Failed run
 \midrule
 clean & 0.334 [0.257, 0.422] & 0.006 [-0.002, 0.017] & 0.892 [0.806, 0.995] & -0.025 [-0.080, 0.018] & 0 \\
 baseline & 0.024 [-0.006, 0.060] & -0.007 [-0.017, 0.002] & 0.000 [-0.001, 0.001] & 0.001 [-0.006, 0.008] & 0 \\
+baseline, copy check & 0.320 [0.246, 0.406] & -0.007 [-0.017, 0.002] & 0.918 [0.840, 1.012] & 0.001 [-0.006, 0.008] & 0 \\
 golden & 0.325 [0.248, 0.413] & -0.002 [-0.010, 0.006] & 0.893 [0.806, 0.990] & -0.024 [-0.077, 0.007] & 0 \\
 agent, gemini-3.5-flash-lite & 0.276 [0.218, 0.343] & -0.003 [-0.008, 0.003] & 0.891 [0.805, 0.989] & -0.026 [-0.077, 0.003] & 1 \\
 agent, qwen2.5:14b & 0.293 [0.212, 0.384] & -0.002 [-0.010, 0.005] & 0.735 [0.352, 0.986] & -0.001 [-0.004, 0.002] & 12 \\
+agent, qwen2.5:14b, neutral names & 0.003 [-0.001, 0.009] & -0.004 [-0.012, 0.003] & 0.061 [-0.001, 0.182] & -0.003 [-0.008, 0.001] & 10 \\
+agent, qwen2.5:14b, neutral names, copy check & 0.303 [0.213, 0.401] & -0.004 [-0.012, 0.003] & 0.740 [0.501, 0.970] & -0.003 [-0.008, 0.001] & 11 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\par\smallskip\footnotesize clean: before corruption; baseline: fixed recipe; golden: ground-truth plan. Runs without a usable plan are scored as raw.
+\par\smallskip\footnotesize clean: before corruption; baseline: fixed recipe; golden: ground-truth plan. Runs without a usable plan are scored as raw. Copy check: the profile flags exact copies of the target.
 \end{table*}

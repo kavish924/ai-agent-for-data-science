@@ -247,6 +247,7 @@ def test_nfr_ac69_main_tables_ignore_ablations_and_natural_data():
     data, extra = _with_ablations()
     for fn in (paper.rq1, paper.rq2, paper.rq3, paper.rq6):
         before, after = fn(data), fn({**extra, **data})
+        before.pop("rq2_summary", None), after.pop("rq2_summary", None)  # AC-72
         assert before and before == after
 
 
@@ -301,3 +302,20 @@ def test_nfr_ac69_outside_tools_table_puts_all_cleaners_on_the_same_injections()
     assert "0.500 [0.500, 0.500] & 1.000 [1.000, 1.000]" in text and "1/2" in text
     assert paper.outside_tools({"plan-quality-m1.json": plan}) == {}
     assert {"outside_tools", "natural"} <= set(paper.SECTIONS)
+
+
+def test_nfr_ac72_short_downstream_table_shows_the_neutral_names():
+    data, extra = _with_ablations()
+    plain, both = paper.rq2(data)["rq2_summary"], {**data, **extra}
+    short, full = paper.rq2(both)["rq2_summary"], paper.rq2_names(both)["rq2_names"]
+    old = [line for line in plain.splitlines() if " & " in line]
+    new = [line for line in short.splitlines() if " & " in line]
+    assert [line for line in new if line in old] == old
+    added = [line.split(" & ") for line in new if line not in old]
+    assert [r[0] for r in added] == ["baseline, copy check", "agent, qwen2.5:14b, neutral names",
+                                     "agent, qwen2.5:14b, neutral names, copy check"]
+    for row, start in zip(added, ("qwen2.5:14b: neutral names, copy check & fixed recipe &",
+                                  "qwen2.5:14b: neutral names & plan &",
+                                  "qwen2.5:14b: neutral names, copy check & plan &"), strict=True):
+        line = next(x for x in full.splitlines() if x.startswith(start))
+        assert " & ".join(row[1:5]) in line

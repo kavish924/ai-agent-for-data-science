@@ -248,11 +248,14 @@ measurable against PRD §9 success metrics.
   (NFR-21).
 - **AC-68** *(M9)* Given a partly filled sheet, then `annotate check SHEET` lists per table how many labels are missing or
   unknown and fails until none is; it never proposes a label (NFR-21).
-- **AC-69** *(M9)* Given results with an ablation or on natural data, then the main RQ1, RQ2, RQ3 and RQ6 tables stay byte-identical
+- **AC-69** *(M9)* Given results with an ablation or on natural data, then the main RQ1, RQ2, RQ3 and RQ6 tables stay byte-identical (`rq2_summary`: see AC-72)
   and the new results appear only in tables of their own (NFR-24).
 - **AC-71** *(M9)* Given natural tables where people marked no step `required`, then the report lists them (`no_required`), and the
   paper's natural table leaves them out of precision, recall and F1, because an empty plan would score 1 there; harmful
   steps are counted on all tables (NFR-21).
+- **AC-72** *(M9)* Given downstream results with neutral names, then `rq2_summary` also has a row for that model's plans per
+  variant and one for the baseline with the copy check, with the cells of `rq2_names`; without such results it stays as in
+  AC-61, and `rq2_downstream` never changes (NFR-24).
 - **AC-70** *(M9)* Given `scripts/run_paper_fixes.ps1` (which starts `python -m eval.paper_fixes`), then it runs the open
   evaluation steps in order, skips those whose result file is complete, goes on after an incomplete step and names it
   at the end, commits only answers, results and the label sheet, never works on `main`, and keeps the stored Gemini
@@ -379,3 +382,4 @@ measurable against PRD §9 success metrics.
 - 2026-12-22 — M9: NFR-28 changed before the live run, for time only: Learn2Clean gets four actions instead of all 18. In the pilot all 18 passed the 600 s limit on Titanic; with four, three sample tables took 41 to 189 s. On Titanic both sets fixed the same share (0.125 of all, 0.333 of the claimed injections). The paper must state this.
 - 2026-12-22 — M9 (Approved): AC-71, the scoring rule for natural tables without a required step, fixed before any label exists.
 - 2026-12-23 — M9: RQ2 with neutral names has run for Qwen, RQ3 for Qwen and Llama. The run script also rechecks these RQ3 scores (AC-66, AC-70).
+- 2026-12-23 — M9: AC-72. The gain in RQ2 disappears with neutral names, so the short table shows it.

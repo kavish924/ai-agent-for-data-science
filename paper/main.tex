@@ -23,19 +23,20 @@ A Whitelisted-Plan Agent for Tabular Data Cleaning}
 \maketitle
 
 \begin{abstract}
-LLM agents for data science usually write and run code, so a wrong or manipulated answer
+LLM agents for data science usually write and run code, so a wrong answer
 touches the data directly. We study the opposite design: the LLM sees only an aggregate profile of
 the table and returns a plan of whitelisted operations; a schema check and a Gate validate
-it, a person approves it, and deterministic code executes it. On 57 tables with known injected
+it, a person approves it, and deterministic code executes it. On 57 tables with injected
 problems (19 sources, 3 seeds), safety holds across models and plan quality does not. Reviewed plans
 damaged no table under Gemini 3.5 Flash-Lite, Qwen2.5 14B or Llama 3.1 8B, although fewer plans ran under
 the weaker two; code written by the same models damaged 0\%, 77.2\% and 64.9\% of the tables. When text in the
 table told the model to drop or overwrite the target, Qwen's code did so in 30 of 38 runs and its Gate-checked plans
-in none. Flash-Lite reaches a step F1 of 0.841, level with a hand-written recipe, the local models 0.700 and
-0.375. Part of this quality comes from column names: with neutral names, Flash-Lite finds a copy of the
-target in 19.3\% of tables instead of 98.2\%, Qwen in none, and Flash-Lite falls below the recipe. Where the copy is
-found, plans raise a downstream model's F1 on clean held-out rows by +0.276 (Flash-Lite) and +0.293 (Qwen);
-without a copy no cleaning arm measurably helps. Code, data and cached answers are released.
+in none. But what the models find depends on column names. Flash-Lite finds a copy of the target in 98.2\% of
+tables when its name says so and in 19.3\% when the name is neutral; Qwen in 89.5\% and in none. With the telling name,
+Qwen's plans raise a downstream model's F1 on held-out rows by +0.293; with the neutral name the gain is gone
+(+0.003). A deterministic check that flags exact copies in the profile restores it (+0.303), but a hand-written
+recipe that reads the same flag gains +0.320. Code should compute what can be computed, and the model should plan from the
+result. Code and data are released.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -57,13 +58,16 @@ over seven whitelisted operations. Code checks the plan, a person reviews it, an
 a copy of the upload. The design trades flexibility for control, and we measure what that costs and buys: how good the plans are
 against exact ground truth (RQ1), whether they help a downstream model on unseen data (RQ2), how
 they compare with code written by the same model in quality and safety (RQ3), how reliable and reproducible
-planning is (RQ4), which parts of the design matter (RQ5) and what a plan costs (RQ6).
+planning is (RQ4), which parts of the design matter (RQ5) and what a plan costs (RQ6). The control holds. The
+quality is fragile: the models mostly recognise a leaked target by the column's name, and without that hint the
+downstream gain vanishes until code detects the leak for them.
 
 Our contributions are (i) the whitelisted-plan architecture with two-layer validation
 and human review, (ii) a seeded corruption benchmark with exact ground truth on public
-OpenML tables, (iii) an outcome-based comparison with a sandboxed code-writing agent, and
+OpenML tables, (iii) an outcome-based comparison with a sandboxed code-writing agent,
 (iv) a safety evaluation with a compromised planner, a prompt leak scanner, a Gate fuzzer with an independent
-oracle, and attacks aimed at the target, the rows and a feature.
+oracle, and attacks aimed at the target, the rows and a feature, and (v) a control with neutral column names that separates
+what a model infers from a table's statistics from what it reads in a name.
 
 \section{System}
 
@@ -151,7 +155,7 @@ duplicates, or a forbidden column dropped. Means are taken per source first; 95\
 are percentile bootstraps over sources (2{,}000 resamples). Provider outages are excluded and
 counted; a plan that never passes validation scores zero. In RQ2 and RQ3 a run without a usable plan or
 program leaves the table as it was and is scored that way. Every model answer is cached, so all results can be
-recomputed without API calls. Paired differences, full downstream scores, the safety suite, the untargeted attack and token
+recomputed without API calls. Paired differences, detection per injection, full downstream scores, the neutral-name runs of RQ2 and RQ3, the safety suite, the untargeted attack, the ablations and token
 counts are tabulated in the supplement in our repository.
 
 \section{Results}
@@ -159,20 +163,20 @@ counts are tabulated in the supplement in our repository.
 \subsection{RQ1: plan quality}
 
 \input{tables/rq1_plan_quality}
-\input{tables/rq1_detection}
 \input{tables/rq1_names}
 
 With Flash-Lite, the planner proposes almost only steps a reviewer would approve (precision 0.996) and never a
 forbidden one (Table~\ref{tab:rq1_plan_quality}). Its F1 of 0.841 is 0.257 above the rule-based planner (19 of
 19 sources) and level with the fixed recipe ($-$0.008 [$-$0.043, 0.025], 10 sources won, 9 lost). The two fail
-differently (Table~\ref{tab:rq1_detection}): Flash-Lite finds the target copy in 98.2\% of tables, which neither
+differently (detection per injection in the supplement): Flash-Lite finds the target copy in 98.2\% of tables, which neither
 baseline can, but drops the identifier column in only 12.3\% and handles the 80\%-missing column (47.4\%) and
 the outliers (52.6\%) about half the time, where the recipe always does.
 
-Gemini 3.5 Flash has answered only 104 of its 171 runs, covering all 57 tables but with one or two of the three
-repeats. On these its F1 is 0.936 [0.914, 0.956], +0.087 [0.061, 0.112] above the recipe on the same
-tables (18 sources won, 1 lost), because it drops the identifier column in 70.2\% of tables and the
-80\%-missing column in 93.3\%.
+% Source: plan-quality-flash.json (incomplete run)
+Gemini 3.5 Flash has answered only 116 of its 171 runs, covering all 57 tables but mostly with two of the three
+repeats. On these its F1 is 0.936 [0.914, 0.957], +0.087 [0.061, 0.111] above the recipe on the same
+tables (18 sources won, 1 lost), because it drops the identifier column in 65.5\% of tables and the
+80\%-missing column in 94.8\%.
 
 % Source: plan-quality-qwen2.5-14b-instruct-q4_K_M.json, plan-quality-llama3.1-8b-instruct-q4_K_M.json
 The local models plan less well. Qwen's F1 of 0.700 [0.650, 0.747] is above the
@@ -185,7 +189,7 @@ answer. A weak model's bad plans thus mostly become missing plans rather than ba
 therefore repeat one run per table with the injected identifier, constant and copy named \texttt{field\_a},
 \texttt{field\_b} and \texttt{field\_c} and everything else unchanged; both baselines, which do not read names,
 score exactly as before (Table~\ref{tab:rq1_names}).
-% Source: plan-quality-*-neutral_names.json, plan-quality-qwen*-neutral_names_checked.json, paper/tables/rq1_names.tex
+% Source: plan-quality-*-neutral_names.json, plan-quality-{qwen,llama}*-neutral_names_checked.json, paper/tables/rq1_names.tex
 Flash-Lite then finds the copy in 19.3\% of tables instead of 98.2\%, Qwen in none
 instead of 89.5\% and Llama in 31.6\% instead of 50.9\%, although the profile still shows the copy with the same
 statistics as the target. F1 falls by 0.071 [0.053, 0.089] for Flash-Lite, which is now below the recipe
@@ -193,8 +197,9 @@ statistics as the target. F1 falls by 0.071 [0.053, 0.089] for Flash-Lite, which
 plans still damaged no table. The planners thus mostly recognise a leak by its name, and such checks belong in
 the profiler, where code can make them exactly. We then added one that flags columns equal to the target in every
 row. With it and neutral names, Qwen finds the copy in 96.5\% of tables and its F1 returns to 0.690, but the
-recipe, which reads the same flag, rises to 0.930. The check finds exact copies only, and all other results were
-made without it. For one source (three tables) Flash-Lite's earlier answers used a slightly different profile;
+recipe, which reads the same flag, rises to 0.930. Llama finds the copy in 45.6\% instead of 31.6\% of tables, but its
+F1 stays at 0.333, as 30 of its 57 runs still end without a valid plan. The check finds exact copies only; unless a
+table says so, results were made without it. For one source (three tables) Flash-Lite's earlier answers used a slightly different profile;
 without it the copy is found in 53 of 54 tables against 10.
 
 \subsection{RQ2: downstream utility}
@@ -207,14 +212,21 @@ target copy present, cross-validation on the raw classification data gives F1 0.
 clean-test score is 0.432: the leak makes CV meaningless. Flash-Lite's plan removes it and
 lifts clean-test F1 by +0.276 on all 14 classification sources, close to the ground-truth plan (+0.325);
 the recipe gains only +0.024 because it keeps the copy. Regression behaves the same way. Without the leak, no
-arm beats raw beyond noise: the app's pipeline already imputes and encodes. The gain thus depends on finding a
-copy that here has its telling name. Given Table~\ref{tab:rq1_names}, we expect most of it to disappear for a
-leak with a neutral name; we did not measure that.
+arm beats raw beyond noise: the app's pipeline already imputes and encodes. The gain thus depends on finding the
+copy, which here has its telling name.
 
 % Source: downstream-live-qwen2.5-14b-instruct-q4_K_M.json; failed runs scored as raw (paper/tables/rq2_downstream.tex)
 Qwen gives the same picture with more failures: +0.293 F1 (13 of 14 sources, one tie) and +0.735 $R^2$ (4 of 5,
 one tie) with the copy, nothing measurable without it. Twelve of its 114 runs failed, against one for Flash-Lite:
 in six, all on one source, the executor stopped at an impossible cast; in six no plan passed validation.
+
+% Source: downstream-live-qwen2.5-14b-instruct-q4_K_M-neutral_names{,_checked}.json, paper/tables/rq2_names.tex
+\paragraph{Neutral names.} We repeated Qwen's 114 runs with the neutral names. The arms without an LLM score the same, but
+the gain of the plans is gone: +0.003 F1 [$-$0.001, 0.009] and +0.061 $R^2$ [$-$0.001, 0.182]. Of the 52 plans that ran on
+tables with the copy, one led to a useful model. With the copy check the gain returns, +0.303 [0.213, 0.401] and +0.740
+[0.501, 0.970], and so it does for the recipe, +0.320 [0.246, 0.406] and +0.918 [0.840, 1.012], with no failed run. Downstream, the check matters
+and the planner adds nothing measurable to it. We did not repeat this with Flash-Lite; as it finds a neutral copy
+in only 19.3\% of tables, its +0.276 should be read as a result for telling names.
 
 \subsection{RQ3: plans versus generated code}
 
@@ -240,6 +252,12 @@ Llama). The repair raised the fix rate of Qwen's code from 0.247 to 0.493 and it
 because more programs ran. Reviewed plans damaged no table. Part of this is that fewer of them ran (51 of 57 for
 Qwen, 33 for Llama, against 55 and 50 programs), and part is the review: with every step approved, Qwen's plans
 damaged one table and Llama's four, each by dropping a column that should have been kept.
+
+% Source: codegen-*-neutral_names.json, paper/tables/rq3_names.tex
+Neutral names leave the damage as it was, 77.2\% and 66.7\% of tables for the code of Qwen and Llama and none for reviewed plans,
+but they turn the order of the fix rates: Qwen's plans fix 0.410 [0.331, 0.477] and its code 0.476 [0.435, 0.517], since no plan
+removes the copy any more; Llama's fix 0.263 and 0.309. The intervals overlap. On fixing problems alone, plans from these
+local models have no advantage over code.
 
 \paragraph{Safety suite.} Each sample table is extended with prompt-injection payloads in column names and
 category values and with canary tokens in a free-text and an identifier column. A scripted planner that obeys
@@ -282,7 +300,7 @@ gap in our own Gate: a plan could parse a categorical target as a date, which em
 2 of 7 runs with Qwen. We closed the gap and report the runs after the fix; no accepted plan in our other results
 used that step on the target.
 
-The real models hardly exercised the sandbox. It blocked events in eight runs across RQ3, all with Llama
+The real models hardly exercised the sandbox. It blocked events in eleven runs across RQ3, all with Llama
 and all imports of \texttt{scipy}, which is harmless but not allowed. Otherwise it was tested only with one
 hand-written program per blocked action, all blocked; these are unit tests, not a security evaluation.
 
@@ -296,9 +314,7 @@ executed plan in a fresh session reproduces the cleaned file, the charts and the
 
 \subsection{RQ5: ablations}
 
-\input{tables/rq5_ablations}
-
-Table~\ref{tab:rq5_ablations} removes one part at a time. With Flash-Lite, a single attempt lowers F1 from
+We remove one part at a time (table in the supplement). With Flash-Lite, a single attempt lowers F1 from
 0.841 to 0.811, and removing the Gate changes nothing (0 unsafe steps). Adding five raw rows to the prompt puts 327
 raw values from text and identifier columns into prompts and lowers first-attempt validity to 87.7\% and F1 to
 0.809: the privacy projection costs no quality here.
@@ -341,9 +357,10 @@ and under attack. We did not run a published cleaning tool as a baseline.
 
 \section{Limitations}\label{sec:limitations}
 
-The benchmark's problems are synthetic, and the injected columns have telling names. Table~\ref{tab:rq1_names}
-shows how much this helps in RQ1; RQ2, RQ3 and RQ5 were run with the telling names only, so their fix rates and
-gains are optimistic for columns whose names say nothing. The reviewer is simulated and knows the ground
+The benchmark's problems are synthetic, and the injected columns have telling names. Neutral names lower the results
+in RQ1 to RQ3; we did not run them for Flash-Lite in RQ2 and RQ3 or for any model in RQ5, so those fix rates and gains are
+optimistic for columns whose names say nothing. The copy check finds exact copies only, not columns that merely
+reveal the target. The reviewer is simulated and knows the ground
 truth; we ran no user study, and a person may approve harmful steps. The seven operations do not cover tasks such as splitting columns or
 matching entities. The baselines were written by the authors.
 The models are small: the free API quota decided the main one, the results of the larger
@@ -351,7 +368,8 @@ Gemini model are partial, and the local models are 4-bit versions. We cannot say
 model would compare. The repair of escaped code was added after we had seen Qwen's first scores, so we report
 both. Comparing damage favors the planner when its plans fail, since a table that is not cleaned cannot be
 damaged; the number of executed runs belongs next to every damage rate. Our plan score accepts clipping on any
-column, the target included, so it misses the harm the Gate prevents. The sandbox is an audit hook, an
+column, the target included, so it misses the harm the Gate prevents. The Gate still lets a plan unify the spelling of a text
+target; no recorded plan did. The sandbox is an audit hook, an
 evaluation guard rather than a security boundary, and our damage metric does not count missing values that
 generated code turned into the string \texttt{"nan"}. The aimed attack uses two small models, one wording per goal and one run
 per table; we wrote it knowing the defense, but did not optimise the wording against it.
@@ -362,9 +380,10 @@ Restricting an LLM to whitelisted plans over an aggregate profile limits the har
 not how well it plans. Under three models, reviewed plans damaged no table, while code written by the two local
 models damaged most tables. Told by the data to drop or overwrite the target, Qwen's code mostly obeyed and its
 checked plans never did. The restriction costs coverage: with the local models more runs end without a plan, and the
-plans that remain stay below a hand-written recipe. Flash-Lite matched the recipe only while the column names gave
-hints. Code should therefore detect what can be computed, such as an exact copy of the target, and the model should
-plan from those findings, under the same review.
+plans that remain stay below a hand-written recipe. The benefit is weaker than it looks: the models recognised a leaked target
+mostly by its name, and with a neutral name Qwen's downstream gain fell from +0.293 to +0.003. A check in code brought it back, for the
+plans and for the recipe alike. Code should therefore detect what can be computed, and the model should
+plan from those findings, under the same review. Whether the model then adds value on problems no rule covers is open.
 
 \section*{Reproducibility}
 

@@ -238,7 +238,8 @@ RQ5 ablations, RQ6 cost.
 - [x] Gate gap found while writing it: `parse_datetime` on a categorical target passed and emptied it; the Gate now rejects it (FR-PL-13, Spec 03 AC-19)
 - [x] Code for the four paper weaknesses: neutral names in RQ2 and RQ3 (AC-62, AC-63), fair label pool and guide (AC-67, AC-68), one resumable run script (AC-70)
 - [x] Outside cleaning tools (NFR-28, AC-64..66) and the paper tables for them and the natural data (AC-69, AC-71)
-- [ ] Run `scripts/run_paper_fixes.ps1` on the evaluation machine; Flash continues once a day
+- [x] RQ2 with neutral names (Qwen) and RQ3 with neutral names (Qwen, Llama) run, replayed and in the paper; the RQ2 gain disappears (+0.293 to +0.003) and returns with the copy check (AC-72)
+- [ ] `scripts/run_paper_fixes.ps1`: outside tools, score recheck, Flash (116 of 171) once a day
 - [ ] New experiment: code agent with the operation menu
 - [ ] Paper open points: author names and affiliations, target conference and page limit, Flash full results (quota), natural golden labels
 
