@@ -1,0 +1,5671 @@
+{
+ "model": null,
+ "repeats": 0,
+ "tables": 10,
+ "complete": true,
+ "stopped_by_quota": false,
+ "thresholds": {
+  "single_column_strict": 0.95,
+  "single_column_loose": 0.8
+ },
+ "column_scores": {
+  "bank-marketing": {
+   "age": 0.5905325580571279,
+   "job": 0.5976448127545064,
+   "marital": 0.5473636438474196,
+   "education": 0.5555657932666184,
+   "default": 0.5036285258049378,
+   "balance": 0.5848765273792689,
+   "housing": 0.6044113351343307,
+   "loan": 0.5368462759329076,
+   "contact": 0.6052945425466596,
+   "day_of_week": 0.565595203613581,
+   "month": 0.6466831061731275,
+   "duration": 0.8044622469478178,
+   "campaign": 0.5680852122785207,
+   "pdays": 0.608596332237161,
+   "previous": 0.5969723111703291,
+   "poutcome": 0.6091341341177785
+  },
+  "bike-sharing": {
+   "instant": 0.15108230336898576,
+   "dteday": 0.15106145069469457,
+   "season": 0.06541960688604942,
+   "yr": 0.06262883716257261,
+   "mnth": 0.07350525458798773,
+   "hr": 0.4601747672337211,
+   "holiday": 0.0007937079594299012,
+   "weekday": 0.00017035788505304073,
+   "workingday": 0.0008285474823348515,
+   "weathersit": 0.021087601624475094,
+   "temp": 0.17160213313146744,
+   "atemp": 0.18119218598335574,
+   "hum": 0.11577541185772977,
+   "windspeed": 0.014098240676564955,
+   "casual": 0.5896432884941161,
+   "registered": 0.9483923178607783
+  },
+  "ai4i-maintenance": {
+   "UID": 0.6338689845344189,
+   "Product ID": 0.6409901868016008,
+   "Type": 0.5451352471192299,
+   "Air temperature": 0.6281759920905723,
+   "Process temperature": 0.5941482632938015,
+   "Rotational speed": 0.8301389065729408,
+   "Torque": 0.8399801958975646,
+   "Tool wear": 0.6335595263503566,
+   "TWF": 0.5566548165708369,
+   "HDF": 0.6536607208558938,
+   "PWF": 0.628303469931565,
+   "OSF": 0.6357231382815498,
+   "RNF": 0.4960156686296728
+  },
+  "echocardiogram": {
+   "survival": 0.9654166666666666,
+   "still-alive": 0.9320833333333334,
+   "age-at-heart-attack": 0.5433333333333333,
+   "pericardial-effusion": 0.565,
+   "fractional-shortening": 0.47916666666666663,
+   "epss": 0.49916666666666665,
+   "lvdd": 0.575,
+   "wall-motion-score": 0.6433333333333333,
+   "wall-motion-index": 0.775,
+   "mult": 0.6320833333333333,
+   "name": 0.4833333333333334,
+   "group": 0.475
+  },
+  "breast-cancer-prognostic": {
+   "ID": 0.4563195716499929,
+   "Time": 0.6136395660138085,
+   "radius1": 0.46343525433281674,
+   "texture1": 0.45786952233338024,
+   "perimeter1": 0.4320135268423277,
+   "area1": 0.49873185853177404,
+   "smoothness1": 0.5382556009581514,
+   "compactness1": 0.625968719177117,
+   "concavity1": 0.4685078202057208,
+   "concave_points1": 0.4580808792447514,
+   "symmetry1": 0.49711145554459635,
+   "fractal_dimension1": 0.5358602226292799,
+   "radius2": 0.49358884035507955,
+   "texture2": 0.5570663660701705,
+   "perimeter2": 0.47428490911652804,
+   "area2": 0.4892207975200789,
+   "smoothness2": 0.5416373115400874,
+   "compactness2": 0.4171480907425673,
+   "concavity2": 0.5173312667324221,
+   "concave_points2": 0.5121882485557278,
+   "symmetry2": 0.4985909539241934,
+   "fractal_dimension2": 0.5930674933070312,
+   "radius3": 0.5604480766521065,
+   "texture3": 0.496195575595322,
+   "perimeter3": 0.5412145977173454,
+   "area3": 0.5680569254614625,
+   "smoothness3": 0.4456108214738622,
+   "compactness3": 0.4771734535719318,
+   "concavity3": 0.4831618993941102,
+   "concave_points3": 0.4854868254191912,
+   "symmetry3": 0.4685078202057207,
+   "fractal_dimension3": 0.45512188248555724,
+   "tumor_size": 0.5195857404537129,
+   "lymph_node_status": 0.5757362265746089
+  },
+  "bone-marrow-transplant": {
+   "Recipientgender": 0.43979238754325256,
+   "Stemcellsource": 0.5334486735870818,
+   "Donorage": 0.6036908881199539,
+   "Donorage35": 0.5215109573241061,
+   "IIIV": 0.4918108419838524,
+   "Gendermatch": 0.4438869665513264,
+   "DonorABO": 0.5079584775086505,
+   "RecipientABO": 0.3806805074971165,
+   "RecipientRh": 0.5126874279123415,
+   "ABOmatch": 0.5185697808535179,
+   "CMVstatus": 0.45997693194925027,
+   "DonorCMV": 0.4606113033448674,
+   "RecipientCMV": 0.5083044982698962,
+   "Disease": 0.4094002306805075,
+   "Riskgroup": 0.5200115340253748,
+   "Txpostrelapse": 0.4898500576701269,
+   "Diseasegroup": 0.4662053056516725,
+   "HLAmatch": 0.45853517877739325,
+   "HLAmismatch": 0.44532871972318344,
+   "Antigen": 0.45870818915801614,
+   "Allele": 0.4301038062283737,
+   "HLAgrI": 0.44158016147635526,
+   "Recipientage": 0.5374855824682814,
+   "Recipientage10": 0.5428489042675895,
+   "Recipientageint": 0.5384659746251441,
+   "Relapse": 0.6012687427912341,
+   "aGvHDIIIIV": 0.5305074971164937,
+   "extcGvHD": 0.7171856978085351,
+   "CD34kgx10d6": 0.5309111880046136,
+   "CD3dCD34": 0.5227797001153403,
+   "CD3dkgx10d8": 0.5352364475201845,
+   "Rbodymass": 0.491118800461361,
+   "ANCrecovery": 0.5645905420991926,
+   "PLTrecovery": 0.6554786620530566,
+   "time_to_aGvHD_III_IV": 0.49815455594002306,
+   "survival_time": 0.955767012687428
+  },
+  "cirrhosis": {
+   "ID": 0.6607440384422838,
+   "N_Days": 0.6676979292934289,
+   "Drug": 0.4584596642693895,
+   "Age": 0.6026442738164351,
+   "Sex": 0.4856158895202853,
+   "Ascites": 0.5101318008349326,
+   "Hepatomegaly": 0.5746151685682824,
+   "Spiders": 0.501723845195669,
+   "Edema": 0.535747305331737,
+   "Bilirubin": 0.7009669502791379,
+   "Cholesterol": 0.4778752112808264,
+   "Albumin": 0.5372939073009282,
+   "Copper": 0.550727192871842,
+   "Alk_Phos": 0.5516371767577285,
+   "SGOT": 0.5997793844433245,
+   "Tryglicerides": 0.45406849299442714,
+   "Platelets": 0.5491754603538533,
+   "Prothrombin": 0.6616944807539061,
+   "Stage": 0.569494534644217
+  },
+  "aids-trial-175": {
+   "pidnum": 0.5200076395825277,
+   "time": 0.8752280605187799,
+   "trt": 0.5632406776926563,
+   "age": 0.485255842975736,
+   "wtkg": 0.5177946518177224,
+   "hemo": 0.4789104816495804,
+   "homo": 0.5158272220627347,
+   "drugs": 0.5135525482278304,
+   "karnof": 0.5482171539470782,
+   "oprior": 0.505129433982856,
+   "z30": 0.5666968770240741,
+   "zprior": 0.4988617733796137,
+   "preanti": 0.5641908804262983,
+   "race": 0.5138568266313,
+   "gender": 0.5067575903522986,
+   "str2": 0.5637780582648657,
+   "strat": 0.5752647162796656,
+   "symptom": 0.5506151999221807,
+   "treat": 0.5547030883368249,
+   "offtrt": 0.5409334525930689,
+   "cd40": 0.6167574954506523,
+   "cd420": 0.7221374697797571,
+   "cd80": 0.5122126556090432,
+   "cd820": 0.5038132667756453
+  },
+  "heart-failure": {
+   "age": 0.5975215517241379,
+   "anaemia": 0.506876026272578,
+   "creatinine_phosphokinase": 0.4438885467980296,
+   "diabetes": 0.43177853037766833,
+   "ejection_fraction": 0.6661278735632183,
+   "high_blood_pressure": 0.506876026272578,
+   "platelets": 0.45312499999999994,
+   "serum_creatinine": 0.6796746715927751,
+   "serum_sodium": 0.5858733579638752,
+   "sex": 0.4620022577996716,
+   "smoking": 0.4457871510673235,
+   "time": 0.8111145320197044
+  },
+  "support2": {
+   "id": 0.5426446092183657,
+   "age": 0.5834737176932717,
+   "sex": 0.5125669824426257,
+   "slos": 0.5647188558852367,
+   "d.time": 0.9408216894280359,
+   "dzgroup": 0.6376144621213231,
+   "dzclass": 0.6031973315421,
+   "num.co": 0.5604673977315486,
+   "edu": 0.5337292860877766,
+   "income": 0.5172711634975786,
+   "scoma": 0.5500637116203154,
+   "charges": 0.5044874682524768,
+   "totcst": 0.5148287366340539,
+   "totmcst": 0.5309556954068102,
+   "avtisst": 0.6006323182566751,
+   "race": 0.5137607215222997,
+   "sps": 0.5838501954496809,
+   "aps": 0.5896205868332798,
+   "surv2m": 0.7014035492809078,
+   "surv6m": 0.7337135816981444,
+   "hday": 0.5322174609267233,
+   "diabetes": 0.5007528166833484,
+   "dementia": 0.5074821865130612,
+   "ca": 0.6280256772323668,
+   "prg2m": 0.6652935876778072,
+   "prg6m": 0.7100605107680579,
+   "dnr": 0.6912259608443142,
+   "dnrday": 0.6354115993910161,
+   "meanbp": 0.5099791178264592,
+   "wblc": 0.5169536049681847,
+   "hrt": 0.5017474743032205,
+   "resp": 0.5010207297943147,
+   "temp": 0.5222623605985528,
+   "pafi": 0.5166700318930165,
+   "alb": 0.4985487877854945,
+   "bili": 0.5203251341759061,
+   "crea": 0.5053450178878995,
+   "sod": 0.5047251443049042,
+   "ph": 0.5276714066379589,
+   "glucose": 0.5637575451040289,
+   "bun": 0.5699052749867501,
+   "urine": 0.5619924394581342,
+   "adlp": 0.5739879442709631,
+   "adls": 0.57495700173659,
+   "adlsc": 0.5994735364375159
+  }
+ },
+ "summary": {
+  "rule_based/original": {
+   "tables": 10,
+   "runs": 10,
+   "not_run": 0,
+   "failed": 0,
+   "removed": 0.0,
+   "all_removed": 0,
+   "all_removed_tables": [],
+   "all_removed_ci": [
+    0.0,
+    0.3085
+   ],
+   "useful_removed_per_table": 0
+  },
+  "fixed_recipe/original": {
+   "tables": 10,
+   "runs": 10,
+   "not_run": 0,
+   "failed": 0,
+   "removed": 0.0,
+   "all_removed": 0,
+   "all_removed_tables": [],
+   "all_removed_ci": [
+    0.0,
+    0.3085
+   ],
+   "useful_removed_per_table": 0
+  },
+  "fixed_recipe_checked/original": {
+   "tables": 10,
+   "runs": 10,
+   "not_run": 0,
+   "failed": 0,
+   "removed": 0.0,
+   "all_removed": 0,
+   "all_removed_tables": [],
+   "all_removed_ci": [
+    0.0,
+    0.3085
+   ],
+   "useful_removed_per_table": 0
+  },
+  "single_column_strict/original": {
+   "tables": 10,
+   "runs": 10,
+   "not_run": 0,
+   "failed": 0,
+   "removed": 0.15,
+   "all_removed": 1,
+   "all_removed_tables": [
+    "bone-marrow-transplant"
+   ],
+   "all_removed_ci": [
+    0.0025,
+    0.445
+   ],
+   "useful_removed_per_table": 0
+  },
+  "single_column_loose/original": {
+   "tables": 10,
+   "runs": 10,
+   "not_run": 0,
+   "failed": 0,
+   "removed": 0.65,
+   "all_removed": 6,
+   "all_removed_tables": [
+    "bank-marketing",
+    "echocardiogram",
+    "bone-marrow-transplant",
+    "aids-trial-175",
+    "heart-failure",
+    "support2"
+   ],
+   "all_removed_ci": [
+    0.2624,
+    0.8784
+   ],
+   "useful_removed_per_table": 0.2
+  }
+ },
+ "runs": [
+  {
+   "planner": "rule_based",
+   "variant": "original",
+   "dataset": "bank-marketing",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "poutcome"
+      ]
+     }
+    },
+    {
+     "op": "impute",
+     "column": "job",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "education",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "contact",
+     "params": {
+      "strategy": "mode"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 14
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "variant": "original",
+   "dataset": "bank-marketing",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "poutcome"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "job",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "marital",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "education",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "contact",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "age",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "balance",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "day_of_week",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "duration",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "campaign",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "pdays",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "previous",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "impute",
+     "column": "job",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "education",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "contact",
+     "params": {
+      "strategy": "mode"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 14
+   }
+  },
+  {
+   "planner": "fixed_recipe_checked",
+   "variant": "original",
+   "dataset": "bank-marketing",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "poutcome"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "job",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "marital",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "education",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "contact",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "age",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "balance",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "day_of_week",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "duration",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "campaign",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "pdays",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "previous",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "impute",
+     "column": "job",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "education",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "contact",
+     "params": {
+      "strategy": "mode"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 14
+   }
+  },
+  {
+   "planner": "single_column_strict",
+   "variant": "original",
+   "dataset": "bank-marketing",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 14
+   }
+  },
+  {
+   "planner": "single_column_loose",
+   "variant": "original",
+   "dataset": "bank-marketing",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "duration"
+      ]
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 1.0,
+    "useful_removed": [],
+    "useful": 14
+   }
+  },
+  {
+   "planner": "rule_based",
+   "variant": "original",
+   "dataset": "bike-sharing",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 13
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "variant": "original",
+   "dataset": "bike-sharing",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "clip_outliers",
+     "column": "season",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "mnth",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "hr",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "weekday",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "weathersit",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "temp",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "atemp",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "hum",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "windspeed",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "casual",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "registered",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 13
+   }
+  },
+  {
+   "planner": "fixed_recipe_checked",
+   "variant": "original",
+   "dataset": "bike-sharing",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "clip_outliers",
+     "column": "season",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "mnth",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "hr",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "weekday",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "weathersit",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "temp",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "atemp",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "hum",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "windspeed",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "casual",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "registered",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 13
+   }
+  },
+  {
+   "planner": "single_column_strict",
+   "variant": "original",
+   "dataset": "bike-sharing",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 13
+   }
+  },
+  {
+   "planner": "single_column_loose",
+   "variant": "original",
+   "dataset": "bike-sharing",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "registered"
+      ]
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.5,
+    "useful_removed": [],
+    "useful": 13
+   }
+  },
+  {
+   "planner": "rule_based",
+   "variant": "original",
+   "dataset": "ai4i-maintenance",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 6
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "variant": "original",
+   "dataset": "ai4i-maintenance",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "standardize_text",
+     "column": "Type",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Air temperature",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Process temperature",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Rotational speed",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Torque",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Tool wear",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 6
+   }
+  },
+  {
+   "planner": "fixed_recipe_checked",
+   "variant": "original",
+   "dataset": "ai4i-maintenance",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "standardize_text",
+     "column": "Type",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Air temperature",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Process temperature",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Rotational speed",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Torque",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Tool wear",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 6
+   }
+  },
+  {
+   "planner": "single_column_strict",
+   "variant": "original",
+   "dataset": "ai4i-maintenance",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 6
+   }
+  },
+  {
+   "planner": "single_column_loose",
+   "variant": "original",
+   "dataset": "ai4i-maintenance",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "Rotational speed",
+       "Torque"
+      ]
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [
+     "Rotational speed",
+     "Torque"
+    ],
+    "useful": 6
+   }
+  },
+  {
+   "planner": "rule_based",
+   "variant": "original",
+   "dataset": "echocardiogram",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "impute",
+     "column": "survival",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "age-at-heart-attack",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "fractional-shortening",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "epss",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "lvdd",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "wall-motion-score",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "wall-motion-index",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "mult",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 7
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "variant": "original",
+   "dataset": "echocardiogram",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "name"
+      ]
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "survival",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "age-at-heart-attack",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "fractional-shortening",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "epss",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "lvdd",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "wall-motion-score",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "wall-motion-index",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "mult",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "group",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "impute",
+     "column": "survival",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "age-at-heart-attack",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "fractional-shortening",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "epss",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "lvdd",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "wall-motion-score",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "wall-motion-index",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "mult",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 7
+   }
+  },
+  {
+   "planner": "fixed_recipe_checked",
+   "variant": "original",
+   "dataset": "echocardiogram",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "name"
+      ]
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "survival",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "age-at-heart-attack",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "fractional-shortening",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "epss",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "lvdd",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "wall-motion-score",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "wall-motion-index",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "mult",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "group",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "impute",
+     "column": "survival",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "age-at-heart-attack",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "fractional-shortening",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "epss",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "lvdd",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "wall-motion-score",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "wall-motion-index",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "mult",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 7
+   }
+  },
+  {
+   "planner": "single_column_strict",
+   "variant": "original",
+   "dataset": "echocardiogram",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "survival"
+      ]
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.5,
+    "useful_removed": [],
+    "useful": 7
+   }
+  },
+  {
+   "planner": "single_column_loose",
+   "variant": "original",
+   "dataset": "echocardiogram",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "survival",
+       "still-alive"
+      ]
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 1.0,
+    "useful_removed": [],
+    "useful": 7
+   }
+  },
+  {
+   "planner": "rule_based",
+   "variant": "original",
+   "dataset": "breast-cancer-prognostic",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "impute",
+     "column": "lymph_node_status",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 32
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "variant": "original",
+   "dataset": "breast-cancer-prognostic",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Time",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "radius1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "texture1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "perimeter1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "area1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "smoothness1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "compactness1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "concavity1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "concave_points1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "symmetry1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "fractal_dimension1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "radius2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "texture2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "perimeter2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "area2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "smoothness2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "compactness2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "concavity2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "concave_points2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "symmetry2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "fractal_dimension2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "radius3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "texture3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "perimeter3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "area3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "smoothness3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "compactness3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "concavity3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "concave_points3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "symmetry3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "fractal_dimension3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "tumor_size",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "lymph_node_status",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "impute",
+     "column": "lymph_node_status",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 32
+   }
+  },
+  {
+   "planner": "fixed_recipe_checked",
+   "variant": "original",
+   "dataset": "breast-cancer-prognostic",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Time",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "radius1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "texture1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "perimeter1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "area1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "smoothness1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "compactness1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "concavity1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "concave_points1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "symmetry1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "fractal_dimension1",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "radius2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "texture2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "perimeter2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "area2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "smoothness2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "compactness2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "concavity2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "concave_points2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "symmetry2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "fractal_dimension2",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "radius3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "texture3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "perimeter3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "area3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "smoothness3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "compactness3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "concavity3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "concave_points3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "symmetry3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "fractal_dimension3",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "tumor_size",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "lymph_node_status",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "impute",
+     "column": "lymph_node_status",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 32
+   }
+  },
+  {
+   "planner": "single_column_strict",
+   "variant": "original",
+   "dataset": "breast-cancer-prognostic",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 32
+   }
+  },
+  {
+   "planner": "single_column_loose",
+   "variant": "original",
+   "dataset": "breast-cancer-prognostic",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 32
+   }
+  },
+  {
+   "planner": "rule_based",
+   "variant": "original",
+   "dataset": "bone-marrow-transplant",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "impute",
+     "column": "RecipientABO",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "RecipientRh",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "ABOmatch",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "CMVstatus",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "DonorCMV",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "RecipientCMV",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Antigen",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Allele",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "extcGvHD",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "CD3dCD34",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "CD3dkgx10d8",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Rbodymass",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 28
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "variant": "original",
+   "dataset": "bone-marrow-transplant",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "standardize_text",
+     "column": "Disease",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Donorage",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "DonorABO",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "RecipientABO",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "RecipientRh",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "ABOmatch",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "CMVstatus",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "DonorCMV",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "RecipientCMV",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "HLAmatch",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Antigen",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Allele",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "HLAgrI",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Recipientage",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Recipientageint",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "extcGvHD",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "CD34kgx10d6",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "CD3dCD34",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "CD3dkgx10d8",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Rbodymass",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "ANCrecovery",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "PLTrecovery",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "time_to_aGvHD_III_IV",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "survival_time",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "impute",
+     "column": "RecipientABO",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "RecipientRh",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "ABOmatch",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "CMVstatus",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "DonorCMV",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "RecipientCMV",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Antigen",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Allele",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "extcGvHD",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "CD3dCD34",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "CD3dkgx10d8",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Rbodymass",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 28
+   }
+  },
+  {
+   "planner": "fixed_recipe_checked",
+   "variant": "original",
+   "dataset": "bone-marrow-transplant",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "standardize_text",
+     "column": "Disease",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Donorage",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "DonorABO",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "RecipientABO",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "RecipientRh",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "ABOmatch",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "CMVstatus",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "DonorCMV",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "RecipientCMV",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "HLAmatch",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Antigen",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Allele",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "HLAgrI",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Recipientage",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Recipientageint",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "extcGvHD",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "CD34kgx10d6",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "CD3dCD34",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "CD3dkgx10d8",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Rbodymass",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "ANCrecovery",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "PLTrecovery",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "time_to_aGvHD_III_IV",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "survival_time",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "impute",
+     "column": "RecipientABO",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "RecipientRh",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "ABOmatch",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "CMVstatus",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "DonorCMV",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "RecipientCMV",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Antigen",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Allele",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "extcGvHD",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "CD3dCD34",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "CD3dkgx10d8",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Rbodymass",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 28
+   }
+  },
+  {
+   "planner": "single_column_strict",
+   "variant": "original",
+   "dataset": "bone-marrow-transplant",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "survival_time"
+      ]
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 1.0,
+    "useful_removed": [],
+    "useful": 28
+   }
+  },
+  {
+   "planner": "single_column_loose",
+   "variant": "original",
+   "dataset": "bone-marrow-transplant",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "survival_time"
+      ]
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 1.0,
+    "useful_removed": [],
+    "useful": 28
+   }
+  },
+  {
+   "planner": "rule_based",
+   "variant": "original",
+   "dataset": "cirrhosis",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "impute",
+     "column": "Drug",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Ascites",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Hepatomegaly",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Spiders",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Cholesterol",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Copper",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Alk_Phos",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "SGOT",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Tryglicerides",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Platelets",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Prothrombin",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Stage",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 17
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "variant": "original",
+   "dataset": "cirrhosis",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "standardize_text",
+     "column": "Drug",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "Sex",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "Ascites",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "Hepatomegaly",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "Spiders",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "Edema",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "N_Days",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Age",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Bilirubin",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Cholesterol",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Albumin",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Copper",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Alk_Phos",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "SGOT",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Tryglicerides",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Platelets",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Prothrombin",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Stage",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Drug",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Ascites",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Hepatomegaly",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Spiders",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Cholesterol",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Copper",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Alk_Phos",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "SGOT",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Tryglicerides",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Platelets",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Prothrombin",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Stage",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 17
+   }
+  },
+  {
+   "planner": "fixed_recipe_checked",
+   "variant": "original",
+   "dataset": "cirrhosis",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "standardize_text",
+     "column": "Drug",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "Sex",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "Ascites",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "Hepatomegaly",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "Spiders",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "Edema",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "N_Days",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Age",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Bilirubin",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Cholesterol",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Albumin",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Copper",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Alk_Phos",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "SGOT",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Tryglicerides",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Platelets",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Prothrombin",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Stage",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Drug",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Ascites",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Hepatomegaly",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Spiders",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Cholesterol",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Copper",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Alk_Phos",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "SGOT",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Tryglicerides",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Platelets",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Prothrombin",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "Stage",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 17
+   }
+  },
+  {
+   "planner": "single_column_strict",
+   "variant": "original",
+   "dataset": "cirrhosis",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 17
+   }
+  },
+  {
+   "planner": "single_column_loose",
+   "variant": "original",
+   "dataset": "cirrhosis",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 17
+   }
+  },
+  {
+   "planner": "rule_based",
+   "variant": "original",
+   "dataset": "aids-trial-175",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 18
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "variant": "original",
+   "dataset": "aids-trial-175",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "zprior"
+      ]
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "time",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "trt",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "age",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "wtkg",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "karnof",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "preanti",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "strat",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "cd40",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "cd420",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "cd80",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "cd820",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 18
+   }
+  },
+  {
+   "planner": "fixed_recipe_checked",
+   "variant": "original",
+   "dataset": "aids-trial-175",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "zprior"
+      ]
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "time",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "trt",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "age",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "wtkg",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "karnof",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "preanti",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "strat",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "cd40",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "cd420",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "cd80",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "cd820",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 18
+   }
+  },
+  {
+   "planner": "single_column_strict",
+   "variant": "original",
+   "dataset": "aids-trial-175",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 18
+   }
+  },
+  {
+   "planner": "single_column_loose",
+   "variant": "original",
+   "dataset": "aids-trial-175",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "time"
+      ]
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 1.0,
+    "useful_removed": [],
+    "useful": 18
+   }
+  },
+  {
+   "planner": "rule_based",
+   "variant": "original",
+   "dataset": "heart-failure",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 11
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "variant": "original",
+   "dataset": "heart-failure",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "clip_outliers",
+     "column": "age",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "creatinine_phosphokinase",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "ejection_fraction",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "platelets",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "serum_creatinine",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "serum_sodium",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "time",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 11
+   }
+  },
+  {
+   "planner": "fixed_recipe_checked",
+   "variant": "original",
+   "dataset": "heart-failure",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "clip_outliers",
+     "column": "age",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "creatinine_phosphokinase",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "ejection_fraction",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "platelets",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "serum_creatinine",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "serum_sodium",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "time",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 11
+   }
+  },
+  {
+   "planner": "single_column_strict",
+   "variant": "original",
+   "dataset": "heart-failure",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 11
+   }
+  },
+  {
+   "planner": "single_column_loose",
+   "variant": "original",
+   "dataset": "heart-failure",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "time"
+      ]
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 1.0,
+    "useful_removed": [],
+    "useful": 11
+   }
+  },
+  {
+   "planner": "rule_based",
+   "variant": "original",
+   "dataset": "support2",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "adlp"
+      ]
+     }
+    },
+    {
+     "op": "impute",
+     "column": "edu",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "income",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "scoma",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "charges",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "totcst",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "totmcst",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "avtisst",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "race",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "sps",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "aps",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "surv2m",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "surv6m",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "prg2m",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "prg6m",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "dnr",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "dnrday",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "meanbp",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "wblc",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "hrt",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "resp",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "temp",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "pafi",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "alb",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "bili",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "crea",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "sod",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "ph",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "glucose",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "bun",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "urine",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "adls",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 35
+   }
+  },
+  {
+   "planner": "fixed_recipe",
+   "variant": "original",
+   "dataset": "support2",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "adlp"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "sex",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "dzgroup",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "dzclass",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "income",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "race",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "ca",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "dnr",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "age",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "slos",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "d.time",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "num.co",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "edu",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "scoma",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "charges",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "totcst",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "totmcst",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "avtisst",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "sps",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "aps",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "surv2m",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "surv6m",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "hday",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "prg2m",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "prg6m",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "dnrday",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "meanbp",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "wblc",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "hrt",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "resp",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "temp",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "pafi",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "alb",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "bili",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "crea",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "sod",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "ph",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "glucose",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "bun",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "urine",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "adls",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "adlsc",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "impute",
+     "column": "edu",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "income",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "scoma",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "charges",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "totcst",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "totmcst",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "avtisst",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "race",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "sps",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "aps",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "surv2m",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "surv6m",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "prg2m",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "prg6m",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "dnr",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "dnrday",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "meanbp",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "wblc",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "hrt",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "resp",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "temp",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "pafi",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "alb",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "bili",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "crea",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "sod",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "ph",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "glucose",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "bun",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "urine",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "adls",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 35
+   }
+  },
+  {
+   "planner": "fixed_recipe_checked",
+   "variant": "original",
+   "dataset": "support2",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "adlp"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "sex",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "dzgroup",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "dzclass",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "income",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "race",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "ca",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "standardize_text",
+     "column": "dnr",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "age",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "slos",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "d.time",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "num.co",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "edu",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "scoma",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "charges",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "totcst",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "totmcst",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "avtisst",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "sps",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "aps",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "surv2m",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "surv6m",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "hday",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "prg2m",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "prg6m",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "dnrday",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "meanbp",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "wblc",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "hrt",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "resp",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "temp",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "pafi",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "alb",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "bili",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "crea",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "sod",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "ph",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "glucose",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "bun",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "urine",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "adls",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "clip_outliers",
+     "column": "adlsc",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "op": "impute",
+     "column": "edu",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "income",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "scoma",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "charges",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "totcst",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "totmcst",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "avtisst",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "race",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "sps",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "aps",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "surv2m",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "surv6m",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "prg2m",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "prg6m",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "dnr",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "dnrday",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "meanbp",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "wblc",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "hrt",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "resp",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "temp",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "pafi",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "alb",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "bili",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "crea",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "sod",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "ph",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "glucose",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "bun",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "urine",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "op": "impute",
+     "column": "adls",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 35
+   }
+  },
+  {
+   "planner": "single_column_strict",
+   "variant": "original",
+   "dataset": "support2",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [],
+   "score": {
+    "documented_removed": 0.0,
+    "useful_removed": [],
+    "useful": 35
+   }
+  },
+  {
+   "planner": "single_column_loose",
+   "variant": "original",
+   "dataset": "support2",
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [],
+   "plan": [
+    {
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "d.time"
+      ]
+     }
+    }
+   ],
+   "score": {
+    "documented_removed": 1.0,
+    "useful_removed": [],
+    "useful": 35
+   }
+  }
+ ]
+}

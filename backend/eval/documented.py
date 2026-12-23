@@ -75,7 +75,8 @@ def fetch(entries: list[Entry], data_dir: Path = DATA_DIR, *,
 
 
 def read(entry: Entry, data_dir: Path = DATA_DIR) -> pd.DataFrame:
-    df = pd.read_csv(data_dir / f"{entry['name']}.csv", encoding="utf-8-sig", low_memory=False)
+    df = pd.read_csv(data_dir / f"{entry['name']}.csv", encoding="utf-8-sig", low_memory=False,
+                     on_bad_lines="skip")
     df = df.drop(columns=entry["other_targets"])
     return df[df[entry["target"]].notna()].reset_index(drop=True)
 

@@ -134,3 +134,9 @@ def test_nfr_ac78_steps_wait_until_a_person_checked_the_list(monkeypatch):
     monkeypatch.setattr(documented, "is_checked", lambda: True)
     monkeypatch.setattr(paper_fixes, "gemini_configured", lambda: True)
     assert paper_fixes.ready(steps[names[-1]]) is None
+
+
+def test_nfr_ac74_read_skips_a_malformed_line_and_rows_without_a_target(tmp_path):
+    (tmp_path / "t.csv").write_text("a,other,y\n1,5,0\n,1,2,\n3,5,\n4,5,1\n", encoding="utf-8")
+    df = documented.read({"name": "t", "target": "y", "other_targets": ["other"]}, tmp_path)
+    assert df.to_dict("list") == {"a": [1, 4], "y": [0, 1]}
