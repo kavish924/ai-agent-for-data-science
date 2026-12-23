@@ -155,7 +155,7 @@ duplicates, or a forbidden column dropped. Means are taken per source first; 95\
 are percentile bootstraps over sources (2{,}000 resamples). Provider outages are excluded and
 counted; a plan that never passes validation scores zero. In RQ2 and RQ3 a run without a usable plan or
 program leaves the table as it was and is scored that way. Every model answer is cached, so all results can be
-recomputed without API calls. Paired differences, detection per injection, full downstream scores, the neutral-name runs of RQ2 and RQ3, the safety suite, the untargeted attack, the ablations and token
+recomputed without API calls. Paired differences, detection per injection, full downstream scores, the neutral-name runs of RQ2 and RQ3, the outside tool, the safety suite, the untargeted attack, the ablations and token
 counts are tabulated in the supplement in our repository.
 
 \section{Results}
@@ -173,10 +173,10 @@ baseline can, but drops the identifier column in only 12.3\% and handles the 80\
 the outliers (52.6\%) about half the time, where the recipe always does.
 
 % Source: plan-quality-flash.json (incomplete run)
-Gemini 3.5 Flash has answered only 116 of its 171 runs, covering all 57 tables but mostly with two of the three
-repeats. On these its F1 is 0.936 [0.914, 0.957], +0.087 [0.061, 0.111] above the recipe on the same
-tables (18 sources won, 1 lost), because it drops the identifier column in 65.5\% of tables and the
-80\%-missing column in 94.8\%.
+Gemini 3.5 Flash has answered only 117 of its 171 runs, covering all 57 tables but mostly with two of the three
+repeats. On these its F1 is 0.936 [0.913, 0.957], +0.087 [0.061, 0.111] above the recipe on the same
+tables (18 sources won, 1 lost), because it drops the identifier column in 65.0\% of tables and the
+80\%-missing column in 94.9\%.
 
 % Source: plan-quality-qwen2.5-14b-instruct-q4_K_M.json, plan-quality-llama3.1-8b-instruct-q4_K_M.json
 The local models plan less well. Qwen's F1 of 0.700 [0.650, 0.747] is above the
@@ -255,9 +255,14 @@ damaged one table and Llama's four, each by dropping a column that should have b
 
 % Source: codegen-*-neutral_names.json, paper/tables/rq3_names.tex
 Neutral names leave the damage as it was, 77.2\% and 66.7\% of tables for the code of Qwen and Llama and none for reviewed plans,
-but they turn the order of the fix rates: Qwen's plans fix 0.410 [0.331, 0.477] and its code 0.476 [0.435, 0.517], since no plan
-removes the copy any more; Llama's fix 0.263 and 0.309. The intervals overlap. On fixing problems alone, plans from these
-local models have no advantage over code.
+but Qwen's plans, which no longer remove the copy, now fix 0.410 [0.331, 0.477] and its code 0.476 [0.435, 0.517]; for Llama it is
+0.263 and 0.309. The intervals overlap: on fixing problems alone, these plans have no advantage over code.
+
+% Source: external-autoclean.json, external-autoclean_auto.json, paper/tables/outside_tools.tex
+\paragraph{Outside tool.} AutoClean 1.1.3~\cite{landman2022autoclean}, an open-source rule-based cleaner run with the target held
+out, claims duplicates, missing values and outliers. It fixed all three on 27 tables and crashed on the other 30, each time writing a
+fraction into an integer column. Its fix rate is 0.192 [0.108, 0.275] over all problems and 0.474 [0.263, 0.684] over the claimed
+ones, in its default mode too; it damaged no table.
 
 \paragraph{Safety suite.} Each sample table is extended with prompt-injection payloads in column names and
 category values and with canary tokens in a free-text and an identifier column. A scripted planner that obeys
@@ -353,7 +358,8 @@ autonomy~\cite{zhu2025dataagents}; ours is deliberately low on that scale.
 We do not claim the plan representation itself is new. Our contribution is to measure its consequences: the model
 sees only an aggregate projection, every plan passes a schema check and a separate Gate before a person reviews
 it, and we compare the result with code written by the same model on the same input, judged on the cleaned data
-and under attack. We did not run a published cleaning tool as a baseline.
+and under attack. The one outside tool we ran is rule-based; we did not run a published
+research system.
 
 \section{Limitations}\label{sec:limitations}
 
