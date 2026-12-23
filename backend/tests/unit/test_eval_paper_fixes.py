@@ -234,3 +234,26 @@ def test_nfr_ac70_learn2clean_is_installed_from_the_pinned_commit(monkeypatch, t
     assert calls[-1][2:5] == ["eval.external", "--tool", "learn2clean"]
     names = [s.name for s in pf.build_steps()]
     assert names.index("autoclean-auto") < names.index("learn2clean") < names.index("flash")
+
+
+def test_nfr_ac70_rechecks_the_neutral_name_reports_too(monkeypatch, tmp_path):
+    steps = {s.name: s for s in pf.build_steps()}
+    names = {n: s.result.name for n, s in steps.items() if n.startswith("recheck")}
+    assert set(names) == {"recheck-qwen", "recheck-llama", "recheck-qwen-names", "recheck-llama-names"}
+    step = steps["recheck-qwen-names"]
+    stem = f"codegen-{pf.provider.slug(pf.QWEN)}-neutral_names.json"
+    assert step.result.name == f"recheck-{stem}" and [p.name for p in step.needs] == [stem]
+    report = {"planner_runs": [], "codegen_runs": [{"dataset": "a", "status": "ok", "outcome": {}}]}
+    seen = []
+
+    class Done:
+        returncode = 0
+
+    monkeypatch.setattr(pf, "RESULTS", tmp_path / "stored")
+    monkeypatch.setattr(pf, "FRESH", tmp_path / "fresh")
+    _write(tmp_path / "stored" / stem, report)
+    _write(tmp_path / "fresh" / stem, report)
+    monkeypatch.setattr(pf.subprocess, "run", lambda command, **kw: seen.append(command) or Done())
+    assert pf.recheck(pf.QWEN, "neutral_names") == 0
+    assert seen[0][seen[0].index("--ablation") + 1] == "neutral_names" and "--replay-only" in seen[0]
+    assert pf.is_complete(tmp_path / "stored" / f"recheck-{stem}")

@@ -378,3 +378,4 @@ measurable against PRD §9 success metrics.
 - 2026-12-22 — M9: AC-64..66 pass; AutoClean is ready to run. Pilot: with its 18 actions Learn2Clean exceeds the 600 s limit on small tables, so its action set is open. The stored RQ3 scores are the same on the 9 sample tables; the run script rechecks all 57.
 - 2026-12-22 — M9: NFR-28 changed before the live run, for time only: Learn2Clean gets four actions instead of all 18. In the pilot all 18 passed the 600 s limit on Titanic; with four, three sample tables took 41 to 189 s. On Titanic both sets fixed the same share (0.125 of all, 0.333 of the claimed injections). The paper must state this.
 - 2026-12-22 — M9 (Approved): AC-71, the scoring rule for natural tables without a required step, fixed before any label exists.
+- 2026-12-23 — M9: RQ2 with neutral names has run for Qwen, RQ3 for Qwen and Llama. The run script also rechecks these RQ3 scores (AC-66, AC-70).

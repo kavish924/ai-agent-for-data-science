@@ -95,6 +95,11 @@ def build_steps() -> list[Step]:
                ["-m", "eval.paper_fixes", "--recheck", model],
                RESULTS / f"recheck-codegen-{provider.slug(model)}.json")
           for short, model in (("qwen", QWEN), ("llama", LLAMA))),
+        *(Step(f"recheck-{short}-names", f"the same for {short.title()} with neutral names",
+               ["-m", "eval.paper_fixes", "--recheck", model, names],
+               RESULTS / f"recheck-codegen-{provider.slug(model)}-{names}.json",
+               needs=(RESULTS / f"codegen-{provider.slug(model)}-{names}.json",))
+          for short, model in (("qwen", QWEN), ("llama", LLAMA))),
         *(Step(tool.replace("_", "-"), f"outside tool {tool}", ["-m", "eval.paper_fixes", "--tool", tool],
                RESULTS / f"external-{tool}.json")
           for tool in TOOL_ENV),
@@ -137,11 +142,12 @@ def compare_scores(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
     return {"complete": not changed, "compared": len(a), "differences": changed}
 
 
-def recheck(model: str) -> int:
+def recheck(model: str, ablation: str | None = None) -> int:
     """Score the stored answers again, with no model, and compare with the stored result."""
-    name = f"codegen-{provider.slug(model)}.json"
-    code = subprocess.run([sys.executable, *_local("codegen", model, "--replay-only", "--out", str(FRESH))],
-                          cwd=BACKEND).returncode
+    name = f"codegen-{provider.slug(model)}{f'-{ablation}' if ablation else ''}.json"
+    more = ["--ablation", ablation] if ablation else []
+    code = subprocess.run([sys.executable, *_local("codegen", model, "--replay-only", "--out", str(FRESH),
+                                                   *more)], cwd=BACKEND).returncode
     if code or not (FRESH / name).exists():
         return code or 1
     old, new = (json.loads((d / name).read_text(encoding="utf-8")) for d in (RESULTS, FRESH))
@@ -283,11 +289,11 @@ def main(argv: list[str] | None = None) -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--list", action="store_true", help="show the steps and stop")
     parser.add_argument("--only", nargs="+", help="step names")
-    parser.add_argument("--recheck", metavar="MODEL", help=argparse.SUPPRESS)  # used by the steps
+    parser.add_argument("--recheck", nargs="+", metavar="MODEL", help=argparse.SUPPRESS)  # used by the steps
     parser.add_argument("--tool", choices=list(TOOL_ENV), help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.recheck:
-        return recheck(args.recheck)
+        return recheck(*args.recheck)
     if args.tool:
         return run_tool(args.tool)
     if hasattr(sys.stdout, "reconfigure"):
