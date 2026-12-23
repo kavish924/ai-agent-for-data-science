@@ -384,3 +384,4 @@ measurable against PRD §9 success metrics.
 - 2026-12-23 — M9: RQ2 with neutral names has run for Qwen, RQ3 for Qwen and Llama. The run script also rechecks these RQ3 scores (AC-66, AC-70).
 - 2026-12-23 — M9: AC-72. The gain in RQ2 disappears with neutral names, so the short table shows it.
 - 2026-12-23 — M9: AC-70. Learn2Clean's setup failed on the evaluation machine, which has Python 3.13; its pinned packages need 3.11. The run script now provides Python 3.11 inside `.eval-tools/` and saves the last lines of a failed setup. AC-64..66: AutoClean has run in both settings (30 of 57 tables crash in the tool); the recheck changed none of the 456 stored RQ3 scores.
+- 2026-12-23 — M9: AC-64..66: Learn2Clean has run on the evaluation machine (171 of 171 runs, fix rate 0.147 of all and 0.364 of the claimed injections, no damage). The paper states the reduced action list and the adapted reward.

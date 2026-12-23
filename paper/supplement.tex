@@ -14,10 +14,21 @@
 
 These tables hold the full numbers behind the paper: detection per injection (Table~\ref{tab:rq1_detection}), paired differences
 (Table~\ref{tab:rq1_paired}), downstream scores (Table~\ref{tab:rq2_downstream}), RQ2 and RQ3 with neutral
-column names (Tables~\ref{tab:rq2_names} and~\ref{tab:rq3_names}), the outside tool (Table~\ref{tab:outside_tools}), the untargeted attack
+column names (Tables~\ref{tab:rq2_names} and~\ref{tab:rq3_names}), the outside tools (Table~\ref{tab:outside_tools}), the untargeted attack
 (Table~\ref{tab:rq3_codegen_attack}), the safety suite (Table~\ref{tab:rq3_safety}), the ablations
 (Table~\ref{tab:rq5_ablations}) and token
 counts (Table~\ref{tab:rq6_cost}).
+
+\paragraph{How the outside tools were run.} Both received the features only; the target was put back afterwards, row by row. A crash or
+a run over 600\,s counts as a failure that leaves the table as it was. AutoClean ran with its cleaning steps only and in its automatic
+mode. Learn2Clean 2.0.0 (commit \texttt{d188fcb}) ran with the settings of its own tutorial on sequential cleaning (PPO, 5{,}000 steps) and
+three seeds. We changed two things. First, it had four actions: exact deduplication, mean imputation, most-frequent imputation and
+IQR outlier cleaning, which is the tutorial's list without scaling. With all 18 actions it exceeded 600\,s on the Titanic table in a pilot. Second,
+the tutorial's reward is written for Titanic. Ours keeps its formula and its depth-3 decision tree, but uses five-fold cross-validation instead
+of one split and $R^2$ for a numeric target, and returns the score itself, as the tool's interface documents, where the tutorial
+returns the change minus 0.005. In this reward a table with a missing value scores at most 0.2 and a complete one at least 0.5, and the
+model's score is multiplied by the square root of the share of rows kept. Imputing thus pays at once, while removing rows, duplicates
+included, costs reward. The learned order removed duplicates in 12 of 171 runs and cleaned outliers in 5.
 
 \input{tables/rq1_detection}
 \input{tables/rq1_paired}
