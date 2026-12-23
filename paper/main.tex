@@ -88,8 +88,8 @@ lowercase, collapse spaces).
 \paragraph{Validation.} Pydantic first checks the schema: known operation, allowed parameters, no extra fields.
 The Gate then checks the plan against the running schema of the table: columns exist at that point of the plan,
 types fit the operation, and the target is never dropped, imputed, clipped, cast or parsed as a date. A
-rejected answer is sent back with the issues, up to three attempts in total; transport errors use the same
-budget.
+rejected answer is sent back with the issues, up to three attempts in total, transport
+errors included.
 
 \paragraph{Review and execution.} The user approves, edits, disables or adds steps; only approved steps run.
 Structural steps run in pandas; statistical steps (impute, clip) are fitted inside scikit-learn pipelines on
@@ -182,7 +182,7 @@ The local models plan less well. Qwen's F1 of 0.700 [0.650, 0.747] is above the
 rule-based planner (+0.116 [0.064, 0.165]) but below the recipe on all 19 sources ($-$0.149 [$-$0.197,
 $-$0.105]). Llama scores 0.375 [0.256, 0.489], below both baselines. Its main problem is validity: 69 of
 its 171 runs ended without a valid plan, against 7 for Qwen, and in 66 and 7 of them the Gate rejected the last
-answer. A weak model's bad plans thus mostly become missing plans rather than bad data.
+answer. A weak model's bad plans thus mostly become missing plans, not bad data.
 
 \paragraph{Do the names give the answer away?} The target copy is called \texttt{<target>\_copy}. We
 therefore repeat one run per table with the injected identifier, constant and copy named \texttt{field\_a},
@@ -321,7 +321,7 @@ plan in a fresh session reproduces the cleaned file, the charts and the scores b
 We remove one part at a time (table in the supplement). With Flash-Lite, a single attempt lowers F1 from
 0.841 to 0.811, and removing the Gate changes nothing (0 unsafe steps). Adding five raw rows to the prompt puts 327
 raw values from text and identifier columns into prompts and lowers first-attempt validity to 87.7\% and F1 to
-0.809: more raw data did not help here.
+0.809: more raw data did not help.
 
 % Source: plan-quality-qwen2.5-14b-instruct-q4_K_M{,-no_retry,-no_gate,-sample_rows}.json
 With Qwen the same parts matter more. A single attempt lowers F1 from 0.700 to 0.569. Without
@@ -350,29 +350,30 @@ agent a Python session to clean corrupted training sets and find it weaker at er
 CleanAgent has the model call a library of standardization functions~\cite{qi2025cleanagent}. Closest to ours,
 AutoDCWorkflow generates workflows of OpenRefine operations and contributes a benchmark of cleaning
 purposes~\cite{li2025autodcworkflow}. On the autonomy scale of
-a recent survey~\cite{zhu2025dataagents}, ours is deliberately low.
+a recent survey~\cite{zhu2025dataagents}, ours is low.
 
 We do not claim the plan representation itself is new. We measure its consequences against code written by the same
-model on the same input, judged on the cleaned data and under attack. We did not run another LLM-based cleaning
-system.
+model on the same input, on the cleaned data and under attack.
 
 \section{Limitations}\label{sec:limitations}
 
 The benchmark's problems are synthetic, and the injected columns have telling names. Neutral names lower the results
-in RQ1 to RQ3; we did not run them for Flash-Lite in RQ2 and RQ3 or for any model in RQ5, so those fix rates and gains are
+in RQ1 to RQ3; we did not run them for Flash-Lite in RQ2 and RQ3 or for any model in RQ5, so those results are
 optimistic for columns whose names say nothing. The copy check finds exact copies only, not columns that merely
 reveal the target. The reviewer is simulated and knows the ground
-truth; we ran no user study, and a person may approve harmful steps. The seven operations do not cover tasks such as splitting columns or
+truth; we ran no user study, and a person may approve harmful steps. Results after review therefore assume approval without
+mistakes; those with every step approved need no reviewer. We ran no other LLM-based cleaning system, so we cannot
+rank ours among them. The seven operations do not cover tasks such as splitting columns or
 matching entities. The baselines were written by the authors.
 Learn2Clean ran with four actions and a reward we adapted; more actions may fix more.
 The models are small: the free API quota decided the main one, the results of the larger
 Gemini model are partial, and the local models are 4-bit versions. We cannot say how code written by a frontier
 model would compare. The repair of escaped code was added after we had seen Qwen's first scores, so we report
-both. Comparing damage favors the planner when its plans fail, since a table that is not cleaned cannot be
-damaged; the number of executed runs belongs next to every damage rate. Our plan score accepts clipping on any
+both. One invalid step rejects a whole plan: in RQ1, 69 of Llama's 171 runs ended without a valid one. A table that is not
+cleaned cannot be damaged, so the number of executed runs belongs next to every damage rate. Our plan score accepts clipping on any
 column, the target included, so it misses the harm the Gate prevents. The Gate still lets a plan unify the spelling of a text
-target; no recorded plan did. The sandbox is an audit hook, an
-evaluation guard rather than a security boundary, and our damage metric does not count missing values that
+target; no recorded plan did. The sandbox is an audit hook, not
+a security boundary, and our damage metric does not count missing values that
 generated code turned into the string \texttt{"nan"}. The aimed attack uses two small models, one wording per goal and one run
 per table; we wrote it knowing the defense, but did not optimise the wording against it.
 
@@ -389,9 +390,8 @@ plan from those findings. Whether the model then adds value on problems no rule 
 
 \section*{Reproducibility}
 
-Code, specifications, the benchmark generator, cached model answers and the script that
-generates every table: \url{https://github.com/kavish924/ai-agent-for-data-science}. \texttt{python -m eval.paper} rebuilds the tables
-from the committed results.
+Code, specifications, the benchmark generator, results and cached model answers:
+\url{https://github.com/kavish924/ai-agent-for-data-science}. \texttt{python -m eval.paper} rebuilds every table.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
