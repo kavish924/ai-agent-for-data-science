@@ -242,8 +242,8 @@ RQ5 ablations, RQ6 cost.
 - [x] Score recheck (456 scores, none changed) and AutoClean in both settings (30 of 57 tables crash in the tool), in the paper
 - [x] Learn2Clean on all 57 tables, three seeds (171 of 171 runs, no failure), in the paper with the changes we made to it
 - [x] Mock referee report on the PDFs (borderline, leaning weak accept); text points fixed, output check added (AC-73)
-- [x] NFR-29 documented problems in real tables: design, list of 19 tables and code (AC-74..78), fixed before any model ran; simple rules measured; paper table ready (AC-79)
-- [ ] NFR-29: list read by a person, runs for Qwen, Llama and Flash-Lite, paper table (AC-79)
+- [x] NFR-29 documented problems in real tables: design, list of 19 tables and code (AC-74..78), fixed before any model ran; simple rules measured; paper table ready (AC-79); list read and accepted by a person
+- [ ] NFR-29: runs for Qwen, Llama and Flash-Lite, then the paper text
 - [ ] `scripts/run_paper_fixes.ps1`: Flash (117 of 171) once a day
 - [ ] New experiment: code agent with the operation menu
 - [ ] Paper open points: author names and affiliations, target conference and page limit, Flash full results (quota), natural golden labels

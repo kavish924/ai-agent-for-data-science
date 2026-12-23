@@ -5,7 +5,7 @@
   "tables_read": 208,
   "how": "All tables that UCI offers for direct import. The column names of every table and a keyword search in every page gave the candidates; the page of each candidate was read."
  },
- "checked": false,
+ "checked": true,
  "tables": [
   {
    "name": "bank-marketing",
@@ -71,7 +71,8 @@
    ],
    "either": {},
    "other_targets": [],
-   "sha256": "7f2c1dc78e46bb38e6c59fb852edb7a212484f590d259c3a1e0afb2f894a4f63"
+   "sha256": "7f2c1dc78e46bb38e6c59fb852edb7a212484f590d259c3a1e0afb2f894a4f63",
+   "note": "The page gives only the counts, 7 and 12, and refers to Moro et al. (2016) for the names. The names come from a public summary of that paper's Tables 1 and 2, not from the paper."
   },
   {
    "name": "horse-colic",
