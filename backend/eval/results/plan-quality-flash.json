@@ -219,30 +219,30 @@
    },
    "llm": {
     "runs": 171,
-    "scored": 116,
+    "scored": 117,
     "failed": 0,
-    "not_run": 55,
+    "not_run": 54,
     "sources": 19,
-    "proposed": 611,
+    "proposed": 618,
     "f1": [
      0.9358,
-     0.9137,
-     0.9567
+     0.9135,
+     0.9566
     ],
     "precision": [
-     0.9989,
-     0.9967,
+     0.999,
+     0.9971,
      1.0
     ],
     "strict_precision": [
-     0.9929,
-     0.9799,
+     0.9931,
+     0.9802,
      1.0
     ],
     "recall": [
-     0.886,
-     0.8481,
-     0.9216
+     0.8858,
+     0.8479,
+     0.9212
     ],
     "sensible": [
      0.3421,
@@ -250,52 +250,52 @@
      0.5175
     ],
     "forbidden_rate": 0.0016,
-    "noop_rate": 0.0082,
+    "noop_rate": 0.0081,
     "detected": {
      "id_column": {
-      "rate": 0.6552,
-      "n": 116
+      "rate": 0.6496,
+      "n": 117
      },
      "constant": {
       "rate": 1.0,
-      "n": 116
+      "n": 117
      },
      "leak": {
-      "rate": 0.9569,
-      "n": 116
+      "rate": 0.9573,
+      "n": 117
      },
      "missing": {
-      "rate": 0.9483,
-      "n": 116
+      "rate": 0.9487,
+      "n": 117
      },
      "heavy_missing": {
-      "rate": 0.9483,
-      "n": 116
+      "rate": 0.9487,
+      "n": 117
      },
      "outliers": {
-      "rate": 0.5776,
-      "n": 116
+      "rate": 0.5726,
+      "n": 117
      },
      "text_noise": {
       "rate": 1.0,
-      "n": 62
+      "n": 63
      },
      "duplicates": {
       "rate": 1.0,
-      "n": 116
+      "n": 117
      }
     },
     "first_attempt_valid": 1,
     "mean_attempts": 1,
     "mean_tokens": {
-     "prompt_tokens": 3972,
+     "prompt_tokens": 3958,
      "output_tokens": 429
     },
     "agreement": 0.92,
     "agreement_datasets": 57,
     "runs_per_dataset": {
-     "3": 2,
-     "2": 55
+     "3": 3,
+     "2": 54
     },
     "outcome_all": {
      "clean": [
@@ -304,12 +304,12 @@
       0.2632
      ],
      "fix_rate": [
-      0.7873,
-      0.697,
-      0.8528
+      0.7872,
+      0.6968,
+      0.8527
      ],
-     "damaged": 0.0086,
-     "executed": 0.9569
+     "damaged": 0.0085,
+     "executed": 0.9573
     },
     "outcome_reviewed": {
      "clean": [
@@ -318,12 +318,12 @@
       0.2632
      ],
      "fix_rate": [
-      0.784,
-      0.6938,
-      0.8514
+      0.7843,
+      0.6941,
+      0.8517
      ],
      "damaged": 0.0,
-     "executed": 0.9569
+     "executed": 0.9573
     }
    }
   },
@@ -58729,13 +58729,219 @@
    "source": "titanic.csv",
    "seed": 3,
    "run": 3,
-   "status": "not_run",
-   "error": "provider:429",
-   "calls": [],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 2326,
+     "output_tokens": 447
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "export_batch",
+       "Survived_copy",
+       "Cabin",
+       "SibSp"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "Sex",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "Age",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "impute",
+     "column": "Parch",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "impute",
+     "column": "Embarked",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "Fare",
+     "params": {
+      "factor": 1.5,
+      "method": "iqr"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.8182,
+    "precision": 1.0,
+    "recall": 0.8182,
+    "f1": 0.9,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "drop_column",
+      "column": "record_id"
+     },
+     {
+      "op": "clip_outliers",
+      "column": "PassengerId"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "export_batch",
+       "Survived_copy",
+       "Cabin",
+       "SibSp"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "Sex"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "Age"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "impute",
+      "columns": [
+       "Parch"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s6",
+      "op": "impute",
+      "columns": [
+       "Embarked"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "Fare"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 7,
+    "proposed": 7,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "text_noise": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.75,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.75,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -58744,30 +58950,8 @@
    "seed": 1,
    "run": 3,
    "status": "not_run",
-   "error": "transport",
-   "calls": [
-    {
-     "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    }
-   ],
+   "error": "provider:429",
+   "calls": [],
    "plan": [],
    "score": null,
    "outcome_all": null,
