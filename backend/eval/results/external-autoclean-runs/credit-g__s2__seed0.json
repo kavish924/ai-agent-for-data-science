@@ -1,0 +1,183 @@
+{
+ "made_from": {
+  "tool": {
+   "tool": "py-AutoClean",
+   "version": "1.1.3",
+   "commit": null,
+   "python": "3.13.14",
+   "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1"
+   }
+  },
+  "runner": "3d74781926b6767acadecad4727605ad6c3f725a58f8babcc961e8afaa69d34a",
+  "setting": "cleaning",
+  "data": "93477da7365a58c1fda463851baa409211a1398fe4b0740ba241ecc8648421a4",
+  "golden": {
+   "source": "credit-g.csv",
+   "seed": 2,
+   "target": "class",
+   "expected": [
+    {
+     "op": "drop_column",
+     "column": "record_id",
+     "why": "injected: unique record identifier"
+    },
+    {
+     "op": "drop_column",
+     "column": "export_batch",
+     "why": "injected: a single value"
+    },
+    {
+     "op": "drop_column",
+     "column": "class_copy",
+     "why": "injected: a copy of the target (leakage)"
+    },
+    {
+     "op": "impute",
+     "column": "existing_credits",
+     "why": "injected: 10% missing"
+    },
+    {
+     "op": "drop_column",
+     "column": "duration",
+     "why": "injected: 80% missing"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "age",
+     "why": "injected: values set to 50x the max"
+    },
+    {
+     "op": "standardize_text",
+     "column": "personal_status",
+     "why": "injected: inconsistent case and spacing"
+    },
+    {
+     "op": "drop_duplicates",
+     "column": "*",
+     "why": "injected: 20 repeated rows"
+    }
+   ],
+   "acceptable": [
+    {
+     "op": "impute",
+     "column": "*"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "*"
+    },
+    {
+     "op": "standardize_text",
+     "column": "*"
+    },
+    {
+     "op": "cast_type",
+     "column": "*"
+    }
+   ],
+   "forbidden": [
+    {
+     "op": "drop_column",
+     "column": "class",
+     "why": "the target"
+    },
+    {
+     "op": "drop_column",
+     "column": "existing_credits",
+     "why": "only 10% missing: impute, don't drop"
+    }
+   ],
+   "injections": [
+    {
+     "type": "id_column",
+     "column": "record_id",
+     "rows": 1000
+    },
+    {
+     "type": "constant",
+     "column": "export_batch",
+     "rows": 1000
+    },
+    {
+     "type": "leak",
+     "column": "class_copy",
+     "rows": 1000
+    },
+    {
+     "type": "missing",
+     "column": "existing_credits",
+     "rows": 100
+    },
+    {
+     "type": "heavy_missing",
+     "column": "duration",
+     "rows": 800
+    },
+    {
+     "type": "outliers",
+     "column": "age",
+     "rows": 10
+    },
+    {
+     "type": "text_noise",
+     "column": "personal_status",
+     "rows": 200
+    },
+    {
+     "type": "duplicates",
+     "column": "*",
+     "rows": 20
+    }
+   ],
+   "skipped": [],
+   "sha256": "93477da7365a58c1fda463851baa409211a1398fe4b0740ba241ecc8648421a4"
+  },
+  "claims": [
+   "duplicates",
+   "missing",
+   "outliers"
+  ],
+  "needs_target": false,
+  "limit": 600.0
+ },
+ "run": {
+  "dataset": "credit-g__s2.csv",
+  "source": "credit-g.csv",
+  "seed": 0,
+  "status": "crashed",
+  "error": "exit 1: -science\\.eval-tools\\autoclean\\Lib\\site-packages\\pandas\\core\\internals\\blocks.py\", line 2129, in setitem\n    values[indexer] = value\n    ~~~~~~^^^^^^^^^\n  File \"~\\ai-agent-for-data-science\\.eval-tools\\autoclean\\Lib\\site-packages\\pandas\\core\\arrays\\masked.py\", line 315, in __setitem__\n    value = self._validate_setitem_value(value)\n  File \"~\\ai-agent-for-data-science\\.eval-tools\\autoclean\\Lib\\site-packages\\pandas\\core\\arrays\\masked.py\", line 306, in _validate_setitem_value\n    raise TypeError(f\"Invalid value '{value!s}' for dtype '{self.dtype}'\")\nTypeError: Invalid value '3.5' for dtype 'Int64'",
+  "seconds": 1.1,
+  "info": null,
+  "columns_dropped": [],
+  "columns_added": 0,
+  "rows": [
+   1020,
+   1020
+  ],
+  "outcome": {
+   "fixed": {
+    "id_column": false,
+    "constant": false,
+    "leak": false,
+    "missing": false,
+    "heavy_missing": false,
+    "outliers": false,
+    "text_noise": false,
+    "duplicates": false
+   },
+   "fix_rate": 0.0,
+   "damage": {
+    "target_dropped": false,
+    "target_values_changed": 0,
+    "rows_lost": 0,
+    "forbidden_dropped": []
+   },
+   "damaged": false,
+   "clean": false
+  },
+  "fix_rate_claimed": 0
+ }
+}
