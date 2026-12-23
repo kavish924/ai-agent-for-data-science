@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -203,37 +204,72 @@ def test_nfr_ac70_tool_environment_stays_in_the_project_and_out_of_git():
     assert names.index("rq3-names-llama") < names.index("autoclean") < names.index("flash")
 
 
-def test_nfr_ac70_failed_tool_setup_starts_no_run(monkeypatch, tmp_path):
+def _tool_setup(monkeypatch, tmp_path, version, fails=None):
+    """run_tool with recorded commands; the command that contains `fails` ends with exit code 1."""
     calls = []
 
-    class Failed:
-        returncode = 1
+    def fake(command, env=None):
+        calls.append((command, env or {}))
+        folder = tmp_path / "tools" / "learn2clean-py311"
+        folder.mkdir(parents=True, exist_ok=True)
+        bad = fails is not None and fails in command
+        return (1, f"{Path.home()}/x: No matching distribution found for torch") if bad else (0, "")
 
     monkeypatch.setattr(pf, "TOOLS_DIR", tmp_path / "tools")
-    monkeypatch.setattr(pf.subprocess, "run", lambda command, **kw: calls.append(command) or Failed())
-    assert pf.run_tool("autoclean") != 0
-    assert len(calls) == 1 and "eval.external" not in calls[0]
+    monkeypatch.setattr(pf, "RESULTS", tmp_path)
+    monkeypatch.setattr(pf, "PYTHON_VERSION", version)
+    monkeypatch.setattr(pf, "logged", fake)
+    return calls
+
+
+def test_nfr_ac70_failed_tool_setup_starts_no_run(monkeypatch, tmp_path):
+    calls = _tool_setup(monkeypatch, tmp_path, (3, 11), fails="-r")
+    assert pf.run_tool("learn2clean") == 1
+    assert len(calls) == 2 and not any("eval.external" in c for c, _ in calls)
+    note = (tmp_path / "setup-failed-learn2clean.txt").read_text(encoding="utf-8")
+    assert "requirements-learn2clean.txt" in note and "No matching distribution found for torch" in note
+    assert str(Path.home()) not in note
+    _tool_setup(monkeypatch, tmp_path, (3, 11))
+    assert pf.run_tool("learn2clean") == 0
+    assert not (tmp_path / "setup-failed-learn2clean.txt").exists()
 
 
 def test_nfr_ac70_learn2clean_is_installed_from_the_pinned_commit(monkeypatch, tmp_path):
-    calls = []
-
-    class Done:
-        returncode = 0
-
-    def fake_run(command, **kw):
-        calls.append(command)
-        (tmp_path / "tools" / "learn2clean").mkdir(parents=True, exist_ok=True)
-        return Done()
-
-    monkeypatch.setattr(pf, "TOOLS_DIR", tmp_path / "tools")
-    monkeypatch.setattr(pf.subprocess, "run", fake_run)
+    calls = _tool_setup(monkeypatch, tmp_path, (3, 11))
     assert pf.run_tool("learn2clean") == 0
-    assert calls[2][-2:] == ["--no-deps", pf.LEARN2CLEAN]
+    commands = [c for c, _ in calls]
+    assert commands[0] == [sys.executable, "-m", "venv", str(tmp_path / "tools" / "learn2clean-py311")]
+    assert commands[2][-2:] == ["--no-deps", pf.LEARN2CLEAN]
     assert pf.LEARN2CLEAN.endswith("@d188fcb990f246b39b2fba3eea8ab6528b14e2f1")
-    assert calls[-1][2:5] == ["eval.external", "--tool", "learn2clean"]
+    assert commands[-1][2:5] == ["eval.external", "--tool", "learn2clean"]
     names = [s.name for s in pf.build_steps()]
     assert names.index("autoclean-auto") < names.index("learn2clean") < names.index("flash")
+
+
+def test_nfr_ac70_learn2clean_gets_python_311_inside_the_project(monkeypatch, tmp_path):
+    calls = _tool_setup(monkeypatch, tmp_path, (3, 13))
+    assert pf.run_tool("learn2clean") == 0
+    command, env = next((c, e) for c, e in calls if "--python" in c and "venv" in c)
+    assert command[command.index("--python") + 1] == "3.11"
+    tools = str(tmp_path / "tools")
+    assert command[-1] == str(tmp_path / "tools" / "learn2clean-py311")
+    assert all(env[k].startswith(tools) for k in ("UV_PYTHON_INSTALL_DIR", "UV_CACHE_DIR"))
+    assert env["UV_PYTHON_INSTALL_BIN"] == env["UV_PYTHON_INSTALL_REGISTRY"] == "0"
+    assert not any(c[:3] == [sys.executable, "-m", "venv"] and c[3].endswith("py311") for c, _ in calls)
+
+
+def test_nfr_ac70_autoclean_keeps_its_environment(monkeypatch, tmp_path):
+    calls = _tool_setup(monkeypatch, tmp_path, (3, 13))
+    (tmp_path / "tools" / "autoclean").mkdir(parents=True)
+    assert pf.run_tool("autoclean") == 0
+    assert calls[0][0] == [sys.executable, "-m", "venv", str(tmp_path / "tools" / "autoclean")]
+
+
+def test_nfr_ac70_logged_shows_and_keeps_the_last_lines(capfd):
+    script = "import sys; print('a'); print('b', file=sys.stderr); sys.exit(3)"
+    code, tail = pf.logged([sys.executable, "-c", script])
+    assert code == 3 and {"a", "b"} <= set(tail.split())
+    assert "b" in capfd.readouterr().out
 
 
 def test_nfr_ac70_rechecks_the_neutral_name_reports_too(monkeypatch, tmp_path):

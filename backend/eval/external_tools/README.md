@@ -2,7 +2,10 @@
 
 Each tool gets a Python environment of its own, outside the project, so its packages never enter the app.
 `python -m eval.paper_fixes` (the run script) does the setup and all runs by itself, in `.eval-tools/`.
-The commands are for PowerShell. Run them from the `backend` folder. Both tools need Python 3.11 (64 bit).
+The commands are for PowerShell. Run them from the `backend` folder. Learn2Clean needs Python 3.11 (64 bit): its pinned
+numpy and torch have no packages for newer versions. AutoClean also runs on 3.13. Without Python 3.11 the run
+script downloads it into `.eval-tools/` (with uv; PATH and the Windows registry stay as they are). If a setup
+fails, its last lines are in `eval/results/setup-failed-<tool>.txt`.
 
 ## AutoClean 1.1.3
 

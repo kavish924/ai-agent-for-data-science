@@ -383,3 +383,4 @@ measurable against PRD §9 success metrics.
 - 2026-12-22 — M9 (Approved): AC-71, the scoring rule for natural tables without a required step, fixed before any label exists.
 - 2026-12-23 — M9: RQ2 with neutral names has run for Qwen, RQ3 for Qwen and Llama. The run script also rechecks these RQ3 scores (AC-66, AC-70).
 - 2026-12-23 — M9: AC-72. The gain in RQ2 disappears with neutral names, so the short table shows it.
+- 2026-12-23 — M9: AC-70. Learn2Clean's setup failed on the evaluation machine, which has Python 3.13; its pinned packages need 3.11. The run script now provides Python 3.11 inside `.eval-tools/` and saves the last lines of a failed setup. AC-64..66: AutoClean has run in both settings (30 of 57 tables crash in the tool); the recheck changed none of the 456 stored RQ3 scores.

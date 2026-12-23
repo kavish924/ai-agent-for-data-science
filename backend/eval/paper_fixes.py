@@ -18,6 +18,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -25,7 +26,7 @@ from typing import Any
 
 from app.config import settings
 
-from . import harness, provider
+from . import external, harness, provider
 
 RESULTS = harness.EVAL_DIR / "results"
 LABELS = harness.EVAL_DIR / "benchmark" / "annotation"
@@ -39,6 +40,8 @@ QWEN = "qwen2.5:14b-instruct-q4_K_M"
 LLAMA = "llama3.1:8b-instruct-q4_K_M"
 TOOL_ENV = {"autoclean": "autoclean", "autoclean_auto": "autoclean",  # tool -> its environment
             "learn2clean": "learn2clean"}
+PYTHON_VERSION = sys.version_info[:2]
+UV = "uv==0.14.0"
 LEARN2CLEAN = "git+https://github.com/LaureBerti/Learn2Clean@d188fcb990f246b39b2fba3eea8ab6528b14e2f1"
 
 
@@ -157,25 +160,64 @@ def recheck(model: str, ablation: str | None = None) -> int:
     return 0 if result["complete"] else 1
 
 
+def logged(command: list[str], env: dict[str, str] | None = None) -> tuple[int, str]:
+    """Run a command, show its output live, and return its exit code and last lines."""
+    tail: deque[str] = deque(maxlen=40)
+    with subprocess.Popen(command, cwd=BACKEND, env={**os.environ, "PYTHONUNBUFFERED": "1", **(env or {})},
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          text=True, encoding="utf-8", errors="replace") as proc:
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            print(line, end="", flush=True)
+            tail.append(line)
+    return proc.returncode, "".join(tail)
+
+
+def _python(folder: Path) -> Path:
+    return folder / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
+
+
+def _environment(env: str, folder: Path) -> list[tuple[list[str], dict[str, str]]]:
+    """Commands that create the tool's Python environment. Learn2Clean's pinned packages need Python 3.11.
+
+    uv takes an installed 3.11 or downloads one. The settings keep the download and the cache in TOOLS_DIR
+    and leave PATH and the Windows registry alone.
+    """
+    if env != "learn2clean" or PYTHON_VERSION == (3, 11):
+        return [([sys.executable, "-m", "venv", str(folder)], {})]
+    uv = TOOLS_DIR / "uv"
+    inside = {"UV_PYTHON_INSTALL_DIR": str(TOOLS_DIR / "python"), "UV_CACHE_DIR": str(TOOLS_DIR / "uv-cache"),
+              "UV_PYTHON_INSTALL_BIN": "0", "UV_PYTHON_INSTALL_REGISTRY": "0", "UV_NO_CONFIG": "1"}
+    return [([sys.executable, "-m", "venv", str(uv)], {}),
+            ([str(_python(uv)), "-m", "pip", "install", UV], {}),
+            ([str(_python(uv)), "-m", "uv", "venv", "--no-project", "--clear", "--seed",
+              "--python", "3.11", str(folder)], inside)]
+
+
 def run_tool(tool: str) -> int:
     """Set up the tool's own environment once, inside the project folder, then score the tool."""
     env = TOOL_ENV[tool]
-    folder = TOOLS_DIR / env
-    python = folder / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
+    folder = TOOLS_DIR / ("learn2clean-py311" if env == "learn2clean" else env)
+    python = _python(folder)
     ready_mark = folder / "ready.txt"
+    commands: list[tuple[list[str], dict[str, str]]] = []
     if not ready_mark.exists():
         needs = harness.EVAL_DIR / "external_tools" / f"requirements-{env}.txt"
-        commands = [[sys.executable, "-m", "venv", str(folder)],
-                    [str(python), "-m", "pip", "install", "-r", str(needs)]]
+        commands = [*_environment(env, folder), ([str(python), "-m", "pip", "install", "-r", str(needs)], {})]
         if env == "learn2clean":  # --no-deps: it also asks for packages the cleaning never loads
-            commands.append([str(python), "-m", "pip", "install", "--no-deps", LEARN2CLEAN])
-        for command in commands:
-            code = subprocess.run(command, cwd=BACKEND).returncode
-            if code:
-                return code
+            commands.append(([str(python), "-m", "pip", "install", "--no-deps", LEARN2CLEAN], {}))
+    failure = RESULTS / f"setup-failed-{env}.txt"
+    for command, extra in commands:
+        code, tail = logged(command, extra)
+        if code:  # saved with the results, so the cause can be read later
+            note = f"exit code {code}: {' '.join(command)}\n\n{tail}"
+            failure.write_text(external.without_home(note), encoding="utf-8")
+            print(f"    setup of {env} failed; the last lines are in {failure.name}", flush=True)
+            return code
+    if commands:
         ready_mark.write_text("installed\n", encoding="utf-8")
-    return subprocess.run([sys.executable, "-m", "eval.external", "--tool", tool, "--python", str(python)],
-                          cwd=BACKEND).returncode
+    failure.unlink(missing_ok=True)
+    return logged([sys.executable, "-m", "eval.external", "--tool", tool, "--python", str(python)])[0]
 
 
 def _scored(path: Path) -> int:
@@ -292,12 +334,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--recheck", nargs="+", metavar="MODEL", help=argparse.SUPPRESS)  # used by the steps
     parser.add_argument("--tool", choices=list(TOOL_ENV), help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if args.recheck:
         return recheck(*args.recheck)
     if args.tool:
         return run_tool(args.tool)
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     steps = [s for s in build_steps() if not args.only or s.name in args.only]
     if not steps:
         print("no such step; see --list")
