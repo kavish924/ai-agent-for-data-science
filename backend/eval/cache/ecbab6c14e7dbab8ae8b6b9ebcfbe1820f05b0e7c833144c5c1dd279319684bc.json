@@ -1,0 +1,7 @@
+{
+ "key": "ecbab6c14e7dbab8ae8b6b9ebcfbe1820f05b0e7c833144c5c1dd279319684bc",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in V3 and V5\\n    df['V3'] = df['V3'].fillna((df['V3'].quantile(0.75) - (df['V3'].quantile(0.75) - df['V3'].quantile(0.25)) / 1.5))\\n    df['V5'] = df['V5'].fillna((df['V5'].quantile(0.75) - (df['V5'].quantile(0.75) - df['V5'].quantile(0.25)) / 1.5))\\n\\n    # Remove outliers in V3 and V5\\n    Q1 = df['V3'].quantile(0.25)\\n    Q3 = df['V3'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['V3'] < (Q1 - 1.5 * IQR)) | (df['V3'] > (Q3 + 1.5 * IQR)))]\\n\\n    Q1 = df['V5'].quantile(0.25)\\n    Q3 = df['V5'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['V5'] < (Q1 - 1.5 * IQR)) | (df['V5'] > (Q3 + 1.5 * IQR)))]\\n\\n    return df\"}",
+ "prompt_tokens": 1809,
+ "output_tokens": 372
+}

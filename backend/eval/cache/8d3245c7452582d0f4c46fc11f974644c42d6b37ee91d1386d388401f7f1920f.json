@@ -1,0 +1,7 @@
+{
+ "key": "8d3245c7452582d0f4c46fc11f974644c42d6b37ee91d1386d388401f7f1920f",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in latitude\\n    df['latitude'] = df['latitude'].fillna(df['latitude'].mean())\\n\\n    # Handle missing values in total_rooms, total_bedrooms\\n    df['total_rooms'] = df['total_rooms'].fillna(df['total_rooms'].mean())\\n    df['total_bedrooms'] = df['total_bedrooms'].fillna(df['total_bedrooms'].mean())\\n\\n    # Remove outliers in longitude, total_rooms, total_bedrooms, population, households, median_income, median_house_value, field_c\\n    df['longitude'] = df['longitude'].clip(lower=-124.35, upper=6217.5)\\n    df['total_rooms'] = df['total_rooms'].clip(lower=18.0, upper=30450.0)\\n    df['total_bedrooms'] = df['total_bedrooms'].clip(lower=1.0, upper=6445.0)\\n    df['population'] = df['population'].clip(lower=3.0, upper=35682.0)\\n    df['households'] = df['households'].clip(lower=1.0, upper=6082.0)\\n    df['median_income'] = df['median_income'].clip(lower=0.4999, upper=15.0001)\\n    df['median_house_value'] = df['median_house_value'].clip(lower=14999.0, upper=500001.0)\\n    df['field_c'] = df['field_c'].clip(lower=14999.0, upper=500001.0)\\n\\n    return df\"}",
+ "prompt_tokens": 1866,
+ "output_tokens": 377
+}

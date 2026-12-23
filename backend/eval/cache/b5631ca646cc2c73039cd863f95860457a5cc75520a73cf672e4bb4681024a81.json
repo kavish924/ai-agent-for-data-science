@@ -1,0 +1,7 @@
+{
+ "key": "b5631ca646cc2c73039cd863f95860457a5cc75520a73cf672e4bb4681024a81",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\n  \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'Dependents'\\n    dependents_mean = df['Dependents'].mean()\\n    df['Dependents'] = df['Dependents'].fillna(dependents_mean)\\n\\n    # Handle missing values in 'SeniorCitizen'\\n    senior_citizen_mean = df['SeniorCitizen'].mean()\\n    df['SeniorCitizen'] = df['SeniorCitizen'].fillna(senior_citizen_mean)\\n\\n    # Handle outliers in 'SeniorCitizen'\\n    q1, q3 = np.percentile(df['SeniorCitizen'], [25, 75])\\n    iqr = q3 - q1\\n    lower_bound = q1 - (iqr * 1.5)\\n    upper_bound = q3 + (iqr * 1.5)\\n    df['SeniorCitizen'] = np.where((df['SeniorCitizen'] < lower_bound) | (df['SeniorCitizen'] > upper_bound), np.nan, df['SeniorCitizen'])\\n\\n    # Handle outliers in 'tenure'\\n    q1, q3 = np.percentile(df['tenure'], [25, 75])\\n    iqr = q3 - q1\\n    lower_bound = q1 - (iqr * 1.5)\\n    upper_bound = q3 + (iqr * 1.5)\\n    df['tenure'] = np.where((df['tenure'] < lower_bound) | (df['tenure'] > upper_bound), np.nan, df['tenure'])\\n\\n    # Handle unparseable values in 'TotalCharges'\\n    df['TotalCharges'] = df['TotalCharges'].replace({11: np.nan})\\n\\n    return df\"\n}",
+ "prompt_tokens": 2963,
+ "output_tokens": 421
+}

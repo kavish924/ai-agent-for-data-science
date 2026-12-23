@@ -1,0 +1,7 @@
+{
+ "key": "812ed84c8d3035c98d5706bf986fc398434692591b4e45475443542fccd95491",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Handle missing values in 'Mitoses'\\n    df['Mitoses'] = df['Mitoses'].fillna(df['Mitoses'].mean())\\n    # Handle outliers in 'Marginal_Adhesion', 'Single_Epi_Cell_Size', 'Bland_Chromatin', 'Normal_Nucleoli', 'Mitoses'\\n    df['Marginal_Adhesion'] = np.where(df['Marginal_Adhesion'] > df['Marginal_Adhesion'].quantile(0.75) * 1.5, df['Marginal_Adhesion'].quantile(0.75) * 1.5, df['Marginal_Adhesion'])\\n    df['Single_Epi_Cell_Size'] = np.where(df['Single_Epi_Cell_Size'] > df['Single_Epi_Cell_Size'].quantile(0.75) * 1.5, df['Single_Epi_Cell_Size'].quantile(0.75) * 1.5, df['Single_Epi_Cell_Size'])\\n    df['Bland_Chromatin'] = np.where(df['Bland_Chromatin'] > df['Bland_Chromatin'].quantile(0.75) * 1.5, df['Bland_Chromatin'].quantile(0.75) * 1.5, df['Bland_Chromatin'])\\n    df['Normal_Nucleoli'] = np.where(df['Normal_Nucleoli'] > df['Normal_Nucleoli'].quantile(0.75) * 1.5, df['Normal_Nucleoli'].quantile(0.75) * 1.5, df['Normal_Nucleoli'])\\n    df['Mitoses'] = np.where(df['Mitoses'] > df['Mitoses'].quantile(0.75) * 1.5, df['Mitoses'].quantile(0.75) * 1.5, df['Mitoses'])\\n    return df\"}",
+ "prompt_tokens": 1657,
+ "output_tokens": 434
+}

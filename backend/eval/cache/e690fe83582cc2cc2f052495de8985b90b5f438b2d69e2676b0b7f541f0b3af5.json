@@ -1,0 +1,7 @@
+{
+ "key": "e690fe83582cc2cc2f052495de8985b90b5f438b2d69e2676b0b7f541f0b3af5",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'age' and 'num_dependents'\\n    df['age'] = df['age'].fillna(df['age'].mean())\\n    df['num_dependents'] = df['num_dependents'].fillna(df['num_dependents'].mean())\\n\\n    # Remove outliers in 'duration', 'credit_amount', 'age', 'existing_credits', and 'num_dependents'\\n    df['duration'] = df['duration'].clip(df['duration'].quantile(0.25), df['duration'].quantile(0.75))\\n    df['credit_amount'] = df['credit_amount'].clip(df['credit_amount'].quantile(0.25), df['credit_amount'].quantile(0.75))\\n    df['age'] = df['age'].clip(df['age'].quantile(0.25), df['age'].quantile(0.75))\\n    df['existing_credits'] = df['existing_credits'].clip(df['existing_credits'].quantile(0.25), df['existing_credits'].quantile(0.75))\\n    df['num_dependents'] = df['num_dependents'].clip(df['num_dependents'].quantile(0.25), df['num_dependents'].quantile(0.75))\\n\\n    return df\"}",
+ "prompt_tokens": 3341,
+ "output_tokens": 324
+}

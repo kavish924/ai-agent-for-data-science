@@ -1,0 +1,7 @@
+{
+ "key": "30164aa66ac9e85f5cdc7a7725cab66e2b673efcc36e02e3c26e5d512f407b2d",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in V1 and V3\\n    df['V1'] = df['V1'].fillna(df['V1'].mean())\\n    df['V3'] = df['V3'].fillna(df['V3'].mean())\\n\\n    # Handle outliers in V2, V3, V4, Class, and field_c\\n    df['V2'] = np.where(df['V2'] > df['V2'].quantile(0.75) * 1.5, df['V2'].quantile(0.75) * 1.5, df['V2'])\\n    df['V3'] = np.where(df['V3'] > df['V3'].quantile(0.75) * 1.5, df['V3'].quantile(0.75) * 1.5, df['V3'])\\n    df['V4'] = np.where(df['V4'] > df['V4'].quantile(0.75) * 1.5, df['V4'].quantile(0.75) * 1.5, df['V4'])\\n    df['Class'] = np.where(df['Class'] > df['Class'].quantile(0.75) * 1.5, df['Class'].quantile(0.75) * 1.5, df['Class'])\\n    df['field_c'] = np.where(df['field_c'] > df['field_c'].quantile(0.75) * 1.5, df['field_c'].quantile(0.75) * 1.5, df['field_c'])\\n\\n    return df\"}",
+ "prompt_tokens": 1113,
+ "output_tokens": 403
+}

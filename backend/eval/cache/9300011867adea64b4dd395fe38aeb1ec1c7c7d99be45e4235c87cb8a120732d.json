@@ -1,0 +1,7 @@
+{
+ "key": "9300011867adea64b4dd395fe38aeb1ec1c7c7d99be45e4235c87cb8a120732d",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'weekday' column\\n    df['weekday'] = df['weekday'].fillna((df['weekday'].mean()))\\n\\n    # Handle missing values in 'temp' column\\n    df['temp'] = df['temp'].fillna((df['temp'].mean()))\\n\\n    # Remove outliers in 'humidity' column\\n    Q1 = df['humidity'].quantile(0.25)\\n    Q3 = df['humidity'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['humidity'] < (Q1 - 1.5 * IQR)) | (df['humidity'] > (Q3 + 1.5 * IQR)))]\\n\\n    # Remove outliers in 'windspeed' column\\n    Q1 = df['windspeed'].quantile(0.25)\\n    Q3 = df['windspeed'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['windspeed'] < (Q1 - 1.5 * IQR)) | (df['windspeed'] > (Q3 + 1.5 * IQR)))]\\n\\n    # Remove outliers in 'count' column\\n    Q1 = df['count'].quantile(0.25)\\n    Q3 = df['count'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['count'] < (Q1 - 1.5 * IQR)) | (df['count'] > (Q3 + 1.5 * IQR)))]\\n\\n    # Handle missing values in 'field_c' column\\n    df['field_c'] = df['field_c'].fillna((df['field_c'].mean()))\\n\\n    return df\"}",
+ "prompt_tokens": 2079,
+ "output_tokens": 447
+}

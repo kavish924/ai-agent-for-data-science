@@ -1,0 +1,7 @@
+{
+ "key": "2b36bfc16105c41c803e8aa0d3da3d5b2414c2f2cbcd91057687bef7f2a99a87",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Remove rows with null values in 'latitude', 'housing_median_age', 'total_bedrooms'\\n    df = df.dropna(subset=['latitude', 'housing_median_age', 'total_bedrooms'])\\n\\n    # Remove outliers in 'total_rooms', 'total_bedrooms', 'population', 'households', 'median_income', 'median_house_value', 'field_c'\\n    for col in ['total_rooms', 'total_bedrooms', 'population', 'households', 'median_income', 'median_house_value', 'field_c']:\\n        Q1 = df[col].quantile(0.25)\\n        Q3 = df[col].quantile(0.75)\\n        IQR = Q3 - Q1\\n        df = df[~((df[col] < (Q1 - 1.5 * IQR)) | (df[col] > (Q3 + 1.5 * IQR)))]\\n\\n    return df\"}",
+ "prompt_tokens": 1862,
+ "output_tokens": 241
+}

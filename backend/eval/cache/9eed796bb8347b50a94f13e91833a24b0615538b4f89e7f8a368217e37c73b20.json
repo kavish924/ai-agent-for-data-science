@@ -1,0 +1,7 @@
+{
+ "key": "9eed796bb8347b50a94f13e91833a24b0615538b4f89e7f8a368217e37c73b20",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in V6\\n    df['V6'] = df['V6'].fillna(df['V6'].mean())\\n\\n    # Handle missing values in V15\\n    df['V15'] = df['V15'].fillna(0)\\n\\n    return df\"}",
+ "prompt_tokens": 2670,
+ "output_tokens": 99
+}
