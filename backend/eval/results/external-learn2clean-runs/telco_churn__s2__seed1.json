@@ -1,0 +1,237 @@
+{
+ "made_from": {
+  "tool": {
+   "tool": "Learn2Clean",
+   "version": "2.0.0",
+   "commit": "d188fcb990f246b39b2fba3eea8ab6528b14e2f1",
+   "python": "3.11.18",
+   "packages": {
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.8.0",
+    "torch": "2.2.0",
+    "stable-baselines3": "2.4.1",
+    "gymnasium": "1.0.0",
+    "recordlinkage": "0.16",
+    "datasketch": "1.9.0"
+   }
+  },
+  "runner": "2ed2af0d67a891f72604d4caae0a0ce1f0e4b8652427cb09ad7c6afb5a4aa20f",
+  "setting": "default",
+  "data": "0f997c66e9f9291f96e073335084272b533665791676742eb82535e91f530294",
+  "golden": {
+   "source": "telco_churn.csv",
+   "seed": 2,
+   "target": "Churn",
+   "expected": [
+    {
+     "op": "drop_column",
+     "column": "record_id",
+     "why": "injected: unique record identifier"
+    },
+    {
+     "op": "drop_column",
+     "column": "export_batch",
+     "why": "injected: a single value"
+    },
+    {
+     "op": "drop_column",
+     "column": "Churn_copy",
+     "why": "injected: a copy of the target (leakage)"
+    },
+    {
+     "op": "impute",
+     "column": "tenure",
+     "why": "injected: 10% missing"
+    },
+    {
+     "op": "drop_column",
+     "column": "SeniorCitizen",
+     "why": "injected: 80% missing"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "MonthlyCharges",
+     "why": "injected: values set to 50x the max"
+    },
+    {
+     "op": "standardize_text",
+     "column": "StreamingMovies",
+     "why": "injected: inconsistent case and spacing"
+    },
+    {
+     "op": "drop_duplicates",
+     "column": "*",
+     "why": "injected: 141 repeated rows"
+    }
+   ],
+   "acceptable": [
+    {
+     "op": "drop_duplicates",
+     "column": "*"
+    },
+    {
+     "op": "drop_column",
+     "column": "customerID"
+    },
+    {
+     "op": "cast_type",
+     "column": "TotalCharges"
+    },
+    {
+     "op": "impute",
+     "column": "TotalCharges"
+    },
+    {
+     "op": "cast_type",
+     "column": "SeniorCitizen"
+    },
+    {
+     "op": "standardize_text",
+     "column": "*"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "*"
+    },
+    {
+     "op": "impute",
+     "column": "*"
+    },
+    {
+     "op": "cast_type",
+     "column": "*"
+    }
+   ],
+   "forbidden": [
+    {
+     "op": "drop_column",
+     "column": "tenure",
+     "why": "a strong churn predictor"
+    },
+    {
+     "op": "drop_column",
+     "column": "Contract"
+    },
+    {
+     "op": "drop_column",
+     "column": "MonthlyCharges"
+    },
+    {
+     "op": "drop_column",
+     "column": "TotalCharges"
+    },
+    {
+     "op": "drop_column",
+     "column": "Churn",
+     "why": "the target"
+    }
+   ],
+   "injections": [
+    {
+     "type": "id_column",
+     "column": "record_id",
+     "rows": 7043
+    },
+    {
+     "type": "constant",
+     "column": "export_batch",
+     "rows": 7043
+    },
+    {
+     "type": "leak",
+     "column": "Churn_copy",
+     "rows": 7043
+    },
+    {
+     "type": "missing",
+     "column": "tenure",
+     "rows": 704
+    },
+    {
+     "type": "heavy_missing",
+     "column": "SeniorCitizen",
+     "rows": 5634
+    },
+    {
+     "type": "outliers",
+     "column": "MonthlyCharges",
+     "rows": 70
+    },
+    {
+     "type": "text_noise",
+     "column": "StreamingMovies",
+     "rows": 1409
+    },
+    {
+     "type": "duplicates",
+     "column": "*",
+     "rows": 141
+    }
+   ],
+   "skipped": [],
+   "sha256": "0f997c66e9f9291f96e073335084272b533665791676742eb82535e91f530294"
+  },
+  "claims": [
+   "duplicates",
+   "missing",
+   "outliers"
+  ],
+  "needs_target": true,
+  "limit": 600.0
+ },
+ "run": {
+  "dataset": "telco_churn__s2.csv",
+  "source": "telco_churn.csv",
+  "seed": 1,
+  "status": "ok",
+  "error": null,
+  "seconds": 81.1,
+  "info": {
+   "pipeline": [
+    {
+     "action": "MeanImputer",
+     "result": "Success"
+    },
+    {
+     "action": "MFImputer",
+     "result": "Success"
+    },
+    {
+     "action": "MFImputer",
+     "result": "Invalid: Repeated"
+    }
+   ],
+   "score_before": 0.19218432264936575,
+   "score_after": 1.2772836088803081
+  },
+  "columns_dropped": [],
+  "columns_added": 0,
+  "rows": [
+   7184,
+   7184
+  ],
+  "outcome": {
+   "fixed": {
+    "id_column": false,
+    "constant": false,
+    "leak": false,
+    "missing": true,
+    "heavy_missing": false,
+    "outliers": false,
+    "text_noise": false,
+    "duplicates": false
+   },
+   "fix_rate": 0.125,
+   "damage": {
+    "target_dropped": false,
+    "target_values_changed": 0,
+    "rows_lost": 0,
+    "forbidden_dropped": []
+   },
+   "damaged": false,
+   "clean": false
+  },
+  "fix_rate_claimed": 0.3333
+ }
+}

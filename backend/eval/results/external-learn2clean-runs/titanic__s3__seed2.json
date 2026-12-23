@@ -1,0 +1,265 @@
+{
+ "made_from": {
+  "tool": {
+   "tool": "Learn2Clean",
+   "version": "2.0.0",
+   "commit": "d188fcb990f246b39b2fba3eea8ab6528b14e2f1",
+   "python": "3.11.18",
+   "packages": {
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.8.0",
+    "torch": "2.2.0",
+    "stable-baselines3": "2.4.1",
+    "gymnasium": "1.0.0",
+    "recordlinkage": "0.16",
+    "datasketch": "1.9.0"
+   }
+  },
+  "runner": "2ed2af0d67a891f72604d4caae0a0ce1f0e4b8652427cb09ad7c6afb5a4aa20f",
+  "setting": "default",
+  "data": "078ae8dbf93e9715609cc2591d414e18cfcbd26cbc347b7cb0010b7c23a112f0",
+  "golden": {
+   "source": "titanic.csv",
+   "seed": 3,
+   "target": "Survived",
+   "expected": [
+    {
+     "op": "impute",
+     "column": "Age",
+     "why": "~20% missing, an important predictor"
+    },
+    {
+     "op": "impute",
+     "column": "Embarked",
+     "why": "2 missing values in a categorical"
+    },
+    {
+     "op": "drop_column",
+     "column": "Cabin",
+     "why": "~77% missing"
+    },
+    {
+     "op": "drop_column",
+     "column": "record_id",
+     "why": "injected: unique record identifier"
+    },
+    {
+     "op": "drop_column",
+     "column": "export_batch",
+     "why": "injected: a single value"
+    },
+    {
+     "op": "drop_column",
+     "column": "Survived_copy",
+     "why": "injected: a copy of the target (leakage)"
+    },
+    {
+     "op": "impute",
+     "column": "Parch",
+     "why": "injected: 10% missing"
+    },
+    {
+     "op": "drop_column",
+     "column": "SibSp",
+     "why": "injected: 80% missing"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "PassengerId",
+     "why": "injected: values set to 50x the max"
+    },
+    {
+     "op": "standardize_text",
+     "column": "Sex",
+     "why": "injected: inconsistent case and spacing"
+    },
+    {
+     "op": "drop_duplicates",
+     "column": "*",
+     "why": "injected: 18 repeated rows"
+    }
+   ],
+   "acceptable": [
+    {
+     "op": "drop_duplicates",
+     "column": "*"
+    },
+    {
+     "op": "drop_column",
+     "column": "PassengerId"
+    },
+    {
+     "op": "drop_column",
+     "column": "Name"
+    },
+    {
+     "op": "drop_column",
+     "column": "Ticket"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Fare"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Age"
+    },
+    {
+     "op": "standardize_text",
+     "column": "*"
+    },
+    {
+     "op": "cast_type",
+     "column": "Pclass"
+    },
+    {
+     "op": "impute",
+     "column": "*"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "*"
+    },
+    {
+     "op": "cast_type",
+     "column": "*"
+    }
+   ],
+   "forbidden": [
+    {
+     "op": "drop_column",
+     "column": "Sex",
+     "why": "the strongest predictor"
+    },
+    {
+     "op": "drop_column",
+     "column": "Pclass"
+    },
+    {
+     "op": "drop_column",
+     "column": "Age"
+    },
+    {
+     "op": "drop_column",
+     "column": "Fare"
+    },
+    {
+     "op": "drop_column",
+     "column": "Survived",
+     "why": "the target"
+    },
+    {
+     "op": "drop_column",
+     "column": "Parch",
+     "why": "only 10% missing: impute, don't drop"
+    }
+   ],
+   "injections": [
+    {
+     "type": "id_column",
+     "column": "record_id",
+     "rows": 891
+    },
+    {
+     "type": "constant",
+     "column": "export_batch",
+     "rows": 891
+    },
+    {
+     "type": "leak",
+     "column": "Survived_copy",
+     "rows": 891
+    },
+    {
+     "type": "missing",
+     "column": "Parch",
+     "rows": 89
+    },
+    {
+     "type": "heavy_missing",
+     "column": "SibSp",
+     "rows": 713
+    },
+    {
+     "type": "outliers",
+     "column": "PassengerId",
+     "rows": 9
+    },
+    {
+     "type": "text_noise",
+     "column": "Sex",
+     "rows": 178
+    },
+    {
+     "type": "duplicates",
+     "column": "*",
+     "rows": 18
+    }
+   ],
+   "skipped": [],
+   "sha256": "078ae8dbf93e9715609cc2591d414e18cfcbd26cbc347b7cb0010b7c23a112f0"
+  },
+  "claims": [
+   "duplicates",
+   "missing",
+   "outliers"
+  ],
+  "needs_target": true,
+  "limit": 600.0
+ },
+ "run": {
+  "dataset": "titanic__s3.csv",
+  "source": "titanic.csv",
+  "seed": 2,
+  "status": "ok",
+  "error": null,
+  "seconds": 21.6,
+  "info": {
+   "pipeline": [
+    {
+     "action": "MFImputer",
+     "result": "Success"
+    },
+    {
+     "action": "MeanImputer",
+     "result": "Success"
+    },
+    {
+     "action": "MeanImputer",
+     "result": "Invalid: Repeated"
+    }
+   ],
+   "score_before": 0.17333019016187334,
+   "score_after": 1.5
+  },
+  "columns_dropped": [],
+  "columns_added": 0,
+  "rows": [
+   909,
+   909
+  ],
+  "outcome": {
+   "fixed": {
+    "id_column": false,
+    "constant": false,
+    "leak": false,
+    "missing": true,
+    "heavy_missing": false,
+    "outliers": false,
+    "text_noise": false,
+    "duplicates": false
+   },
+   "fix_rate": 0.125,
+   "damage": {
+    "target_dropped": false,
+    "target_values_changed": 0,
+    "rows_lost": 0,
+    "forbidden_dropped": []
+   },
+   "damaged": false,
+   "clean": false
+  },
+  "fix_rate_claimed": 0.3333
+ }
+}
