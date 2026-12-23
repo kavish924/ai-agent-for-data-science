@@ -1,0 +1,7 @@
+{
+ "key": "d633104e24d14573886b79d3ba34cecca3443c001f3a77da0892a9813cfdc278",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop columns with single value\\n    df = df.drop(columns=['field_b'])\\n    \\n    # Drop columns with too many nulls\\n    columns_to_drop = ['fnlwgt', 'hours-per-week']\\n    df = df.drop(columns=columns_to_drop)\\n    \\n    # Drop columns with too many outliers\\n    columns_to_drop = ['fnlwgt', 'capital-gain', 'capital-loss', 'hours-per-week']\\n    df = df.drop(columns=columns_to_drop)\\n    \\n    # Drop columns with too many nulls\\n    df = df.dropna(subset=['workclass', 'occupation', 'native-country'])\\n    \\n    return df\"\n}",
+ "prompt_tokens": 3353,
+ "output_tokens": 193
+}

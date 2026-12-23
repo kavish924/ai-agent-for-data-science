@@ -1,0 +1,7 @@
+{
+ "key": "b8a735de11cf934906677a54dfd67346507f4f52a715f832662ddf33eb1fa452",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['field_b'])\\\\n\\\\n    # Drop columns with too many nulls\\\\n    columns_to_drop = ['Marginal_Adhesion']\\\\n    df = df.drop(columns=columns_to_drop)\\\\n\\\\n    # Drop outliers in specified columns\\\\n    columns_with_outliers = ['Marginal_Adhesion', 'Single_Epi_Cell_Size', 'Bland_Chromatin', 'Normal_Nucleoli', 'Mitoses']\\\\n    for column in columns_with_outliers:\\\\n        q1 = df[column].quantile(0.25)\\\\n        q3 = df[column].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n        df = df[(df[column] >= lower_bound) & (df[column] <= upper_bound)]\\\\n\\\\n    # Drop nulls in columns with few nulls\\\\n    columns_with_few_nulls = ['Cell_Shape_Uniformity', 'Bare_Nuclei']\\\\n    for column in columns_with_few_nulls:\\\\n        df = df.dropna(subset=[column])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1740,
+ "output_tokens": 334
+}

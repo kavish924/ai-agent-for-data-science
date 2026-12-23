@@ -1,0 +1,7 @@
+{
+ "key": "60189b7e3891d3d1316e0446368b581138db4fd259ffbef912780d56fe3861e4",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['field_b'])\\\\n\\\\n    # Drop columns with too many nulls\\\\n    df = df.drop(columns=['insu', 'mass'])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1637,
+ "output_tokens": 99
+}

@@ -1,0 +1,7 @@
+{
+ "key": "77258ec61458355c36968a85fce91fe4c9022f147c660856cc7d65246c206910",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['field_b'])\\\\n\\\\n    # Standardize 'Sex' column values\\\\n    df['Sex'] = df['Sex'].str.lower().str.strip()\\\\n\\\\n    # Fill missing values in 'Embarked' with the most frequent value\\\\n    df['Embarked'] = df['Embarked'].fillna(df['Embarked'].mode()[0])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1842,
+ "output_tokens": 145
+}

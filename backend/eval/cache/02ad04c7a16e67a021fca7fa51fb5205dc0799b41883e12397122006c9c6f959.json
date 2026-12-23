@@ -1,0 +1,7 @@
+{
+ "key": "02ad04c7a16e67a021fca7fa51fb5205dc0799b41883e12397122006c9c6f959",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single value column\\n    df = df.drop(columns=['field_b'])\\n    \\n    # Drop columns with too many nulls\\n    df = df.drop(columns=['insu'])\\n    \\n    # Drop outliers\\n    for col in ['preg', 'plas', 'pres', 'skin', 'insu', 'mass', 'pedi', 'age']:\\n        q1 = df[col].quantile(0.25)\\n        q3 = df[col].quantile(0.75)\\n        iqr = q3 - q1\\n        lower_bound = q1 - 1.5 * iqr\\n        upper_bound = q3 + 1.5 * iqr\\n        df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\n    \\n    return df\"\n}",
+ "prompt_tokens": 1611,
+ "output_tokens": 227
+}

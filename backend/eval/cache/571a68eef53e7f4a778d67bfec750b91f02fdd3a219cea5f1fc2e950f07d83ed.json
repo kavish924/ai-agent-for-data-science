@@ -1,0 +1,7 @@
+{
+ "key": "571a68eef53e7f4a778d67bfec750b91f02fdd3a219cea5f1fc2e950f07d83ed",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop columns with single value\\n    df = df.drop(columns=['field_b'])\\n    \\n    # Drop columns with high percentage of null values\\n    df = df.drop(columns=['sqft_basement'])\\n    \\n    # Fill null values in 'sqft_above' with the mean\\n    df['sqft_above'].fillna(df['sqft_above'].mean(), inplace=True)\\n    \\n    # Drop outliers in 'price'\\n    Q1 = df['price'].quantile(0.25)\\n    Q3 = df['price'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[(df['price'] >= Q1 - 1.5 * IQR) & (df['price'] <= Q3 + 1.5 * IQR)]\\n    \\n    return df\"\n}",
+ "prompt_tokens": 3024,
+ "output_tokens": 231
+}

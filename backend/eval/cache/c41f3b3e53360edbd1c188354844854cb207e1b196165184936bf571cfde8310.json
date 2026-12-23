@@ -1,0 +1,7 @@
+{
+ "key": "c41f3b3e53360edbd1c188354844854cb207e1b196165184936bf571cfde8310",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['field_b'])\\\\n\\\\n    # Drop columns with high percentage of null values\\\\n    columns_to_drop = ['V22', 'V27']\\\\n    df = df.drop(columns=columns_to_drop)\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 4347,
+ "output_tokens": 115
+}

@@ -1,0 +1,7 @@
+{
+ "key": "562066636941947b57debf56c8027ffaba4f9992e618d3a0fd72c2de53e2c40c",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop columns with single value\\n    df = df.drop(columns=['field_b'])\\n    \\n    # Drop columns with high percentage of nulls\\n    columns_to_drop = ['Cell_Size_Uniformity', 'Bare_Nuclei']\\n    df = df.drop(columns=columns_to_drop)\\n    \\n    # Drop outliers in specified columns\\n    columns_with_outliers = ['Marginal_Adhesion', 'Single_Epi_Cell_Size', 'Bland_Chromatin', 'Normal_Nucleoli', 'Mitoses']\\n    for column in columns_with_outliers:\\n        q1 = df[column].quantile(0.25)\\n        q3 = df[column].quantile(0.75)\\n        iqr = q3 - q1\\n        lower_bound = q1 - 1.5 * iqr\\n        upper_bound = q3 + 1.5 * iqr\\n        df = df[(df[column] >= lower_bound) & (df[column] <= upper_bound)]\\n    \\n    return df\"\n}",
+ "prompt_tokens": 1742,
+ "output_tokens": 268
+}

@@ -1,0 +1,7 @@
+{
+ "key": "a7f473cf564bf0ee3a5a60595b18c7b77f855e7ffc999130e561d05195271963",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Clean 'clarity' column by removing leading/trailing spaces\\n    df['clarity'] = df['clarity'].str.strip()\\n    \\n    # Fill null values in 'depth' with mean\\n    df['depth'].fillna(df['depth'].mean(), inplace=True)\\n    \\n    # Drop 'table' column due to high null percentage\\n    df.drop(columns=['table'], inplace=True)\\n    \\n    # Drop 'field_b' column due to single value\\n    df.drop(columns=['field_b'], inplace=True)\\n    \\n    return df\"\n}",
+ "prompt_tokens": 2115,
+ "output_tokens": 164
+}

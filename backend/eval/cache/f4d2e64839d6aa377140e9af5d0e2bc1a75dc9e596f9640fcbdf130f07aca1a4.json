@@ -1,0 +1,7 @@
+{
+ "key": "f4d2e64839d6aa377140e9af5d0e2bc1a75dc9e596f9640fcbdf130f07aca1a4",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['field_b'])\\\\n\\\\n    # Clean 'SeniorCitizen' column by filling nulls with the mean value\\\\n    df['SeniorCitizen'] = df['SeniorCitizen'].fillna(df['SeniorCitizen'].mean())\\\\n\\\\n    # Clean 'Dependents' column by standardizing the values\\\\n    df['Dependents'] = df['Dependents'].replace(['NO', ' Yes  ', 'YES', ' No  '], 'No')\\\\n    df['Dependents'] = df['Dependents'].replace('Yes', True)\\\\n    df['Dependents'] = df['Dependents'].replace('No', False)\\\\n\\\\n    # Clean 'Partner' column by standardizing the values\\\\n    df['Partner'] = df['Partner'].replace(['NO', ' Yes  ', 'YES', ' No  '], 'No')\\\\n    df['Partner'] = df['Partner'].replace('Yes', True)\\\\n    df['Partner'] = df['Partner'].replace('No', False)\\\\n\\\\n    # Clean 'TotalCharges' column by converting unparseable values to NaN and filling with mean\\\\n    df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')\\\\n    df['TotalCharges'] = df['TotalCharges'].fillna(df['TotalCharges'].mean())\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3079,
+ "output_tokens": 371
+}

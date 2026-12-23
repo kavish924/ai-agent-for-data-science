@@ -1,0 +1,7 @@
+{
+ "key": "985561848ede2a4878b2eec61ad2493ba54ef8893fe45b55c556e250b1ccb784",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Drop columns with single value\\n    df = df.drop(columns=['field_b'])\\n\\n    # Fill null values in latitude with mean\\n    df['latitude'] = df['latitude'].fillna(df['latitude'].mean())\\n\\n    # Fill null values in housing_median_age with median\\n    df['housing_median_age'] = df['housing_median_age'].fillna(df['housing_median_age'].median())\\n\\n    # Fill null values in total_bedrooms with median\\n    df['total_bedrooms'] = df['total_bedrooms'].fillna(df['total_bedrooms'].median())\\n\\n    return df\"\n}",
+ "prompt_tokens": 2055,
+ "output_tokens": 169
+}

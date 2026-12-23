@@ -1,0 +1,7 @@
+{
+ "key": "90c7ac7c326b91cc3b38c171c521ab3a316c12c59103f63680ee55eba1a9959d",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Drop columns with single value\\n    df = df.drop(columns=['field_b'])\\n\\n    # Drop columns with too many nulls\\n    columns_to_drop = ['Alley', 'MasVnrType', 'BsmtQual', 'BsmtCond', 'BsmtExposure', 'BsmtFinType1', 'BsmtFinType2', 'Electrical', 'FullBath', 'FireplaceQu', 'GarageType', 'GarageYrBlt', 'GarageFinish', 'GarageQual', 'GarageCond', 'PoolQC', 'Fence', 'MiscFeature']\\n    df = df.drop(columns=columns_to_drop)\\n\\n    # Drop rows with nulls in 'MasVnrArea'\\n    df = df.dropna(subset=['MasVnrArea'])\\n\\n    return df\"}",
+ "prompt_tokens": 12657,
+ "output_tokens": 217
+}

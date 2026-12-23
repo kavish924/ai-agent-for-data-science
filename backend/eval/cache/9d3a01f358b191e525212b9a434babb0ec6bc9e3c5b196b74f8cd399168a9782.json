@@ -1,0 +1,7 @@
+{
+ "key": "9d3a01f358b191e525212b9a434babb0ec6bc9e3c5b196b74f8cd399168a9782",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Standardize gender values in V2 column\\\\n    df['V2'] = df['V2'].str.strip().str.title().replace({'Male': 'Male', 'Female': 'Female'})\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['field_b'])\\\\n\\\\n    # Drop columns with high percentage of null values\\\\n    df = df.drop(columns=['V5', 'V6'])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1924,
+ "output_tokens": 148
+}

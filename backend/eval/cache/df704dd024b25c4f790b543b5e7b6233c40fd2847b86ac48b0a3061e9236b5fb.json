@@ -1,0 +1,7 @@
+{
+ "key": "df704dd024b25c4f790b543b5e7b6233c40fd2847b86ac48b0a3061e9236b5fb",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single value column\\n    df = df.drop(columns=['field_b'])\\n    \\n    # Fill null values in COMPACTNESS with mean\\n    df['COMPACTNESS'] = df['COMPACTNESS'].fillna(df['COMPACTNESS'].mean())\\n    \\n    # Fill null values in PR.AXIS_ASPECT_RATIO with mean\\n    df['PR.AXIS_ASPECT_RATIO'] = df['PR.AXIS_ASPECT_RATIO'].fillna(df['PR.AXIS_ASPECT_RATIO'].mean())\\n    \\n    return df\"\n}",
+ "prompt_tokens": 2954,
+ "output_tokens": 162
+}

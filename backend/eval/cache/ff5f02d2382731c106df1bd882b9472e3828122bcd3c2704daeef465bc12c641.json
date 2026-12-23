@@ -1,0 +1,7 @@
+{
+ "key": "ff5f02d2382731c106df1bd882b9472e3828122bcd3c2704daeef465bc12c641",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single value column\\n    df = df.drop(columns=['field_b'])\\n    \\n    # Drop columns with too many nulls\\n    columns_to_drop = ['hours-per-week', 'native-country']\\n    df = df.drop(columns=columns_to_drop)\\n    \\n    # Fill nulls in workclass and occupation with mode\\n    df['workclass'].fillna(df['workclass'].mode()[0], inplace=True)\\n    df['occupation'].fillna(df['occupation'].mode()[0], inplace=True)\\n    \\n    # Drop outliers in age, fnlwgt, education-num, capital-gain, capital-loss\\n    columns_with_outliers = ['age', 'fnlwgt', 'education-num', 'capital-gain', 'capital-loss']\\n    for col in columns_with_outliers:\\n        q1 = df[col].quantile(0.25)\\n        q3 = df[col].quantile(0.75)\\n        iqr = q3 - q1\\n        lower_bound = q1 - 1.5 * iqr\\n        upper_bound = q3 + 1.5 * iqr\\n        df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\n    \\n    return df\"\n}",
+ "prompt_tokens": 3370,
+ "output_tokens": 319
+}
