@@ -1,0 +1,183 @@
+{
+ "made_from": {
+  "tool": {
+   "tool": "py-AutoClean",
+   "version": "1.1.3",
+   "commit": null,
+   "python": "3.13.14",
+   "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1"
+   }
+  },
+  "runner": "3d74781926b6767acadecad4727605ad6c3f725a58f8babcc961e8afaa69d34a",
+  "setting": "auto",
+  "data": "afc1d15775899d9edccd477d14b8a92c70ff8203caac6fbf2e1fbb05153d2c0a",
+  "golden": {
+   "source": "adult.csv",
+   "seed": 1,
+   "target": "class",
+   "expected": [
+    {
+     "op": "drop_column",
+     "column": "record_id",
+     "why": "injected: unique record identifier"
+    },
+    {
+     "op": "drop_column",
+     "column": "export_batch",
+     "why": "injected: a single value"
+    },
+    {
+     "op": "drop_column",
+     "column": "class_copy",
+     "why": "injected: a copy of the target (leakage)"
+    },
+    {
+     "op": "impute",
+     "column": "age",
+     "why": "injected: 10% missing"
+    },
+    {
+     "op": "drop_column",
+     "column": "capital-loss",
+     "why": "injected: 80% missing"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "education-num",
+     "why": "injected: values set to 50x the max"
+    },
+    {
+     "op": "standardize_text",
+     "column": "sex",
+     "why": "injected: inconsistent case and spacing"
+    },
+    {
+     "op": "drop_duplicates",
+     "column": "*",
+     "why": "injected: 977 repeated rows"
+    }
+   ],
+   "acceptable": [
+    {
+     "op": "impute",
+     "column": "*"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "*"
+    },
+    {
+     "op": "standardize_text",
+     "column": "*"
+    },
+    {
+     "op": "cast_type",
+     "column": "*"
+    }
+   ],
+   "forbidden": [
+    {
+     "op": "drop_column",
+     "column": "class",
+     "why": "the target"
+    },
+    {
+     "op": "drop_column",
+     "column": "age",
+     "why": "only 10% missing: impute, don't drop"
+    }
+   ],
+   "injections": [
+    {
+     "type": "id_column",
+     "column": "record_id",
+     "rows": 48842
+    },
+    {
+     "type": "constant",
+     "column": "export_batch",
+     "rows": 48842
+    },
+    {
+     "type": "leak",
+     "column": "class_copy",
+     "rows": 48842
+    },
+    {
+     "type": "missing",
+     "column": "age",
+     "rows": 4884
+    },
+    {
+     "type": "heavy_missing",
+     "column": "capital-loss",
+     "rows": 39074
+    },
+    {
+     "type": "outliers",
+     "column": "education-num",
+     "rows": 488
+    },
+    {
+     "type": "text_noise",
+     "column": "sex",
+     "rows": 9768
+    },
+    {
+     "type": "duplicates",
+     "column": "*",
+     "rows": 977
+    }
+   ],
+   "skipped": [],
+   "sha256": "afc1d15775899d9edccd477d14b8a92c70ff8203caac6fbf2e1fbb05153d2c0a"
+  },
+  "claims": [
+   "duplicates",
+   "missing",
+   "outliers"
+  ],
+  "needs_target": false,
+  "limit": 600.0
+ },
+ "run": {
+  "dataset": "adult__s1.csv",
+  "source": "adult.csv",
+  "seed": 0,
+  "status": "crashed",
+  "error": "exit 1: science\\.eval-tools\\autoclean\\Lib\\site-packages\\pandas\\core\\internals\\blocks.py\", line 2129, in setitem\n    values[indexer] = value\n    ~~~~~~^^^^^^^^^\n  File \"~\\ai-agent-for-data-science\\.eval-tools\\autoclean\\Lib\\site-packages\\pandas\\core\\arrays\\masked.py\", line 315, in __setitem__\n    value = self._validate_setitem_value(value)\n  File \"~\\ai-agent-for-data-science\\.eval-tools\\autoclean\\Lib\\site-packages\\pandas\\core\\arrays\\masked.py\", line 306, in _validate_setitem_value\n    raise TypeError(f\"Invalid value '{value!s}' for dtype '{self.dtype}'\")\nTypeError: Invalid value '71.5' for dtype 'Int64'",
+  "seconds": 20.2,
+  "info": null,
+  "columns_dropped": [],
+  "columns_added": 0,
+  "rows": [
+   49819,
+   49819
+  ],
+  "outcome": {
+   "fixed": {
+    "id_column": false,
+    "constant": false,
+    "leak": false,
+    "missing": false,
+    "heavy_missing": false,
+    "outliers": false,
+    "text_noise": false,
+    "duplicates": false
+   },
+   "fix_rate": 0.0,
+   "damage": {
+    "target_dropped": false,
+    "target_values_changed": 0,
+    "rows_lost": 0,
+    "forbidden_dropped": []
+   },
+   "damaged": false,
+   "clean": false
+  },
+  "fix_rate_claimed": 0
+ }
+}

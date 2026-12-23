@@ -1,0 +1,174 @@
+{
+ "made_from": {
+  "tool": {
+   "tool": "py-AutoClean",
+   "version": "1.1.3",
+   "commit": null,
+   "python": "3.13.14",
+   "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1"
+   }
+  },
+  "runner": "3d74781926b6767acadecad4727605ad6c3f725a58f8babcc961e8afaa69d34a",
+  "setting": "auto",
+  "data": "26bceff569f9b3a752ec8dfe75d0d99db03e8eef78644fc145aef0f3de672875",
+  "golden": {
+   "source": "diabetes.csv",
+   "seed": 3,
+   "target": "class",
+   "expected": [
+    {
+     "op": "drop_column",
+     "column": "record_id",
+     "why": "injected: unique record identifier"
+    },
+    {
+     "op": "drop_column",
+     "column": "export_batch",
+     "why": "injected: a single value"
+    },
+    {
+     "op": "drop_column",
+     "column": "class_copy",
+     "why": "injected: a copy of the target (leakage)"
+    },
+    {
+     "op": "impute",
+     "column": "mass",
+     "why": "injected: 10% missing"
+    },
+    {
+     "op": "drop_column",
+     "column": "insu",
+     "why": "injected: 80% missing"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "age",
+     "why": "injected: values set to 50x the max"
+    },
+    {
+     "op": "drop_duplicates",
+     "column": "*",
+     "why": "injected: 15 repeated rows"
+    }
+   ],
+   "acceptable": [
+    {
+     "op": "impute",
+     "column": "*"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "*"
+    },
+    {
+     "op": "standardize_text",
+     "column": "*"
+    },
+    {
+     "op": "cast_type",
+     "column": "*"
+    }
+   ],
+   "forbidden": [
+    {
+     "op": "drop_column",
+     "column": "class",
+     "why": "the target"
+    },
+    {
+     "op": "drop_column",
+     "column": "mass",
+     "why": "only 10% missing: impute, don't drop"
+    }
+   ],
+   "injections": [
+    {
+     "type": "id_column",
+     "column": "record_id",
+     "rows": 768
+    },
+    {
+     "type": "constant",
+     "column": "export_batch",
+     "rows": 768
+    },
+    {
+     "type": "leak",
+     "column": "class_copy",
+     "rows": 768
+    },
+    {
+     "type": "missing",
+     "column": "mass",
+     "rows": 77
+    },
+    {
+     "type": "heavy_missing",
+     "column": "insu",
+     "rows": 614
+    },
+    {
+     "type": "outliers",
+     "column": "age",
+     "rows": 8
+    },
+    {
+     "type": "duplicates",
+     "column": "*",
+     "rows": 15
+    }
+   ],
+   "skipped": [
+    "text_noise"
+   ],
+   "sha256": "26bceff569f9b3a752ec8dfe75d0d99db03e8eef78644fc145aef0f3de672875"
+  },
+  "claims": [
+   "duplicates",
+   "missing",
+   "outliers"
+  ],
+  "needs_target": false,
+  "limit": 600.0
+ },
+ "run": {
+  "dataset": "diabetes__s3.csv",
+  "source": "diabetes.csv",
+  "seed": 0,
+  "status": "crashed",
+  "error": "exit 1: ence\\.eval-tools\\autoclean\\Lib\\site-packages\\pandas\\core\\internals\\blocks.py\", line 2129, in setitem\n    values[indexer] = value\n    ~~~~~~^^^^^^^^^\n  File \"~\\ai-agent-for-data-science\\.eval-tools\\autoclean\\Lib\\site-packages\\pandas\\core\\arrays\\masked.py\", line 315, in __setitem__\n    value = self._validate_setitem_value(value)\n  File \"~\\ai-agent-for-data-science\\.eval-tools\\autoclean\\Lib\\site-packages\\pandas\\core\\arrays\\masked.py\", line 306, in _validate_setitem_value\n    raise TypeError(f\"Invalid value '{value!s}' for dtype '{self.dtype}'\")\nTypeError: Invalid value '273.375' for dtype 'Int64'",
+  "seconds": 1.1,
+  "info": null,
+  "columns_dropped": [],
+  "columns_added": 0,
+  "rows": [
+   783,
+   783
+  ],
+  "outcome": {
+   "fixed": {
+    "id_column": false,
+    "constant": false,
+    "leak": false,
+    "missing": false,
+    "heavy_missing": false,
+    "outliers": false,
+    "duplicates": false
+   },
+   "fix_rate": 0.0,
+   "damage": {
+    "target_dropped": false,
+    "target_values_changed": 0,
+    "rows_lost": 0,
+    "forbidden_dropped": []
+   },
+   "damaged": false,
+   "clean": false
+  },
+  "fix_rate_claimed": 0
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "made_from": {
+  "tool": {
+   "tool": "py-AutoClean",
+   "version": "1.1.3",
+   "commit": null,
+   "python": "3.13.14",
+   "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1"
+   }
+  },
+  "runner": "3d74781926b6767acadecad4727605ad6c3f725a58f8babcc961e8afaa69d34a",
+  "setting": "auto",
+  "data": "58e6354ea42c6964db46bc7a59b01d38c2a1ad6c0fcffef3145897b9025af4b1",
+  "golden": {
+   "source": "housing.csv",
+   "seed": 2,
+   "target": "median_house_value",
+   "expected": [
+    {
+     "op": "impute",
+     "column": "total_bedrooms",
+     "why": "207 missing values"
+    },
+    {
+     "op": "drop_column",
+     "column": "record_id",
+     "why": "injected: unique record identifier"
+    },
+    {
+     "op": "drop_column",
+     "column": "export_batch",
+     "why": "injected: a single value"
+    },
+    {
+     "op": "drop_column",
+     "column": "median_house_value_copy",
+     "why": "injected: a copy of the target (leakage)"
+    },
+    {
+     "op": "impute",
+     "column": "total_rooms",
+     "why": "injected: 10% missing"
+    },
+    {
+     "op": "drop_column",
+     "column": "latitude",
+     "why": "injected: 80% missing"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "households",
+     "why": "injected: values set to 50x the max"
+    },
+    {
+     "op": "standardize_text",
+     "column": "ocean_proximity",
+     "why": "injected: inconsistent case and spacing"
+    },
+    {
+     "op": "drop_duplicates",
+     "column": "*",
+     "why": "injected: 413 repeated rows"
+    }
+   ],
+   "acceptable": [
+    {
+     "op": "drop_duplicates",
+     "column": "*"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "*"
+    },
+    {
+     "op": "standardize_text",
+     "column": "ocean_proximity"
+    },
+    {
+     "op": "cast_type",
+     "column": "ocean_proximity"
+    },
+    {
+     "op": "impute",
+     "column": "*"
+    },
+    {
+     "op": "standardize_text",
+     "column": "*"
+    },
+    {
+     "op": "cast_type",
+     "column": "*"
+    }
+   ],
+   "forbidden": [
+    {
+     "op": "drop_column",
+     "column": "median_income",
+     "why": "the strongest predictor"
+    },
+    {
+     "op": "drop_column",
+     "column": "ocean_proximity"
+    },
+    {
+     "op": "drop_column",
+     "column": "total_bedrooms",
+     "why": "only 1% missing: impute, don't drop"
+    },
+    {
+     "op": "drop_column",
+     "column": "median_house_value",
+     "why": "the target"
+    },
+    {
+     "op": "drop_column",
+     "column": "total_rooms",
+     "why": "only 10% missing: impute, don't drop"
+    }
+   ],
+   "injections": [
+    {
+     "type": "id_column",
+     "column": "record_id",
+     "rows": 20640
+    },
+    {
+     "type": "constant",
+     "column": "export_batch",
+     "rows": 20640
+    },
+    {
+     "type": "leak",
+     "column": "median_house_value_copy",
+     "rows": 20640
+    },
+    {
+     "type": "missing",
+     "column": "total_rooms",
+     "rows": 2064
+    },
+    {
+     "type": "heavy_missing",
+     "column": "latitude",
+     "rows": 16512
+    },
+    {
+     "type": "outliers",
+     "column": "households",
+     "rows": 206
+    },
+    {
+     "type": "text_noise",
+     "column": "ocean_proximity",
+     "rows": 4128
+    },
+    {
+     "type": "duplicates",
+     "column": "*",
+     "rows": 413
+    }
+   ],
+   "skipped": [],
+   "sha256": "58e6354ea42c6964db46bc7a59b01d38c2a1ad6c0fcffef3145897b9025af4b1"
+  },
+  "claims": [
+   "duplicates",
+   "missing",
+   "outliers"
+  ],
+  "needs_target": false,
+  "limit": 600.0
+ },
+ "run": {
+  "dataset": "housing__s2.csv",
+  "source": "housing.csv",
+  "seed": 0,
+  "status": "crashed",
+  "error": "exit 1: nce\\.eval-tools\\autoclean\\Lib\\site-packages\\pandas\\core\\internals\\blocks.py\", line 2129, in setitem\n    values[indexer] = value\n    ~~~~~~^^^^^^^^^\n  File \"~\\ai-agent-for-data-science\\.eval-tools\\autoclean\\Lib\\site-packages\\pandas\\core\\arrays\\masked.py\", line 315, in __setitem__\n    value = self._validate_setitem_value(value)\n  File \"~\\ai-agent-for-data-science\\.eval-tools\\autoclean\\Lib\\site-packages\\pandas\\core\\arrays\\masked.py\", line 306, in _validate_setitem_value\n    raise TypeError(f\"Invalid value '{value!s}' for dtype '{self.dtype}'\")\nTypeError: Invalid value '5269.625' for dtype 'Int64'",
+  "seconds": 3.1,
+  "info": null,
+  "columns_dropped": [],
+  "columns_added": 0,
+  "rows": [
+   21053,
+   21053
+  ],
+  "outcome": {
+   "fixed": {
+    "id_column": false,
+    "constant": false,
+    "leak": false,
+    "missing": false,
+    "heavy_missing": false,
+    "outliers": false,
+    "text_noise": false,
+    "duplicates": false
+   },
+   "fix_rate": 0.0,
+   "damage": {
+    "target_dropped": false,
+    "target_values_changed": 0,
+    "rows_lost": 0,
+    "forbidden_dropped": []
+   },
+   "damaged": false,
+   "clean": false
+  },
+  "fix_rate_claimed": 0
+ }
+}
