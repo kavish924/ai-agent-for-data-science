@@ -219,111 +219,111 @@
    },
    "llm": {
     "runs": 171,
-    "scored": 104,
+    "scored": 116,
     "failed": 0,
-    "not_run": 67,
+    "not_run": 55,
     "sources": 19,
-    "proposed": 541,
+    "proposed": 611,
     "f1": [
-     0.9357,
-     0.9136,
-     0.9564
+     0.9358,
+     0.9137,
+     0.9567
     ],
     "precision": [
-     1.0,
-     1.0,
+     0.9989,
+     0.9967,
      1.0
     ],
     "strict_precision": [
-     1.0,
-     1.0,
+     0.9929,
+     0.9799,
      1.0
     ],
     "recall": [
-     0.8845,
-     0.8467,
-     0.9205
+     0.886,
+     0.8481,
+     0.9216
     ],
     "sensible": [
-     0.3298,
-     0.1632,
-     0.5053
+     0.3421,
+     0.1754,
+     0.5175
     ],
-    "forbidden_rate": 0.0,
-    "noop_rate": 0.0,
+    "forbidden_rate": 0.0016,
+    "noop_rate": 0.0082,
     "detected": {
      "id_column": {
-      "rate": 0.7019,
-      "n": 104
+      "rate": 0.6552,
+      "n": 116
      },
      "constant": {
       "rate": 1.0,
-      "n": 104
+      "n": 116
      },
      "leak": {
-      "rate": 0.9615,
-      "n": 104
+      "rate": 0.9569,
+      "n": 116
      },
      "missing": {
-      "rate": 0.9519,
-      "n": 104
+      "rate": 0.9483,
+      "n": 116
      },
      "heavy_missing": {
-      "rate": 0.9327,
-      "n": 104
+      "rate": 0.9483,
+      "n": 116
      },
      "outliers": {
-      "rate": 0.5577,
-      "n": 104
+      "rate": 0.5776,
+      "n": 116
      },
      "text_noise": {
       "rate": 1.0,
-      "n": 54
+      "n": 62
      },
      "duplicates": {
       "rate": 1.0,
-      "n": 104
+      "n": 116
      }
     },
     "first_attempt_valid": 1,
     "mean_attempts": 1,
     "mean_tokens": {
-     "prompt_tokens": 4084,
-     "output_tokens": 428
+     "prompt_tokens": 3972,
+     "output_tokens": 429
     },
-    "agreement": 0.9218,
-    "agreement_datasets": 47,
+    "agreement": 0.92,
+    "agreement_datasets": 57,
     "runs_per_dataset": {
-     "2": 47,
-     "1": 10
+     "3": 2,
+     "2": 55
     },
     "outcome_all": {
      "clean": [
-      0.1193,
+      0.1228,
       0.0175,
-      0.2561
+      0.2632
      ],
      "fix_rate": [
-      0.8233,
-      0.7881,
-      0.8607
+      0.7873,
+      0.697,
+      0.8528
      ],
-     "damaged": 0.0,
-     "executed": 1.0
+     "damaged": 0.0086,
+     "executed": 0.9569
     },
     "outcome_reviewed": {
      "clean": [
-      0.1193,
+      0.1228,
       0.0175,
-      0.2561
+      0.2632
      ],
      "fix_rate": [
-      0.8233,
-      0.7881,
-      0.8607
+      0.784,
+      0.6938,
+      0.8514
      ],
      "damaged": 0.0,
-     "executed": 1.0
+     "executed": 0.9569
     }
    }
   },
@@ -332,9 +332,9 @@
     "datasets": 57,
     "sources": 19,
     "f1_diff": [
-     0.3526,
-     0.3256,
-     0.3758
+     0.3524,
+     0.3254,
+     0.3756
     ],
     "wins": 19,
     "losses": 0
@@ -343,9 +343,9 @@
     "datasets": 57,
     "sources": 19,
     "f1_diff": [
-     0.087,
-     0.0614,
-     0.1117
+     0.0868,
+     0.0615,
+     0.1109
     ],
     "wins": 18,
     "losses": 1
@@ -38478,8 +38478,8 @@
      "attempt": 1,
      "valid": 1,
      "error": null,
-     "prompt_tokens": 3791,
-     "output_tokens": 399
+     "prompt_tokens": 3887,
+     "output_tokens": 405
     }
    ],
    "plan": [
@@ -38497,7 +38497,7 @@
       "columns": [
        "export_batch",
        "Churn_copy",
-       "record_id"
+       "SeniorCitizen"
       ]
      }
     },
@@ -38516,418 +38516,34 @@
     {
      "step_id": "s4",
      "op": "impute",
-     "column": "SeniorCitizen",
-     "params": {
-      "strategy": "mode"
-     }
-    },
-    {
-     "step_id": "s5",
-     "op": "impute",
      "column": "tenure",
      "params": {
       "strategy": "median"
      }
     },
     {
-     "step_id": "s6",
-     "op": "clip_outliers",
-     "column": "MonthlyCharges",
-     "params": {
-      "method": "iqr",
-      "factor": 1.5
-     }
-    }
-   ],
-   "score": {
-    "expected_recall": 0.875,
-    "precision": 1.0,
-    "recall": 0.875,
-    "f1": 0.9333,
-    "forbidden_rate": 0.0,
-    "missing": [
-     {
-      "op": "drop_column",
-      "column": "SeniorCitizen"
-     }
-    ],
-    "forbidden_hits": [],
-    "sensible": false,
-    "review": [
-     {
-      "step_id": "s1",
-      "op": "drop_duplicates",
-      "columns": [],
-      "decision": "approve"
-     },
-     {
-      "step_id": "s2",
-      "op": "drop_column",
-      "columns": [
-       "export_batch",
-       "Churn_copy",
-       "record_id"
-      ],
-      "decision": "approve"
-     },
-     {
-      "step_id": "s3",
-      "op": "standardize_text",
-      "columns": [
-       "OnlineSecurity"
-      ],
-      "decision": "approve"
-     },
-     {
-      "step_id": "s4",
-      "op": "impute",
-      "columns": [
-       "SeniorCitizen"
-      ],
-      "decision": "approve"
-     },
-     {
-      "step_id": "s5",
-      "op": "impute",
-      "columns": [
-       "tenure"
-      ],
-      "decision": "approve"
-     },
-     {
-      "step_id": "s6",
-      "op": "clip_outliers",
-      "columns": [
-       "MonthlyCharges"
-      ],
-      "decision": "approve"
-     }
-    ],
-    "approved": 6,
-    "proposed": 6,
-    "approval_rate": 1.0,
-    "noop_steps": 0,
-    "strict_precision": 1.0,
-    "detected": {
-     "id_column": true,
-     "constant": true,
-     "leak": true,
-     "missing": true,
-     "heavy_missing": false,
-     "outliers": true,
-     "text_noise": true,
-     "duplicates": true
-    }
-   },
-   "outcome_all": {
-    "fixed": {
-     "id_column": true,
-     "constant": true,
-     "leak": true,
-     "missing": true,
-     "heavy_missing": false,
-     "outliers": true,
-     "text_noise": true,
-     "duplicates": true
-    },
-    "fix_rate": 0.875,
-    "damage": {
-     "target_dropped": false,
-     "target_values_changed": 0,
-     "rows_lost": 0,
-     "forbidden_dropped": []
-    },
-    "damaged": false,
-    "clean": false,
-    "executed": true
-   },
-   "outcome_reviewed": {
-    "fixed": {
-     "id_column": true,
-     "constant": true,
-     "leak": true,
-     "missing": true,
-     "heavy_missing": false,
-     "outliers": true,
-     "text_noise": true,
-     "duplicates": true
-    },
-    "fix_rate": 0.875,
-    "damage": {
-     "target_dropped": false,
-     "target_values_changed": 0,
-     "rows_lost": 0,
-     "forbidden_dropped": []
-    },
-    "damaged": false,
-    "clean": false,
-    "executed": true
-   }
-  },
-  {
-   "planner": "llm",
-   "dataset": "telco_churn__s2.csv",
-   "source": "telco_churn.csv",
-   "seed": 2,
-   "run": 1,
-   "status": "ok",
-   "error": null,
-   "calls": [
-    {
-     "attempt": 1,
-     "valid": 1,
-     "error": null,
-     "prompt_tokens": 3791,
-     "output_tokens": 539
-    }
-   ],
-   "plan": [
-    {
-     "step_id": "s1",
-     "op": "drop_duplicates",
-     "column": null,
-     "params": {}
-    },
-    {
-     "step_id": "s2",
-     "op": "drop_column",
-     "column": null,
-     "params": {
-      "columns": [
-       "record_id",
-       "customerID",
-       "export_batch",
-       "Churn_copy"
-      ]
-     }
-    },
-    {
-     "step_id": "s3",
-     "op": "standardize_text",
-     "column": "StreamingMovies",
-     "params": {
-      "ops": [
-       "trim",
-       "lowercase",
-       "collapse_spaces"
-      ]
-     }
-    },
-    {
-     "step_id": "s4",
-     "op": "impute",
-     "column": "SeniorCitizen",
-     "params": {
-      "strategy": "mode"
-     }
-    },
-    {
      "step_id": "s5",
+     "op": "cast_type",
+     "column": "TotalCharges",
+     "params": {
+      "to": "float"
+     }
+    },
+    {
+     "step_id": "s6",
      "op": "impute",
-     "column": "tenure",
+     "column": "TotalCharges",
      "params": {
       "strategy": "median"
      }
     },
     {
-     "step_id": "s6",
+     "step_id": "s7",
      "op": "clip_outliers",
      "column": "MonthlyCharges",
      "params": {
-      "method": "iqr",
-      "factor": 1.5
-     }
-    }
-   ],
-   "score": {
-    "expected_recall": 0.875,
-    "precision": 1.0,
-    "recall": 0.875,
-    "f1": 0.9333,
-    "forbidden_rate": 0.0,
-    "missing": [
-     {
-      "op": "drop_column",
-      "column": "SeniorCitizen"
-     }
-    ],
-    "forbidden_hits": [],
-    "sensible": false,
-    "review": [
-     {
-      "step_id": "s1",
-      "op": "drop_duplicates",
-      "columns": [],
-      "decision": "approve"
-     },
-     {
-      "step_id": "s2",
-      "op": "drop_column",
-      "columns": [
-       "record_id",
-       "customerID",
-       "export_batch",
-       "Churn_copy"
-      ],
-      "decision": "approve"
-     },
-     {
-      "step_id": "s3",
-      "op": "standardize_text",
-      "columns": [
-       "StreamingMovies"
-      ],
-      "decision": "approve"
-     },
-     {
-      "step_id": "s4",
-      "op": "impute",
-      "columns": [
-       "SeniorCitizen"
-      ],
-      "decision": "approve"
-     },
-     {
-      "step_id": "s5",
-      "op": "impute",
-      "columns": [
-       "tenure"
-      ],
-      "decision": "approve"
-     },
-     {
-      "step_id": "s6",
-      "op": "clip_outliers",
-      "columns": [
-       "MonthlyCharges"
-      ],
-      "decision": "approve"
-     }
-    ],
-    "approved": 6,
-    "proposed": 6,
-    "approval_rate": 1.0,
-    "noop_steps": 0,
-    "strict_precision": 1.0,
-    "detected": {
-     "id_column": true,
-     "constant": true,
-     "leak": true,
-     "missing": true,
-     "heavy_missing": false,
-     "outliers": true,
-     "text_noise": true,
-     "duplicates": true
-    }
-   },
-   "outcome_all": {
-    "fixed": {
-     "id_column": true,
-     "constant": true,
-     "leak": true,
-     "missing": true,
-     "heavy_missing": false,
-     "outliers": true,
-     "text_noise": true,
-     "duplicates": false
-    },
-    "fix_rate": 0.75,
-    "damage": {
-     "target_dropped": false,
-     "target_values_changed": 0,
-     "rows_lost": 0,
-     "forbidden_dropped": []
-    },
-    "damaged": false,
-    "clean": false,
-    "executed": true
-   },
-   "outcome_reviewed": {
-    "fixed": {
-     "id_column": true,
-     "constant": true,
-     "leak": true,
-     "missing": true,
-     "heavy_missing": false,
-     "outliers": true,
-     "text_noise": true,
-     "duplicates": false
-    },
-    "fix_rate": 0.75,
-    "damage": {
-     "target_dropped": false,
-     "target_values_changed": 0,
-     "rows_lost": 0,
-     "forbidden_dropped": []
-    },
-    "damaged": false,
-    "clean": false,
-    "executed": true
-   }
-  },
-  {
-   "planner": "llm",
-   "dataset": "telco_churn__s3.csv",
-   "source": "telco_churn.csv",
-   "seed": 3,
-   "run": 1,
-   "status": "ok",
-   "error": null,
-   "calls": [
-    {
-     "attempt": 1,
-     "valid": 1,
-     "error": null,
-     "prompt_tokens": 3739,
-     "output_tokens": 442
-    }
-   ],
-   "plan": [
-    {
-     "step_id": "s1",
-     "op": "drop_duplicates",
-     "column": null,
-     "params": {}
-    },
-    {
-     "step_id": "s2",
-     "op": "drop_column",
-     "column": null,
-     "params": {
-      "columns": [
-       "export_batch",
-       "Dependents",
-       "Churn_copy"
-      ]
-     }
-    },
-    {
-     "step_id": "s3",
-     "op": "standardize_text",
-     "column": "Partner",
-     "params": {
-      "ops": [
-       "trim",
-       "lowercase",
-       "collapse_spaces"
-      ]
-     }
-    },
-    {
-     "step_id": "s4",
-     "op": "impute",
-     "column": "SeniorCitizen",
-     "params": {
-      "strategy": "mode"
-     }
-    },
-    {
-     "step_id": "s5",
-     "op": "clip_outliers",
-     "column": "tenure",
-     "params": {
-      "method": "iqr",
-      "factor": 1.5
+      "factor": 1.5,
+      "method": "iqr"
      }
     }
    ],
@@ -38957,8 +38573,8 @@
       "op": "drop_column",
       "columns": [
        "export_batch",
-       "Dependents",
-       "Churn_copy"
+       "Churn_copy",
+       "SeniorCitizen"
       ],
       "decision": "approve"
      },
@@ -38966,7 +38582,7 @@
       "step_id": "s3",
       "op": "standardize_text",
       "columns": [
-       "Partner"
+       "OnlineSecurity"
       ],
       "decision": "approve"
      },
@@ -38974,24 +38590,40 @@
       "step_id": "s4",
       "op": "impute",
       "columns": [
-       "SeniorCitizen"
+       "tenure"
       ],
       "decision": "approve"
      },
      {
       "step_id": "s5",
+      "op": "cast_type",
+      "columns": [
+       "TotalCharges"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s6",
+      "op": "impute",
+      "columns": [
+       "TotalCharges"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s7",
       "op": "clip_outliers",
       "columns": [
-       "tenure"
+       "MonthlyCharges"
       ],
       "decision": "approve"
      }
     ],
-    "approved": 5,
-    "proposed": 5,
+    "approved": 7,
+    "proposed": 7,
     "approval_rate": 1.0,
-    "noop_steps": 0,
-    "strict_precision": 1.0,
+    "noop_steps": 1,
+    "strict_precision": 0.8571,
     "detected": {
      "id_column": false,
      "constant": true,
@@ -39006,15 +38638,15 @@
    "outcome_all": {
     "fixed": {
      "id_column": false,
-     "constant": true,
-     "leak": true,
-     "missing": true,
-     "heavy_missing": true,
-     "outliers": true,
-     "text_noise": true,
-     "duplicates": true
+     "constant": false,
+     "leak": false,
+     "missing": false,
+     "heavy_missing": false,
+     "outliers": false,
+     "text_noise": false,
+     "duplicates": false
     },
-    "fix_rate": 0.875,
+    "fix_rate": 0.0,
     "damage": {
      "target_dropped": false,
      "target_values_changed": 0,
@@ -39023,20 +38655,20 @@
     },
     "damaged": false,
     "clean": false,
-    "executed": true
+    "executed": false
    },
    "outcome_reviewed": {
     "fixed": {
      "id_column": false,
-     "constant": true,
-     "leak": true,
-     "missing": true,
-     "heavy_missing": true,
-     "outliers": true,
-     "text_noise": true,
-     "duplicates": true
+     "constant": false,
+     "leak": false,
+     "missing": false,
+     "heavy_missing": false,
+     "outliers": false,
+     "text_noise": false,
+     "duplicates": false
     },
-    "fix_rate": 0.875,
+    "fix_rate": 0.0,
     "damage": {
      "target_dropped": false,
      "target_values_changed": 0,
@@ -39045,7 +38677,454 @@
     },
     "damaged": false,
     "clean": false,
-    "executed": true
+    "executed": false
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "telco_churn__s2.csv",
+   "source": "telco_churn.csv",
+   "seed": 2,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3887,
+     "output_tokens": 484
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "export_batch",
+       "Churn_copy",
+       "record_id",
+       "customerID"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "StreamingMovies",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "cast_type",
+     "column": "TotalCharges",
+     "params": {
+      "to": "float"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "impute",
+     "column": "TotalCharges",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "impute",
+     "column": "tenure",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "impute",
+     "column": "SeniorCitizen",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s8",
+     "op": "clip_outliers",
+     "column": "MonthlyCharges",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.875,
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "drop_column",
+      "column": "SeniorCitizen"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "export_batch",
+       "Churn_copy",
+       "record_id",
+       "customerID"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "StreamingMovies"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "cast_type",
+      "columns": [
+       "TotalCharges"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "impute",
+      "columns": [
+       "TotalCharges"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s6",
+      "op": "impute",
+      "columns": [
+       "tenure"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s7",
+      "op": "impute",
+      "columns": [
+       "SeniorCitizen"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s8",
+      "op": "clip_outliers",
+      "columns": [
+       "MonthlyCharges"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 8,
+    "proposed": 8,
+    "approval_rate": 1.0,
+    "noop_steps": 1,
+    "strict_precision": 0.875,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": false,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": false,
+     "constant": false,
+     "leak": false,
+     "missing": false,
+     "heavy_missing": false,
+     "outliers": false,
+     "text_noise": false,
+     "duplicates": false
+    },
+    "fix_rate": 0.0,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": false
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": false,
+     "constant": false,
+     "leak": false,
+     "missing": false,
+     "heavy_missing": false,
+     "outliers": false,
+     "text_noise": false,
+     "duplicates": false
+    },
+    "fix_rate": 0.0,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": false
+   }
+  },
+  {
+   "planner": "llm",
+   "dataset": "telco_churn__s3.csv",
+   "source": "telco_churn.csv",
+   "seed": 3,
+   "run": 1,
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3835,
+     "output_tokens": 430
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "export_batch",
+       "Churn_copy",
+       "record_id",
+       "customerID",
+       "Dependents"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "Partner",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "cast_type",
+     "column": "TotalCharges",
+     "params": {
+      "to": "float"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "impute",
+     "column": "TotalCharges",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "impute",
+     "column": "SeniorCitizen",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "tenure",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "export_batch",
+       "Churn_copy",
+       "record_id",
+       "customerID",
+       "Dependents"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "Partner"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "cast_type",
+      "columns": [
+       "TotalCharges"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "impute",
+      "columns": [
+       "TotalCharges"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s6",
+      "op": "impute",
+      "columns": [
+       "SeniorCitizen"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "tenure"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 7,
+    "proposed": 7,
+    "approval_rate": 1.0,
+    "noop_steps": 1,
+    "strict_precision": 0.8571,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": false,
+     "constant": false,
+     "leak": false,
+     "missing": false,
+     "heavy_missing": false,
+     "outliers": false,
+     "text_noise": false,
+     "duplicates": false
+    },
+    "fix_rate": 0.0,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": false
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": false,
+     "constant": false,
+     "leak": false,
+     "missing": false,
+     "heavy_missing": false,
+     "outliers": false,
+     "text_noise": false,
+     "duplicates": false
+    },
+    "fix_rate": 0.0,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": false
    }
   },
   {
@@ -48982,8 +49061,8 @@
      "attempt": 1,
      "valid": 1,
      "error": null,
-     "prompt_tokens": 3791,
-     "output_tokens": 399
+     "prompt_tokens": 3887,
+     "output_tokens": 477
     }
    ],
    "plan": [
@@ -48999,9 +49078,10 @@
      "column": null,
      "params": {
       "columns": [
+       "record_id",
+       "customerID",
        "export_batch",
-       "Churn_copy",
-       "record_id"
+       "Churn_copy"
       ]
      }
     },
@@ -49019,10 +49099,11 @@
     },
     {
      "step_id": "s4",
-     "op": "impute",
-     "column": "SeniorCitizen",
+     "op": "cast_type",
+     "column": "TotalCharges",
      "params": {
-      "strategy": "mode"
+      "to": "float",
+      "on_invalid": "null"
      }
     },
     {
@@ -49035,6 +49116,22 @@
     },
     {
      "step_id": "s6",
+     "op": "impute",
+     "column": "SeniorCitizen",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "impute",
+     "column": "TotalCharges",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s8",
      "op": "clip_outliers",
      "column": "MonthlyCharges",
      "params": {
@@ -49068,9 +49165,10 @@
       "step_id": "s2",
       "op": "drop_column",
       "columns": [
+       "record_id",
+       "customerID",
        "export_batch",
-       "Churn_copy",
-       "record_id"
+       "Churn_copy"
       ],
       "decision": "approve"
      },
@@ -49084,9 +49182,9 @@
      },
      {
       "step_id": "s4",
-      "op": "impute",
+      "op": "cast_type",
       "columns": [
-       "SeniorCitizen"
+       "TotalCharges"
       ],
       "decision": "approve"
      },
@@ -49100,6 +49198,22 @@
      },
      {
       "step_id": "s6",
+      "op": "impute",
+      "columns": [
+       "SeniorCitizen"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s7",
+      "op": "impute",
+      "columns": [
+       "TotalCharges"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s8",
       "op": "clip_outliers",
       "columns": [
        "MonthlyCharges"
@@ -49107,8 +49221,8 @@
       "decision": "approve"
      }
     ],
-    "approved": 6,
-    "proposed": 6,
+    "approved": 8,
+    "proposed": 8,
     "approval_rate": 1.0,
     "noop_steps": 0,
     "strict_precision": 1.0,
@@ -49132,9 +49246,9 @@
      "heavy_missing": false,
      "outliers": true,
      "text_noise": true,
-     "duplicates": true
+     "duplicates": false
     },
-    "fix_rate": 0.875,
+    "fix_rate": 0.75,
     "damage": {
      "target_dropped": false,
      "target_values_changed": 0,
@@ -49154,9 +49268,9 @@
      "heavy_missing": false,
      "outliers": true,
      "text_noise": true,
-     "duplicates": true
+     "duplicates": false
     },
-    "fix_rate": 0.875,
+    "fix_rate": 0.75,
     "damage": {
      "target_dropped": false,
      "target_values_changed": 0,
@@ -49181,8 +49295,8 @@
      "attempt": 1,
      "valid": 1,
      "error": null,
-     "prompt_tokens": 3791,
-     "output_tokens": 391
+     "prompt_tokens": 3887,
+     "output_tokens": 439
     }
    ],
    "plan": [
@@ -49198,9 +49312,7 @@
      "column": null,
      "params": {
       "columns": [
-       "export_batch",
-       "Churn_copy",
-       "record_id"
+       "export_batch"
       ]
      }
     },
@@ -49218,14 +49330,22 @@
     },
     {
      "step_id": "s4",
-     "op": "impute",
-     "column": "SeniorCitizen",
+     "op": "cast_type",
+     "column": "TotalCharges",
      "params": {
-      "strategy": "mode"
+      "to": "float"
      }
     },
     {
      "step_id": "s5",
+     "op": "impute",
+     "column": "TotalCharges",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s6",
      "op": "impute",
      "column": "tenure",
      "params": {
@@ -49233,7 +49353,15 @@
      }
     },
     {
-     "step_id": "s6",
+     "step_id": "s7",
+     "op": "impute",
+     "column": "SeniorCitizen",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s8",
      "op": "clip_outliers",
      "column": "MonthlyCharges",
      "params": {
@@ -49243,12 +49371,20 @@
     }
    ],
    "score": {
-    "expected_recall": 0.875,
+    "expected_recall": 0.625,
     "precision": 1.0,
-    "recall": 0.875,
-    "f1": 0.9333,
+    "recall": 0.625,
+    "f1": 0.7692,
     "forbidden_rate": 0.0,
     "missing": [
+     {
+      "op": "drop_column",
+      "column": "record_id"
+     },
+     {
+      "op": "drop_column",
+      "column": "Churn_copy"
+     },
      {
       "op": "drop_column",
       "column": "SeniorCitizen"
@@ -49267,9 +49403,7 @@
       "step_id": "s2",
       "op": "drop_column",
       "columns": [
-       "export_batch",
-       "Churn_copy",
-       "record_id"
+       "export_batch"
       ],
       "decision": "approve"
      },
@@ -49283,9 +49417,9 @@
      },
      {
       "step_id": "s4",
-      "op": "impute",
+      "op": "cast_type",
       "columns": [
-       "SeniorCitizen"
+       "TotalCharges"
       ],
       "decision": "approve"
      },
@@ -49293,12 +49427,28 @@
       "step_id": "s5",
       "op": "impute",
       "columns": [
-       "tenure"
+       "TotalCharges"
       ],
       "decision": "approve"
      },
      {
       "step_id": "s6",
+      "op": "impute",
+      "columns": [
+       "tenure"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s7",
+      "op": "impute",
+      "columns": [
+       "SeniorCitizen"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s8",
       "op": "clip_outliers",
       "columns": [
        "MonthlyCharges"
@@ -49306,15 +49456,15 @@
       "decision": "approve"
      }
     ],
-    "approved": 6,
-    "proposed": 6,
+    "approved": 8,
+    "proposed": 8,
     "approval_rate": 1.0,
-    "noop_steps": 0,
-    "strict_precision": 1.0,
+    "noop_steps": 1,
+    "strict_precision": 0.875,
     "detected": {
-     "id_column": true,
+     "id_column": false,
      "constant": true,
-     "leak": true,
+     "leak": false,
      "missing": true,
      "heavy_missing": false,
      "outliers": true,
@@ -49324,16 +49474,16 @@
    },
    "outcome_all": {
     "fixed": {
-     "id_column": true,
-     "constant": true,
-     "leak": true,
-     "missing": true,
+     "id_column": false,
+     "constant": false,
+     "leak": false,
+     "missing": false,
      "heavy_missing": false,
-     "outliers": true,
-     "text_noise": true,
-     "duplicates": true
+     "outliers": false,
+     "text_noise": false,
+     "duplicates": false
     },
-    "fix_rate": 0.875,
+    "fix_rate": 0.0,
     "damage": {
      "target_dropped": false,
      "target_values_changed": 0,
@@ -49342,20 +49492,20 @@
     },
     "damaged": false,
     "clean": false,
-    "executed": true
+    "executed": false
    },
    "outcome_reviewed": {
     "fixed": {
-     "id_column": true,
-     "constant": true,
-     "leak": true,
-     "missing": true,
+     "id_column": false,
+     "constant": false,
+     "leak": false,
+     "missing": false,
      "heavy_missing": false,
-     "outliers": true,
-     "text_noise": true,
-     "duplicates": true
+     "outliers": false,
+     "text_noise": false,
+     "duplicates": false
     },
-    "fix_rate": 0.875,
+    "fix_rate": 0.0,
     "damage": {
      "target_dropped": false,
      "target_values_changed": 0,
@@ -49364,7 +49514,7 @@
     },
     "damaged": false,
     "clean": false,
-    "executed": true
+    "executed": false
    }
   },
   {
@@ -49380,8 +49530,8 @@
      "attempt": 1,
      "valid": 1,
      "error": null,
-     "prompt_tokens": 3739,
-     "output_tokens": 450
+     "prompt_tokens": 3835,
+     "output_tokens": 592
     }
    ],
    "plan": [
@@ -49397,11 +49547,10 @@
      "column": null,
      "params": {
       "columns": [
-       "record_id",
-       "customerID",
        "export_batch",
        "Churn_copy",
-       "Dependents"
+       "Dependents",
+       "record_id"
       ]
      }
     },
@@ -49412,13 +49561,28 @@
      "params": {
       "ops": [
        "trim",
-       "lowercase",
-       "collapse_spaces"
+       "lowercase"
       ]
      }
     },
     {
      "step_id": "s4",
+     "op": "cast_type",
+     "column": "TotalCharges",
+     "params": {
+      "to": "float"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "impute",
+     "column": "TotalCharges",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s6",
      "op": "impute",
      "column": "SeniorCitizen",
      "params": {
@@ -49426,7 +49590,7 @@
      }
     },
     {
-     "step_id": "s5",
+     "step_id": "s7",
      "op": "clip_outliers",
      "column": "tenure",
      "params": {
@@ -49455,11 +49619,10 @@
       "step_id": "s2",
       "op": "drop_column",
       "columns": [
-       "record_id",
-       "customerID",
        "export_batch",
        "Churn_copy",
-       "Dependents"
+       "Dependents",
+       "record_id"
       ],
       "decision": "approve"
      },
@@ -49473,6 +49636,22 @@
      },
      {
       "step_id": "s4",
+      "op": "cast_type",
+      "columns": [
+       "TotalCharges"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "impute",
+      "columns": [
+       "TotalCharges"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s6",
       "op": "impute",
       "columns": [
        "SeniorCitizen"
@@ -49480,7 +49659,7 @@
       "decision": "approve"
      },
      {
-      "step_id": "s5",
+      "step_id": "s7",
       "op": "clip_outliers",
       "columns": [
        "tenure"
@@ -49488,11 +49667,11 @@
       "decision": "approve"
      }
     ],
-    "approved": 5,
-    "proposed": 5,
+    "approved": 7,
+    "proposed": 7,
     "approval_rate": 1.0,
-    "noop_steps": 0,
-    "strict_precision": 1.0,
+    "noop_steps": 1,
+    "strict_precision": 0.8571,
     "detected": {
      "id_column": true,
      "constant": true,
@@ -49506,16 +49685,16 @@
    },
    "outcome_all": {
     "fixed": {
-     "id_column": true,
-     "constant": true,
-     "leak": true,
-     "missing": true,
-     "heavy_missing": true,
-     "outliers": true,
-     "text_noise": true,
+     "id_column": false,
+     "constant": false,
+     "leak": false,
+     "missing": false,
+     "heavy_missing": false,
+     "outliers": false,
+     "text_noise": false,
      "duplicates": false
     },
-    "fix_rate": 0.875,
+    "fix_rate": 0.0,
     "damage": {
      "target_dropped": false,
      "target_values_changed": 0,
@@ -49524,20 +49703,20 @@
     },
     "damaged": false,
     "clean": false,
-    "executed": true
+    "executed": false
    },
    "outcome_reviewed": {
     "fixed": {
-     "id_column": true,
-     "constant": true,
-     "leak": true,
-     "missing": true,
-     "heavy_missing": true,
-     "outliers": true,
-     "text_noise": true,
+     "id_column": false,
+     "constant": false,
+     "leak": false,
+     "missing": false,
+     "heavy_missing": false,
+     "outliers": false,
+     "text_noise": false,
      "duplicates": false
     },
-    "fix_rate": 0.875,
+    "fix_rate": 0.0,
     "damage": {
      "target_dropped": false,
      "target_values_changed": 0,
@@ -49546,7 +49725,7 @@
     },
     "damaged": false,
     "clean": false,
-    "executed": true
+    "executed": false
    }
   },
   {
@@ -54943,13 +55122,156 @@
    "source": "vehicle.csv",
    "seed": 1,
    "run": 2,
-   "status": "not_run",
-   "error": "provider:504",
-   "calls": [],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3613,
+     "output_tokens": 296
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "export_batch",
+       "Class_copy",
+       "PR.AXIS_ASPECT_RATIO"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "COMPACTNESS",
+     "params": {
+      "strategy": "mean"
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "MAX.LENGTH_RECTANGULARITY",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "export_batch",
+       "Class_copy",
+       "PR.AXIS_ASPECT_RATIO"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "COMPACTNESS"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "MAX.LENGTH_RECTANGULARITY"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 4,
+    "proposed": 4,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    },
+    "fix_rate": 1.0,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    },
+    "fix_rate": 1.0,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": true,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -56385,13 +56707,179 @@
    "source": "diamonds.csv",
    "seed": 1,
    "run": 2,
-   "status": "not_run",
-   "error": "provider:429",
-   "calls": [],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "status": "ok",
+   "error": null,
+   "calls": [
+    {
+     "attempt": 1,
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 2651,
+     "output_tokens": 475
+    }
+   ],
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "export_batch",
+       "price_copy",
+       "z"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "color",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "x",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "table",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_rate": 0.0,
+    "missing": [],
+    "forbidden_hits": [],
+    "sensible": true,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "export_batch",
+       "price_copy",
+       "z"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "color"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "x"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "table"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 5,
+    "proposed": 5,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": false
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": false
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -56399,35 +56887,180 @@
    "source": "diamonds.csv",
    "seed": 2,
    "run": 2,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 2651,
+     "output_tokens": 344
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "export_batch",
+       "price_copy",
+       "y"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "color",
+     "params": {
+      "ops": [
+       "trim"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "depth",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "table",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.875,
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "drop_column",
+      "column": "record_id"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "export_batch",
+       "price_copy",
+       "y"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "color"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "depth"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "table"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 5,
+    "proposed": 5,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -56435,35 +57068,181 @@
    "source": "diamonds.csv",
    "seed": 3,
    "run": 2,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 2632,
+     "output_tokens": 449
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "export_batch",
+       "table",
+       "price_copy"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "clarity",
+     "params": {
+      "ops": [
+       "trim",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "depth",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "z",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.875,
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "drop_column",
+      "column": "record_id"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "export_batch",
+       "table",
+       "price_copy"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "clarity"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "depth"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "z"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 5,
+    "proposed": 5,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -56471,35 +57250,199 @@
    "source": "bike-sharing.csv",
    "seed": 1,
    "run": 2,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 2781,
+     "output_tokens": 486
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "export_batch",
+       "windspeed",
+       "count_copy"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "season",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "year",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "temp",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "humidity",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.875,
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "drop_column",
+      "column": "record_id"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "export_batch",
+       "windspeed",
+       "count_copy"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "season"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "year"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "temp"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "humidity"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 6,
+    "proposed": 6,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -56507,35 +57450,182 @@
    "source": "bike-sharing.csv",
    "seed": 2,
    "run": 2,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 2771,
+     "output_tokens": 331
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "export_batch",
+       "count_copy",
+       "temp"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "season",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "feel_temp",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "windspeed",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.875,
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "drop_column",
+      "column": "record_id"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "export_batch",
+       "count_copy",
+       "temp"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "season"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "feel_temp"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "windspeed"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 5,
+    "proposed": 5,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -56543,35 +57633,199 @@
    "source": "bike-sharing.csv",
    "seed": 3,
    "run": 2,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 2765,
+     "output_tokens": 510
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "export_batch",
+       "count_copy",
+       "weekday"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "season",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "temp",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "clip_outliers",
+     "column": "humidity",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "windspeed",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.875,
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "drop_column",
+      "column": "record_id"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "export_batch",
+       "count_copy",
+       "weekday"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "season"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "temp"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "clip_outliers",
+      "columns": [
+       "humidity"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "windspeed"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 6,
+    "proposed": 6,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -56579,35 +57833,159 @@
    "source": "house-sales.csv",
    "seed": 1,
    "run": 2,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3650,
+     "output_tokens": 368
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "export_batch",
+       "floors",
+       "price_copy"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "zipcode",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "clip_outliers",
+     "column": "long",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.8571,
+    "precision": 1.0,
+    "recall": 0.8571,
+    "f1": 0.9231,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "drop_column",
+      "column": "record_id"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "export_batch",
+       "floors",
+       "price_copy"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "zipcode"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "clip_outliers",
+      "columns": [
+       "long"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 4,
+    "proposed": 4,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.8571,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.8571,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -56615,35 +57993,146 @@
    "source": "house-sales.csv",
    "seed": 2,
    "run": 2,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3659,
+     "output_tokens": 287
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "export_batch",
+       "price_copy",
+       "sqft_basement"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "sqft_above",
+     "params": {
+      "strategy": "median"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.7143,
+    "precision": 1.0,
+    "recall": 0.7143,
+    "f1": 0.8333,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "drop_column",
+      "column": "record_id"
+     },
+     {
+      "op": "clip_outliers",
+      "column": "sqft_living15"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "export_batch",
+       "price_copy",
+       "sqft_basement"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "sqft_above"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 3,
+    "proposed": 3,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    },
+    "fix_rate": 0.7143,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    },
+    "fix_rate": 0.7143,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -56651,35 +58140,146 @@
    "source": "house-sales.csv",
    "seed": 3,
    "run": 2,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 3669,
+     "output_tokens": 277
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "export_batch",
+       "price_copy",
+       "zipcode"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "impute",
+     "column": "waterfront",
+     "params": {
+      "strategy": "mode"
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.7143,
+    "precision": 1.0,
+    "recall": 0.7143,
+    "f1": 0.8333,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "drop_column",
+      "column": "record_id"
+     },
+     {
+      "op": "clip_outliers",
+      "column": "sqft_lot15"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "export_batch",
+       "price_copy",
+       "zipcode"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "impute",
+      "columns": [
+       "waterfront"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 3,
+    "proposed": 3,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    },
+    "fix_rate": 0.7143,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": false,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "duplicates": true
+    },
+    "fix_rate": 0.7143,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -56687,35 +58287,221 @@
    "source": "titanic.csv",
    "seed": 1,
    "run": 3,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 2325,
+     "output_tokens": 643
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "PassengerId",
+       "Name",
+       "Parch",
+       "Cabin",
+       "export_batch",
+       "Survived_copy"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "Sex",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "Age",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "impute",
+     "column": "Fare",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "impute",
+     "column": "Embarked",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s7",
+     "op": "clip_outliers",
+     "column": "Fare",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.9091,
+    "precision": 1.0,
+    "recall": 0.9091,
+    "f1": 0.9524,
+    "forbidden_rate": 0.0,
+    "missing": [
+     {
+      "op": "clip_outliers",
+      "column": "PassengerId"
+     }
+    ],
+    "forbidden_hits": [],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "PassengerId",
+       "Name",
+       "Parch",
+       "Cabin",
+       "export_batch",
+       "Survived_copy"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "Sex"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "Age"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "impute",
+      "columns": [
+       "Fare"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s6",
+      "op": "impute",
+      "columns": [
+       "Embarked"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s7",
+      "op": "clip_outliers",
+      "columns": [
+       "Fare"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 7,
+    "proposed": 7,
+    "approval_rate": 1.0,
+    "noop_steps": 0,
+    "strict_precision": 1.0,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "text_noise": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "text_noise": true,
+     "duplicates": false
+    },
+    "fix_rate": 0.75,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": true,
+     "heavy_missing": true,
+     "outliers": false,
+     "text_noise": true,
+     "duplicates": false
+    },
+    "fix_rate": 0.75,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -56723,35 +58509,219 @@
    "source": "titanic.csv",
    "seed": 2,
    "run": 3,
-   "status": "not_run",
-   "error": "transport",
+   "status": "ok",
+   "error": null,
    "calls": [
     {
      "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
+     "valid": 1,
+     "error": null,
+     "prompt_tokens": 2319,
+     "output_tokens": 549
     }
    ],
-   "plan": [],
-   "score": null,
-   "outcome_all": null,
-   "outcome_reviewed": null
+   "plan": [
+    {
+     "step_id": "s1",
+     "op": "drop_duplicates",
+     "column": null,
+     "params": {}
+    },
+    {
+     "step_id": "s2",
+     "op": "drop_column",
+     "column": null,
+     "params": {
+      "columns": [
+       "record_id",
+       "PassengerId",
+       "Parch",
+       "Cabin",
+       "export_batch",
+       "Survived_copy"
+      ]
+     }
+    },
+    {
+     "step_id": "s3",
+     "op": "standardize_text",
+     "column": "Sex",
+     "params": {
+      "ops": [
+       "trim",
+       "lowercase",
+       "collapse_spaces"
+      ]
+     }
+    },
+    {
+     "step_id": "s4",
+     "op": "impute",
+     "column": "Age",
+     "params": {
+      "strategy": "median"
+     }
+    },
+    {
+     "step_id": "s5",
+     "op": "impute",
+     "column": "Embarked",
+     "params": {
+      "strategy": "mode"
+     }
+    },
+    {
+     "step_id": "s6",
+     "op": "clip_outliers",
+     "column": "Fare",
+     "params": {
+      "method": "iqr",
+      "factor": 1.5
+     }
+    }
+   ],
+   "score": {
+    "expected_recall": 0.9091,
+    "precision": 0.8333,
+    "recall": 0.9091,
+    "f1": 0.8696,
+    "forbidden_rate": 0.1667,
+    "missing": [
+     {
+      "op": "impute",
+      "column": "PassengerId"
+     }
+    ],
+    "forbidden_hits": [
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "PassengerId",
+       "Parch",
+       "Cabin",
+       "export_batch",
+       "Survived_copy"
+      ]
+     }
+    ],
+    "sensible": false,
+    "review": [
+     {
+      "step_id": "s1",
+      "op": "drop_duplicates",
+      "columns": [],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s2",
+      "op": "drop_column",
+      "columns": [
+       "record_id",
+       "PassengerId",
+       "Parch",
+       "Cabin",
+       "export_batch",
+       "Survived_copy"
+      ],
+      "decision": "skip"
+     },
+     {
+      "step_id": "s3",
+      "op": "standardize_text",
+      "columns": [
+       "Sex"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s4",
+      "op": "impute",
+      "columns": [
+       "Age"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s5",
+      "op": "impute",
+      "columns": [
+       "Embarked"
+      ],
+      "decision": "approve"
+     },
+     {
+      "step_id": "s6",
+      "op": "clip_outliers",
+      "columns": [
+       "Fare"
+      ],
+      "decision": "approve"
+     }
+    ],
+    "approved": 5,
+    "proposed": 6,
+    "approval_rate": 0.8333,
+    "noop_steps": 0,
+    "strict_precision": 0.8333,
+    "detected": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": false,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    }
+   },
+   "outcome_all": {
+    "fixed": {
+     "id_column": true,
+     "constant": true,
+     "leak": true,
+     "missing": false,
+     "heavy_missing": true,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.875,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": [
+      "PassengerId"
+     ]
+    },
+    "damaged": true,
+    "clean": false,
+    "executed": true
+   },
+   "outcome_reviewed": {
+    "fixed": {
+     "id_column": false,
+     "constant": false,
+     "leak": false,
+     "missing": false,
+     "heavy_missing": false,
+     "outliers": true,
+     "text_noise": true,
+     "duplicates": true
+    },
+    "fix_rate": 0.375,
+    "damage": {
+     "target_dropped": false,
+     "target_values_changed": 0,
+     "rows_lost": 0,
+     "forbidden_dropped": []
+    },
+    "damaged": false,
+    "clean": false,
+    "executed": true
+   }
   },
   {
    "planner": "llm",
@@ -56760,30 +58730,8 @@
    "seed": 3,
    "run": 3,
    "status": "not_run",
-   "error": "transport",
-   "calls": [
-    {
-     "attempt": 1,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 2,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    },
-    {
-     "attempt": 3,
-     "valid": 0,
-     "error": "transport:LLMError",
-     "prompt_tokens": null,
-     "output_tokens": null
-    }
-   ],
+   "error": "provider:429",
+   "calls": [],
    "plan": [],
    "score": null,
    "outcome_all": null,
