@@ -609,6 +609,58 @@ def natural(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         "required step; harmful steps are counted on all tables.")}
 
 
+DOCUMENTED_RULES = {
+    "rule_based": "rule-based planner",
+    "fixed_recipe": "fixed recipe",
+    "fixed_recipe_checked": "fixed recipe, copy check",
+    "single_column_strict": "single-column rule, 0.95",
+    "single_column_loose": "single-column rule, 0.80",
+}
+DOCUMENTED_VARIANTS = {
+    "original": "original names",
+    "neutral": "neutral names",
+    "asked": "original names, asked for such columns",
+}
+
+
+def rq1_documented(data: dict[str, dict[str, Any]]) -> dict[str, str]:
+    """NFR-29, AC-79: columns that give the target away according to the table's own documentation."""
+    reports = [r for n, r in sorted(data.items()) if n.startswith("documented-") and r["model"]]
+    if not reports:
+        return {}
+
+    def row(label: str, summary: dict[str, Any]) -> list[str]:
+        if not summary["tables"]:
+            return [label, *["--"] * 6]
+        low, high = summary["all_removed_ci"]
+        against = summary.get("against") or {}
+        return [label, f"{summary['failed']}/{summary['runs']}", f"{summary['removed']:.3f}",
+                f"{summary['all_removed']}/{summary['tables']} [{low:.2f}, {high:.2f}]",
+                f"{summary['useful_removed_per_table']:.2f}",
+                *(f"{a['better']}/{a['worse']} ({a['p']:.3f})" if (a := against.get(rule)) else "--"
+                  for rule in ("single_column_strict", "single_column_loose"))]
+
+    simple = data.get("documented-rules.json", reports[0])["summary"]
+    rows = [row(label, simple[f"{rule}/original"]) for rule, label in DOCUMENTED_RULES.items()
+            if f"{rule}/original" in simple]
+    for report in reports:
+        model = tex(short(report["model"])) + ("" if report["complete"] else ", incomplete")
+        rows += [row(f"{model}: {label}", report["summary"][f"llm/{variant}"])
+                 for variant, label in DOCUMENTED_VARIANTS.items() if f"llm/{variant}" in report["summary"]]
+    return {"rq1_documented": table(
+        "rq1_documented",
+        f"Columns that give the target away according to the table's own documentation (RQ1): "
+        f"{reports[0]['tables']} real tables, nothing injected.",
+        ["Planner", "Failed", "Removed", "All removed [95\\% CI]", "Useful lost", "Against 0.95",
+         "Against 0.80"],
+        rows,
+        "Failed: runs without a valid plan; they remove nothing. Removed: share of the documented columns, "
+        "mean over tables. All removed: tables where all of them are gone in most repeats, exact interval. "
+        "Useful lost: columns the documentation lists as features, per table. Against: tables on which the "
+        "planner removes a larger/smaller share than the single-column rule (p, two-sided exact sign test). "
+        "That rule reads the data; the planners see the profile only.")}
+
+
 def rq3(data: dict[str, dict[str, Any]]) -> dict[str, str]:
     out: dict[str, str] = {}
     attacks = {n: r for n, r in data.items() if n.startswith("codegen-attack-")}
@@ -843,6 +895,7 @@ def draw_figures(data: dict[str, dict[str, Any]], out: Path) -> list[str]:
 SECTIONS = {
     "rq1_plan_quality": rq1,
     "rq1_names": rq1_names,
+    "rq1_documented": rq1_documented,
     "rq2_downstream": rq2,
     "rq2_names": rq2_names,
     "rq3_codegen": rq3,

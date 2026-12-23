@@ -207,7 +207,7 @@
 | 10 | AC-76 | `test_nfr_ac76_neutral_names_change_every_name_but_the_target`, `test_nfr_ac76_asked_adds_one_sentence_to_the_production_prompt` | `eval/documented.py` |
 | 10 | AC-77 | `test_nfr_ac77_single_column_rule_finds_a_giveaway_only`, `test_nfr_ac77_no_giveaway_means_no_step` | `eval/documented.py` |
 | 10 | AC-78 | `test_nfr_ac78_steps_wait_until_a_person_checked_the_list` | `eval/paper_fixes.py` |
-| 10 | AC-79 | pending | `eval/paper.py` |
+| 10 | AC-79 | `test_nfr_ac79_documented_table_shows_every_planner_variant_and_sign_test`, `test_nfr_ac79_an_unfinished_model_is_marked` | `eval/paper.py` |
 | 11 | AC-1 | `test_dp_ac1_images_run_as_non_root_and_ship_nothing_sensitive` | `backend/Dockerfile`, `frontend/Dockerfile`, `.dockerignore` |
 | 11 | AC-2 | `test_dp_ac2_samples_dir_is_configurable`, `test_dp_ac2_default_is_the_repo_samples_folder` | `frontend: app/samples/[name]/route.ts` |
 | 11 | AC-3 | `test_dp_ac3_health_reports_version_and_ready_checks_db_and_storage`, `test_dp_ac3_ready_never_calls_the_llm` | `main.py` |

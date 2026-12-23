@@ -340,3 +340,47 @@ def test_nfr_ac73_output_check_rejects_code_that_lost_rows_or_the_target():
     assert [r[3][:5] for r in rows[1:]] == ["0.500", "0.775", "0.375"]
     assert [r[4] for r in rows[1:]] == ["0.0\\%", "75.0\\%", "25.0\\%"]
     assert "rq3_output_check" in paper.SECTIONS
+
+
+def _documented(name, removed, against=None, **more):
+    return {name: {"tables": 19, "runs": 57 if against else 19, "not_run": 0, "failed": 3 if against else 0,
+                   "removed": removed, "all_removed": 10, "all_removed_tables": [],
+                   "all_removed_ci": [0.2886, 0.7555], "useful_removed_per_table": 0.1579, **more,
+                   **({"against": against} if against else {})}}
+
+
+def test_nfr_ac79_documented_table_shows_every_planner_variant_and_sign_test(results, tmp_path):
+    simple = ("rule_based", "fixed_recipe", "fixed_recipe_checked", "single_column_strict",
+              "single_column_loose")
+    rules = {k: v for p in simple for k, v in _documented(f"{p}/original", 0.5768).items()}
+    against = {"single_column_strict": {"better": 8, "worse": 1, "p": 0.0391},
+               "single_column_loose": {"better": 2, "worse": 5, "p": 0.4531}}
+    llm = {k: v for variant in ("original", "neutral", "asked")
+           for k, v in _documented(f"llm/{variant}", 0.4321, against).items()}
+    before = paper.build(results, tmp_path / "before", figures=False)
+    data = {"documented-rules.json": {"model": None, "tables": 19, "complete": True, "summary": rules}}
+    assert paper.rq1_documented(data) == {}, "the simple rules alone are no comparison"
+
+    data["documented-m.json"] = {"model": "m:14b-instruct-q4_K_M", "tables": 19, "complete": True,
+                                 "summary": {**rules, **llm}}
+    tex = paper.rq1_documented(data)["rq1_documented"]
+    rows = [line for line in tex.splitlines() if "0.577" in line or "0.432" in line]
+    assert len(rows) == 5 + 3
+    assert rows[5] == ("m:14b: original names & 3/57 & 0.432 & 10/19 [0.29, 0.76] & 0.16 & "
+                       "8/1 (0.039) & 2/5 (0.453) \\\\")
+    assert "neutral names" in rows[6] and "asked" in rows[7]
+
+    for name, report in data.items():
+        (results / name).write_text(json.dumps(report), encoding="utf-8")
+    after = paper.build(results, tmp_path / "after", figures=False)
+    assert set(after["tables"]) - set(before["tables"]) == {"rq1_documented"}
+    for name in before["tables"]:
+        assert (tmp_path / "after" / "tables" / f"{name}.tex").read_bytes() == \
+            (tmp_path / "before" / "tables" / f"{name}.tex").read_bytes()
+
+
+def test_nfr_ac79_an_unfinished_model_is_marked():
+    row = _documented("llm/original", 0.4, {}, not_run=7, tables=12)
+    data = {"documented-m.json": {"model": "m", "tables": 19, "complete": False, "summary": row}}
+    tex = paper.rq1_documented(data)["rq1_documented"]
+    assert "m, incomplete" in tex and "10/12" in tex
