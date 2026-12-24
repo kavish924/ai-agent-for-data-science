@@ -12,7 +12,8 @@ person should do it. You do not need to be an expert. Your own honest judgement 
 3. **Do not open the other files in this folder**, and do not try to guess who proposed a step. Some
    steps come from fixed rules and some from planners. A step is not good because it is in the list.
 
-You may open the data table itself and read its public description to learn what a column means.
+You may open the data table itself (close it without saving) and read its public description to learn what
+a column means. The links are at the end of this guide. Do not look for ready cleaning solutions for these tables.
 
 ## The columns of the sheet
 
@@ -99,10 +100,11 @@ You may disagree with one of these. That is fine: in your sheet, your judgement 
 3. Do not add, delete, rename or move columns, and do not add or delete rows. Do not use Find and
    Replace on the whole sheet. Making columns wider is fine.
 4. Type a label in every row. Do not drag a label down over many rows without reading them.
-5. Save with *File > Save As > CSV UTF-8 (Comma delimited)*, under the same name. If Excel asks whether to keep
+5. Excel helps with typing: once a label stands in the rows above, its first letter and Enter are enough.
+6. Save with *File > Save As > CSV UTF-8 (Comma delimited)*, under the same name. If Excel asks whether to keep
    the CSV format, say yes. Do not save it as `.xlsx`.
-6. If all the text is in one column when you open the file, close it without saving and ask for help.
-7. Take breaks, and save often. Keep a second copy of your file somewhere safe.
+7. If all the text is in one column when you open the file, close it without saving and ask for help.
+8. Take breaks, and save often. Keep a second copy of your file somewhere safe.
 
 ## Checking that you are finished
 
@@ -120,3 +122,26 @@ label. "Unknown" is a word that is not one of the three labels, often a typing m
 You are finished when the line `total` says `0 missing, 0 unknown`. The total number of rows must be the
 same as in `sheet-blank.csv`. The check only counts; it does not say whether a label is right.
 Then hand in your file, and still do not discuss it until the other person has finished.
+
+## The 16 tables
+
+The public page says what a table is about and, for many tables, what the columns mean.
+
+| `dataset` | Rows in the sheet | Public page |
+|---|---|---|
+| `credit-g.csv` | 20 | <https://www.openml.org/d/31> |
+| `diabetes.csv` | 9 | <https://www.openml.org/d/37> |
+| `adult.csv` | 25 | <https://www.openml.org/d/1590> |
+| `bank-marketing.csv` | 13 | <https://www.openml.org/d/1461> |
+| `blood-transfusion.csv` | 5 | <https://www.openml.org/d/1464> |
+| `breast-w.csv` | 12 | <https://www.openml.org/d/15> |
+| `spambase.csv` | 58 | <https://www.openml.org/d/44> |
+| `phoneme.csv` | 6 | <https://www.openml.org/d/1489> |
+| `kc1.csv` | 22 | <https://www.openml.org/d/1067> |
+| `ilpd.csv` | 11 | <https://www.openml.org/d/1480> |
+| `vehicle.csv` | 19 | <https://www.openml.org/d/54> |
+| `wdbc.csv` | 31 | <https://www.openml.org/d/1510> |
+| `house-prices.csv` | 111 | <https://www.openml.org/d/42165> |
+| `diamonds.csv` | 10 | <https://www.openml.org/d/42225> |
+| `bike-sharing.csv` | 12 | <https://www.openml.org/d/42712> |
+| `house-sales.csv` | 19 | <https://www.openml.org/d/42092> |
