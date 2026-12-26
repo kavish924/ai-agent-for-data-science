@@ -1,0 +1,7 @@
+{
+ "key": "11ed51a29679bc639a0d2bc2c8a052686cabb54a399ba13b2ab88de7adee7454",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"impute\",\n   \"column\": \"field_7\",\n   \"params\": {\n    \"strategy\": \"mode\"\n   },\n   \"rationale\": \"field_7 has 1 null value (0.2 pct).\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"field_17\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"field_17 is a numeric column with 1 null value (0.2 pct).\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"field_18\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"field_18 is a numeric column with 4 null values (0.8 pct).\"\n  }\n ]\n}",
+ "prompt_tokens": 3241,
+ "output_tokens": 219
+}

@@ -1,0 +1,7 @@
+{
+ "key": "b3a0699f68532a30921bdb689de35e52dbbf23f1dbc1618c2f716583ba6d7426",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"impute\",\n   \"column\": \"field_34\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"field_34 has 4 null values (2.0% nulls); imputing with median preserves the distribution for this numeric column.\"\n  }\n ]\n}",
+ "prompt_tokens": 5472,
+ "output_tokens": 97
+}

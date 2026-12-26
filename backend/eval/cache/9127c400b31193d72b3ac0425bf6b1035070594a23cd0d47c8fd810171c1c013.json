@@ -1,0 +1,7 @@
+{
+ "key": "9127c400b31193d72b3ac0425bf6b1035070594a23cd0d47c8fd810171c1c013",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"Lifetime Post Total Reach\",\n     \"Lifetime Post Total Impressions\",\n     \"Lifetime Engaged Users\",\n     \"Lifetime Post Consumers\",\n     \"Lifetime Post Consumptions\",\n     \"Lifetime Post Impressions by people who have liked your Page\",\n     \"Lifetime Post reach by people who like your Page\",\n     \"Lifetime People who have liked your Page and engaged with your post\",\n     \"comment\",\n     \"like\",\n     \"share\"\n    ]\n   },\n   \"rationale\": \"Remove columns representing post-publication metrics and components of the target variable that would not be known at prediction time.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"Paid\",\n   \"params\": {\n    \"strategy\": \"mode\"\n   },\n   \"rationale\": \"Impute missing values in 'Paid' (0.2% nulls) using the mode.\"\n  }\n]\n}",
+ "prompt_tokens": 3283,
+ "output_tokens": 252
+}

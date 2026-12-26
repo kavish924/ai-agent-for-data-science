@@ -1,0 +1,7 @@
+{
+ "key": "7954365af7de6c557f0ced6786edd925ebc397baeca66564c0e639b8268264d3",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"Player1\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"Player1 is a text column with 478 unique values and should be cleaned for consistency.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"Player2\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"Player2 is a text column with 472 unique values and should be cleaned for consistency.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"FNL1\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"FNL1 has 1 nulls (0.1% null_pct) and is numeric, so median imputation is appropriate.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"FNL2\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"FNL2 has 1 nulls (0.1% null_pct) and is numeric, so median imputation is appropriate.\"\n  }\n]}",
+ "prompt_tokens": 6573,
+ "output_tokens": 334
+}

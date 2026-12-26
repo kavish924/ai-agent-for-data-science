@@ -1,0 +1,7 @@
+{
+ "key": "c3e063fb5e8f20a9242ae102b1551dfbb543b9c6983b690a0906b28af8d2453d",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"schema\": \"v1\",\n  \"steps\": []\n}",
+ "prompt_tokens": 3660,
+ "output_tokens": 18
+}

@@ -1,0 +1,7 @@
+{
+ "key": "7df9070dc16e27e607ff3730867cbdd7fd79648991eff2b6f3ea8034f7d7b218",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"impute\",\n   \"column\": \"lymph_node_status\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Impute missing values in lymph_node_status (2.0% nulls) using median.\"\n  }\n ]\n}",
+ "prompt_tokens": 5356,
+ "output_tokens": 90
+}

@@ -1,0 +1,7 @@
+{
+ "key": "75cd90592a51f5c4b6892cebd056356d1cbadc23338e4b5bd6e89f33a50a8941",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"parse_datetime\",\n   \"column\": \"field_2\",\n   \"params\": {},\n   \"rationale\": \"field_2 is detected as datetime type and should be parsed accordingly.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"field_10\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"field_10 contains 3 IQR outliers which should be clipped.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"field_13\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"field_13 contains 22 IQR outliers which should be clipped.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"field_14\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"field_14 contains 342 IQR outliers which should be clipped.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"field_15\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"field_15 contains 1192 IQR outliers which should be clipped.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"field_16\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"field_16 contains 680 IQR outliers which should be clipped.\"\n  }\n ]\n}",
+ "prompt_tokens": 2633,
+ "output_tokens": 459
+}

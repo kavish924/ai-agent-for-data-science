@@ -1,0 +1,7 @@
+{
+ "key": "a39c25040ca4ce8897a1e679cb903eb2cb8311213fd2608a5dd81481e8620d43",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"impute\",\n   \"column\": \"job\",\n   \"params\": {\n    \"strategy\": \"mode\"\n   },\n   \"rationale\": \"Column job has 288 nulls (0.6%), which can be safely imputed using the mode.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"education\",\n   \"params\": {\n    \"strategy\": \"mode\"\n   },\n   \"rationale\": \"Column education has 1857 nulls (4.1%), which can be imputed using the mode.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"contact\",\n     \"poutcome\"\n    ]\n   },\n   \"rationale\": \"Columns contact (28.8% nulls) and poutcome (81.7% nulls) have excessive missing values.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"balance\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Column balance contains 4729 outliers identified via IQR method.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"duration\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Column duration contains 3235 outliers identified via IQR method.\"\n  }\n ]\n}",
+ "prompt_tokens": 2951,
+ "output_tokens": 391
+}

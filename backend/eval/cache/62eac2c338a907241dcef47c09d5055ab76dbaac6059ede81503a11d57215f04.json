@@ -1,0 +1,7 @@
+{
+ "key": "62eac2c338a907241dcef47c09d5055ab76dbaac6059ede81503a11d57215f04",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"duration\"\n    ]\n   },\n   \"rationale\": \"Drop 'duration' because call duration is not known before a call is performed and thus cannot be used for predictive modeling prior to the outcome.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"job\",\n   \"params\": {\n    \"strategy\": \"constant\",\n    \"value\": \"unknown\"\n   },\n   \"rationale\": \"Impute missing values in 'job' (0.6% nulls) using a constant category 'unknown'.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"education\",\n   \"params\": {\n    \"strategy\": \"constant\",\n    \"value\": \"unknown\"\n   },\n   \"rationale\": \"Impute missing values in 'education' (4.1% nulls) using a constant category 'unknown'.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"contact\",\n   \"params\": {\n    \"strategy\": \"constant\",\n    \"value\": \"unknown\"\n   },\n   \"rationale\": \"Impute missing values in 'contact' (28.8% nulls) using a constant category 'unknown'.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"poutcome\",\n   \"params\": {\n    \"strategy\": \"constant\",\n    \"value\": \"unknown\"\n   },\n   \"rationale\": \"Impute missing values in 'poutcome' (81.7% nulls) using a constant category 'unknown'.\"\n  }\n]}",
+ "prompt_tokens": 2987,
+ "output_tokens": 413
+}

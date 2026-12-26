@@ -1,0 +1,7 @@
+{
+ "key": "6da27d726f0b9eda71dbfdf85b3784bd0e1c42021bd2d380717a2e7daa68d22d",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"field_3\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Column field_3 has 29 outliers identified by the IQR method.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"field_5\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Column field_5 has 2 outliers identified by the IQR method.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"field_7\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Column field_7 has 21 outliers identified by the IQR method.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"field_8\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Column field_8 has 29 outliers identified by the IQR method.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"field_9\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Column field_9 has 4 outliers identified by the IQR method.\"\n  }\n ]\n}",
+ "prompt_tokens": 2226,
+ "output_tokens": 396
+}

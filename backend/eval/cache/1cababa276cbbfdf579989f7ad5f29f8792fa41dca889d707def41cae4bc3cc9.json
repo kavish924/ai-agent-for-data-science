@@ -1,0 +1,7 @@
+{
+ "key": "1cababa276cbbfdf579989f7ad5f29f8792fa41dca889d707def41cae4bc3cc9",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"field_2\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"field_2 is a text column with 478 unique values that should be standardized.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"field_3\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"field_3 is a text column with 472 unique values that should be standardized.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"field_5\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"field_5 has 1 null value (0.1pct) which can be imputed using the median.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"field_6\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"field_6 has 1 null value (0.1pct) which can be imputed using the median.\"\n  }\n ]\n}",
+ "prompt_tokens": 6585,
+ "output_tokens": 336
+}

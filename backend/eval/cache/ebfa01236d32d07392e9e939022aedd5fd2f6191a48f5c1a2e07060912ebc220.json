@@ -1,0 +1,7 @@
+{
+ "key": "ebfa01236d32d07392e9e939022aedd5fd2f6191a48f5c1a2e07060912ebc220",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"conformation_name\"\n    ]\n   },\n   \"rationale\": \"conformation_name has 476 unique values (one per row), representing an identifier / leakage or unknown future conformation instance info that should not be used for prediction.\"\n  }\n ]\n}",
+ "prompt_tokens": 23661,
+ "output_tokens": 109
+}
