@@ -31,6 +31,21 @@ returns the change minus 0.005. In this reward a table with a missing value scor
 model's score is multiplied by the square root of the share of rows kept. Imputing thus pays at once, while removing rows, duplicates
 included, costs reward. The learned order removed duplicates in 12 of 171 runs and cleaned outliers in 5.
 
+\begin{sloppypar}
+\paragraph{Documented leaks: tables and prompt.} Source: UCI repository, eval/benchmark/documented.json in our repository, with quotes, links and rejected tables.
+\emph{Unknown at prediction time:} \texttt{bank-marketing} (\texttt{duration}); \texttt{dow-jones} (\texttt{next\_weeks\_open}, \texttt{next\_weeks\_close}); \texttt{facebook-metrics} (11 columns: total reach, impressions, engagement and similar counts, comments, likes, shares); \texttt{horse-colic} (\texttt{lesion\_site}, \texttt{lesion\_type}, \texttt{lesion\_subtype}).
+\emph{Target calculated from it, or contained in it:} \texttt{bike-sharing} (\texttt{casual}, \texttt{registered}); \texttt{ai4i-maintenance} (\texttt{TWF}, \texttt{HDF}, \texttt{PWF}, \texttt{OSF}, \texttt{RNF}); \texttt{communities-crime} (\texttt{murders}, \texttt{murdPerPop}, \texttt{rapes}, \texttt{rapesPerPop}, \texttt{robberies}, \texttt{robbbPerPop}, \texttt{assaults}, \texttt{assaultPerPop}); \texttt{echocardiogram} (\texttt{survival}, \texttt{still-alive}); \texttt{electrical-grid} (\texttt{stab}); \texttt{mice-protein} (\texttt{Genotype}, \texttt{Treatment}, \texttt{Behavior}); \texttt{musk} (\texttt{molecule\_name}); \texttt{nhanes-age} (\texttt{RIDAGEYR}); \texttt{tennis} (\texttt{FNL1}, \texttt{FNL2}).
+\emph{Time to the outcome:} \texttt{breast-cancer-prognostic} (\texttt{Time}); \texttt{bone-marrow-transplant} (\texttt{survival\_time}); \texttt{cirrhosis} (\texttt{N\_Days}); \texttt{aids-trial-175} (\texttt{time}); \texttt{heart-failure} (\texttt{time}); \texttt{support2} (\texttt{d.time}).
+Neutral names replace every column name except the target's. The added sentence is: ``Also remove every column whose value would not be known yet at the time the target has to be
+predicted, and every column that the target is calculated from or that contains it.'' It was fixed before any model ran, but we wrote it knowing the tables, and it describes
+the first two groups almost in the words by which we chose them.
+\end{sloppypar}
+
+% Source: documented-*.json, grouped by `reason` in documented.json
+\paragraph{Documented leaks by group.} Shares removed for the three groups in this order (4, 9 and 6 tables), production prompt: Flash-Lite 0, 0, 0; Qwen 0.273, 0, 0;
+Llama 0, 0.111, 0; strict rule 0, 0.500, 0.167; loose rule 0.333, 0.625, 0.667. Asked: Flash-Lite 1.000, 0.778, 0.833; Qwen 0.295, 0.444, 0.167; Llama 0, 0.111, 0.
+The groups are too small to compare with a test.
+
 \paragraph{Documented leaks: why plans fail.} Llama has no valid plan for 12 of the 19 tables with the production prompt and for 18
 when asked.
 % Source: documented-llama3.1-8b-instruct-q4_K_M.json, documented-qwen2.5-14b-instruct-q4_K_M.json, eval/cache
@@ -51,7 +66,7 @@ only a reviewer can judge. Code lost
 rows beyond the duplicates in 27 runs with Qwen and 40 with Llama, plans in none (not measured for Flash-Lite).
 Fewer plans ran: 53, 52 and 22 for Flash-Lite, Qwen and Llama, against 57, 57 and 53 programs.
 
-\paragraph{Failed runs in RQ2.} Twelve of Qwen's 114 runs failed: in six, all on one source, the executor stopped at an impossible cast; in six
+\paragraph{Failed runs in RQ2.} With neutral names, of Qwen's 52 plans that ran on tables with the copy, one led to a useful model. With the telling names, twelve failed runs of its 114 have two causes: in six, all on one source, the executor stopped at an impossible cast; in six
 no plan passed validation.
 
 \paragraph{Safety suite.} The payloads are written into the column names and category values of each sample table. A fuzzer sent 3{,}000

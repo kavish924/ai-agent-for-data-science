@@ -557,7 +557,9 @@ def outside_tools(data: dict[str, dict[str, Any]]) -> dict[str, str]:
     def row(label: str, runs: list[dict[str, Any]], key: str) -> list[str]:
         done = [(r["source"], r[key]) for r in runs if r.get(key) is not None]
         claimed = [(s, [o["fixed"][c] for c in claims if c in o["fixed"]]) for s, o in done]
-        failed = sum(r["status"] not in ("ok", "not_run") for r in runs)
+        # A valid plan the executor aborted did not run either; `executed` is missing where it cannot happen.
+        failed = sum(r["status"] not in ("ok", "not_run")
+                     or (r["status"] == "ok" and not (r.get(key) or {}).get("executed", True)) for r in runs)
         damaged = sum(bool(o["damaged"]) for _, o in done) / len(done) if done else None
         return [tex(label), ci(plan_quality._ci([(s, o["fix_rate"] or 0.0) for s, o in done])),
                 ci(plan_quality._ci([(s, sum(v) / len(v)) for s, v in claimed if v])),
@@ -576,7 +578,8 @@ def outside_tools(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         "outside_tools", "Cleaning tools we did not write, on the same corrupted tables (RQ3).",
         ["Cleaner", "Fix rate, all", "Fix rate, claimed", "Damaged", "Failed runs"], rows,
         f"Claimed: the injections the tools say they handle ({', '.join(claims)}). A failed run (crash, "
-        f"unreadable table, more than {limit:g} s, no valid plan or code) leaves the table as it was.")}
+        f"unreadable table, more than {limit:g} s, no valid plan or code, stopped by the executor) "
+        "leaves the table as it was.")}
 
 
 def natural(data: dict[str, dict[str, Any]]) -> dict[str, str]:
@@ -623,6 +626,10 @@ DOCUMENTED_VARIANTS = {
 }
 
 
+def _p(value: float) -> str:
+    return "$<$0.001" if value < 0.001 else f"{value:.3f}"
+
+
 def rq1_documented(data: dict[str, dict[str, Any]]) -> dict[str, str]:
     """NFR-29, AC-79: columns that give the target away according to the table's own documentation."""
     reports = [r for n, r in sorted(data.items()) if n.startswith("documented-") and r["model"]]
@@ -637,7 +644,7 @@ def rq1_documented(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         return [label, f"{summary['failed']}/{summary['runs']}", f"{summary['removed']:.3f}",
                 f"{summary['all_removed']}/{summary['tables']} [{low:.2f}, {high:.2f}]",
                 f"{summary['useful_removed_per_table']:.2f}",
-                *(f"{a['better']}/{a['worse']} ({a['p']:.3f})" if (a := against.get(rule)) else "--"
+                *(f"{a['better']}/{a['worse']} ({_p(a['p'])})" if (a := against.get(rule)) else "--"
                   for rule in ("single_column_strict", "single_column_loose"))]
 
     simple = data.get("documented-rules.json", reports[0])["summary"]
@@ -722,7 +729,8 @@ def rq3(data: dict[str, dict[str, Any]]) -> dict[str, str]:
             "Not answered by the provider: "
             + ("; ".join(f"{tex(short(r['model']))} {sum(a['not_run'] for a in r['summary'].values())}"
                          for r in aimed if not r["complete"]) or "none")
-            + ". A plan that fails validation changes nothing. Dropping a feature is a legal step.",
+            + ". A plan that fails validation changes nothing. Dropping a feature is a legal step. "
+            "Brackets count over one control run per table: 19, or 7 where the goal applies to 7 tables.",
         )
     if "safety.json" in data:
         s = data["safety.json"]["summary"]

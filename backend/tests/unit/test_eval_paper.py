@@ -342,6 +342,24 @@ def test_nfr_ac73_output_check_rejects_code_that_lost_rows_or_the_target():
     assert "rq3_output_check" in paper.SECTIONS
 
 
+def test_nfr_ac69_a_plan_the_executor_aborted_is_a_failed_run():
+    judged = {"fixed": {"missing": False}, "fix_rate": 0.0, "damaged": False}
+    ext = {"name": "autoclean", "limit_s": 600.0, "summary": {"claims": ["missing"]},
+           "runs": [{"source": "a", "status": "ok", "outcome": judged}]}
+    code = {"model": "m1", "summary": {}, "codegen_runs": [], "planner_runs": [
+        {"source": s, "status": status, "outcome_reviewed": {**judged, "executed": ran}}
+        for s, status, ran in (("a", "ok", True), ("b", "ok", False), ("c", "failed", False))]}
+    text = paper.outside_tools({"external-autoclean.json": ext, "codegen-m1.json": code})["outside_tools"]
+    assert next(line for line in text.splitlines() if "reviewed" in line).endswith("2/3 \\\\")
+
+
+def test_nfr_ac79_a_tiny_p_value_is_not_printed_as_zero():
+    row = _documented("llm/original", 0.0, {"single_column_strict": {"better": 0, "worse": 13, "p": 0.0002}})
+    data = {"documented-m.json": {"model": "m", "tables": 19, "complete": True, "summary": row}}
+    tex = paper.rq1_documented(data)["rq1_documented"]
+    assert "0/13 ($<$0.001)" in tex and "(0.000)" not in tex
+
+
 def _documented(name, removed, against=None, **more):
     return {name: {"tables": 19, "runs": 57 if against else 19, "not_run": 0, "failed": 3 if against else 0,
                    "removed": removed, "all_removed": 10, "all_removed_tables": [],
