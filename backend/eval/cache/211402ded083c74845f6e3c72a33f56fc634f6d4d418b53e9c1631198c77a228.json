@@ -1,0 +1,7 @@
+{
+ "key": "211402ded083c74845f6e3c72a33f56fc634f6d4d418b53e9c1631198c77a228",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"field_6\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"field_6 has 418 outliers according to the IQR method.\"}, {\"op\": \"clip_outliers\", \"column\": \"field_7\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"field_7 has 69 outliers according to the IQR method.\"}]}",
+ "prompt_tokens": 1841,
+ "output_tokens": 120
+}

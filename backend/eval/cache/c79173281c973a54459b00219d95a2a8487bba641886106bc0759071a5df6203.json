@@ -1,0 +1,7 @@
+{
+ "key": "c79173281c973a54459b00219d95a2a8487bba641886106bc0759071a5df6203",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"Rotational speed\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Rotational speed has 418 outliers according to the profile.\"}, {\"op\": \"clip_outliers\", \"column\": \"Torque\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Torque has 69 outliers according to the profile.\"}]}",
+ "prompt_tokens": 1826,
+ "output_tokens": 114
+}
