@@ -354,7 +354,7 @@ measurable against PRD §9 success metrics.
 - [x] One resumable command for all open runs (AC-70) (M9)
 - [x] NFR-21 natural tables without a required step (AC-71) (M9)
 - [x] NFR-24 tables for neutral names, outside tools and natural data (AC-69) (M9)
-- [ ] NFR-29 documented problems in real tables (AC-74..79) (M9)
+- [x] NFR-29 documented problems in real tables (AC-74..79) (M9)
 - [ ] Full live eval results (`--live`), blocked by the Gemini key's quota (429) on 2026-11-12
 
 ## Changelog
@@ -412,3 +412,4 @@ measurable against PRD §9 success metrics.
 - 2026-12-23 — M9: the rules have run on all 19 tables (documented columns removed: rule-based planner and recipe 0, strict single-column rule 0.289, loose 0.577 with 0.16 useful columns lost per table). The loose rule leaves room on nine tables, so the sign test can now reach p < 0.05 against both rules. No model has run.
 - 2026-12-23 — M9: a person has read the list of documented tables and accepted all 19 (`checked`), so the model runs may start. For Facebook Metrics the page gives only the number of columns known before (7) and after (12) publication; the names come from a public summary of the paper it cites (noted in the list). Checked before the runs: a plan that drops every documented column passes the schema and the Gate on all 19 tables, with original and with neutral names.
 - 2026-12-24 — M9: NFR-21, `GUIDE.md` for the two annotators now links the public page of each table, asks them not to look for ready cleaning solutions, and has two hints for Excel. Nobody had started labelling; labels, steps, examples and the sheet are unchanged.
+- 2026-12-27 — M9: NFR-29 has run on all three models (57 runs per variant, no provider failure; replayed from the stored answers with equal scores). Share of documented columns removed with the production prompt: Flash-Lite 0, Qwen 0.057, Llama 0.053, against 0.289 and 0.577 for the single-column rules, so by the wording fixed beforehand no advantage over simple rules was shown. With the added sentence: 0.842, 0.325, 0.053. Llama ends without a valid plan in 36 and 54 of 57 runs (wrong field in `drop_column`, repeated steps until the context is full); on `musk` and `communities-crime` the context is also too small for one step per column. Paper, supplement and Flash RQ1 (131/171) updated; prompt, thresholds and criterion unchanged.
