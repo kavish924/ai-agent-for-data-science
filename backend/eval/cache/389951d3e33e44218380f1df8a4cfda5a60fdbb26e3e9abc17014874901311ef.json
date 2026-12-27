@@ -1,0 +1,7 @@
+{
+ "key": "389951d3e33e44218380f1df8a4cfda5a60fdbb26e3e9abc17014874901311ef",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"countyCode\", \"communityCode\", \"otherPerCap\", \"numPolice\", \"policePerPop\", \"policeField\", \"policeFieldPerPop\", \"policeCalls\", \"policCallPerPop\", \"policCallPerOffic\", \"policePerPop2\", \"racialMatch\", \"pctPolicWhite\", \"pctPolicBlack\", \"pctPolicHisp\", \"pctPolicAsian\", \"pctPolicMinority\", \"officDrugUnits\", \"numDiffDrugsSeiz\", \"policAveOT\", \"policCarsAvail\", \"policOperBudget\", \"pctPolicPatrol\", \"gangUnit\", \"policBudgetPerPop\"]}, \"rationale\": \"These columns contain a high percentage of null values (84.0%) and are not necessary for predicting the target 'violentPerPop'.\"}, {\"op\": \"clip_outliers\", \"column\": \"violentPerPop\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"The target column 'violentPerPop' contains outliers that could skew the model's performance.\"}]}",
+ "prompt_tokens": 18569,
+ "output_tokens": 280
+}

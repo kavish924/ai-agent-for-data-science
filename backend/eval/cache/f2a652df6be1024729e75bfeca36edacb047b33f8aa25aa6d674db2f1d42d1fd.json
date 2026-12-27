@@ -1,0 +1,7 @@
+{
+ "key": "f2a652df6be1024729e75bfeca36edacb047b33f8aa25aa6d674db2f1d42d1fd",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"field_5\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"The column 'field_5' has 1 outlier detected using IQR method, which should be clipped to maintain data integrity.\"}]}",
+ "prompt_tokens": 2140,
+ "output_tokens": 78
+}

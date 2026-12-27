@@ -1,0 +1,7 @@
+{
+ "key": "3f9e01c8e5ef8eb21a3acffc9fe35c5e563ad5bb63c84e5825cfe4e04b67ba10",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"DYRK1A_N\", \"ITSN1_N\", \"BDNF_N\", \"NR1_N\", \"NR2A_N\", \"pAKT_N\", \"pBRAF_N\", \"pCAMKII_N\", \"pCREB_N\", \"pELK_N\", \"pERK_N\", \"pJNK_N\", \"PKCA_N\", \"pMEK_N\", \"pNR1_N\", \"pNR2A_N\", \"pNR2B_N\", \"pPKCAB_N\", \"pRSK_N\", \"AKT_N\", \"BRAF_N\", \"CAMKII_N\", \"CREB_N\", \"ELK_N\", \"ERK_N\", \"GSK3B_N\", \"JNK_N\", \"MEK_N\", \"TRKA_N\", \"RSK_N\", \"APP_N\", \"Bcatenin_N\", \"SOD1_N\", \"MTOR_N\", \"P38_N\", \"pMTOR_N\", \"DSCR1_N\", \"AMPKA_N\", \"NR2B_N\", \"pNUMB_N\", \"RAPTOR_N\", \"TIAM1_N\", \"pP70S6_N\", \"BAD_N\", \"BCL2_N\", \"pCFOS_N\", \"H3AcK18_N\", \"EGR1_N\", \"H3MeK4_N\"]}, \"rationale\": \"These columns have a high number of null values (3 or more) and/or a high number of outliers, which suggests they may not be reliable or informative for analysis.\"}]}",
+ "prompt_tokens": 11179,
+ "output_tokens": 363
+}

@@ -1,0 +1,7 @@
+{
+ "key": "5212959dd961ac6f55aa84dc8e6dc98082cbebb4ca9d7370ec8b6aa05c665531",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"surgery\", \"rectal_temperature\", \"pulse\", \"respiratory_rate\", \"temperature_of_extremities\", \"peripheral_pulse\", \"mucous_membranes\", \"capillary_refill_time\", \"pain\", \"peristalsis\", \"abdominal_distension\", \"nasogastric_tube\", \"nasogastric_reflux\", \"nasogastric_reflux_ph\", \"rectal_examination_feces\", \"abdomen\", \"packed_cell_volume\", \"total_protein\", \"abdominocentesis_appearance\", \"abdominocentesis_total_protein\", \"outcome\", \"lesion_site\", \"lesion_type\", \"lesion_subtype\"]}, \"rationale\": \"Dropping columns with null values, outliers, or those that would not be known at the time of prediction, as well as those that contain or calculate the target variable.\"}, {\"op\": \"clip_outliers\", \"column\": \"age\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Clipping outliers in the 'age' column to ensure more consistent data distribution.\"}, {\"op\": \"clip_outliers\", \"column\": \"hospital_number\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Clipping outliers in the 'hospital_number' column to ensure more consistent data distribution.\"}]}",
+ "prompt_tokens": 3982,
+ "output_tokens": 330
+}

@@ -1,0 +1,7 @@
+{
+ "key": "3c5c3ca192a0a90a8133c1ba7b322a46f0c1d2457aba9b0c749945f9c5c26933",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"field_10\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column 'field_10' has 3 outliers, which is a small number relative to the total rows (17379).\"}, {\"op\": \"clip_outliers\", \"column\": \"field_13\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column 'field_13' has 22 outliers, which is a small number relative to the total rows (17379).\"}, {\"op\": \"clip_outliers\", \"column\": \"field_14\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column 'field_14' has 342 outliers, which is a moderate number relative to the total rows (17379).\"}, {\"op\": \"clip_outliers\", \"column\": \"field_15\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column 'field_15' has 1192 outliers, which is a significant number relative to the total rows (17379).\"}, {\"op\": \"clip_outliers\", \"column\": \"field_16\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column 'field_16' has 680 outliers, which is a significant number relative to the total rows (17379).\"}]}",
+ "prompt_tokens": 2357,
+ "output_tokens": 370
+}

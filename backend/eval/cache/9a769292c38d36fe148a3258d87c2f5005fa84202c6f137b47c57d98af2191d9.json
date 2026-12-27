@@ -1,0 +1,7 @@
+{
+ "key": "9a769292c38d36fe148a3258d87c2f5005fa84202c6f137b47c57d98af2191d9",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"RecipientABO\", \"RecipientRh\", \"ABOmatch\", \"CMVstatus\", \"DonorCMV\", \"RecipientCMV\", \"Antigen\", \"Allele\", \"extcGvHD\", \"CD3dCD34\", \"CD3dkgx10d8\", \"Rbodymass\", \"time_to_aGvHD_III_IV\", \"ANCrecovery\", \"PLTrecovery\", \"CD34kgx10d6\", \"HLAgrI\", \"HLAmatch\"]}, \"rationale\": \"These columns contain a high number of nulls or outliers, or are not necessary for predicting the target 'survival_status'.\"}]}",
+ "prompt_tokens": 4783,
+ "output_tokens": 176
+}

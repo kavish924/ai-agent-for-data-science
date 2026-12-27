@@ -1,0 +1,7 @@
+{
+ "key": "c914ef9adba01e26b9ac3540a489189561e02e792d664cd14fd0421a8de2ca17",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"field_10\", \"field_16\", \"field_22\", \"field_23\", \"field_24\", \"field_25\", \"field_26\", \"field_27\", \"field_28\", \"field_30\", \"field_31\", \"field_32\", \"field_33\", \"field_34\", \"field_35\", \"field_36\", \"field_37\", \"field_38\", \"field_39\", \"field_40\", \"field_41\", \"field_42\", \"field_43\", \"field_44\"]}, \"rationale\": \"Dropping columns with high null percentages or limited utility for analysis.\"}, {\"op\": \"clip_outliers\", \"column\": \"field_2\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Clipping outliers in field_2 to reduce the impact of extreme values.\"}, {\"op\": \"clip_outliers\", \"column\": \"field_4\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Clipping outliers in field_4 to reduce the impact of extreme values.\"}, {\"op\": \"clip_outliers\", \"column\": \"field_5\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Clipping outliers in field_5 to reduce the impact of extreme values.\"}, {\"op\": \"impute\", \"column\": \"field_9\", \"params\": {\"strategy\": \"median\", \"value\": null}, \"rationale\": \"Imputing missing values in field_9 with the median to maintain central tendency.\"}]}",
+ "prompt_tokens": 6563,
+ "output_tokens": 411
+}
