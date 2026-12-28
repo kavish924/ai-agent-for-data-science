@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 
 import numpy as np
 import pandas as pd
@@ -147,3 +148,50 @@ def test_nfr_ac74_read_skips_a_malformed_line_and_rows_without_a_target(tmp_path
     (tmp_path / "t.csv").write_text("a,other,y\n1,5,0\n,1,2,\n3,5,\n4,5,1\n", encoding="utf-8")
     df = documented.read({"name": "t", "target": "y", "other_targets": ["other"]}, tmp_path)
     assert df.to_dict("list") == {"a": [1, 4], "y": [0, 1]}
+
+
+def test_nfr_ac80_asked_neutral_adds_the_sentence_and_hides_the_names(table):
+    df, entry = table
+    seen = {}
+
+    class Spy(RuleBasedLLM):
+        def generate_json(self, *, system, prompt):
+            seen[variant] = (system, prompt)
+            return super().generate_json(system=system, prompt=prompt)
+
+    for variant in ("neutral", "asked_neutral"):
+        documented.run_suite([(entry, df)], make_llm=lambda run: Spy(), variants=(variant,))
+    (system, plain), (asked_system, asked) = seen["neutral"], seen["asked_neutral"]
+    assert system == asked_system
+    assert asked.replace(documented.ASK + "\n\n", "", 1) == plain != asked
+    profile = asked.split(documented.PROFILE_MARKER, 1)[1]
+    assert not [c for c in ("pid", "time", "age", "bmi", "site") if f'"{c}"' in profile]
+    assert '"died"' in profile and '"field_2"' in profile
+
+
+def test_nfr_ac80_only_the_chosen_variant_runs_into_its_own_file(table, tmp_path, monkeypatch):
+    df, entry = table
+    monkeypatch.setattr(documented, "load", lambda: {"tables": [entry], "checked": True})
+    monkeypatch.setattr(documented, "fetch", lambda entries: None)
+    monkeypatch.setattr(documented, "read", lambda e: df)
+    monkeypatch.setattr(documented.provider, "live_llm", lambda args: RuleBasedLLM())
+    out = tmp_path / "out"
+    code = documented.main(["--live", "--cache", str(tmp_path / "cache"), "--runs", "2",
+                            "--min-interval", "0", "--variant", "asked_neutral", "--out", str(out)])
+    stem = f"documented-{documented.provider.slug(RuleBasedLLM().model)}-asked_neutral"
+    assert code == 0 and {f.name for f in out.iterdir()} == {f"{stem}.json", f"{stem}.md"}
+    report = json.loads((out / f"{stem}.json").read_text(encoding="utf-8"))
+    assert [r["variant"] for r in report["runs"] if r["planner"] == "llm"] == ["asked_neutral"] * 2
+    assert "llm/asked_neutral" in report["summary"] and report["complete"]
+
+
+def test_nfr_ac80_steps_run_flash_lite_first_and_before_the_daily_step(monkeypatch):
+    steps = {s.name: s for s in paper_fixes.build_steps()}
+    names = [f"asked-neutral-{m}" for m in ("flash-lite", "qwen", "llama")]
+    order = list(steps)
+    assert [n for n in order if n in names] == names and order.index(names[-1]) < order.index("flash")
+    for n in names:
+        assert steps[n].command[-2:] == ["--variant", "asked_neutral"]
+        assert steps[n].result.name.endswith("-asked_neutral.json")
+    monkeypatch.setattr(documented, "is_checked", lambda: False)
+    assert all("checked" in (paper_fixes.ready(steps[n]) or "") for n in names)

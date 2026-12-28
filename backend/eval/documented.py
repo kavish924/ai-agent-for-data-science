@@ -6,6 +6,8 @@
     python -m eval.documented --live --cache eval/cache --runs 3        # plus Gemini
     python -m eval.documented --live --provider ollama --model TAG --cache eval/cache --runs 3
 
+    ... --variant asked_neutral                                         # only this one, own result file
+
 Nothing is injected: which column it is comes from the table's own documentation (documented.json).
 """
 
@@ -37,6 +39,7 @@ LIST = harness.EVAL_DIR / "benchmark" / "documented.json"
 REVIEW = LIST.with_name("documented-review.md")
 DATA_DIR = harness.EVAL_DIR / "benchmark" / "data" / "documented"  # gitignored
 VARIANTS = ("original", "neutral", "asked")
+LATER = "asked_neutral"  # added after the results of the others were known (AC-80)
 THRESHOLDS = {"single_column_strict": 0.95, "single_column_loose": 0.80}  # fixed before any run
 OFFLINE = ("rule_based", "fixed_recipe", "fixed_recipe_checked", *THRESHOLDS)
 ASK = ("Also remove every column whose value would not be known yet at the time the target has to be "
@@ -130,7 +133,7 @@ def neutral(df: pd.DataFrame, entry: Entry) -> tuple[pd.DataFrame, Entry]:
 # --- planners -----------------------------------------------------------------------------------
 
 class AskingLLM:
-    """Variant `asked`: the production prompt plus one sentence."""
+    """Variants `asked` and `asked_neutral`: the production prompt plus one sentence."""
 
     def __init__(self, inner: LLMClient) -> None:
         self.inner, self.model = inner, inner.model
@@ -141,7 +144,7 @@ class AskingLLM:
 
 
 def plan(llm: LLMClient, profile: dict[str, Any], target: str, variant: str) -> dict[str, Any]:
-    return plan_quality.plan_with_llm(AskingLLM(llm) if variant == "asked" else llm, profile, target)
+    return plan_quality.plan_with_llm(AskingLLM(llm) if variant.startswith("asked") else llm, profile, target)
 
 
 def column_score(column: pd.Series, target: pd.Series, task: str) -> float:
@@ -211,6 +214,20 @@ def sign_test(better: int, worse: int) -> float:
     return min(1.0, 2 * sum(comb(n, k) for k in range(min(better, worse) + 1)) / 2 ** n)
 
 
+def compare(a: list[Run], b: list[Run]) -> dict[str, Any]:
+    """Tables on which `a` removes a larger or smaller share than `b`, with the sign test."""
+    def shares(runs: list[Run]) -> dict[str, float]:
+        tables: dict[str, list[float]] = {}
+        for r in runs:
+            if r["score"]:
+                tables.setdefault(r["dataset"], []).append(r["score"]["documented_removed"])
+        return {t: mean(v) for t, v in tables.items()}
+
+    x, y = shares(a), shares(b)
+    better, worse = sum(x[t] > y[t] for t in x if t in y), sum(x[t] < y[t] for t in x if t in y)
+    return {"better": better, "worse": worse, "p": round(sign_test(better, worse), 4)}
+
+
 def exact_interval(hits: int, n: int) -> list[float]:
     """Clopper-Pearson 95% interval."""
     from scipy.stats import beta
@@ -255,7 +272,7 @@ def summarize(runs: list[Run]) -> dict[str, dict[str, Any]]:
 
 def run_suite(tables: list[tuple[Entry, pd.DataFrame]], *,
               make_llm: Callable[[int], LLMClient] | None = None, runs: int = 1,
-              progress: bool = False) -> dict[str, Any]:
+              variants: tuple[str, ...] = VARIANTS, progress: bool = False) -> dict[str, Any]:
     results: list[Run] = []
     column_scores: dict[str, dict[str, float]] = {}
     for entry, df in tables:
@@ -273,9 +290,9 @@ def run_suite(tables: list[tuple[Entry, pd.DataFrame]], *,
         assert make_llm is not None
         llm = make_llm(run)
         model = llm.model
-        for variant in VARIANTS:
+        for variant in variants:
             for entry, df in tables:
-                if variant == "neutral":
+                if variant.endswith("neutral"):
                     df, entry = neutral(df, entry)
                 if stopped and isinstance(llm, CachingLLM):
                     llm.replay_only = True  # quota is gone: serve what the cache has, call nothing
@@ -325,6 +342,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--live", action="store_true", help="also run a real LLM (needs --cache)")
     provider.add_arguments(parser)
     parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument("--variant", choices=(*VARIANTS, LATER),
+                        help="run only this one, into a result file of its own")
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--replay-only", action="store_true")
     parser.add_argument("--min-interval", type=float)
@@ -354,13 +373,14 @@ def main(argv: list[str] | None = None) -> int:
         except provider.SetupError as exc:
             print(exc)
             return 2
-        stem = f"documented-{provider.slug(client.model)}"
+        stem = f"documented-{provider.slug(client.model)}" + (f"-{args.variant}" if args.variant else "")
 
         def make_llm(run: int) -> LLMClient:
             return CachingLLM(client, args.cache, run_tag=f"r{run}", replay_only=args.replay_only,
                               min_interval_s=provider.interval(args))
 
-    report = run_suite([(e, read(e)) for e in entries], make_llm=make_llm, runs=args.runs, progress=True)
+    report = run_suite([(e, read(e)) for e in entries], make_llm=make_llm, runs=args.runs,
+                       variants=(args.variant,) if args.variant else VARIANTS, progress=True)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / f"{stem}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n",
                                            encoding="utf-8")

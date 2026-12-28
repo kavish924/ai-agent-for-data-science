@@ -114,6 +114,14 @@ def build_steps() -> list[Step]:
         Step("documented-flash-lite", "documented problems in real tables, Gemini 3.5 Flash-Lite",
              ["-m", "eval.documented", "--live", "--cache", "eval/cache", "--runs", "3"],
              RESULTS / f"documented-{FLASH_LITE}.json", env={"GEMINI_MODEL": FLASH_LITE}),
+        *(Step(f"asked-neutral-{short}", f"real tables, asked with neutral names, {title}",
+               [*command, "--variant", documented.LATER],
+               RESULTS / f"documented-{provider.slug(model)}-{documented.LATER}.json", local, env=env)
+          for short, title, model, local, env, command in (
+              ("flash-lite", "Gemini 3.5 Flash-Lite", FLASH_LITE, None, {"GEMINI_MODEL": FLASH_LITE},
+               ["-m", "eval.documented", "--live", "--cache", "eval/cache", "--runs", "3"]),
+              ("qwen", "Qwen", QWEN, QWEN, {}, _local("documented", QWEN, "--runs", "3")),
+              ("llama", "Llama", LLAMA, LLAMA, {}, _local("documented", LLAMA, "--runs", "3")))),
         # Last and once a day: the free quota ends it. The model is set here because .env may name another.
         Step("flash", "RQ1 Gemini 3.5 Flash, today's free quota",
              ["-m", "eval.plan_quality", "--live", "--cache", "eval/cache", "--runs", "3",
@@ -281,7 +289,7 @@ def ready(step: Step) -> str | None:
     waiting = [p.name for p in step.needs if not is_complete(p)]
     if waiting:
         return "waits for " + ", ".join(waiting)
-    if step.name.startswith("documented-") and not documented.is_checked():
+    if step.name.startswith(("documented-", "asked-neutral-")) and not documented.is_checked():
         return "nobody has checked the table list yet (eval/benchmark/documented.json)"
     if "GEMINI_MODEL" in step.env and not gemini_configured():
         return "no Gemini key in .env"

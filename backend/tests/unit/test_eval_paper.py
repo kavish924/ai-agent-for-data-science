@@ -353,6 +353,24 @@ def test_nfr_ac69_a_plan_the_executor_aborted_is_a_failed_run():
     assert next(line for line in text.splitlines() if "reviewed" in line).endswith("2/3 \\\\")
 
 
+def test_nfr_ac80_table_shows_the_later_variant_with_its_sign_test():
+    def report(variant, shares):
+        runs = [{"planner": "llm", "variant": variant, "dataset": f"t{i}", "status": "ok",
+                 "score": {"documented_removed": s}} for i, s in enumerate(shares)]
+        return {"model": "m", "tables": 19, "complete": True, "runs": runs,
+                "summary": _documented(f"llm/{variant}", sum(shares) / len(shares), {})}
+
+    first = {"documented-m.json": report("asked", [1.0] * 6 + [0.0])}
+    before = paper.rq1_documented(first)["rq1_documented"]
+    tex = paper.rq1_documented({**first, "documented-m-asked_neutral.json":
+                                report("asked_neutral", [0.0] * 6 + [0.0])})["rq1_documented"]
+    lines = tex.splitlines()
+    asked, later = (next(i for i, line in enumerate(lines) if label in line) for label in
+                    ("original names, asked", "neutral names, asked"))
+    assert later == asked + 1 and "added after the other results were known" in tex
+    assert "m 0/6 (0.031)" in tex and "neutral names, asked" not in before and "0/6" not in before
+
+
 def test_nfr_ac79_a_tiny_p_value_is_not_printed_as_zero():
     row = _documented("llm/original", 0.0, {"single_column_strict": {"better": 0, "worse": 13, "p": 0.0002}})
     data = {"documented-m.json": {"model": "m", "tables": 19, "complete": True, "summary": row}}

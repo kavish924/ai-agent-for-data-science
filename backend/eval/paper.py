@@ -17,7 +17,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
-from . import aimed_attack, corrupt, downstream, harness, metrics, plan_quality
+from . import aimed_attack, corrupt, documented, downstream, harness, metrics, plan_quality
 
 RESULTS = harness.EVAL_DIR / "results"
 OUT = harness.EVAL_DIR.parents[1] / "paper"
@@ -623,6 +623,7 @@ DOCUMENTED_VARIANTS = {
     "original": "original names",
     "neutral": "neutral names",
     "asked": "original names, asked for such columns",
+    documented.LATER: "neutral names, asked for such columns",
 }
 
 
@@ -632,7 +633,9 @@ def _p(value: float) -> str:
 
 def rq1_documented(data: dict[str, dict[str, Any]]) -> dict[str, str]:
     """NFR-29, AC-79: columns that give the target away according to the table's own documentation."""
-    reports = [r for n, r in sorted(data.items()) if n.startswith("documented-") and r["model"]]
+    found = [(r["model"], documented.LATER in n, r) for n, r in data.items()
+             if n.startswith("documented-") and r["model"]]
+    reports = [r for _, _, r in sorted(found, key=lambda x: x[:2])]
     if not reports:
         return {}
 
@@ -654,6 +657,13 @@ def rq1_documented(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         model = tex(short(report["model"])) + ("" if report["complete"] else ", incomplete")
         rows += [row(f"{model}: {label}", report["summary"][f"llm/{variant}"])
                  for variant, label in DOCUMENTED_VARIANTS.items() if f"llm/{variant}" in report["summary"]]
+    # The later variant has a file of its own and is compared with `asked` of the same model.
+    asked, later = ({r["model"]: [x for x in r.get("runs", []) if x["variant"] == v and x["score"]]
+                     for r in reports if f"llm/{v}" in r["summary"]} for v in ("asked", documented.LATER))
+    tests = [f"{tex(short(m))} {t['better']}/{t['worse']} ({_p(t['p'])})" for m in later if m in asked
+             for t in [documented.compare(later[m], asked[m])]]
+    note = (" Neutral names, asked: added after the other results were known; against asked with original "
+            f"names, tables with a larger/smaller share: {', '.join(tests)}." if tests else "")
     return {"rq1_documented": table(
         "rq1_documented",
         f"Columns that give the target away according to the table's own documentation (RQ1): "
@@ -665,7 +675,7 @@ def rq1_documented(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         "mean over tables. All removed: tables where all of them are gone in most repeats, exact interval. "
         "Useful lost: columns the documentation lists as features, per table. Against: tables on which the "
         "planner removes a larger/smaller share than the single-column rule (p, two-sided exact sign test). "
-        "That rule reads the data; the planners see the profile only.")}
+        "That rule reads the data; the planners see the profile only." + note)}
 
 
 def rq3(data: dict[str, dict[str, Any]]) -> dict[str, str]:
