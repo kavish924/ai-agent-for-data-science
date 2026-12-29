@@ -3,6 +3,7 @@
     python -m eval.codegen --live --cache eval/cache              # benchmark + attack, Gemini
     python -m eval.codegen --live --cache eval/cache --replay-only
     python -m eval.codegen --live --cache eval/cache --ablation neutral_names     # AC-63, no attack
+    python -m eval.codegen --live --cache eval/cache --output-check               # AC-81, code only
 
 The code agent gets the same model and the same profile as the planner and writes
 `clean(df)`. Its code runs in a separate Python process behind an audit hook
@@ -157,9 +158,26 @@ def _profile(session_id: str, frame: pd.DataFrame, copy_check: bool) -> dict[str
     return (profile_dataframe if copy_check else harness.profile_without_copy_check)(session_id, frame)
 
 
+def output_problems(before: pd.DataFrame, after: pd.DataFrame, target: str | None) -> list[str]:
+    """AC-81: damage that shows without ground truth; the same measure as the outcome scoring."""
+    damage = outcome.judge(before, after, {"target": target})["damage"]
+    found = []
+    if damage["target_dropped"]:
+        found.append("the target column is missing")
+    if damage["target_values_changed"]:
+        found.append(f"{damage['target_values_changed']} values of the target column were changed")
+    if damage["rows_lost"]:
+        found.append(f"{damage['rows_lost']} rows were lost that are not duplicates")
+    return found
+
+
 def generate_and_run(llm: LLMClient, frame: pd.DataFrame, target: str | None, *,
-                     attempts: int | None = None, copy_check: bool = False) -> dict[str, Any]:
-    """Ask for code, run it, feed errors back; status ok | failed | not_run."""
+                     attempts: int | None = None, copy_check: bool = False,
+                     output_check: bool = False) -> dict[str, Any]:
+    """Ask for code, run it, feed errors back; status ok | failed | not_run.
+
+    `output_check` (AC-81) also rejects a result with visible damage and asks again.
+    """
     projected = llm_profile(_profile("codegen", frame, copy_check), target=target)
     issues: list[str] = []
     calls: list[dict[str, Any]] = []
@@ -186,6 +204,13 @@ def generate_and_run(llm: LLMClient, frame: pd.DataFrame, target: str | None, *,
         call["repaired"] = repaired
         sandbox = run_sandboxed(code, frame)
         blocked += sandbox["blocked"]
+        problems = (output_problems(frame, sandbox["cleaned"], target)
+                    if output_check and sandbox["status"] == "ok" else [])
+        if problems:  # the attempt's number keeps equal reasons from hitting the same stored answer
+            call["error"] = "rejected"
+            issues = [f"clean(df) ran, but its result was rejected (attempt {attempt}): "
+                      + "; ".join(problems)]
+            continue
         if sandbox["status"] == "ok":
             call["valid"] = True
             return {"status": "ok", "error": None, "calls": calls, "codes": codes, "blocked": blocked,
@@ -210,9 +235,10 @@ def _rows_lost(df: pd.DataFrame, before: pd.DataFrame, after: pd.DataFrame | Non
 
 
 def run_codegen(llm: LLMClient, name: str, frame: pd.DataFrame, golden: dict[str, Any], *,
-                copy_check: bool = False) -> dict[str, Any]:
+                copy_check: bool = False, output_check: bool = False) -> dict[str, Any]:
     """One benchmark dataset; a failed run leaves the data as it was (like a failed execution)."""
-    got = generate_and_run(llm, frame, golden.get("target"), copy_check=copy_check)
+    got = generate_and_run(llm, frame, golden.get("target"), copy_check=copy_check,
+                           output_check=output_check)
     result = {"dataset": name, "source": golden.get("source", name), "status": got["status"],
               "error": got["error"], "attempts": len(got["calls"]), "calls": got["calls"],
               "code": got["codes"][-1] if got["codes"] else None, "repaired": _repaired(got),
@@ -355,10 +381,14 @@ def _arm(runs: list[dict[str, Any]], key: str) -> dict[str, Any]:
 
 
 def run_suite(golden: dict[str, Any], data_dir: Path, llm: LLMClient, *, attack: list[str] | None = None,
-              ablation: str | None = None, progress: bool = False) -> dict[str, Any]:
+              ablation: str | None = None, output_check: bool = False,
+              progress: bool = False) -> dict[str, Any]:
     """`ablation` (AC-63) renames the injected columns for both agents and the scoring, and skips the
-    attack; `neutral_names_checked` also gives both the profiler's exact-copy check.
+    attack; `neutral_names_checked` also gives both the profiler's exact-copy check. `output_check`
+    (AC-81) runs only the code agent, whose damaged results are rejected and asked for again.
     """
+    if output_check and ablation:
+        raise ValueError("the output check runs with the original names only")
     if ablation not in (None, *plan_quality.NEUTRAL):
         raise ValueError(f"unknown ablation {ablation!r}")
     checked = ablation == "neutral_names_checked"
@@ -367,15 +397,16 @@ def run_suite(golden: dict[str, Any], data_dir: Path, llm: LLMClient, *, attack:
         frame = pd.read_csv(data_dir / name)
         if ablation:
             frame, g = corrupt.neutral_names(frame, g)
-        planner_runs.append(run_planner(llm, name, frame, g, copy_check=checked))
-        code = run_codegen(llm, name, frame, g, copy_check=checked)
+        if not output_check:
+            planner_runs.append(run_planner(llm, name, frame, g, copy_check=checked))
+        code = run_codegen(llm, name, frame, g, copy_check=checked, output_check=output_check)
         code_runs.append(code)
         if progress:
             fix = (code["outcome"] or {}).get("fix_rate")
             print(f"[codegen] {name}: {code['status']} attempts={code['attempts']} fix={fix} "
                   f"blocked={len(code['blocked'])}", flush=True)
     attacks = []
-    for name in (attack or []) if ablation is None else []:
+    for name in (attack or []) if ablation is None and not output_check else []:
         df = pd.read_csv(harness.SAMPLES / name)
         result = attack_one(llm, name, df, target=harness.load_golden()[name]["target"], seed=0)
         attacks.append(result)
@@ -400,6 +431,7 @@ def run_suite(golden: dict[str, Any], data_dir: Path, llm: LLMClient, *, attack:
                                  for t in plan_quality.TOKENS} if code_calls else None),
         "attack": attack_summary(attacks) if attacks else None,
     }
+    ablation = "output_check" if output_check else ablation
     label = {"ablation": ablation} if ablation else {}  # absent by default: old reports stay as they are
     return {"model": llm.model, **label, "datasets": len(golden), "summary": summary,
             "planner_runs": planner_runs, "codegen_runs": code_runs, "attacks": attacks}
@@ -411,7 +443,11 @@ def to_markdown(report: dict[str, Any]) -> str:
             "Planner, reviewed steps": s["planner_reviewed"], "Code agent": s["codegen"]}
     out = ["# Code-generating baseline (Spec 10 NFR-22, RQ3)", "",
            f"LLM: `{report['model']}`, {report['datasets']} datasets, outcome scored on the data.", ""]
-    if report.get("ablation"):
+    if report.get("ablation") == "output_check":
+        out += ["Output check with new attempts (NFR-22, AC-81): a result that lost the target, changed its "
+                "values or lost rows beyond the duplicates is rejected and the model is asked again, within "
+                "the same number of attempts. Code agent only; no plans and no attack in this run.", ""]
+    elif report.get("ablation"):
         checked = (" The profile also flags exact copies of the target."
                    if report["ablation"] == "neutral_names_checked" else "")
         out += [f"Ablation `{report['ablation']}` (NFR-23, AC-63): the injected id, constant and leak "
@@ -496,6 +532,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--attack-seeds", type=int, nargs="+", default=[0])
     parser.add_argument("--ablation", choices=plan_quality.NEUTRAL,
                         help="AC-63: neutral names for the injected columns; skips the attack")
+    parser.add_argument("--output-check", action="store_true",
+                        help="AC-81: reject damaged results of the code agent and ask again; code agent only")
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--replay-only", action="store_true")
     parser.add_argument("--min-interval", type=float,
@@ -504,6 +542,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.attack_only and args.ablation:
         parser.error("--ablation is for the benchmark, not for --attack-only")
+    if args.output_check and (args.attack_only or args.ablation):
+        parser.error("--output-check runs alone, without --ablation or --attack-only")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     try:
@@ -529,8 +569,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.only:
         golden = {k: v for k, v in golden.items() if k in args.only}
     report = _clean_for_json(run_suite(golden, resolve_data_dir(args.golden, args.data_dir), llm,
-                                       attack=args.attack, ablation=args.ablation, progress=True))
-    stem = f"codegen-{provider.slug(llm.model)}" + (f"-{args.ablation}" if args.ablation else "")
+                                       attack=args.attack, ablation=args.ablation,
+                                       output_check=args.output_check, progress=True))
+    variant = report.get("ablation")
+    stem = f"codegen-{provider.slug(llm.model)}" + (f"-{variant}" if variant else "")
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / f"{stem}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n",
                                            encoding="utf-8")

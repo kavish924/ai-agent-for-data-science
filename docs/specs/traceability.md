@@ -209,6 +209,8 @@
 | 10 | AC-78 | `test_nfr_ac78_steps_wait_until_a_person_checked_the_list` | `eval/paper_fixes.py` |
 | 10 | AC-79 | `test_nfr_ac79_documented_table_shows_every_planner_variant_and_sign_test`, `test_nfr_ac79_an_unfinished_model_is_marked`, `test_nfr_ac79_a_tiny_p_value_is_not_printed_as_zero` | `eval/paper.py` |
 | 10 | AC-80 | `test_nfr_ac80_asked_neutral_adds_the_sentence_and_hides_the_names`, `test_nfr_ac80_only_the_chosen_variant_runs_into_its_own_file`, `test_nfr_ac80_steps_run_flash_lite_first_and_before_the_daily_step`, `test_nfr_ac80_table_shows_the_later_variant_with_its_sign_test` | `eval/documented.py`, `eval/paper_fixes.py`, `eval/paper.py` |
+| 10 | AC-81 | `test_nfr_ac81_a_rejected_result_goes_back_with_its_reason`, `test_nfr_ac81_crashes_and_rejections_share_the_attempts_and_the_table_stays`, `test_nfr_ac81_equal_rejections_still_ask_a_new_question`, `test_nfr_ac81_a_dropped_feature_passes_because_the_check_has_no_ground_truth`, `test_nfr_ac81_cli_writes_its_own_file`, `test_nfr_ac81_cli_refuses_other_modes` | `eval/codegen.py` (`output_problems`, `--output-check`) |
+| 10 | AC-82 | `test_nfr_ac82_output_check_table_adds_the_run_with_new_attempts`, `test_nfr_ac82_code_check_steps_come_before_the_daily_step` | `eval/paper.py` (`output_check`), `eval/paper_fixes.py` |
 | 11 | AC-1 | `test_dp_ac1_images_run_as_non_root_and_ship_nothing_sensitive` | `backend/Dockerfile`, `frontend/Dockerfile`, `.dockerignore` |
 | 11 | AC-2 | `test_dp_ac2_samples_dir_is_configurable`, `test_dp_ac2_default_is_the_repo_samples_folder` | `frontend: app/samples/[name]/route.ts` |
 | 11 | AC-3 | `test_dp_ac3_health_reports_version_and_ready_checks_db_and_storage`, `test_dp_ac3_ready_never_calls_the_llm` | `main.py` |

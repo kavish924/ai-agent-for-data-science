@@ -293,3 +293,13 @@ def test_nfr_ac70_rechecks_the_neutral_name_reports_too(monkeypatch, tmp_path):
     assert pf.recheck(pf.QWEN, "neutral_names") == 0
     assert seen[0][seen[0].index("--ablation") + 1] == "neutral_names" and "--replay-only" in seen[0]
     assert pf.is_complete(tmp_path / "stored" / f"recheck-{stem}")
+
+
+def test_nfr_ac82_code_check_steps_come_before_the_daily_step():
+    steps = {s.name: s for s in pf.build_steps()}
+    order = list(steps)
+    for name in ("code-check-qwen", "code-check-llama"):
+        assert order.index(name) < order.index("flash")
+        assert steps[name].command[-1] == "--output-check" and steps[name].model
+        assert steps[name].result.name.startswith("codegen-")
+        assert steps[name].result.name.endswith("-output_check.json")

@@ -122,6 +122,10 @@ def build_steps() -> list[Step]:
                ["-m", "eval.documented", "--live", "--cache", "eval/cache", "--runs", "3"]),
               ("qwen", "Qwen", QWEN, QWEN, {}, _local("documented", QWEN, "--runs", "3")),
               ("llama", "Llama", LLAMA, LLAMA, {}, _local("documented", LLAMA, "--runs", "3")))),
+        *(Step(f"code-check-{short}", f"RQ3 code with an output check and new attempts, {short.title()}",
+               _local("codegen", model, "--output-check"),
+               RESULTS / f"codegen-{provider.slug(model)}-output_check.json", model)
+          for short, model in (("qwen", QWEN), ("llama", LLAMA))),
         # Last and once a day: the free quota ends it. The model is set here because .env may name another.
         Step("flash", "RQ1 Gemini 3.5 Flash, today's free quota",
              ["-m", "eval.plan_quality", "--live", "--cache", "eval/cache", "--runs", "3",

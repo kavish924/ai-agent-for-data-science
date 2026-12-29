@@ -517,8 +517,14 @@ def rq3_names(data: dict[str, dict[str, Any]]) -> dict[str, str]:
 
 
 def output_check(data: dict[str, dict[str, Any]]) -> dict[str, str]:
-    """AC-73: would a check of the result, without ground truth, have been enough for generated code?"""
+    """AC-73: would a check of the result, without ground truth, have been enough for generated code?
+
+    AC-82: once a model ran with the check and new attempts, its row and its distance to the plans follow.
+    """
     rows = []
+    later = {r["model"]: r for n, r in data.items()
+             if n.startswith("codegen-") and r.get("ablation") == "output_check"}
+    gaps = []
     for report in _codegen_reports(data).values():
         model = tex(short(report["model"]))
         code = [(r["source"], r["outcome"]) for r in report["codegen_runs"] if r.get("outcome")]
@@ -533,6 +539,20 @@ def output_check(data: dict[str, dict[str, Any]]) -> dict[str, str]:
                 rows.append([model, name, flagged,
                              ci(plan_quality._ci([(s, o["fix_rate"] or 0.0) for s, o in runs])),
                              pct(sum(bool(o["damaged"]) for _, o in runs) / len(runs))])
+        again = [r for r in later.get(report["model"], {}).get("codegen_runs", []) if r.get("outcome")]
+        if again:
+            rows.append([model, "code agent, check and new attempts",
+                         f"{sum(r['status'] == 'failed' for r in again)}/{len(again)}",
+                         ci(plan_quality._ci([(r["source"], r["outcome"]["fix_rate"] or 0.0)
+                                              for r in again])),
+                         pct(sum(bool(r["outcome"]["damaged"]) for r in again) / len(again))])
+            plan_fix = {r["dataset"]: r["outcome_all"]["fix_rate"] or 0.0
+                        for r in report["planner_runs"] if r.get("outcome_all")}
+            gap = plan_quality._ci([
+                (r["source"], plan_fix[r["dataset"]] - (r["outcome"]["fix_rate"] or 0.0))
+                for r in again if r["dataset"] in plan_fix])
+            if gap:
+                gaps.append(f"{model} {gap[0]:+.3f} [{gap[1]:+.3f}, {gap[2]:+.3f}]")
     if not rows:
         return {}
     return {"rq3_output_check": table(
@@ -540,7 +560,11 @@ def output_check(data: dict[str, dict[str, Any]]) -> dict[str, str]:
         ["Model", "Arm", "Rejected", "Fix rate", "Damaged"], rows,
         "The check needs no ground truth: it rejects a result that changed or dropped the target or lost "
         "rows beyond the duplicates, and the table stays as it was. The damage that remains is dropped "
-        "columns. The code agent got no second attempt after a rejection.")}
+        "columns. " + ("The code agent got no second attempt after a rejection." if not gaps else
+                       "In the rows with new attempts, a design fixed later, the reason went back to the "
+                       "model within the same three attempts; Rejected then counts the runs without a "
+                       "usable result. "
+                       f"Fix rate of the plans minus this code, paired by table: {'; '.join(gaps)}."))}
 
 
 TOOL_NAMES = {"autoclean": "AutoClean, cleaning only", "autoclean_auto": "AutoClean, automatic mode",

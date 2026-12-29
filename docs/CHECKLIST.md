@@ -246,7 +246,9 @@ RQ5 ablations, RQ6 cost.
 - [x] NFR-29: runs for Qwen, Llama and Flash-Lite, then the paper text: no advantage over simple rules with the production prompt; Flash-Lite 0.842 when asked
 - [x] NFR-29: later variant `asked_neutral`: rule, code and run steps (AC-80)
 - [ ] NFR-29: `asked_neutral` runs for Flash-Lite, Qwen and Llama, then the paper text
-- [ ] `scripts/run_paper_fixes.ps1`: Flash (117 of 171) once a day
+- [x] NFR-22: generated code with an output check and new attempts: rule, code and run steps (AC-81, AC-82)
+- [ ] NFR-22: these runs for Qwen and Llama, then the paper text
+- [ ] `scripts/run_paper_fixes.ps1`: Flash (131 of 171) once a day
 - [ ] New experiment: code agent with the operation menu
 - [ ] Paper open points: author names and affiliations, target conference and page limit, Flash full results (quota), natural golden labels
 

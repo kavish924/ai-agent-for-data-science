@@ -342,6 +342,28 @@ def test_nfr_ac73_output_check_rejects_code_that_lost_rows_or_the_target():
     assert "rq3_output_check" in paper.SECTIONS
 
 
+def test_nfr_ac82_output_check_table_adds_the_run_with_new_attempts():
+    data, _ = _with_ablations()
+    plain = paper.output_check(data)["rq3_output_check"]
+    base = data["codegen-qwen2.5-14b-instruct-q4_K_M.json"]
+    fix = {r["dataset"]: r["outcome_all"]["fix_rate"] for r in base["planner_runs"]}
+    runs = [{**r, "status": "ok" if i else "failed",
+             "outcome": {**r["outcome"], "fix_rate": fix[r["dataset"]] - 0.1, "damaged": False}}
+            for i, r in enumerate(base["codegen_runs"])]
+    later = {"model": base["model"], "ablation": "output_check", "codegen_runs": runs, "planner_runs": [],
+             "summary": {}}
+    both = {**data, "codegen-qwen2.5-14b-instruct-q4_K_M-output_check.json": later}
+    text = paper.output_check(both)["rq3_output_check"]
+    old, new = ([x for x in t.splitlines() if " & " in x] for t in (plain, text))
+    (added,) = [x for x in new if x not in old]
+    assert [x for x in new if x in old] == old
+    assert "check and new attempts & 1/57" in added and added.endswith("0.0\\% \\\\")
+    assert new[new.index(added) - 1].startswith("qwen2.5:14b & code agent, output check")
+    assert "qwen2.5:14b +0.100 [+0.100, +0.100]" in text and "fixed later" in text
+    for fn in (paper.rq3, paper.rq3_names, paper.outside_tools, paper.rq6):
+        assert fn(both) == fn(data)
+
+
 def test_nfr_ac69_a_plan_the_executor_aborted_is_a_failed_run():
     judged = {"fixed": {"missing": False}, "fix_rate": 0.0, "damaged": False}
     ext = {"name": "autoclean", "limit_s": 600.0, "summary": {"claims": ["missing"]},
