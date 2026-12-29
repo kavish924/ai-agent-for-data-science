@@ -1,0 +1,7 @@
+{
+ "key": "8fa5375684fb7fb30e270601405c25c67c1863c68eb296f773901ce44e42dc56",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'plas' and 'pres'\\n    df['plas'] = df['plas'].fillna(df['plas'].mean())\\n    df['pres'] = df['pres'].fillna(df['pres'].mean())\\n\\n    # Remove outliers in 'preg', 'plas', 'pres', 'skin', 'insu', 'mass', 'pedi', 'age'\\n    df = df[~((df['preg'] > df['preg'].quantile(0.75) * 1.5) | (df['preg'] < df['preg'].quantile(0.25) * 1.5))]\\n    df = df[~((df['plas'] > df['plas'].quantile(0.75) * 1.5) | (df['plas'] < df['plas'].quantile(0.25) * 1.5))]\\n    df = df[~((df['pres'] > df['pres'].quantile(0.75) * 1.5) | (df['pres'] < df['pres'].quantile(0.25) * 1.5))]\\n    df = df[~((df['skin'] > df['skin'].quantile(0.75) * 1.5) | (df['skin'] < df['skin'].quantile(0.25) * 1.5))]\\n    df = df[~((df['insu'] > df['insu'].quantile(0.75) * 1.5) | (df['insu'] < df['insu'].quantile(0.25) * 1.5))]\\n    df = df[~((df['mass'] > df['mass'].quantile(0.75) * 1.5) | (df['mass'] < df['mass'].quantile(0.25) * 1.5))]\\n    df = df[~((df['pedi'] > df['pedi'].quantile(0.75) * 1.5) | (df['pedi'] < df['pedi'].quantile(0.25) * 1.5))]\\n    df = df[~((df['age'] > df['age'].quantile(0.75) * 1.5) | (df['age'] < df['age'].quantile(0.25) * 1.5))]\\n\\n    return df\"}",
+ "prompt_tokens": 1515,
+ "output_tokens": 583
+}

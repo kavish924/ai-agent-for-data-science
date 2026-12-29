@@ -1,0 +1,7 @@
+{
+ "key": "e25db81d6b4061af8f6cfde5ecc24e25bb96f84e859f513a230178e0f55fd9f8",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Drop columns with too many nulls\\\\n    columns_to_drop = ['fnlwgt', 'occupation', 'hours-per-week', 'native-country']\\\\n    df = df.drop(columns=columns_to_drop)\\\\n\\\\n    # Drop outliers\\\\n    columns_with_outliers = ['age', 'fnlwgt', 'education-num', 'capital-gain', 'capital-loss', 'hours-per-week']\\\\n    for col in columns_with_outliers:\\\\n        q1 = df[col].quantile(0.25)\\\\n        q3 = df[col].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n        df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\\\n\\\\n    # Clean 'sex' column by standardizing values\\\\n    df['sex'] = df['sex'].str.strip().str.lower().replace({'male': 'male', 'female': 'female'})\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3353,
+ "output_tokens": 319
+}

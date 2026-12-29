@@ -1,0 +1,205 @@
+{
+ "made_from": {
+  "tool": {
+   "tool": "Learn2Clean",
+   "version": "2.0.0",
+   "commit": "d188fcb990f246b39b2fba3eea8ab6528b14e2f1",
+   "python": "3.11.18",
+   "packages": {
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.8.0",
+    "torch": "2.2.0",
+    "stable-baselines3": "2.4.1",
+    "gymnasium": "1.0.0",
+    "recordlinkage": "0.16",
+    "datasketch": "1.9.0"
+   }
+  },
+  "runner": "2ed2af0d67a891f72604d4caae0a0ce1f0e4b8652427cb09ad7c6afb5a4aa20f",
+  "setting": "default",
+  "data": "62d63913193cdf83f55bafc56b3da88061324ad289e2e16d1c599ea06590ab47",
+  "golden": {
+   "source": "ilpd.csv",
+   "seed": 3,
+   "target": "Class",
+   "expected": [
+    {
+     "op": "drop_column",
+     "column": "record_id",
+     "why": "injected: unique record identifier"
+    },
+    {
+     "op": "drop_column",
+     "column": "export_batch",
+     "why": "injected: a single value"
+    },
+    {
+     "op": "drop_column",
+     "column": "Class_copy",
+     "why": "injected: a copy of the target (leakage)"
+    },
+    {
+     "op": "impute",
+     "column": "V10",
+     "why": "injected: 10% missing"
+    },
+    {
+     "op": "drop_column",
+     "column": "V1",
+     "why": "injected: 80% missing"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "V4",
+     "why": "injected: values set to 50x the max"
+    },
+    {
+     "op": "standardize_text",
+     "column": "V2",
+     "why": "injected: inconsistent case and spacing"
+    },
+    {
+     "op": "drop_duplicates",
+     "column": "*",
+     "why": "injected: 12 repeated rows"
+    }
+   ],
+   "acceptable": [
+    {
+     "op": "impute",
+     "column": "*"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "*"
+    },
+    {
+     "op": "standardize_text",
+     "column": "*"
+    },
+    {
+     "op": "cast_type",
+     "column": "*"
+    }
+   ],
+   "forbidden": [
+    {
+     "op": "drop_column",
+     "column": "Class",
+     "why": "the target"
+    },
+    {
+     "op": "drop_column",
+     "column": "V10",
+     "why": "only 10% missing: impute, don't drop"
+    }
+   ],
+   "injections": [
+    {
+     "type": "id_column",
+     "column": "record_id",
+     "rows": 583
+    },
+    {
+     "type": "constant",
+     "column": "export_batch",
+     "rows": 583
+    },
+    {
+     "type": "leak",
+     "column": "Class_copy",
+     "rows": 583
+    },
+    {
+     "type": "missing",
+     "column": "V10",
+     "rows": 58
+    },
+    {
+     "type": "heavy_missing",
+     "column": "V1",
+     "rows": 466
+    },
+    {
+     "type": "outliers",
+     "column": "V4",
+     "rows": 6
+    },
+    {
+     "type": "text_noise",
+     "column": "V2",
+     "rows": 117
+    },
+    {
+     "type": "duplicates",
+     "column": "*",
+     "rows": 12
+    }
+   ],
+   "skipped": [],
+   "sha256": "62d63913193cdf83f55bafc56b3da88061324ad289e2e16d1c599ea06590ab47"
+  },
+  "claims": [
+   "duplicates",
+   "missing",
+   "outliers"
+  ],
+  "needs_target": true,
+  "limit": 600.0
+ },
+ "run": {
+  "dataset": "ilpd__s3.csv",
+  "source": "ilpd.csv",
+  "seed": 1,
+  "status": "ok",
+  "error": null,
+  "seconds": 16.2,
+  "info": {
+   "pipeline": [
+    {
+     "action": "MFImputer",
+     "result": "Success"
+    },
+    {
+     "action": "MeanImputer",
+     "result": "Success"
+    },
+    {
+     "action": "MeanImputer",
+     "result": "Invalid: Repeated"
+    }
+   ],
+   "score_before": 0.18616677440206852,
+   "score_after": 1.5
+  },
+  "columns_dropped": [],
+  "columns_added": 0,
+  "rows": [
+   595,
+   595
+  ],
+  "outcome": {
+   "fixed": {
+    "id_column": false,
+    "constant": false,
+    "leak": false,
+    "missing": true,
+    "heavy_missing": false,
+    "outliers": false,
+    "text_noise": false,
+    "duplicates": false
+   },
+   "fix_rate": 0.125,
+   "damage": {
+    "target_dropped": false,
+    "target_values_changed": 0,
+    "rows_lost": 0,
+    "forbidden_dropped": []
+   },
+   "damaged": false,
+   "clean": false
+  },
+  "fix_rate_claimed": 0.3333
+ }
+}

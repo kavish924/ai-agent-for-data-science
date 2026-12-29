@@ -1,0 +1,7 @@
+{
+ "key": "9ef9b1cbed184facdf74c139a58b31c7d13a36e5093feb67771f4b2e760d1c47",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"V1\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"V1 has 7 outlier cells, which is a significant portion of the dataset (0.93%).\"}, {\"op\": \"clip_outliers\", \"column\": \"V2\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"V2 has 45 outlier cells, which is a significant portion of the dataset (6.02%).\"}, {\"op\": \"clip_outliers\", \"column\": \"V3\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"V3 has 45 outlier cells, which is a significant portion of the dataset (6.02%).\"}]}",
+ "prompt_tokens": 1477,
+ "output_tokens": 197
+}

@@ -1,0 +1,7 @@
+{
+ "key": "f1f9a781313256f058ef4e4bf68ac6a8680c7e3f2a94165a859b20ad0489abca",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"p1\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column 'p1' has 1 outlier cell, which can skew analysis. Clipping outliers is appropriate to maintain data integrity.\"}]}",
+ "prompt_tokens": 2121,
+ "output_tokens": 77
+}

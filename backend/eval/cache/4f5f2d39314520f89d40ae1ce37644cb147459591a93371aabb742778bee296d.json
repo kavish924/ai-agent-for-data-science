@@ -1,0 +1,7 @@
+{
+ "key": "4f5f2d39314520f89d40ae1ce37644cb147459591a93371aabb742778bee296d",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nfrom scipy import stats\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values\\n    for col in df.columns:\\n        if df[col].dtype == 'object':\\n            # If categorical, replace missing values with most frequent value\\n            df[col] = df[col].fillna(df[col].value_counts().index[0])\\n        else:\\n            # If numeric, replace missing values with mean\\n            df[col] = df[col].fillna(df[col].mean())\\n\\n    # Remove outliers\\n    for col in df.columns:\\n        if df[col].dtype != 'object' and df[col].nunique() > 10:\\n            # Use IQR to detect outliers\\n            Q1 = df[col].quantile(0.25)\\n            Q3 = df[col].quantile(0.75)\\n            IQR = Q3 - Q1\\n            df = df[~((df[col] < (Q1 - 1.5 * IQR)) | (df[col] > (Q3 + 1.5 * IQR)))]\\n\\n    return df\"}",
+ "prompt_tokens": 11848,
+ "output_tokens": 261
+}

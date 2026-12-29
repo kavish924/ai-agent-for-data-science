@@ -1,0 +1,7 @@
+{
+ "key": "cb2c6cfaaeb049c1fed61373af576aa19a021bd39d7c9af78ada0dee65bd7fc0",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Fill null values in 'word_freq_free' with the mean\\n    df['word_freq_free'].fillna(df['word_freq_free'].mean(), inplace=True)\\n    \\n    # Fill null values in 'char_freq_%28' with the mean\\n    df['char_freq_%28'].fillna(df['char_freq_%28'].mean(), inplace=True)\\n    \\n    # Remove outliers in 'word_freq_free' using IQR\\n    Q1 = df['word_freq_free'].quantile(0.25)\\n    Q3 = df['word_freq_free'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[(df['word_freq_free'] >= Q1 - 1.5*IQR) & (df['word_freq_free'] <= Q3 + 1.5*IQR)]\\n    \\n    # Remove outliers in 'char_freq_%28' using IQR\\n    Q1 = df['char_freq_%28'].quantile(0.25)\\n    Q3 = df['char_freq_%28'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[(df['char_freq_%28'] >= Q1 - 1.5*IQR) & (df['char_freq_%28'] <= Q3 + 1.5*IQR)]\\n    \\n    return df\"}",
+ "prompt_tokens": 7673,
+ "output_tokens": 350
+}

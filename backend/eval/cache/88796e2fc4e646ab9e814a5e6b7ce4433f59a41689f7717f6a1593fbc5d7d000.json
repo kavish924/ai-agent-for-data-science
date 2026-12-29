@@ -1,0 +1,7 @@
+{
+ "key": "88796e2fc4e646ab9e814a5e6b7ce4433f59a41689f7717f6a1593fbc5d7d000",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove outliers in humidity\\n    q1_humidity = df['humidity'].quantile(0.25)\\n    q3_humidity = df['humidity'].quantile(0.75)\\n    iqr_humidity = q3_humidity - q1_humidity\\n    lower_bound_humidity = q1_humidity - 1.5 * iqr_humidity\\n    upper_bound_humidity = q3_humidity + 1.5 * iqr_humidity\\n    df = df[(df['humidity'] >= lower_bound_humidity) & (df['humidity'] <= upper_bound_humidity)]\\n\\n    # Remove outliers in windspeed\\n    q1_windspeed = df['windspeed'].quantile(0.25)\\n    q3_windspeed = df['windspeed'].quantile(0.75)\\n    iqr_windspeed = q3_windspeed - q1_windspeed\\n    lower_bound_windspeed = q1_windspeed - 1.5 * iqr_windspeed\\n    upper_bound_windspeed = q3_windspeed + 1.5 * iqr_windspeed\\n    df = df[(df['windspeed'] >= lower_bound_windspeed) & (df['windspeed'] <= upper_bound_windspeed)]\\n\\n    # Remove outliers in count\\n    q1_count = df['count'].quantile(0.25)\\n    q3_count = df['count'].quantile(0.75)\\n    iqr_count = q3_count - q1_count\\n    lower_bound_count = q1_count - 1.5 * iqr_count\\n    upper_bound_count = q3_count + 1.5 * iqr_count\\n    df = df[(df['count'] >= lower_bound_count) & (df['count'] <= upper_bound_count)]\\n\\n    return df\"}",
+ "prompt_tokens": 2354,
+ "output_tokens": 433
+}

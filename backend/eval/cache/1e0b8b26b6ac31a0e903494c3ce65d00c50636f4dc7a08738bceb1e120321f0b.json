@@ -1,0 +1,7 @@
+{
+ "key": "1e0b8b26b6ac31a0e903494c3ce65d00c50636f4dc7a08738bceb1e120321f0b",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"impute\",\n   \"column\": \"Paid\",\n   \"params\": {\n    \"strategy\": \"mode\"\n   },\n   \"rationale\": \"Column 'Paid' has 1 nulls (0.2% null); imputing missing values using mode.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"like\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column 'like' has 1 nulls (0.2% null); imputing missing values using median.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"share\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column 'share' has 4 nulls (0.8% null); imputing missing values using median.\"\n  }\n ]\n}",
+ "prompt_tokens": 3247,
+ "output_tokens": 228
+}

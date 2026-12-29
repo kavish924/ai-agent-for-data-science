@@ -1,0 +1,7 @@
+{
+ "key": "69cf37447a72ac3685080c4cd1b372a7b9a6c515693649f85ad3027a7b140666",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in SeniorCitizen and tenure\\n    df['SeniorCitizen'] = df['SeniorCitizen'].fillna(0)\\n    df['tenure'] = df['tenure'].fillna(0)\\n\\n    # Remove outliers in SeniorCitizen\\n    Q1 = df['SeniorCitizen'].quantile(0.25)\\n    Q3 = df['SeniorCitizen'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['SeniorCitizen'] < (Q1 - 1.5 * IQR)) | (df['SeniorCitizen'] > (Q3 + 1.5 * IQR)))]\\n\\n    # Remove outliers in MonthlyCharges\\n    Q1 = df['MonthlyCharges'].quantile(0.25)\\n    Q3 = df['MonthlyCharges'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['MonthlyCharges'] < (Q1 - 1.5 * IQR)) | (df['MonthlyCharges'] > (Q3 + 1.5 * IQR)))]\\n\\n    return df\"}",
+ "prompt_tokens": 2962,
+ "output_tokens": 301
+}

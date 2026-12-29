@@ -1,0 +1,7 @@
+{
+ "key": "3252307734bf876584c46dd99953cfe6f95993407d54c6fadeeab168c074934f",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"V3\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in V3: 84, which is 73.5% of the unique values.\"}, {\"op\": \"clip_outliers\", \"column\": \"V4\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in V4: 81, which is 101.25% of the unique values.\"}, {\"op\": \"clip_outliers\", \"column\": \"V5\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in V5: 69, which is 26.3% of the unique values.\"}, {\"op\": \"clip_outliers\", \"column\": \"V6\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in V6: 73, which is 48.0% of the unique values.\"}, {\"op\": \"clip_outliers\", \"column\": \"V7\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in V7: 66, which is 37.2% of the unique values.\"}, {\"op\": \"clip_outliers\", \"column\": \"V8\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in V8: 8, which is 13.8% of the unique values.\"}, {\"op\": \"clip_outliers\", \"column\": \"V10\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers in V10: 10, which is 14.3% of the unique values.\"}]}",
+ "prompt_tokens": 2193,
+ "output_tokens": 432
+}

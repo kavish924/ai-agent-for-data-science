@@ -1,0 +1,7 @@
+{
+ "key": "356b22aa0665f205bd7027cc9d588b19c43e3cb44018e9e951ff0534a8430893",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values\\n    df['PassengerId'] = df['PassengerId'].interpolate()\\n    df['Age'] = df['Age'].interpolate()\\n    df['Parch'] = df['Parch'].interpolate()\\n\\n    # Remove outliers\\n    Q1 = df['Age'].quantile(0.25)\\n    Q3 = df['Age'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['Age'] < (Q1 - 1.5 * IQR)) | (df['Age'] > (Q3 + 1.5 * IQR)))]\\n\\n    # Remove rows with missing values in target column\\n    df = df.dropna(subset=['Survived'])\\n\\n    return df\"}",
+ "prompt_tokens": 1741,
+ "output_tokens": 215
+}

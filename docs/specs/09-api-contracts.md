@@ -182,3 +182,4 @@ Violations return `409` with the current state in `details`.
 - 2026-12-18 — Profile columns gain `unparseable` (numeric only) and `issues.columns_with_unparseable` (Spec 02 FR-PR-13); `cast_type` params gain optional `on_invalid: "error" | "null"` (Spec 05 FR-EX-14). Additive; no status code changes.
 - 2026-12-18 — Added FR-AP-26 `GET /reproduce.py` and AC-15 (Spec 08 FR-RP-20).
 - 2026-12-18 — `feat/reproducible-script` complete: AC-15 passes.
+- 2026-12-22 — Profile columns gain optional `identical_to` (Spec 02 FR-PR-14). Additive; no status codes change.

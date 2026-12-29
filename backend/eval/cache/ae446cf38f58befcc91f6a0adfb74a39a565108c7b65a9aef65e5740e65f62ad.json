@@ -1,0 +1,7 @@
+{
+ "key": "ae446cf38f58befcc91f6a0adfb74a39a565108c7b65a9aef65e5740e65f62ad",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop rows beyond the first 100 as per the data dictionary\\\\n    df = df.iloc[:100].copy()\\\\n\\\\n    # Drop columns with nulls and outliers as per the issues\\\\n    columns_to_drop = ['workclass', 'occupation', 'native-country',\\\\n                        'age', 'fnlwgt', 'education-num', 'capital-gain',\\\\n                        'capital-loss', 'hours-per-week']\\\\n    df = df.drop(columns=columns_to_drop)\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3349,
+ "output_tokens": 144
+}

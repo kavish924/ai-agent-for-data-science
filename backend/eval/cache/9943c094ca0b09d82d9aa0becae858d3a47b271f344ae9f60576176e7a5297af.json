@@ -1,0 +1,7 @@
+{
+ "key": "9943c094ca0b09d82d9aa0becae858d3a47b271f344ae9f60576176e7a5297af",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"impute\",\n   \"column\": \"total_bedrooms\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column total_bedrooms has 207 nulls (1.0%); imputing with median preserves the distribution.\"\n  }\n ]\n}",
+ "prompt_tokens": 2723,
+ "output_tokens": 91
+}

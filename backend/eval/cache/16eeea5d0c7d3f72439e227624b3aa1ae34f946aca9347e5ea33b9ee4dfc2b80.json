@@ -1,0 +1,7 @@
+{
+ "key": "16eeea5d0c7d3f72439e227624b3aa1ae34f946aca9347e5ea33b9ee4dfc2b80",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Drop columns that are copies of the target column\\\\n    df = df.drop(columns=['class_copy'])\\\\n\\\\n    # Fill null values in 'pres' and 'mass' columns with median\\\\n    df['pres'].fillna(df['pres'].median(), inplace=True)\\\\n    df['mass'].fillna(df['mass'].median(), inplace=True)\\\\n\\\\n    # Remove outliers using IQR method\\\\n    for column in ['preg', 'plas', 'pres', 'skin', 'insu', 'mass', 'pedi', 'age']:\\\\n        Q1 = df[column].quantile(0.25)\\\\n        Q3 = df[column].quantile(0.75)\\\\n        IQR = Q3 - Q1\\\\n        lower_bound = Q1 - 1.5 * IQR\\\\n        upper_bound = Q3 + 1.5 * IQR\\\\n        df = df[(df[column] >= lower_bound) & (df[column] <= upper_bound)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1649,
+ "output_tokens": 297
+}

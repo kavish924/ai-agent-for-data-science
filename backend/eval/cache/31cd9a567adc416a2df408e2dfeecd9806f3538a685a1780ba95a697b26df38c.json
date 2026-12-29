@@ -1,0 +1,7 @@
+{
+ "key": "31cd9a567adc416a2df408e2dfeecd9806f3538a685a1780ba95a697b26df38c",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Fill null values in 'floors' and 'zipcode' columns\\\\n    df['floors'] = df['floors'].fillna(df['floors'].mean())\\\\n    df['zipcode'] = df['zipcode'].fillna(df['zipcode'].mode()[0])\\\\n\\\\n    # Remove outliers using IQR method\\\\n    Q1 = df['price'].quantile(0.25)\\\\n    Q3 = df['price'].quantile(0.75)\\\\n    IQR = Q3 - Q1\\\\n    df = df[(df['price'] >= Q1 - 1.5 * IQR) & (df['price'] <= Q3 + 1.5 * IQR)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3015,
+ "output_tokens": 233
+}

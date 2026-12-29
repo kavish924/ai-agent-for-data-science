@@ -154,9 +154,23 @@ def _profile_column(name: str, s: pd.Series) -> dict:
     return profile
 
 
+def _mark_identical(df: pd.DataFrame, columns: list[dict]) -> None:
+    """FR-PR-14: columns equal in every row (value or missing cell) name each other in `identical_to`."""
+    alike: dict[tuple, list[int]] = {}  # only columns with equal counts can be equal
+    for i, c in enumerate(columns):
+        if c["unique"] > 1:
+            alike.setdefault((c["type"], c["nulls"], c["unique"]), []).append(i)
+    for group in alike.values():
+        for i in group:
+            twins = [columns[j]["name"] for j in group if j != i and df.iloc[:, i].equals(df.iloc[:, j])]
+            if twins:
+                columns[i]["identical_to"] = twins
+
+
 def profile_dataframe(session_id: str, df: pd.DataFrame) -> dict:
     """Build the full profile dict (FR-PR-02..07, FR-PR-09)."""
     columns = [_profile_column(name, df[name]) for name in df.columns]
+    _mark_identical(df, columns)
     issues = {
         "columns_with_nulls": [c["name"] for c in columns if c["nulls"] > 0],
         "columns_with_outliers": [
@@ -238,7 +252,7 @@ def llm_profile(profile: dict, target: str | None = None) -> dict:
     Keeps aggregates; keeps top values only for categorical/boolean columns (capped and
     truncated); never includes values of text or id_like columns, nor the session id.
     """
-    columns = []
+    columns, copies = [], []
     for column in profile.get("columns", []):
         projected = {key: column[key] for key in _LLM_COLUMN_KEYS if column.get(key) is not None}
         projected.update({key: column[key] for key in _LLM_IF_NONZERO if column.get(key)})
@@ -247,6 +261,9 @@ def llm_profile(profile: dict, target: str | None = None) -> dict:
                 {"value": str(item["value"])[:LLM_VALUE_MAX_CHARS], "count": item["count"]}
                 for item in column["top_values"][:LLM_TOP_K]
             ]
+        if target is not None and target in column.get("identical_to", ()):  # FR-PR-14
+            projected["flags"] = [*column.get("flags", []), "target_copy"]
+            copies.append(column["name"])
         columns.append(projected)
     return {
         "n_rows": profile.get("n_rows"),
@@ -260,5 +277,5 @@ def llm_profile(profile: dict, target: str | None = None) -> dict:
             key: value
             for key, value in profile.get("issues", {}).items()
             if value or key not in _LLM_ISSUES_IF_NONEMPTY
-        },
+        } | ({"target_copies": copies} if copies else {}),
     }

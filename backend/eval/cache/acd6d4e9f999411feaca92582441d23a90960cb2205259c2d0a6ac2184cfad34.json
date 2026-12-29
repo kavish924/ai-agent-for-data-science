@@ -1,0 +1,7 @@
+{
+ "key": "acd6d4e9f999411feaca92582441d23a90960cb2205259c2d0a6ac2184cfad34",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [\n{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"15 duplicate rows found\"},\n{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"field_b\"]}, \"rationale\": \"field_b is a single-value column\"},\n{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"field_c\"]}, \"rationale\": \"field_c is a target copy\"},\n{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V1\"]}, \"rationale\": \"79.6% nulls in V1\"},\n{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V3\"]}, \"rationale\": \"10.0% nulls in V3\"},\n{\"op\": \"impute\", \"column\": \"V2\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"47 outliers in V2\"},\n{\"op\": \"impute\", \"column\": \"V4\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"7 outliers in V4\"},\n{\"op\": \"clip_outliers\", \"column\": \"Class\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"180 outliers in Class\"},\n{\"op\": \"cast_type\", \"column\": \"Class\", \"params\": {\"to\": \"category\"}, \"rationale\": \"Class has only 2 unique values\"}\n]}",
+ "prompt_tokens": 1373,
+ "output_tokens": 331
+}

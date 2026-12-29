@@ -1,0 +1,7 @@
+{
+ "key": "edf7c7ea8ed6ef11d8074015044f1f077a21f1a10ae7efbe76ee8473fc0db496",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Remove rows with null values in columns V12 and V15\\n    df = df.dropna(subset=['V12', 'V15'])\\n\\n    # Remove outliers in columns V1, V6, V12, V13, V14, V15, Class, Class_copy\\n    iqr = 1.5\\n    for col in ['V1', 'V6', 'V12', 'V13', 'V14', 'V15', 'Class', 'Class_copy']:\\n        Q1 = df[col].quantile(0.25)\\n        Q3 = df[col].quantile(0.75)\\n        IQR = Q3 - Q1\\n        df = df[~((df[col] < (Q1 - iqr * IQR)) | (df[col] > (Q3 + iQR * IQR)))]\\n\\n    return df\"}",
+ "prompt_tokens": 2666,
+ "output_tokens": 230
+}

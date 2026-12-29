@@ -1,0 +1,7 @@
+{
+ "key": "df1f9238d77351774bafc8b3ceee3e3e3298621e4300bf6f79aa97cc66506b9a",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Convert 'TotalCharges' to numeric, coercing errors to NaN\\n    df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')\\n    \\n    return df\"\n}",
+ "prompt_tokens": 3041,
+ "output_tokens": 71
+}

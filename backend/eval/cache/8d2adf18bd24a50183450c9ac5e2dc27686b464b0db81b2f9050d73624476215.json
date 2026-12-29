@@ -1,0 +1,7 @@
+{
+ "key": "8d2adf18bd24a50183450c9ac5e2dc27686b464b0db81b2f9050d73624476215",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"V1\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"V1 has 7 outlier values, which is a significant portion of the unique values (7/31), indicating potential noise that should be addressed.\"}, {\"op\": \"clip_outliers\", \"column\": \"V2\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"V2 has 45 outlier values, which is a substantial portion of the unique values (45/33), indicating potential noise that should be addressed.\"}, {\"op\": \"clip_outliers\", \"column\": \"V3\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"V3 has 45 outlier values, which is a substantial portion of the unique values (45/33), indicating potential noise that should be addressed.\"}, {\"op\": \"clip_outliers\", \"column\": \"Class\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Class has 178 outlier values, which is a significant portion of the data (178/748), and the review note suggests clipping outliers in this column.\"}]}",
+ "prompt_tokens": 1489,
+ "output_tokens": 301
+}

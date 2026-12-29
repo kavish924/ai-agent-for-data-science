@@ -1,0 +1,7 @@
+{
+ "key": "df733fce556551a8a98250a3a71872b5fb7b2bcb56b6f6bb343d90701e0f4f58",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Replace null values in 'Age' with the median age\\n    df['Age'] = df['Age'].fillna(df['Age'].median())\\n    # Replace null values in 'Cabin' with 'Unknown'\\n    df['Cabin'] = df['Cabin'].fillna('Unknown')\\n    # Replace null values in 'Embarked' with 'S' (most frequent value)\\n    df['Embarked'] = df['Embarked'].fillna('S')\\n    return df\"}",
+ "prompt_tokens": 1703,
+ "output_tokens": 129
+}

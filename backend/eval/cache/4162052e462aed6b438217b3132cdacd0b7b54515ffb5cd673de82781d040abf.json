@@ -1,0 +1,7 @@
+{
+ "key": "4162052e462aed6b438217b3132cdacd0b7b54515ffb5cd673de82781d040abf",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove outliers from 'humidity' column\\n    Q1 = df['humidity'].quantile(0.25)\\n    Q3 = df['humidity'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['humidity'] < (Q1 - 1.5 * IQR)) | (df['humidity'] > (Q3 + 1.5 * IQR)))]\\n\\n    # Remove outliers from 'windspeed' column\\n    Q1 = df['windspeed'].quantile(0.25)\\n    Q3 = df['windspeed'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['windspeed'] < (Q1 - 1.5 * IQR)) | (df['windspeed'] > (Q3 + 1.5 * IQR)))]\\n\\n    # Remove outliers from 'count' column\\n    Q1 = df['count'].quantile(0.25)\\n    Q3 = df['count'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['count'] < (Q1 - 1.5 * IQR)) | (df['count'] > (Q3 + 1.5 * IQR)))]\\n\\n    return df\"}",
+ "prompt_tokens": 2224,
+ "output_tokens": 332
+}

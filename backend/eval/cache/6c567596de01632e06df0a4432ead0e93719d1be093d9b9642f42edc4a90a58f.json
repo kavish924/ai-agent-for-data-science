@@ -1,0 +1,7 @@
+{
+ "key": "6c567596de01632e06df0a4432ead0e93719d1be093d9b9642f42edc4a90a58f",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n  \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop columns with single value\\n    df = df.drop(columns=['export_batch'])\\n    \\n    # Drop columns with high null percentage\\n    df = df.drop(columns=['word_freq_hp', 'word_freq_pm'])\\n    \\n    # Remove outliers using IQR method\\n    for col in df.columns:\\n        if df[col].dtype == 'float64' or df[col].dtype == 'int64':\\n            Q1 = df[col].quantile(0.25)\\n            Q3 = df[col].quantile(0.75)\\n            IQR = Q3 - Q1\\n            lower_bound = Q1 - 1.5 * IQR\\n            upper_bound = Q3 + 1.5 * IQR\\n            df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\n    \\n    return df\"\n}",
+ "prompt_tokens": 7646,
+ "output_tokens": 238
+}

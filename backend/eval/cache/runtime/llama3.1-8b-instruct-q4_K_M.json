@@ -1,0 +1,11 @@
+{
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+ "quantization": "Q4_K_M",
+ "parameters": "8.0B",
+ "num_ctx": 24576,
+ "seed": 42,
+ "ollama_versions": [
+  "0.40.25"
+ ]
+}

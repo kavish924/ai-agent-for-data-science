@@ -1,0 +1,7 @@
+{
+ "key": "57249f2e5286c2a0c3e080dbd11e0cd98559ed1d87254cc3079ceb9254a46661",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [\n  {\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"15 duplicate rows found\"},\n  {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"field_b\"]}, \"rationale\": \"field_b is a single-value column\"},\n  {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"field_c\"]}, \"rationale\": \"field_c is a duplicate of the target column 'class'\"},\n  {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"preg\", \"plas\", \"skin\", \"insu\", \"mass\", \"pedi\", \"age\"]}, \"rationale\": \"all columns with outliers are being dropped\"},\n  {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"pres\"]}, \"rationale\": \"pres has 80.1% nulls\"},\n  {\"op\": \"cast_type\", \"column\": \"class\", \"params\": {\"to\": \"category\"}, \"rationale\": \"class is a categorical column\"},\n  {\"op\": \"parse_datetime\", \"column\": null, \"params\": {}, \"rationale\": \"no datetime columns found\"}\n]}",
+ "prompt_tokens": 1711,
+ "output_tokens": 275
+}

@@ -1,0 +1,7 @@
+{
+ "key": "46c44426c453bb1ff85f086f06a327ec8c30e3974bee2ee33b9a5ed958e4ae8f",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Identify outliers in specified columns\\\\n    outlier_columns = ['V1', 'V2', 'V4', 'V5']\\\\n\\\\n    # For each column, cap outliers at the upper and lower bounds\\\\n    for column in outlier_columns:\\\\n        q1 = df[column].quantile(0.25)\\\\n        q3 = df[column].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n\\\\n        # Cap outliers\\\\n        df[column] = np.where(df[column] < lower_bound, lower_bound, df[column])\\\\n        df[column] = np.where(df[column] > upper_bound, upper_bound, df[column])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1343,
+ "output_tokens": 218
+}

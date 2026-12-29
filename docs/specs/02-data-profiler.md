@@ -30,6 +30,7 @@ network access.
 | FR-PR-11 | *(M0)* Integer columns that are fully unique and either monotonic (≥ 20 rows) or named like an identifier (`id`, `*_id`, `*Id`, `*ID`) are typed `id_like`, not `numeric`. |
 | FR-PR-12 | *(M0, privacy)* The LLM never receives `profile.json` directly; it receives `llm_profile()`, a projection that keeps aggregates and keeps top values **only** for `categorical`/`boolean` columns (≤ 10 values, each ≤ 40 chars). `text` and `id_like` values are never included. |
 | FR-PR-13 | *(fix/profiler-unparseable)* Every `numeric` column reports `unparseable`: the number of non-null values the shared parser (FR-PR-10) cannot read (e.g. blank `" "` cells, `"n/a"`). These are not nulls, so they are not in `nulls`. `issues.columns_with_unparseable` lists the columns where it is above 0. `llm_profile()` carries the count only where it is above 0 and the issues key only when non-empty, so prompts for data without such values do not change. |
+| FR-PR-14 | *(M9)* Two columns are **identical** when every row holds the same value, or is missing in both. The profile lists the other column names in `identical_to`, only where there are any; constant and all-empty columns are left out, as they have their own flags. With a target chosen, `llm_profile()` adds the flag `target_copy` to each column identical to it and lists them in `issues.target_copies`; nothing is added otherwise, so other prompts do not change. The check is exact: rescaled, relabelled or partly changed copies are not found. |
 
 ### Type inference rules (priority order)
 
@@ -75,6 +76,11 @@ auditability.
   `issues.columns_with_unparseable`, and `llm_profile()` carries the count. Given Telco,
   `TotalCharges` has `unparseable: 11`. Given a numeric column without such values,
   `llm_profile()` has no `unparseable` key and no `columns_with_unparseable` issue.
+- **AC-11** Given a column with the same value or missing cell as another one in every row, both
+  list each other in `identical_to`; one differing cell, a constant column or an empty column gives no entry.
+  Given one of them is the target, `llm_profile()` flags the other `target_copy` and lists it in
+  `issues.target_copies`, whatever its name; the target itself is not flagged. Given a table without a copy
+  of the target, or no target, `llm_profile()` is the same as without this check.
 
 ## Dependencies
 
@@ -104,6 +110,7 @@ auditability.
 - [x] FR-PR-11 integer id_like detection
 - [x] FR-PR-12 `llm_profile()` privacy projection
 - [x] FR-PR-13 unparseable count per numeric column
+- [x] FR-PR-14 exact copies of a column, target copy flagged for the planner
 
 ## Changelog
 
@@ -114,3 +121,6 @@ auditability.
 - 2026-12-18 — (Approved): added FR-PR-13 / AC-10. Telco's 11 blank `TotalCharges` cells
   were invisible to the profile, so the planner could not see or fix them.
 - 2026-12-18 — `fix/profiler-unparseable` complete: AC-10 passes.
+- 2026-12-22 — M9 (Approved): added FR-PR-14 / AC-11. With neutral column names the planners missed most copies of the
+  target (Spec 10 AC-54), although code can find an exact copy with certainty.
+- 2026-12-22 — FR-PR-14 complete: AC-11 passes.

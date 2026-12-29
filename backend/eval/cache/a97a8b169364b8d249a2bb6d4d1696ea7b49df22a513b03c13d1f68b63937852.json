@@ -1,0 +1,7 @@
+{
+ "key": "a97a8b169364b8d249a2bb6d4d1696ea7b49df22a513b03c13d1f68b63937852",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'V1' and 'V3'\\n    df['V1'] = df['V1'].fillna(df['V1'].mean())\\n    df['V3'] = df['V3'].fillna(df['V3'].mean())\\n\\n    # Handle outliers in 'V2', 'V3', 'V4', 'Class', 'Class_copy'\\n    df['V2'] = np.where(df['V2'] > df['V2'].quantile(0.75) * 1.5, df['V2'].quantile(0.75) * 1.5, df['V2'])\\n    df['V3'] = np.where(df['V3'] > df['V3'].quantile(0.75) * 1.5, df['V3'].quantile(0.75) * 1.5, df['V3'])\\n    df['V4'] = np.where(df['V4'] > df['V4'].quantile(0.75) * 1.5, df['V4'].quantile(0.75) * 1.5, df['V4'])\\n    df['Class'] = np.where(df['Class'] > df['Class'].quantile(0.75) * 1.5, df['Class'].quantile(0.75) * 1.5, df['Class'])\\n    df['Class_copy'] = np.where(df['Class_copy'] > df['Class_copy'].quantile(0.75) * 1.5, df['Class_copy'].quantile(0.75) * 1.5, df['Class_copy'])\\n\\n    return df\"}",
+ "prompt_tokens": 1148,
+ "output_tokens": 412
+}

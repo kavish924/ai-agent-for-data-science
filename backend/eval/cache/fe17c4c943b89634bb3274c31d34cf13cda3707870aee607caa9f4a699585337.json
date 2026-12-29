@@ -1,0 +1,7 @@
+{
+ "key": "fe17c4c943b89634bb3274c31d34cf13cda3707870aee607caa9f4a699585337",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'depth' and 'table' columns\\n    df['depth'] = df['depth'].fillna(df['depth'].mean())\\n    df['table'] = df['table'].fillna(df['table'].mean())\\n\\n    # Remove outliers in 'carat', 'depth', 'table', 'price', 'x', 'y', 'z', 'price_copy' columns\\n    df = df[~((df['carat'] > df['carat'].quantile(0.75) * 1.5) | (df['carat'] < df['carat'].quantile(0.25) * 1.5))]\\n    df = df[~((df['depth'] > df['depth'].quantile(0.75) * 1.5) | (df['depth'] < df['depth'].quantile(0.25) * 1.5))]\\n    df = df[~((df['table'] > df['table'].quantile(0.75) * 1.5) | (df['table'] < df['table'].quantile(0.25) * 1.5))]\\n    df = df[~((df['price'] > df['price'].quantile(0.75) * 1.5) | (df['price'] < df['price'].quantile(0.25) * 1.5))]\\n    df = df[~((df['x'] > df['x'].quantile(0.75) * 1.5) | (df['x'] < df['x'].quantile(0.25) * 1.5))]\\n    df = df[~((df['y'] > df['y'].quantile(0.75) * 1.5) | (df['y'] < df['y'].quantile(0.25) * 1.5))]\\n    df = df[~((df['z'] > df['z'].quantile(0.75) * 1.5) | (df['z'] < df['z'].quantile(0.25) * 1.5))]\\n    df = df[~((df['price_copy'] > df['price_copy'].quantile(0.75) * 1.5) | (df['price_copy'] < df['price_copy'].quantile(0.25) * 1.5))]\\n\\n    return df\"}",
+ "prompt_tokens": 1947,
+ "output_tokens": 576
+}

@@ -1,0 +1,7 @@
+{
+ "key": "f5ae65fc2c7b35414f9767b10bdd56512c1c3e01beb6f2eb26d149bc61939110",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n  \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop the column 'capital_run_length_average' as per the data dictionary and correction from the data owner\\n    df = df.drop(columns=['capital_run_length_average'])\\n    return df\"\n}",
+ "prompt_tokens": 7739,
+ "output_tokens": 65
+}

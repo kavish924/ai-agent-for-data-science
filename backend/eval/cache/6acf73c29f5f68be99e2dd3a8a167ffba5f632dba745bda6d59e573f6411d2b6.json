@@ -1,0 +1,7 @@
+{
+ "key": "6acf73c29f5f68be99e2dd3a8a167ffba5f632dba745bda6d59e573f6411d2b6",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Drop single value column\\n    df = df.drop(columns=['field_b'])\\n\\n    # Drop columns with too many nulls\\n    df = df.drop(columns=['duration'])\\n\\n    # Impute nulls in existing_credits with the mean\\n    df['existing_credits'] = df['existing_credits'].fillna(df['existing_credits'].mean())\\n\\n    # Remove outliers in num_dependents\\n    Q1 = df['num_dependents'].quantile(0.25)\\n    Q3 = df['num_dependents'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[(df['num_dependents'] >= Q1 - 1.5 * IQR) & (df['num_dependents'] <= Q3 + 1.5 * IQR)]\\n\\n    return df\"\n}",
+ "prompt_tokens": 3546,
+ "output_tokens": 227
+}

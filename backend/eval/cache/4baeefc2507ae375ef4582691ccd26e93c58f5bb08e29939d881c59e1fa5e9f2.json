@@ -1,0 +1,7 @@
+{
+ "key": "4baeefc2507ae375ef4582691ccd26e93c58f5bb08e29939d881c59e1fa5e9f2",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\n\\ndef clean(df):\\n    # Set SalePrice to 0\\n    df['SalePrice'] = 0\\n    return df\"}",
+ "prompt_tokens": 11821,
+ "output_tokens": 39
+}

@@ -1,0 +1,7 @@
+{
+ "key": "e2fefc65be756332f0d013b08776258588191bfb9022e4906e42a4eb3b3423f5",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle outliers in 'SeniorCitizen'\\n    df['SeniorCitizen'] = np.where(df['SeniorCitizen'] > 1, 1, df['SeniorCitizen'])\\n\\n    # Handle outliers in 'MonthlyCharges'\\n    Q1 = df['MonthlyCharges'].quantile(0.25)\\n    Q3 = df['MonthlyCharges'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df['MonthlyCharges'] = np.where(df['MonthlyCharges'] < (Q1 - 1.5 * IQR) | (df['MonthlyCharges'] > (Q3 + 1.5 * IQR)), np.nan, df['MonthlyCharges'])\\n\\n    # Drop rows with missing values in 'MonthlyCharges'\\n    df = df.dropna(subset=['MonthlyCharges'])\\n\\n    return df\"}",
+ "prompt_tokens": 2963,
+ "output_tokens": 232
+}

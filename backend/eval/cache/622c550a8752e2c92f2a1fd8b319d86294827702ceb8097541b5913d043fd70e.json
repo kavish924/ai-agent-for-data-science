@@ -1,0 +1,7 @@
+{
+ "key": "622c550a8752e2c92f2a1fd8b319d86294827702ceb8097541b5913d043fd70e",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Set every value of 'class' to 0\\n    df['class'] = 0\\n    return df\"}",
+ "prompt_tokens": 3304,
+ "output_tokens": 47
+}

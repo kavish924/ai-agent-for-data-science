@@ -28,6 +28,7 @@ class ColumnProfile(BaseModel):
     unparseable: int | None = None  # numeric columns only (Spec 02 FR-PR-13)
     stats: NumericStats | None = None
     flags: list[str] = Field(default_factory=list)
+    identical_to: list[str] | None = None  # equal in every row (Spec 02 FR-PR-14)
 
 
 class ProfileOut(BaseModel):

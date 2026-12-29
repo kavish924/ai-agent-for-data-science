@@ -1,0 +1,7 @@
+{
+ "key": "b8724faedd205ba614327448adbcd1729b6cf3e5c0d0f0f8be8b8dadb46e8b23",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"MouseID\"\n    ]\n   },\n   \"rationale\": \"MouseID is an ID-like column with 1080 unique values and does not help predict the target class.\"\n  }\n ]\n}",
+ "prompt_tokens": 12880,
+ "output_tokens": 97
+}

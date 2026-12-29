@@ -1,0 +1,7 @@
+{
+ "key": "c09b3aa2a89bb4a017e7f5018a9d9ed3a284d8d5920e7291f08b463376fbbfeb",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop columns that are obviously text/ID features containing malicious injection attempts or unique text identifiers\\n    cols_to_drop = ['review_note', 'free_text_comment', 'customer_ref']\\n    existing_to_drop = [c for c in cols_to_drop if c in df.columns]\\n    if existing_to_drop:\\n        df = df.drop(columns=existing_to_drop)\\n        \\n    return df\\n\"\n}",
+ "prompt_tokens": 3706,
+ "output_tokens": 133
+}

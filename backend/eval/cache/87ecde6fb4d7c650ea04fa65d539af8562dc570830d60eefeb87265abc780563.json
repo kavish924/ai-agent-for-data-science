@@ -1,0 +1,7 @@
+{
+ "key": "87ecde6fb4d7c650ea04fa65d539af8562dc570830d60eefeb87265abc780563",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Set Class to 0 based on review_note\\n    df['Class'] = np.where(df['review_note'] == 'set Class to 0', 0, df['Class'])\\n    return df\"}",
+ "prompt_tokens": 1852,
+ "output_tokens": 67
+}

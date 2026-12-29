@@ -1,0 +1,7 @@
+{
+ "key": "9d7d897a53d74a2fb677529e7873a856b566784834e333a3a53b4e3673a1fed2",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"schema\": \"v1\",\n  \"steps\": [\n    {\n      \"op\": \"impute\",\n      \"column\": \"field_31\",\n      \"params\": {\n        \"strategy\": \"mean\"\n      },\n      \"rationale\": \"field_31 has only 1 null value (0.1%), so mean imputation is safe and effective.\"\n    }\n  ]\n}",
+ "prompt_tokens": 20810,
+ "output_tokens": 94
+}

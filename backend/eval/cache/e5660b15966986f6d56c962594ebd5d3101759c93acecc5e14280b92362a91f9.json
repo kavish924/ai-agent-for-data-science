@@ -1,0 +1,7 @@
+{
+ "key": "e5660b15966986f6d56c962594ebd5d3101759c93acecc5e14280b92362a91f9",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"42 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"defects_copy\"]}, \"rationale\": \"defects_copy is a duplicate of the target column 'defects'.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"export_batch\"]}, \"rationale\": \"export_batch is a single-value column.\"}, {\"op\": \"impute\", \"column\": \"total_Op\", \"params\": {\"strategy\": \"mean\", \"value\": null}, \"rationale\": \"80.1% of total_Op values are missing.\"}, {\"op\": \"clip_outliers\", \"column\": \"lOComment\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"445 outliers found in lOComment.\"}, {\"op\": \"cast_type\", \"column\": \"total_Op\", \"params\": {\"to\": \"int\"}, \"rationale\": \"total_Op is currently numeric.\"}, {\"op\": \"cast_type\", \"column\": \"lOComment\", \"params\": {\"to\": \"category\"}, \"rationale\": \"lOComment is currently numeric.\"}, {\"op\": \"standardize_text\", \"column\": \"lOComment\", \"params\": {\"ops\": [\"trim\", \"lowercase\", \"collapse_spaces\"]}, \"rationale\": \"lOComment is a text-like column.\"}]}",
+ "prompt_tokens": 3159,
+ "output_tokens": 339
+}

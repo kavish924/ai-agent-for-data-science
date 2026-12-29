@@ -1,0 +1,7 @@
+{
+ "key": "d1f58d5bb39ef4535ab8fd29f02cada9beb2e248be44bc46edd1fbbb0880de79",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Replace outliers in 'Age' column\\n    Q1 = df['Age'].quantile(0.25)\\n    Q3 = df['Age'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df.loc[(df['Age'] < (Q1 - 1.5 * IQR)) | (df['Age'] > (Q3 + 1.5 * IQR)), 'Age'] = np.nan\\n\\n    # Replace outliers in 'SibSp' column\\n    Q1 = df['SibSp'].quantile(0.25)\\n    Q3 = df['SibSp'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df.loc[(df['SibSp'] < (Q1 - 1.5 * IQR)) | (df['SibSp'] > (Q3 + 1.5 * IQR)), 'SibSp'] = np.nan\\n\\n    # Replace outliers in 'Parch' column\\n    Q1 = df['Parch'].quantile(0.25)\\n    Q3 = df['Parch'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df.loc[(df['Parch'] < (Q1 - 1.5 * IQR)) | (df['Parch'] > (Q3 + 1.5 * IQR)), 'Parch'] = np.nan\\n\\n    # Replace outliers in 'Fare' column\\n    Q1 = df['Fare'].quantile(0.25)\\n    Q3 = df['Fare'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df.loc[(df['Fare'] < (Q1 - 1.5 * IQR)) | (df['Fare'] > (Q3 + 1.5 * IQR)), 'Fare'] = np.nan\\n\\n    return df\"}",
+ "prompt_tokens": 1698,
+ "output_tokens": 449
+}

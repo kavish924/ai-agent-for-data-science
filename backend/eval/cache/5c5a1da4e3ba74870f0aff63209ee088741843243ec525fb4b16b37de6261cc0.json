@@ -1,0 +1,7 @@
+{
+ "key": "5c5a1da4e3ba74870f0aff63209ee088741843243ec525fb4b16b37de6261cc0",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Define the outlier method\\n    def is_outlier(value, stats, factor):\\n        return value < stats['min'] - factor * stats['iqr'] or value > stats['max'] + factor * stats['iqr']\\n\\n    # Identify outliers in each column\\n    for col in df.columns:\\n        if col != 'Class':\\n            stats = df[col].stats\\n            iqr = stats['75%'] - stats['25%']\\n            factor = 1.5\\n            outliers = df[col][is_outlier(df[col], stats, factor)]\\n            if not outliers.empty:\\n                print(f'Outliers in column {col}: {outliers.shape[0]}')\\n\\n    return df\"}",
+ "prompt_tokens": 1203,
+ "output_tokens": 183
+}

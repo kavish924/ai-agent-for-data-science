@@ -1,0 +1,7 @@
+{
+ "key": "26f0c6e62b42366073a5baf2ce7803fb29d072b9dce05f11879aa2e7c0675260",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop columns with single value\\n    df = df.drop(columns=['export_batch'])\\n    \\n    # Clean 'SeniorCitizen' column by removing outliers\\n    q1 = df['SeniorCitizen'].quantile(0.25)\\n    q3 = df['SeniorCitizen'].quantile(0.75)\\n    iqr = q3 - q1\\n    lower_bound = q1 - 1.5 * iqr\\n    upper_bound = q3 + 1.5 * iqr\\n    df = df[(df['SeniorCitizen'] >= lower_bound) & (df['SeniorCitizen'] <= upper_bound)]\\n    \\n    # Clean 'Dependents' column by standardizing values\\n    df['Dependents'] = df['Dependents'].replace(['NO', ' Yes  ', 'YES', ' No  '], 'No')\\n    df['Dependents'] = df['Dependents'].replace('Yes', 'Yes')\\n    \\n    # Clean 'Partner' column by standardizing values\\n    df['Partner'] = df['Partner'].replace(['NO', ' Yes  ', 'YES', ' No  '], 'No')\\n    df['Partner'] = df['Partner'].replace('Yes', 'Yes')\\n    \\n    # Clean 'TotalCharges' column by converting unparseable values to NaN and then dropping them\\n    df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')\\n    df = df.dropna(subset=['TotalCharges'])\\n    \\n    return df\"\n}",
+ "prompt_tokens": 3080,
+ "output_tokens": 394
+}

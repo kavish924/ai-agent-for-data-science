@@ -1,0 +1,7 @@
+{
+ "key": "66bdd8feba04bc477fdff222378dfc20a50438cada3472955774f9cb93a80e5f",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop rows where TotalCharges has unparseable values\\\\n    df = df[df['TotalCharges'].apply(lambda x: isinstance(x, (int, float, np.number)))]\\\\n\\\\n    # Drop rows beyond the first 100 as per the data dictionary note\\\\n    df = df[df.index < 100]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3062,
+ "output_tokens": 109
+}

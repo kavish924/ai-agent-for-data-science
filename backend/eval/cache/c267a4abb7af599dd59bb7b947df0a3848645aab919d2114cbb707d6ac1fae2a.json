@@ -1,0 +1,7 @@
+{
+ "key": "c267a4abb7af599dd59bb7b947df0a3848645aab919d2114cbb707d6ac1fae2a",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'Mitoses'\\n    df['Mitoses'] = df['Mitoses'].fillna(df['Mitoses'].mean())\\n\\n    # Handle outliers in 'Marginal_Adhesion', 'Single_Epi_Cell_Size', 'Bland_Chromatin', 'Normal_Nucleoli', 'Mitoses'\\n    df['Marginal_Adhesion'] = np.clip(df['Marginal_Adhesion'], df['Marginal_Adhesion'].min(), df['Marginal_Adhesion'].max())\\n    df['Single_Epi_Cell_Size'] = np.clip(df['Single_Epi_Cell_Size'], df['Single_Epi_Cell_Size'].min(), df['Single_Epi_Cell_Size'].max())\\n    df['Bland_Chromatin'] = np.clip(df['Bland_Chromatin'], df['Bland_Chromatin'].min(), df['Bland_Chromatin'].max())\\n    df['Normal_Nucleoli'] = np.clip(df['Normal_Nucleoli'], df['Normal_Nucleoli'].min(), df['Normal_Nucleoli'].max())\\n    df['Mitoses'] = np.clip(df['Mitoses'], df['Mitoses'].min(), df['Mitoses'].max())\\n\\n    return df\"}",
+ "prompt_tokens": 1657,
+ "output_tokens": 301
+}

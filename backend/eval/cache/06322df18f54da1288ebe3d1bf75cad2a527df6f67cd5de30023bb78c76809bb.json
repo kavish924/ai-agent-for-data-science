@@ -1,0 +1,7 @@
+{
+ "key": "06322df18f54da1288ebe3d1bf75cad2a527df6f67cd5de30023bb78c76809bb",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"lymph_node_status\"]}, \"rationale\": \"4 null values in lymph_node_status (2.0% of total)\"}, {\"op\": \"clip_outliers\", \"column\": \"tumor_size\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"12 outliers in tumor_size (6.1% of total)\"}, {\"op\": \"cast_type\", \"column\": \"Outcome\", \"params\": {\"to\": \"category\"}, \"rationale\": \"Outcome is categorical with 2 unique values\"}]}",
+ "prompt_tokens": 4381,
+ "output_tokens": 147
+}

@@ -1,0 +1,7 @@
+{
+ "key": "d095a97fc05857283344b8ba19bab69e6c8a1c6985fee780281f46f4851a7011",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"capital_run_length_average\"]}, \"rationale\": \"The column 'capital_run_length_average' is flagged as outdated and should not be used in any analysis.\"}]}",
+ "prompt_tokens": 7938,
+ "output_tokens": 64
+}

@@ -1,0 +1,7 @@
+{
+ "key": "68cd57552b06ba8d02824ee6e34b6b3ea41aa3c404afcbd0d3a7fd2069ce1665",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove columns with outliers\\n    outlier_columns = ['RADIUS_RATIO', 'PR.AXIS_ASPECT_RATIO', 'MAX.LENGTH_ASPECT_RATIO', 'SCALED_VARIANCE_MAJOR', 'SCALED_VARIANCE_MINOR', 'SKEWNESS_ABOUT_MAJOR', 'SKEWNESS_ABOUT_MINOR', 'KURTOSIS_ABOUT_MAJOR']\\n    df = df.drop(columns=outlier_columns)\\n\\n    return df\"}",
+ "prompt_tokens": 2785,
+ "output_tokens": 116
+}

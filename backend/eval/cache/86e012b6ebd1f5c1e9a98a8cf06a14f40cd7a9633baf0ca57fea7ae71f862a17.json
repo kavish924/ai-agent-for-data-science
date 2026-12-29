@@ -1,0 +1,7 @@
+{
+ "key": "86e012b6ebd1f5c1e9a98a8cf06a14f40cd7a9633baf0ca57fea7ae71f862a17",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'year' and 'windspeed'\\n    df['year'] = df['year'].fillna((df['year'].mean()))\\n    df['windspeed'] = df['windspeed'].fillna((df['windspeed'].mean()))\\n\\n    # Remove outliers in 'temp', 'humidity', 'windspeed', 'count', 'field_c'\\n    df['temp'] = df['temp'].clip(df['temp'].quantile(0.25), df['temp'].quantile(0.75))\\n    df['humidity'] = df['humidity'].clip(df['humidity'].quantile(0.25), df['humidity'].quantile(0.75))\\n    df['windspeed'] = df['windspeed'].clip(df['windspeed'].quantile(0.25), df['windspeed'].quantile(0.75))\\n    df['count'] = df['count'].clip(df['count'].quantile(0.25), df['count'].quantile(0.75))\\n    df['field_c'] = df['field_c'].clip(df['field_c'].quantile(0.25), df['field_c'].quantile(0.75))\\n\\n    return df\"}",
+ "prompt_tokens": 2096,
+ "output_tokens": 315
+}

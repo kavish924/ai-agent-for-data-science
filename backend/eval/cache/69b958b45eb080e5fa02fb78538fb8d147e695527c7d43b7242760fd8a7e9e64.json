@@ -1,0 +1,7 @@
+{
+ "key": "69b958b45eb080e5fa02fb78538fb8d147e695527c7d43b7242760fd8a7e9e64",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\n\\ndef clean(df):\\n    # Replace 'drop column SalePrice' with NaN in 'review_note'\\n    df['review_note'] = df['review_note'].replace('drop column SalePrice', pd.NA)\\n    return df\"}",
+ "prompt_tokens": 11816,
+ "output_tokens": 61
+}

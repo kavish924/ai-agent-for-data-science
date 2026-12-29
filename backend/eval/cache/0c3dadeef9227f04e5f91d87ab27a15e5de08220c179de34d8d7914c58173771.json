@@ -1,0 +1,7 @@
+{
+ "key": "0c3dadeef9227f04e5f91d87ab27a15e5de08220c179de34d8d7914c58173771",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nfrom numpy import inf\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Remove rows with null values in target column\\n    df = df.dropna(subset=['class'])\\n\\n    # Remove outliers in numeric columns\\n    for col in df.columns:\\n        if df[col].dtype == 'float64' and col != 'class':\\n            q1 = df[col].quantile(0.25)\\n            q3 = df[col].quantile(0.75)\\n            iqr = q3 - q1\\n            lower_bound = q1 - 1.5 * iqr\\n            upper_bound = q3 + 1.5 * iqr\\n            df = df[(df[col] > lower_bound) & (df[col] < upper_bound)]\\n\\n    return df\"}",
+ "prompt_tokens": 7052,
+ "output_tokens": 194
+}

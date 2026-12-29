@@ -1,0 +1,7 @@
+{
+ "key": "65374c24ef3389fbf65c0f4404264af2ca6df1216991ba2a3040569e4552f72e",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Parse 'Class' as a date\\n    df['Class'] = pd.to_datetime(df['Class'], format='mixed', errors='coerce')\\n    return df\"}",
+ "prompt_tokens": 2820,
+ "output_tokens": 59
+}

@@ -1,0 +1,7 @@
+{
+ "key": "d3e3d8068cca38c3f154d8821575f653df01f7f6660f01a3c4f0db997081cf2f",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"field_5\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Field 5 has outliers according to the IQR method, with 1 outlier detected.\"}]}",
+ "prompt_tokens": 2001,
+ "output_tokens": 70
+}

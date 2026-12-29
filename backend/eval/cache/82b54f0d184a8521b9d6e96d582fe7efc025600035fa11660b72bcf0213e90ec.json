@@ -1,0 +1,7 @@
+{
+ "key": "82b54f0d184a8521b9d6e96d582fe7efc025600035fa11660b72bcf0213e90ec",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"field_1\",\n     \"field_2\"\n    ]\n   },\n   \"rationale\": \"field_1 and field_2 are ID-like columns with 10000 unique values each, providing no predictive value.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"field_6\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"field_6 has 418 outliers identified by the IQR method.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"field_7\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"field_7 has 69 outliers identified by the IQR method.\"\n  },\n  {\n   \"op\": \"cast_type\",\n   \"column\": \"field_3\",\n   \"params\": {\n    \"to\": \"category\"\n   },\n   \"rationale\": \"field_3 is a categorical feature with 3 unique values.\"\n  }\n ]\n}",
+ "prompt_tokens": 2213,
+ "output_tokens": 322
+}

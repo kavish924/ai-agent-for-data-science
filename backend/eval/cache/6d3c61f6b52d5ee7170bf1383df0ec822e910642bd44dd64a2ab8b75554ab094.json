@@ -1,0 +1,7 @@
+{
+ "key": "6d3c61f6b52d5ee7170bf1383df0ec822e910642bd44dd64a2ab8b75554ab094",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Remove duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Standardize gender values in V2 column\\\\n    df['V2'] = df['V2'].str.strip().str.title().replace({'Male': 'Male', 'Female': 'Female'})\\\\n\\\\n    # Drop single value column\\\\n    df = df.drop(columns=['field_b'])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1922,
+ "output_tokens": 117
+}

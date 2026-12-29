@@ -1,0 +1,7 @@
+{
+ "key": "9c1f3e21660c6d1d7b3e836b873e538c19cca3e67c8aa6207e879d3e0c5575b0",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove outliers from V1, V2, V4, and V5\\n    for col in ['V1', 'V2', 'V4', 'V5']:\\n        q1 = df[col].quantile(0.25)\\n        q3 = df[col].quantile(0.75)\\n        iqr = q3 - q1\\n        lower_bound = q1 - (iqr * 1.5)\\n        upper_bound = q3 + (iqr * 1.5)\\n        df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\n    return df\"}",
+ "prompt_tokens": 1512,
+ "output_tokens": 162
+}

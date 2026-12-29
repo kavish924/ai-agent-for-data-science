@@ -1,0 +1,7 @@
+{
+ "key": "fc4156c6dce2cb032cdb225f54bc7e00674b34c7bc348c8ee17e8e79edb0c9a8",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    return df\\n\"}",
+ "prompt_tokens": 1643,
+ "output_tokens": 29
+}

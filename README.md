@@ -10,7 +10,7 @@ writes the cleaning plan and the summary. **You approve every step, and all data
 1. **Upload and profile.** Encoding and delimiter are detected, then columns are typed (numeric, categorical,
    boolean, datetime, text, identifier) with missing values, duplicates and outliers counted.
 2. **Pick a target (optional).** You get ranked suggestions with reasons. The target is protected: no
-   step may impute, clip or drop it.
+   step may impute, clip, cast, date-parse or drop it.
 3. **AI cleaning plan.** Gemini proposes steps from a 7-op whitelist. It sees only aggregate
    statistics (`llm_profile()`), and every plan passes a code-owned Gate before you see it.
 4. **Review and approve.** Approve, skip or edit each step. Destructive steps are flagged, and plan

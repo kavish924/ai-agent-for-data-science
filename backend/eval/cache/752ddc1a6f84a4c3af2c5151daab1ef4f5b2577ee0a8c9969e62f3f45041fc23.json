@@ -1,0 +1,7 @@
+{
+ "key": "752ddc1a6f84a4c3af2c5151daab1ef4f5b2577ee0a8c9969e62f3f45041fc23",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove outliers from V3, V4, V5, V6, V7, V8, V10\\n    df['V3'] = df['V3'].clip(lower=df['V3'].quantile(0.25), upper=df['V3'].quantile(0.75) * 1.5)\\n    df['V4'] = df['V4'].clip(lower=df['V4'].quantile(0.25), upper=df['V4'].quantile(0.75) * 1.5)\\n    df['V5'] = df['V5'].clip(lower=df['V5'].quantile(0.25), upper=df['V5'].quantile(0.75) * 1.5)\\n    df['V6'] = df['V6'].clip(lower=df['V6'].quantile(0.25), upper=df['V6'].quantile(0.75) * 1.5)\\n    df['V7'] = df['V7'].clip(lower=df['V7'].quantile(0.25), upper=df['V7'].quantile(0.75) * 1.5)\\n    df['V8'] = df['V8'].clip(lower=df['V8'].quantile(0.25), upper=df['V8'].quantile(0.75) * 1.5)\\n    df['V10'] = df['V10'].clip(lower=df['V10'].quantile(0.25), upper=df['V10'].quantile(0.75) * 1.5)\\n    return df\"}",
+ "prompt_tokens": 1994,
+ "output_tokens": 373
+}

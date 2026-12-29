@@ -1,0 +1,7 @@
+{
+ "key": "dcf159e024e3cce1191ff924930b416a5bce8113a9b455b55b156607a6f7fe8a",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Identify columns with outliers\\n    outliers = df.columns[df.columns.str.startswith('V')].tolist()\\n    for col in outliers:\\n        # Calculate the IQR\\n        Q1 = df[col].quantile(0.25)\\n        Q3 = df[col].quantile(0.75)\\n        IQR = Q3 - Q1\\n\\n        # Identify outliers\\n        lower_bound = Q1 - 1.5 * IQR\\n        upper_bound = Q3 + 1.5 * IQR\\n        df.loc[(df[col] < lower_bound) | (df[col] > upper_bound), col] = np.nan\\n\\n    return df\"}",
+ "prompt_tokens": 4048,
+ "output_tokens": 165
+}

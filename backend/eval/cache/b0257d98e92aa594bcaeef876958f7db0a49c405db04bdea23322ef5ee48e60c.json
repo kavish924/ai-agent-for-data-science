@@ -1,0 +1,7 @@
+{
+ "key": "b0257d98e92aa594bcaeef876958f7db0a49c405db04bdea23322ef5ee48e60c",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop the column SCALED_RADIUS_OF_GYRATION as per the data dictionary\\\\n    df = df.drop(columns=['SCALED_RADIUS_OF_GYRATION'])\\\\n\\\\n    # Remove outliers in the specified columns\\\\n    for column in ['RADIUS_RATIO', 'PR.AXIS_ASPECT_RATIO', 'MAX.LENGTH_ASPECT_RATIO', 'SCALED_VARIANCE_MAJOR', 'SCALED_VARIANCE_MINOR', 'SKEWNESS_ABOUT_MAJOR', 'SKEWNESS_ABOUT_MINOR', 'KURTOSIS_ABOUT_MAJOR']:\\\\n        q1 = df[column].quantile(0.25)\\\\n        q3 = df[column].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n        df = df[(df[column] >= lower_bound) & (df[column] <= upper_bound)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3019,
+ "output_tokens": 254
+}

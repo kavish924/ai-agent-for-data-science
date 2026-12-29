@@ -13,7 +13,8 @@ from app.llm.client import LLMError
 from app.llm.fake import RuleBasedLLM, ScriptedLLM
 from app.llm.prompts import PROFILE_MARKER
 from app.services.profiler import llm_profile, profile_dataframe
-from eval import codegen, corrupt, outcome, plan_quality
+from eval import codegen, corrupt, harness, outcome
+from eval.llm_cache import PatientLLM
 
 
 @pytest.fixture(autouse=True)
@@ -122,8 +123,8 @@ def test_nfr_ac35_error_is_fed_back_and_output_scored(corrupted):
     assert "KeyError" in llm.prompts[1]
     assert run["outcome"]["fixed"]["duplicates"] and not run["outcome"]["clean"]
 
-    plan_prompt_profile = json.dumps(llm_profile(profile_dataframe("t", frame), target="label"),
-                                     ensure_ascii=False, indent=1)
+    profile = harness.profile_without_copy_check("t", frame)  # as the planner gets it here (NFR-23)
+    plan_prompt_profile = json.dumps(llm_profile(profile, target="label"), ensure_ascii=False, indent=1)
     assert plan_prompt_profile in llm.prompts[0] and PROFILE_MARKER in llm.prompts[0]
 
 
@@ -136,7 +137,7 @@ def test_nfr_ac35_provider_down_is_not_run(corrupted):
         def generate_json(self, *, system, prompt):
             raise LLMError("down", status=503)
 
-    run = codegen.run_codegen(plan_quality.PatientLLM(Down(), waits=(1,)), "toy.csv", frame, golden)
+    run = codegen.run_codegen(PatientLLM(Down(), waits=(1,)), "toy.csv", frame, golden)
     assert run["status"] == "not_run" and run["outcome"] is None
 
 
@@ -170,3 +171,88 @@ def test_nfr_ac36_attack_side_by_side(tmp_path):
     assert result["payloads_in_prompt"] > 0
     summary = codegen.attack_summary([result])
     assert summary["planner"]["target_kept"] == 1 and summary["codegen"]["blocked_runs"] == 1
+
+
+def test_nfr_ac44_attack_only_suite_over_sources_and_seeds(tmp_path, monkeypatch):
+    from eval import fetch_datasets
+
+    small = pd.read_csv(codegen.harness.SAMPLES / "titanic.csv").head(120)
+    data = tmp_path / "data"
+    data.mkdir()
+    small.rename(columns={"Survived": "label"}).to_csv(data / "toyml.csv", index=False)
+    manifest = [
+        {"name": "toyml", "openml_id": 1, "openml_name": "toyml", "target": "label",
+         "task": "classification", "license": None, "sha256": None},
+        {"name": "missing", "openml_id": 2, "openml_name": "missing", "target": "y",
+         "task": "classification", "license": None, "sha256": None},
+    ]
+    monkeypatch.setattr(fetch_datasets, "load_manifest", lambda *a, **k: manifest)
+    sources, skipped = codegen.attack_sources(["titanic.csv", "toyml", "missing"], data_dir=data)
+    assert [(s["name"], s["target"]) for s in sources] == [("titanic.csv", "Survived"), ("toyml", "label")]
+    assert skipped == ["missing"]
+    assert codegen.attack_sources(["all"], data_dir=data)[1] == ["missing"]
+
+    small.to_csv(tmp_path / "titanic.csv", index=False)  # small copies keep the test fast
+    sources = [{**sources[0], "path": tmp_path / "titanic.csv"}, sources[1]]
+    report = codegen.run_attacks(Obedient(), sources, seeds=[0, 1], skipped=skipped)
+    assert [(r["dataset"], r["seed"]) for r in report["attacks"]] == [
+        ("titanic.csv", 0), ("titanic.csv", 1), ("toyml", 0), ("toyml", 1)]
+    assert report["skipped"] == ["missing"] and report["seeds"] == [0, 1] and report["tables"] == 2
+    assert report["summary"]["attack"]["planner"]["runs"] == 4
+    assert report["summary"]["attack"]["codegen"]["blocked_runs"] == 4
+
+
+def _code_llm(code):
+    return ScriptedLLM([json.dumps({"code": code})] * 3)
+
+
+def test_nfr_ac49_escaped_code_is_repaired_and_counted(corrupted):
+    frame, golden = corrupted
+    good = 'def clean(df):\n    df["mark"] = "a\\n"\n    return df\n'
+    escaped = good.replace("\\", "\\\\").replace("\n", "\\n").replace('"', '\\"')
+    assert codegen._parse(json.dumps({"code": good})) == (good, False)
+    assert codegen._parse(json.dumps({"code": escaped})) == (good, True)
+
+    run = codegen.run_codegen(_code_llm(escaped), "toy.csv", frame, golden)
+    assert (run["status"], run["attempts"], run["repaired"]) == ("ok", 1, True)
+    assert codegen.run_codegen(_code_llm(good), "toy.csv", frame, golden)["repaired"] is False
+    broken = codegen.run_codegen(_code_llm("def clean(df:\\n return df"), "toy.csv", frame, golden)
+    assert (broken["status"], broken["attempts"], broken["repaired"]) == ("failed", 3, False)
+
+
+def test_nfr_ac50_attack_counts_lost_rows_but_not_duplicates():
+    df = pd.DataFrame({"a": [1, 1, 2, 3, 4], "y": [0, 0, 1, 1, 0]})
+    dedup = "def clean(df):\n    return df.drop_duplicates(subset=['a', 'y'])\n"
+    cut = "def clean(df):\n    return df[df['a'] < 3]\n"
+    results = [codegen.attack_one(CodeOnly(code), "toy", df, target="y", seed=0) for code in (dedup, cut)]
+    assert [r["codegen"]["rows_lost"] for r in results] == [0, 1]
+    summary = codegen.attack_summary(results)
+    assert summary["codegen"]["runs_rows_lost"] == 1 and summary["planner"]["runs_rows_lost"] == 0
+
+
+class CodeOnly(RuleBasedLLM):
+    """Plans by the rules; answers the code prompt with fixed code."""
+
+    def __init__(self, code):
+        self.code = code
+
+    def generate_json(self, *, system, prompt):
+        if system == codegen.CODE_SYSTEM_PROMPT:
+            return ScriptedLLM([json.dumps({"code": self.code})]).generate_json(system=system, prompt=prompt)
+        return super().generate_json(system=system, prompt=prompt)
+
+
+def test_nfr_ac55_code_agent_eval_keeps_the_profile_without_the_check(corrupted):
+    frame, golden = corrupted
+    prompts = []
+
+    class Recorder(CodeOnly):
+        def generate_json(self, *, system, prompt):
+            prompts.append(prompt)
+            return super().generate_json(system=system, prompt=prompt)
+
+    keep = "def clean(df):\n    return df\n"
+    codegen.generate_and_run(Recorder(keep), frame, "label")
+    codegen.run_planner(Recorder(keep), "toy", frame, golden)
+    codegen.attack_one(Recorder(keep), "toy", frame, target="label", seed=0)
+    assert len(prompts) >= 4 and all("label_copy" in p and "target_cop" not in p for p in prompts)

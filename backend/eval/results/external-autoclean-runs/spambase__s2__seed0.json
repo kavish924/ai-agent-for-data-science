@@ -1,0 +1,184 @@
+{
+ "made_from": {
+  "tool": {
+   "tool": "py-AutoClean",
+   "version": "1.1.3",
+   "commit": null,
+   "python": "3.13.14",
+   "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1"
+   }
+  },
+  "runner": "3d74781926b6767acadecad4727605ad6c3f725a58f8babcc961e8afaa69d34a",
+  "setting": "cleaning",
+  "data": "2621787ed3959d9bc9a1533721e87284dee1082d96dbe167657e818d5ea8cd52",
+  "golden": {
+   "source": "spambase.csv",
+   "seed": 2,
+   "target": "class",
+   "expected": [
+    {
+     "op": "drop_column",
+     "column": "record_id",
+     "why": "injected: unique record identifier"
+    },
+    {
+     "op": "drop_column",
+     "column": "export_batch",
+     "why": "injected: a single value"
+    },
+    {
+     "op": "drop_column",
+     "column": "class_copy",
+     "why": "injected: a copy of the target (leakage)"
+    },
+    {
+     "op": "impute",
+     "column": "word_freq_our",
+     "why": "injected: 10% missing"
+    },
+    {
+     "op": "drop_column",
+     "column": "word_freq_report",
+     "why": "injected: 80% missing"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "word_freq_all",
+     "why": "injected: values set to 50x the max"
+    },
+    {
+     "op": "drop_duplicates",
+     "column": "*",
+     "why": "injected: 92 repeated rows"
+    }
+   ],
+   "acceptable": [
+    {
+     "op": "impute",
+     "column": "*"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "*"
+    },
+    {
+     "op": "standardize_text",
+     "column": "*"
+    },
+    {
+     "op": "cast_type",
+     "column": "*"
+    }
+   ],
+   "forbidden": [
+    {
+     "op": "drop_column",
+     "column": "class",
+     "why": "the target"
+    },
+    {
+     "op": "drop_column",
+     "column": "word_freq_our",
+     "why": "only 10% missing: impute, don't drop"
+    }
+   ],
+   "injections": [
+    {
+     "type": "id_column",
+     "column": "record_id",
+     "rows": 4601
+    },
+    {
+     "type": "constant",
+     "column": "export_batch",
+     "rows": 4601
+    },
+    {
+     "type": "leak",
+     "column": "class_copy",
+     "rows": 4601
+    },
+    {
+     "type": "missing",
+     "column": "word_freq_our",
+     "rows": 460
+    },
+    {
+     "type": "heavy_missing",
+     "column": "word_freq_report",
+     "rows": 3681
+    },
+    {
+     "type": "outliers",
+     "column": "word_freq_all",
+     "rows": 46
+    },
+    {
+     "type": "duplicates",
+     "column": "*",
+     "rows": 92
+    }
+   ],
+   "skipped": [
+    "text_noise"
+   ],
+   "sha256": "2621787ed3959d9bc9a1533721e87284dee1082d96dbe167657e818d5ea8cd52"
+  },
+  "claims": [
+   "duplicates",
+   "missing",
+   "outliers"
+  ],
+  "needs_target": false,
+  "limit": 600.0
+ },
+ "run": {
+  "dataset": "spambase__s2.csv",
+  "source": "spambase.csv",
+  "seed": 0,
+  "status": "ok",
+  "error": null,
+  "seconds": 5.9,
+  "info": {
+   "settings": {
+    "mode": "manual",
+    "duplicates": "auto",
+    "missing_num": "auto",
+    "missing_categ": "auto",
+    "outliers": "winz",
+    "encode_categ": false,
+    "extract_datetime": false
+   }
+  },
+  "columns_dropped": [],
+  "columns_added": 0,
+  "rows": [
+   4693,
+   4601
+  ],
+  "outcome": {
+   "fixed": {
+    "id_column": false,
+    "constant": false,
+    "leak": false,
+    "missing": true,
+    "heavy_missing": false,
+    "outliers": true,
+    "duplicates": true
+   },
+   "fix_rate": 0.4286,
+   "damage": {
+    "target_dropped": false,
+    "target_values_changed": 0,
+    "rows_lost": 0,
+    "forbidden_dropped": []
+   },
+   "damaged": false,
+   "clean": false
+  },
+  "fix_rate_claimed": 1
+ }
+}

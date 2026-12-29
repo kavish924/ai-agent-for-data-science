@@ -1,0 +1,7 @@
+{
+ "key": "346cba050d2c833582073f6aa396291587dd09e45052e2911f6269c4b9861d37",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"schema\": \"v1\",\n  \"steps\": [\n    {\n      \"op\": \"drop_column\",\n      \"column\": null,\n      \"params\": {\n        \"columns\": [\n          \"FNL1\",\n          \"FNL2\",\n          \"FSP.1\",\n          \"FSW.1\",\n          \"SSP.1\",\n          \"SSW.1\",\n          \"ACE.1\",\n          \"DBF.1\",\n          \"WNR.1\",\n          \"UFE.1\",\n          \"BPC.1\",\n          \"BPW.1\",\n          \"NPA.1\",\n          \"NPW.1\",\n          \"TPW.1\",\n          \"ST1.1\",\n          \"ST2.1\",\n          \"ST3.1\",\n          \"ST4.1\",\n          \"ST5.1\",\n          \"FSP.2\",\n          \"FSW.2\",\n          \"SSP.2\",\n          \"SSW.2\",\n          \"ACE.2\",\n          \"DBF.2\",\n          \"WNR.2\",\n          \"UFE.2\",\n          \"BPC.2\",\n          \"BPW.2\",\n          \"NPA.2\",\n          \"NPW.2\",\n          \"TPW.2\",\n          \"ST1.2\",\n          \"ST2.2\",\n          \"ST3.2\",\n          \"ST4.2\",\n          \"ST5.2\"\n        ]\n      },\n      \"rationale\": \"Remove post-match statistics and set scores which contain match outcome information or would not be known prior to the match.\"\n    }\n  ]\n}",
+ "prompt_tokens": 6567,
+ "output_tokens": 390
+}

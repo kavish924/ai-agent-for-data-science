@@ -1,0 +1,7 @@
+# AutoClean 1.1.3 as piloted (Spec 10 NFR-28); pandas stays below 3
+py-AutoClean==1.1.3
+pandas==2.3.3
+numpy==2.4.6
+scikit-learn==1.9.1
+scipy==1.17.1
+loguru==0.8.0

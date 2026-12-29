@@ -1,0 +1,7 @@
+{
+ "key": "ff4db08b691d707e39cb02a9aeecb7d006625acd09ba30ecf9bc8910de54d083",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Standardize 'V2' column values\\\\n    df['V2'] = df['V2'].str.strip().str.title().replace({\\\\n        'Male': 'Male',\\\\n        'Female': 'Female',\\\\n        'Male ': 'Male',\\\\n        'Female ': 'Female',\\\\n        'Male  ': 'Male',\\\\n        'Female  ': 'Female',\\\\n        'MALE': 'Male',\\\\n        'FEMALE': 'Female'\\\\n    })\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1925,
+ "output_tokens": 164
+}

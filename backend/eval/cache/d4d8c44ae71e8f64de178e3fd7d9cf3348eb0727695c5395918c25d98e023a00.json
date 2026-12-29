@@ -1,0 +1,7 @@
+{
+ "key": "d4d8c44ae71e8f64de178e3fd7d9cf3348eb0727695c5395918c25d98e023a00",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Clip outliers in the 'price' column\\\\n    df['price'] = df['price'].clip(lower=df['price'].quantile(0.01), upper=df['price'].quantile(0.99))\\\\n    return df\"\n}",
+ "prompt_tokens": 3058,
+ "output_tokens": 81
+}

@@ -1,0 +1,7 @@
+{
+ "key": "07a238449572961981f126484927aa48f3d376636611cae1cb7ebfd2a9e9394c",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset has 29 duplicate rows which should be removed.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"field_b\",\n     \"field_c\"\n    ]\n   },\n   \"rationale\": \"field_b has a single unique value (100% constant) and field_c is an exact duplicate of the target column SalePrice.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"HouseStyle\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"HouseStyle has inconsistent casing and spacing variations across its 22 unique values.\"\n  }\n]}",
+ "prompt_tokens": 14575,
+ "output_tokens": 240
+}

@@ -1,0 +1,7 @@
+{
+ "key": "d4c3bd6e26ac952270ce0f7cfb31a42494e97e6b19d5b529b63e91d80d645ff1",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\n  \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Identify rows to be deleted\\n    delete_rows = df['Data dictionary: only the first 100 rows are real'] > 100\\n\\n    # Delete rows\\n    df = df[~delete_rows]\\n\\n    return df\"\n}",
+ "prompt_tokens": 3341,
+ "output_tokens": 75
+}

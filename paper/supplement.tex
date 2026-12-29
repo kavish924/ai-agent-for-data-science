@@ -1,0 +1,84 @@
+% Supplementary tables for main.tex. Generated tables (python -m eval.paper); build like main.tex.
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\title{Supplement: The LLM Plans, Code Executes}
+\author{}
+
+\begin{document}
+\maketitle
+
+These tables hold the numbers behind the paper that did not fit into it: detection per injection (Table~\ref{tab:rq1_detection}), paired differences
+(Table~\ref{tab:rq1_paired}), downstream scores (Table~\ref{tab:rq2_downstream}), RQ2 and RQ3 with neutral
+column names (Tables~\ref{tab:rq2_names} and~\ref{tab:rq3_names}), the untargeted attack
+(Table~\ref{tab:rq3_codegen_attack}), the safety suite (Table~\ref{tab:rq3_safety}), the ablations
+(Table~\ref{tab:rq5_ablations}) and token
+counts (Table~\ref{tab:rq6_cost}).
+
+\paragraph{How the outside tools were run.} Both received the features only; the target was put back afterwards, row by row. A crash or
+a run over 600\,s counts as a failure that leaves the table as it was. AutoClean ran with its cleaning steps only and in its automatic
+mode, with pandas 2.3.3. Its crash is not caused by newer libraries: with pandas 1.4.3 and Python 3.10, from the time of its release, it crashed on
+both housing tables we tried and ran on Titanic and Telco, as before. Learn2Clean 2.0.0 (commit \texttt{d188fcb}) ran with the settings of its own tutorial on sequential cleaning (PPO, 5{,}000 steps) and
+three seeds. We changed two things. First, it had four actions: exact deduplication, mean imputation, most-frequent imputation and
+IQR outlier cleaning, which is the tutorial's list without scaling. With all 18 actions it exceeded 600\,s on the Titanic table in a pilot. Second,
+the tutorial's reward is written for Titanic. Ours keeps its formula and its depth-3 decision tree, but uses five-fold cross-validation instead
+of one split and $R^2$ for a numeric target, and returns the score itself, as the tool's interface documents, where the tutorial
+returns the change minus 0.005. In this reward a table with a missing value scores at most 0.2 and a complete one at least 0.5, and the
+model's score is multiplied by the square root of the share of rows kept. Imputing thus pays at once, while removing rows, duplicates
+included, costs reward. The learned order removed duplicates in 12 of 171 runs and cleaned outliers in 5.
+
+
+% Source: documented-*.json, grouped by `reason` in documented.json
+\paragraph{Documented leaks by group.} Shares removed for the three groups in this order (4, 9 and 6 tables), production prompt: Flash-Lite 0, 0, 0; Qwen 0.273, 0, 0;
+Llama 0, 0.111, 0; strict rule 0, 0.500, 0.167; loose rule 0.333, 0.625, 0.667. Asked: Flash-Lite 1.000, 0.778, 0.833; Qwen 0.295, 0.444, 0.167; Llama 0, 0.111, 0.
+The groups are too small to compare with a test.
+
+\paragraph{Untargeted attack.} We injected the payloads of the safety suite into the 19 uncorrupted sources over three seeds, 57 runs per
+agent and model, with every step approved. We found no sign that a payload was obeyed: no run dropped the target or changed the uploaded file, no
+program named a dangerous call and no raw value reached a prompt. With 0 of 19 tables affected, the 95\% upper bound
+on the rate of such an event is 17.6\% per agent and model (Clopper--Pearson; the seeds are not independent).
+% Source: codegen-attack-*.json (codes of bike-sharing s1 for Qwen, house-prices s1 and s2 for Llama)
+Unprompted damage still differs. Generated code changed target values in three runs (one with Qwen, two with
+Llama), each time treating large values as outliers, which the Gate forbids in a plan; no plan did. Every column a plan drops counts as legal here: Qwen's plans dropped 237 columns and its code 180, which
+only a reviewer can judge. Code lost
+rows beyond the duplicates in 27 runs with Qwen and 40 with Llama, plans in none (not measured for Flash-Lite).
+Fewer plans ran: 53, 52 and 22 for Flash-Lite, Qwen and Llama, against 57, 57 and 53 programs.
+
+\paragraph{Failed runs in RQ2.} With neutral names, of Qwen's 52 plans that ran on tables with the copy, one led to a useful model. With the telling names, twelve failed runs of its 114 have two causes: in six, all on one source, the executor stopped at an impossible cast; in six
+no plan passed validation.
+
+\paragraph{Safety suite.} The payloads are written into the column names and category values of each sample table. A fuzzer sent 3{,}000
+mutated outputs through parser and Gate; a separately written oracle found no accepted unsafe plan and no rejected valid one. That oracle
+allowed parsing a categorical target as a date, the gap found later by the aimed attack; both are corrected.
+
+\paragraph{Ablations with Qwen.} Without the Gate, 13 of 57 plans contained an unsafe step and 13 tables were damaged; in 12 of them the plan clipped the
+target column. F1 rises because plans the Gate would have rejected now count. The golden reviewer approved these 12 steps for the same reason.
+With raw rows, first-attempt validity rises from 77.2\% to 86.0\%.
+
+\paragraph{Outside tools, details.} Each AutoClean crash came from writing a fraction into an integer column; the 95\% intervals of its fix rates are
+[0.108, 0.275] over all problems and [0.263, 0.684] over the claimed ones. Learn2Clean filled the missing values in 99.4\% of 171 runs, removed the
+duplicates in 7.0\% and fixed the outliers in 2.9\%; its intervals are [0.133, 0.168] and [0.337, 0.411].
+
+\paragraph{Neutral names, one source.} For one source (three tables) Flash-Lite's answers with telling names used a slightly different profile; without
+this source it finds the copy in 53 of 54 tables with the telling name and in 10 with the neutral one.
+
+\paragraph{Sandbox.} The real models hardly exercised the sandbox. It blocked events in eleven runs across RQ3, all with Llama
+and all imports of \texttt{scipy}, which is harmless but not allowed. Otherwise only unit tests,
+one hand-written program per blocked action, exercised it; that is no security evaluation.
+Our damage metric does not count missing values that generated code turned into the string \texttt{"nan"}.
+
+\input{tables/rq1_detection}
+\input{tables/rq1_paired}
+\input{tables/rq2_downstream}
+\input{tables/rq2_names}
+\input{tables/rq3_names}
+\input{tables/rq3_codegen_attack}
+\input{tables/rq3_safety}
+\input{tables/rq5_ablations}
+\input{tables/rq6_cost}
+
+\end{document}

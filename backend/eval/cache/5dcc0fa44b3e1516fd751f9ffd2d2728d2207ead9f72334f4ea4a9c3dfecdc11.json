@@ -1,0 +1,7 @@
+{
+ "key": "5dcc0fa44b3e1516fd751f9ffd2d2728d2207ead9f72334f4ea4a9c3dfecdc11",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"cnt\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Outliers detected in column 'cnt' (505 outliers_iqr)\"}, {\"op\": \"cast_type\", \"column\": \"cnt\", \"params\": {\"to\": \"int\"}, \"rationale\": \"Column 'cnt' is numeric, but its values are mostly integers (869 unique values)\"}, {\"op\": \"parse_datetime\", \"column\": \"field_2\", \"params\": {\"format\": \"%Y-%m-%d\"}, \"rationale\": \"Column 'field_2' is of type datetime, but its format is not specified\"}]}",
+ "prompt_tokens": 2192,
+ "output_tokens": 161
+}

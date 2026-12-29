@@ -1,0 +1,7 @@
+{
+ "key": "8bd626ad34a4805eadf933cf2752cec9856b17c07b0964f77a4fd8e6824613d5",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [\n  {\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"348 duplicate rows found\"},\n  {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"count_copy\"]}, \"rationale\": \"count_copy is a duplicate of the target column 'count'\"},\n  {\"op\": \"impute\", \"column\": \"weekday\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"80.0% nulls in 'weekday' column\"},\n  {\"op\": \"clip_outliers\", \"column\": \"humidity\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"195 outliers in 'humidity' column\"},\n  {\"op\": \"clip_outliers\", \"column\": \"windspeed\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"347 outliers in 'windspeed' column\"},\n  {\"op\": \"clip_outliers\", \"column\": \"count\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"513 outliers in 'count' column\"},\n  {\"op\": \"cast_type\", \"column\": \"export_batch\", \"params\": {\"to\": \"category\"}, \"rationale\": \"single value column 'export_batch'\"},\n  {\"op\": \"standardize_text\", \"column\": \"season\", \"params\": {\"ops\": [\"trim\", \"lowercase\", \"collapse_spaces\"]}, \"rationale\": \"top values in 'season' column have extra spaces\"}\n]}",
+ "prompt_tokens": 2278,
+ "output_tokens": 350
+}

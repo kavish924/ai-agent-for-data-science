@@ -1,0 +1,7 @@
+{
+ "key": "63172d49c7746c0fa8a22eb09e0ed90e35f764da69d6f63a15cfbc17e962a21c",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\n  \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Identify columns with outliers\\n    outlier_columns = [col for col in df.columns if df[col].dtype == 'float64' and df[col].outliers_iqr > 3]\\n\\n    # Remove outliers\\n    for col in outlier_columns:\\n        q1 = df[col].quantile(0.25)\\n        q3 = df[col].quantile(0.75)\\n        iqr = q3 - q1\\n        lower_bound = q1 - (iqr * 1.5)\\n        upper_bound = q3 + (iqr * 1.5)\\n        df = df[(df[col] > lower_bound) & (df[col] < upper_bound)]\\n\\n    return df\"\n}",
+ "prompt_tokens": 4241,
+ "output_tokens": 181
+}

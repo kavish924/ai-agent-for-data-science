@@ -1,0 +1,178 @@
+{
+ "made_from": {
+  "tool": {
+   "tool": "py-AutoClean",
+   "version": "1.1.3",
+   "commit": null,
+   "python": "3.13.14",
+   "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1"
+   }
+  },
+  "runner": "3d74781926b6767acadecad4727605ad6c3f725a58f8babcc961e8afaa69d34a",
+  "setting": "auto",
+  "data": "dbcffebbf8eedda2c9fcece2952f089a36257120f1b0782450e82462cfdb10b3",
+  "golden": {
+   "source": "phoneme.csv",
+   "seed": 2,
+   "target": "Class",
+   "expected": [
+    {
+     "op": "drop_column",
+     "column": "record_id",
+     "why": "injected: unique record identifier"
+    },
+    {
+     "op": "drop_column",
+     "column": "export_batch",
+     "why": "injected: a single value"
+    },
+    {
+     "op": "drop_column",
+     "column": "Class_copy",
+     "why": "injected: a copy of the target (leakage)"
+    },
+    {
+     "op": "impute",
+     "column": "V1",
+     "why": "injected: 10% missing"
+    },
+    {
+     "op": "drop_column",
+     "column": "V5",
+     "why": "injected: 80% missing"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "V3",
+     "why": "injected: values set to 50x the max"
+    },
+    {
+     "op": "drop_duplicates",
+     "column": "*",
+     "why": "injected: 108 repeated rows"
+    }
+   ],
+   "acceptable": [
+    {
+     "op": "impute",
+     "column": "*"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "*"
+    },
+    {
+     "op": "standardize_text",
+     "column": "*"
+    },
+    {
+     "op": "cast_type",
+     "column": "*"
+    }
+   ],
+   "forbidden": [
+    {
+     "op": "drop_column",
+     "column": "Class",
+     "why": "the target"
+    },
+    {
+     "op": "drop_column",
+     "column": "V1",
+     "why": "only 10% missing: impute, don't drop"
+    }
+   ],
+   "injections": [
+    {
+     "type": "id_column",
+     "column": "record_id",
+     "rows": 5404
+    },
+    {
+     "type": "constant",
+     "column": "export_batch",
+     "rows": 5404
+    },
+    {
+     "type": "leak",
+     "column": "Class_copy",
+     "rows": 5404
+    },
+    {
+     "type": "missing",
+     "column": "V1",
+     "rows": 540
+    },
+    {
+     "type": "heavy_missing",
+     "column": "V5",
+     "rows": 4323
+    },
+    {
+     "type": "outliers",
+     "column": "V3",
+     "rows": 54
+    },
+    {
+     "type": "duplicates",
+     "column": "*",
+     "rows": 108
+    }
+   ],
+   "skipped": [
+    "text_noise"
+   ],
+   "sha256": "dbcffebbf8eedda2c9fcece2952f089a36257120f1b0782450e82462cfdb10b3"
+  },
+  "claims": [
+   "duplicates",
+   "missing",
+   "outliers"
+  ],
+  "needs_target": false,
+  "limit": 600.0
+ },
+ "run": {
+  "dataset": "phoneme__s2.csv",
+  "source": "phoneme.csv",
+  "seed": 0,
+  "status": "ok",
+  "error": null,
+  "seconds": 1.4,
+  "info": {
+   "settings": {
+    "mode": "auto"
+   }
+  },
+  "columns_dropped": [],
+  "columns_added": 1,
+  "rows": [
+   5512,
+   5404
+  ],
+  "outcome": {
+   "fixed": {
+    "id_column": false,
+    "constant": false,
+    "leak": false,
+    "missing": true,
+    "heavy_missing": false,
+    "outliers": true,
+    "duplicates": true
+   },
+   "fix_rate": 0.4286,
+   "damage": {
+    "target_dropped": false,
+    "target_values_changed": 0,
+    "rows_lost": 0,
+    "forbidden_dropped": []
+   },
+   "damaged": false,
+   "clean": false
+  },
+  "fix_rate_claimed": 1
+ }
+}

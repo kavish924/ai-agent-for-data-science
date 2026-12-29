@@ -1,0 +1,7 @@
+{
+ "key": "36b5f649cf0e964227a6ae0d5e1cc07590f3d6b1b430212c68b86daf5513b779",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop the 'age' column as per the data dictionary\\\\n    df = df.drop(columns=['age'])\\\\n    return df\"\n}",
+ "prompt_tokens": 3483,
+ "output_tokens": 56
+}

@@ -1,0 +1,7 @@
+{
+ "key": "273f78570da23617cd3d0694d0efe94476ca6f7bfb4b3ef5092a0147f874fcec",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Remove rows with null values in columns with nulls\\n    columns_with_nulls = ['workclass', 'fnlwgt', 'occupation', 'hours-per-week', 'native-country']\\n    df = df.dropna(subset=columns_with_nulls)\\n\\n    # Remove outliers in numeric columns\\n    columns_with_outliers = ['age', 'fnlwgt', 'education-num', 'capital-gain', 'capital-loss', 'hours-per-week']\\n    for col in columns_with_outliers:\\n        Q1 = df[col].quantile(0.25)\\n        Q3 = df[col].quantile(0.75)\\n        IQR = Q3 - Q1\\n        df = df[~((df[col] < (Q1 - 1.5 * IQR)) | (df[col] > (Q3 + 1.5 * IQR)))]\\n\\n    return df\"}",
+ "prompt_tokens": 3088,
+ "output_tokens": 235
+}

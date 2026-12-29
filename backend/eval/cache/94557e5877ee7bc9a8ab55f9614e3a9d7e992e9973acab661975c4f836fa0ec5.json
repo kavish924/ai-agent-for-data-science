@@ -1,0 +1,7 @@
+{
+ "key": "94557e5877ee7bc9a8ab55f9614e3a9d7e992e9973acab661975c4f836fa0ec5",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"price\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Price outliers detected, 1146 values are outside the IQR range.\"}, {\"op\": \"cast_type\", \"column\": \"price\", \"params\": {\"to\": \"int\"}, \"rationale\": \"Price is numeric, but its range is very large, it would be better to cast it to int for easier handling.\"}]}",
+ "prompt_tokens": 3171,
+ "output_tokens": 117
+}

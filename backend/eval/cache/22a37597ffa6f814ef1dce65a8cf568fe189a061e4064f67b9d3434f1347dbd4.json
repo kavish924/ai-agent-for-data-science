@@ -1,0 +1,7 @@
+{
+ "key": "22a37597ffa6f814ef1dce65a8cf568fe189a061e4064f67b9d3434f1347dbd4",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nfrom scipy import stats\\n\\ndef clean(df):\\n    # Identify columns with outliers\\n    outliers = df.columns[df.columns.str.contains('word_freq')].tolist()\\n    for col in outliers:\\n        # Use IQR to detect outliers\\n        Q1 = df[col].quantile(0.25)\\n        Q3 = df[col].quantile(0.75)\\n        IQR = Q3 - Q1\\n        lower_bound = Q1 - 1.5 * IQR\\n        upper_bound = Q3 + 1.5 * IQR\\n        # Replace outliers with NaN\\n        df.loc[(df[col] < lower_bound) | (df[col] > upper_bound), col] = pd.NaT\\n    return df\"}",
+ "prompt_tokens": 7316,
+ "output_tokens": 170
+}

@@ -1,0 +1,7 @@
+{
+ "key": "1787e71605ff0ee73a2c50e9c1c44733e188dc2a4ec46f9248c5419a1ca77979",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Replace outliers in 'SalePrice' with the IQR method\\n    Q1 = df['SalePrice'].quantile(0.25)\\n    Q3 = df['SalePrice'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    lower_bound = Q1 - 1.5 * IQR\\n    upper_bound = Q3 + 1.5 * IQR\\n    df['SalePrice'] = np.where(df['SalePrice'] < lower_bound, lower_bound, np.where(df['SalePrice'] > upper_bound, upper_bound, df['SalePrice']))\\n    return df\"}",
+ "prompt_tokens": 11802,
+ "output_tokens": 156
+}

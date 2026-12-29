@@ -1,0 +1,7 @@
+{
+ "key": "5e2d5860121004e7673be352794734dbe3e68270b577307a40a6f2df4b3ef090",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'total_Op'\\n    df['total_Op'] = df['total_Op'].fillna(0)\\n\\n    # Handle missing values in 'lOComment'\\n    df['lOComment'] = df['lOComment'].fillna(0)\\n\\n    return df\"}",
+ "prompt_tokens": 2959,
+ "output_tokens": 104
+}

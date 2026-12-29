@@ -1,0 +1,7 @@
+{
+ "key": "d41619c04cfde5acb577a88692b2566a7a45f428b19a0450bc3c7b3b19cd5be0",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nfrom numpy import inf\\n\\ndef clean(df):\\n    # Remove columns with outliers\\n    outlier_columns = df.columns[df.columns.str.contains('word_freq')].tolist()\\n    for col in outlier_columns:\\n        q1 = df[col].quantile(0.25)\\n        q3 = df[col].quantile(0.75)\\n        iqr = q3 - q1\\n        lower_bound = q1 - (iqr * 1.5)\\n        upper_bound = q3 + (iqr * 1.5)\\n        df = df[(df[col] > lower_bound) & (df[col] < upper_bound)]\\n\\n    # Remove columns with no variance\\n    no_variance_columns = df.columns[df.columns.str.contains('char_freq')].tolist()\\n    for col in no_variance_columns:\\n        if df[col].std() == 0:\\n            df = df.drop(columns=[col])\\n\\n    # Remove columns with no variance\\n    no_variance_columns = df.columns[df.columns.str.contains('capital_run_length')].tolist()\\n    for col in no_variance_columns:\\n        if df[col].std() == 0:\\n            df = df.drop(columns=[col])\\n\\n    return df\"}",
+ "prompt_tokens": 7158,
+ "output_tokens": 277
+}

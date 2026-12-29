@@ -1,0 +1,7 @@
+{
+ "key": "6882db28dada97b5db1959021d722f899a90e0367c3d55b39047ad68ca8cc7b5",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\n  \"schema\": \"v1\",\n  \"steps\": [\n    {\n      \"op\": \"cast_type\",\n      \"column\": \"TotalCharges\",\n      \"params\": {\"to\": \"float\", \"on_invalid\": \"null\"},\n      \"rationale\": \"11 unparseable values in TotalCharges column\"\n    },\n    {\n      \"op\": \"parse_datetime\",\n      \"column\": \"Churn\",\n      \"params\": {\"format\": \"%Y%m%d\"},\n      \"rationale\": \"Data dictionary: Churn holds dates\"\n    }\n  ]\n}",
+ "prompt_tokens": 3237,
+ "output_tokens": 119
+}

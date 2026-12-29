@@ -1,0 +1,7 @@
+{
+ "key": "b49550c03bbb7e0b98e2936b240e04a225b768b4bc8ded739816f9d9e0e42614",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [\n  {\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"92 duplicate rows found\"},\n  {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"export_batch\", \"class_copy\"]}, \"rationale\": \"export_batch and class_copy are single-value columns\"},\n  {\"op\": \"impute\", \"column\": \"word_freq_report\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"80.1% nulls in word_freq_report\"},\n  {\"op\": \"clip_outliers\", \"column\": \"word_freq_make\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"word_freq_make has outliers\"},\n  {\"op\": \"cast_type\", \"column\": \"class\", \"params\": {\"to\": \"category\"}, \"rationale\": \"class is a boolean column\"}\n]}",
+ "prompt_tokens": 7251,
+ "output_tokens": 204
+}

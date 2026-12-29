@@ -1,0 +1,7 @@
+{
+ "key": "51b0a27416d34dc404c8ff189b7c1d84038d2d7664ce6b34f4eea55222e33311",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [\n  {\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"348 duplicate rows found\"},\n  {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"count_copy\"]}, \"rationale\": \"count_copy is a duplicate of the target column 'count'\"},\n  {\"op\": \"impute\", \"column\": \"temp\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"80.0% null values in 'temp' column\"},\n  {\"op\": \"impute\", \"column\": \"feel_temp\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"10.0% null values in 'feel_temp' column\"},\n  {\"op\": \"clip_outliers\", \"column\": \"humidity\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"23 outliers in 'humidity' column\"},\n  {\"op\": \"clip_outliers\", \"column\": \"windspeed\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"283 outliers in 'windspeed' column\"},\n  {\"op\": \"clip_outliers\", \"column\": \"count\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"510 outliers in 'count' column\"}\n]}",
+ "prompt_tokens": 2280,
+ "output_tokens": 306
+}

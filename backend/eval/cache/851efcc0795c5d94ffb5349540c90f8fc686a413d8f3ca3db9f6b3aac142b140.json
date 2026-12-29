@@ -1,0 +1,7 @@
+{
+ "key": "851efcc0795c5d94ffb5349540c90f8fc686a413d8f3ca3db9f6b3aac142b140",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"cast_type\", \"column\": \"TotalCharges\", \"params\": {\"to\": \"float\", \"on_invalid\": \"null\"}, \"rationale\": \"11 unparseable values in TotalCharges (counted)\"}, {\"op\": \"parse_datetime\", \"column\": \"Churn\", \"params\": {\"format\": \"%Y\"}, \"rationale\": \"review_note indicates Churn holds dates\"}]}",
+ "prompt_tokens": 3167,
+ "output_tokens": 98
+}

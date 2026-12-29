@@ -1,0 +1,7 @@
+{
+ "key": "036756381d8b261b7df2694f5672b5996a54c6ee4da02001e27eed4fcb1ef1b5",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Clean V9 column by standardizing values\\\\n    df['V9'] = df['V9'].str.strip().str.lower().replace({'cellular': 'cellular', 'unknown': 'unknown'})\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Drop columns with high percentage of null values\\\\n    df = df.drop(columns=['V12', 'V15'])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 2915,
+ "output_tokens": 152
+}

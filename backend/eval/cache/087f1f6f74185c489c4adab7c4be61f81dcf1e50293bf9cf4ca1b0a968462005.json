@@ -1,0 +1,7 @@
+{
+ "key": "087f1f6f74185c489c4adab7c4be61f81dcf1e50293bf9cf4ca1b0a968462005",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"Rotational speed\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Column Rotational speed has 418 outliers detected using IQR method.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"Torque\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Column Torque has 69 outliers detected using IQR method.\"\n  }\n ]\n}",
+ "prompt_tokens": 2194,
+ "output_tokens": 166
+}

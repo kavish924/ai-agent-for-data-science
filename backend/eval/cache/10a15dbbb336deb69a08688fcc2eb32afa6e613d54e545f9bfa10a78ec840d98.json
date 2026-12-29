@@ -1,0 +1,7 @@
+{
+ "key": "10a15dbbb336deb69a08688fcc2eb32afa6e613d54e545f9bfa10a78ec840d98",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values\\n    df['Age'] = df['Age'].fillna(df['Age'].median())\\n    df['Parch'] = df['Parch'].fillna(df['Parch'].mode()[0])\\n    df['Cabin'] = df['Cabin'].fillna('U')\\n    df['Embarked'] = df['Embarked'].fillna(df['Embarked'].mode()[0])\\n\\n    # Remove outliers\\n    Q1 = df['Age'].quantile(0.25)\\n    Q3 = df['Age'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['Age'] < (Q1 - 1.5 * IQR)) | (df['Age'] > (Q3 + 1.5 * IQR)))]\\n\\n    return df\"}",
+ "prompt_tokens": 1740,
+ "output_tokens": 226
+}

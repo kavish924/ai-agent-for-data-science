@@ -1,0 +1,7 @@
+{
+ "key": "2ff72b2d014df7db54f6add7ad23b5523d11feb51b9c2e7f2457f62876dadbd5",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove columns that are not the target column and have no unique values\\n    df = df.drop(columns=[col['name'] for col in df.columns if col['name'] != 'class' and col['unique'] == 1])\\n    return df\"}",
+ "prompt_tokens": 1596,
+ "output_tokens": 77
+}

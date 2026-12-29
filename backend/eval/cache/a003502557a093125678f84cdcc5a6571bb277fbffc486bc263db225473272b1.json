@@ -1,0 +1,7 @@
+{
+ "key": "a003502557a093125678f84cdcc5a6571bb277fbffc486bc263db225473272b1",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Remove duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Clean V2 column by standardizing gender values\\\\n    df['V2'] = df['V2'].str.strip().str.title().replace({'Male': 'Male', 'Female': 'Female'})\\\\n\\\\n    # Fill null values in V3 with the mean of V3\\\\n    df['V3'] = df['V3'].fillna(df['V3'].mean())\\\\n\\\\n    # Fill null values in V5 with the mean of V5\\\\n    df['V5'] = df['V5'].fillna(df['V5'].mean())\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1959,
+ "output_tokens": 176
+}

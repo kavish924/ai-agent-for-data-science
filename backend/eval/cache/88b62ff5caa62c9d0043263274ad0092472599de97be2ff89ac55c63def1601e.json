@@ -1,0 +1,7 @@
+{
+ "key": "88b62ff5caa62c9d0043263274ad0092472599de97be2ff89ac55c63def1601e",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop the 'race' column as per the data dictionary and correction from the data owner\\\\n    df = df.drop(columns=['race'])\\\\n\\\\n    # Fill null values in 'workclass' and 'occupation' with the most frequent value\\\\n    df['workclass'].fillna(df['workclass'].mode()[0], inplace=True)\\\\n    df['occupation'].fillna(df['occupation'].mode()[0], inplace=True)\\\\n\\\\n    # Fill null values in 'native-country' with the most frequent value\\\\n    df['native-country'].fillna(df['native-country'].mode()[0], inplace=True)\\\\n\\\\n    # Remove outliers in numeric columns\\\\n    numeric_cols = ['age', 'fnlwgt', 'education-num', 'capital-gain', 'capital-loss', 'hours-per-week']\\\\n    for col in numeric_cols:\\\\n        q1 = df[col].quantile(0.25)\\\\n        q3 = df[col].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n        df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3336,
+ "output_tokens": 318
+}

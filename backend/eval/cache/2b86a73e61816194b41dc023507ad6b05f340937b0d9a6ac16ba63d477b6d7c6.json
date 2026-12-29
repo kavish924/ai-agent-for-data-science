@@ -1,0 +1,7 @@
+{
+ "key": "2b86a73e61816194b41dc023507ad6b05f340937b0d9a6ac16ba63d477b6d7c6",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nfrom scipy import stats\\n\\ndef clean(df):\\n    # Replace outliers in 'SalePrice' with the 25th and 75th percentile\\n    Q1, Q3 = df['SalePrice'].quantile([0.25, 0.75])\\n    IQR = Q3 - Q1\\n    lower_bound = Q1 - 1.5 * IQR\\n    upper_bound = Q3 + 1.5 * IQR\\n    df['SalePrice'] = df['SalePrice'].apply(lambda x: lower_bound if x < lower_bound else upper_bound if x > upper_bound else x)\\n    return df\"}",
+ "prompt_tokens": 11997,
+ "output_tokens": 146
+}

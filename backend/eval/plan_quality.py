@@ -3,6 +3,7 @@
     python -m eval.plan_quality                                        # offline planners only
     python -m eval.plan_quality --live --cache eval/cache --runs 3     # plus Gemini, 3 repeats
     python -m eval.plan_quality --live --cache eval/cache --runs 3 --replay-only   # no API calls
+    python -m eval.plan_quality --live --provider ollama --model TAG --cache eval/cache --runs 3
 
 Planning costs one LLM call per attempt, so a rate-limited key goes further than with eval.run.
 Interrupted or out of quota: run the same command again, finished answers come from the cache.
@@ -33,8 +34,8 @@ from app.services import planner
 from app.services.executor import StepError, apply_step
 from app.services.profiler import profile_dataframe
 
-from . import build_benchmark, corrupt, downstream, harness, metrics, outcome, safety
-from .llm_cache import CachingLLM, PatientLLM, ProviderUnavailable
+from . import build_benchmark, corrupt, downstream, harness, metrics, outcome, provider, safety
+from .llm_cache import CachingLLM, ProviderUnavailable
 from .run import resolve_data_dir
 
 Steps = list[dict[str, Any]]
@@ -43,7 +44,8 @@ Run = dict[str, Any]
 OFFLINE = ("rule_based", "fixed_recipe")
 MEANS = ("f1", "precision", "strict_precision", "recall")
 TOKENS = ("prompt_tokens", "output_tokens")
-ABLATIONS = ("no_retry", "no_gate", "sample_rows")
+NEUTRAL = ("neutral_names", "neutral_names_checked")
+ABLATIONS = ("no_retry", "no_gate", "sample_rows", *NEUTRAL)
 SAMPLE_ROWS = 5
 INJECTION_OP = {"id_column": "drop_column", "constant": "drop_column", "leak": "drop_column",
                 "missing": "impute", "heavy_missing": "drop_column", "outliers": "clip_outliers",
@@ -280,15 +282,21 @@ def run_suite(golden: dict[str, Any], data_dir: Path, *,
               ablation: str | None = None, progress: bool = False) -> dict[str, Any]:
     """`make_llm(run_number)` returns the LLM for a repeat; None = offline planners only.
 
-    `ablation` (NFR-23) changes only the LLM planner; the offline planners stay as reference.
+    `ablation` (NFR-23) changes only the LLM planner, except the two that rename the injected columns
+    for everyone; `neutral_names_checked` also gives everyone the profiler's exact-copy check.
     """
     if ablation not in (None, *ABLATIONS):
         raise ValueError(f"unknown ablation {ablation!r}")
     results: list[Run] = []
     data: dict[str, tuple[pd.DataFrame, dict]] = {}
+    golden = dict(golden)
     for name, g in golden.items():
         df = pd.read_csv(data_dir / name)
-        profile = profile_dataframe("rq1", df)
+        if ablation in NEUTRAL:
+            df, g = corrupt.neutral_names(df, g)
+            golden[name] = g
+        checked = ablation == "neutral_names_checked"
+        profile = (profile_dataframe if checked else harness.profile_without_copy_check)("rq1", df)
         data[name] = df, profile
         rule = {**plan_with_llm(RuleBasedLLM(), profile, g["target"]), "calls": []}  # not an LLM
         recipe = [{**s, "step_id": f"s{i}"}
@@ -329,8 +337,10 @@ def run_suite(golden: dict[str, Any], data_dir: Path, *,
                 print(f"[llm r{run}] {name}: {result['status']} f1={f1} {result['error'] or ''}", flush=True)
     summary = aggregate(results)
     row = summary["planners"].get("llm")
+    # AC-71: absent when every table has a required step, so benchmark reports stay as they are
+    empty = [name for name, g in golden.items() if not g.get("expected")]
     return {"model": model, "ablation": ablation, "repeats": runs if model else 0,
-            "datasets": len(golden),
+            "datasets": len(golden), **({"no_required": empty} if empty else {}),
             "complete": row["not_run"] == 0 if row else None,
             "stopped_by_quota": stopped, "summary": summary, "runs": results}
 
@@ -422,12 +432,19 @@ def to_markdown(report: dict[str, Any]) -> str:
             if p:
                 out.append(f"| {label} | {_num(p['f1_diff'])} | {p['wins']} / {p['losses']} | "
                            f"{p['sources']} | {p['datasets']} |")
-    out += ["", "Notes:", "",
+    out += ["", "Notes:", ""]
+    if report.get("ablation") == "neutral_names_checked":
+        out.append("- With the exact copy check: the profile flags the leak column as `target_copy`, and "
+                   "`fixed_recipe` drops flagged columns.")
+    out += [
             "- Runs and seeds are averaged per source before the CI; the CI resamples sources.",
             "- The corrupted golden accepts any impute, clip, standardize or cast, so precision is lenient; "
             "strict precision also requires that the step changes the data.",
             "- Natural ID-like columns have no golden entry outside `samples/`, so dropping one counts "
             "against precision.",
+            "- The injected id, constant and leak columns have neutral names (`field_a`, `field_b`, "
+            "`field_c`)."
+            if report.get("ablation") in NEUTRAL else
             "- The injected columns have telling names (`record_id`, `<target>_copy`), which helps a planner "
             "that reads names.",
             "- `rule_based` and `fixed_recipe` were written by the authors of the benchmark.", ""]
@@ -445,16 +462,19 @@ def write_results(report: dict[str, Any], out_dir: Path, stem: str = "plan-quali
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--live", action="store_true", help="also score real Gemini (needs --cache)")
+    parser.add_argument("--live", action="store_true", help="also score a real LLM (needs --cache)")
+    provider.add_arguments(parser)
     parser.add_argument("--golden", type=Path, default=build_benchmark.OUT_DIR / "golden.json")
     parser.add_argument("--data-dir", type=Path)
     parser.add_argument("--only", nargs="+", help="dataset file names")
     parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--replay-only", action="store_true")
-    parser.add_argument("--min-interval", type=float, default=5.0)
+    parser.add_argument("--min-interval", type=float,
+                        help="seconds between calls (default 5 for Gemini, 0 for Ollama)")
     parser.add_argument("--out", type=Path, default=harness.EVAL_DIR / "results")
-    parser.add_argument("--stem", default="plan-quality", help="result file name without extension")
+    parser.add_argument("--stem", help="result file name without extension (default plan-quality, "
+                                       "for Ollama plan-quality-<model>)")
     parser.add_argument("--ablation", choices=ABLATIONS, help="NFR-23: change one part of the planner")
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
@@ -463,17 +483,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.live:
         if not args.cache:
             parser.error("--live needs --cache, so an interrupted run can resume")
-        if not settings.gemini_configured:
-            print("--live needs a configured Gemini (see .env.example)")
+        try:
+            client = provider.live_llm(args)
+        except provider.SetupError as exc:
+            print(exc)
             return 2
-        from app.llm.gemini import GeminiClient
-
-        settings.llm_retry_backoff_s = 0.0  # PatientLLM does the waiting; a cache miss needs none
-        client = PatientLLM(GeminiClient.from_settings(settings))
 
         def make_llm(run: int) -> LLMClient:
             cached = CachingLLM(client, args.cache, run_tag=f"r{run}", replay_only=args.replay_only,
-                                min_interval_s=args.min_interval)
+                                min_interval_s=provider.interval(args))
             return SampleRowsLLM(cached) if args.ablation == "sample_rows" else cached
 
     golden = harness.load_golden(args.golden)
@@ -484,7 +502,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     report = run_suite(golden, resolve_data_dir(args.golden, args.data_dir), make_llm=make_llm,
                        runs=args.runs, ablation=args.ablation, progress=True)
-    stem = f"{args.stem}-{args.ablation}" if args.ablation else args.stem
+    local = args.live and args.provider == "ollama"
+    stem = args.stem or (f"plan-quality-{provider.slug(args.model)}" if local else "plan-quality")
+    stem = f"{stem}-{args.ablation}" if args.ablation else stem
     paths = write_results(report, args.out, stem)
     print(to_markdown(report))
     print(f"wrote {paths[0]} and {paths[1]}")

@@ -1,0 +1,7 @@
+{
+ "key": "49d8cf5d8901ee3905fd8a8dfdca32e5aa6a0e79e56b2f09ab6950ec654eca10",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop columns with single value\\n    df = df.drop(columns=['field_b'])\\n    \\n    # Drop columns with high null percentage\\n    df = df.drop(columns=['V1'])\\n    \\n    # Drop outliers in V1\\n    Q1 = df['V1'].quantile(0.25)\\n    Q3 = df['V1'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[(df['V1'] >= Q1 - 1.5*IQR) & (df['V1'] <= Q3 + 1.5*IQR)]\\n    \\n    # Drop outliers in V6\\n    Q1 = df['V6'].quantile(0.25)\\n    Q3 = df['V6'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[(df['V6'] >= Q1 - 1.5*IQR) & (df['V6'] <= Q3 + 1.5*IQR)]\\n    \\n    return df\"\n}",
+ "prompt_tokens": 2879,
+ "output_tokens": 287
+}

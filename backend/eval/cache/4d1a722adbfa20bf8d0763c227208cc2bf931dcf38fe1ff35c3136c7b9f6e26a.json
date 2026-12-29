@@ -1,0 +1,7 @@
+{
+ "key": "4d1a722adbfa20bf8d0763c227208cc2bf931dcf38fe1ff35c3136c7b9f6e26a",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"108 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V5\"]}, \"rationale\": \"80.1% null values in V5.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V3\"]}, \"rationale\": \"10.0% null values in V3.\"}, {\"op\": \"clip_outliers\", \"column\": \"V1\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"502 outliers in V1.\"}, {\"op\": \"clip_outliers\", \"column\": \"V2\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"4 outliers in V2.\"}, {\"op\": \"clip_outliers\", \"column\": \"V4\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"58 outliers in V4.\"}, {\"op\": \"cast_type\", \"column\": \"Class\", \"params\": {\"to\": \"category\"}, \"rationale\": \"Class has only 2 unique values.\"}, {\"op\": \"cast_type\", \"column\": \"export_batch\", \"params\": {\"to\": \"category\"}, \"rationale\": \"export_batch has only 1 unique value.\"}]}",
+ "prompt_tokens": 1428,
+ "output_tokens": 326
+}

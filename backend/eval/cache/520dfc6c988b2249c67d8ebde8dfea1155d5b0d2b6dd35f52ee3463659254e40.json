@@ -1,0 +1,7 @@
+{
+ "key": "520dfc6c988b2249c67d8ebde8dfea1155d5b0d2b6dd35f52ee3463659254e40",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Identify columns with outliers\\n    outlier_columns = df.columns[df.apply(lambda x: x.dtype in ['int64', 'float64'] and (x.abs() > (x.quantile(0.75) - 1.5 * x.quantile(0.25)))).any()]\\n\\n    # Remove outliers from these columns\\n    for col in outlier_columns:\\n        df[col] = df[col].apply(lambda x: np.nan if x < (x.quantile(0.25) - 1.5 * x.quantile(0.25)) or x > (x.quantile(0.75) + 1.5 * x.quantile(0.25)) else x)\\n\\n    # Replace 'Class' with 0\\n    df['Class'] = 0\\n\\n    return df\"}",
+ "prompt_tokens": 2616,
+ "output_tokens": 196
+}

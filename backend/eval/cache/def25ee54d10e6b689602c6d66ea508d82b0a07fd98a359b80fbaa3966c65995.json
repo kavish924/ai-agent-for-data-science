@@ -1,0 +1,7 @@
+{
+ "key": "def25ee54d10e6b689602c6d66ea508d82b0a07fd98a359b80fbaa3966c65995",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'depth' and 'table' columns\\n    df['depth'] = df['depth'].fillna(df['depth'].mean())\\n    df['table'] = df['table'].fillna(df['table'].mean())\\n\\n    # Remove outliers in 'price' column using IQR method\\n    Q1 = df['price'].quantile(0.25)\\n    Q3 = df['price'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['price'] < (Q1 - 1.5 * IQR)) | (df['price'] > (Q3 + 1.5 * IQR)))]\\n\\n    return df\"}",
+ "prompt_tokens": 1947,
+ "output_tokens": 197
+}

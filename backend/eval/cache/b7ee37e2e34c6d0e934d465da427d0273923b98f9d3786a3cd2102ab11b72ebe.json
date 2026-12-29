@@ -1,0 +1,7 @@
+{
+ "key": "b7ee37e2e34c6d0e934d465da427d0273923b98f9d3786a3cd2102ab11b72ebe",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'residence_since'\\n    df['residence_since'] = df['residence_since'].fillna(2.8398)\\n\\n    # Handle outliers in 'duration', 'credit_amount', 'age', 'existing_credits', 'num_dependents'\\n    df['duration'] = df['duration'].clip(lower=4.0, upper=72.0)\\n    df['credit_amount'] = df['credit_amount'].clip(lower=250.0, upper=921200.0)\\n    df['age'] = df['age'].clip(lower=19.0, upper=75.0)\\n    df['existing_credits'] = df['existing_credits'].clip(lower=1.0, upper=4.0)\\n    df['num_dependents'] = df['num_dependents'].clip(lower=1.0, upper=2.0)\\n\\n    return df\"}",
+ "prompt_tokens": 3234,
+ "output_tokens": 233
+}

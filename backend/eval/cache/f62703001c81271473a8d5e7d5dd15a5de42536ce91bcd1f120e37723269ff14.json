@@ -1,0 +1,7 @@
+{
+ "key": "f62703001c81271473a8d5e7d5dd15a5de42536ce91bcd1f120e37723269ff14",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"V1\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Column V1 has 7 outliers detected by the IQR method.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"V2\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Column V2 has 45 outliers detected by the IQR method.\"\n  },\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"V3\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Column V3 has 45 outliers detected by the IQR method.\"\n  }\n ]\n}",
+ "prompt_tokens": 1853,
+ "output_tokens": 239
+}

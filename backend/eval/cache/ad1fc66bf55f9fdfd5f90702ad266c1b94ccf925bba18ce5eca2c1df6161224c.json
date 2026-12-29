@@ -1,0 +1,7 @@
+{
+ "key": "ad1fc66bf55f9fdfd5f90702ad266c1b94ccf925bba18ce5eca2c1df6161224c",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"schema\": \"v1\",\n  \"steps\": [\n    {\n    \"op\": \"drop_column\",\n      \"column\": null,\n      \"params\": {\n        \"columns\": [\n          \"id\",\n          \"slos\",\n          \"d.time\",\n          \"charges\",\n          \"totcst\",\n          \"totmcst\",\n          \"hday\"\n        ]\n      },\n      \"rationale\": \"Drop ID and post-admission outcome/billing/duration columns (slos, d.time, charges, totcst, totmcst, hday) that would not be known at the time the target 'death' has to be predicted.\"\n    }\n  ]\n}",
+ "prompt_tokens": 7282,
+ "output_tokens": 163
+}

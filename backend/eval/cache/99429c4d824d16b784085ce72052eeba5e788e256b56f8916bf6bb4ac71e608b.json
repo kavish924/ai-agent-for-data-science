@@ -1,0 +1,7 @@
+{
+ "key": "99429c4d824d16b784085ce72052eeba5e788e256b56f8916bf6bb4ac71e608b",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Drop columns with too many nulls\\\\n    df = df.drop(columns=['floors', 'zipcode'])\\\\n\\\\n    # Drop outliers in the target column 'price' using IQR method\\\\n    Q1 = df['price'].quantile(0.25)\\\\n    Q3 = df['price'].quantile(0.75)\\\\n    IQR = Q3 - Q1\\\\n    lower_bound = Q1 - 1.5 * IQR\\\\n    upper_bound = Q3 + 1.5 * IQR\\\\n    df = df[(df['price'] >= lower_bound) & (df['price'] <= upper_bound)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3052,
+ "output_tokens": 222
+}

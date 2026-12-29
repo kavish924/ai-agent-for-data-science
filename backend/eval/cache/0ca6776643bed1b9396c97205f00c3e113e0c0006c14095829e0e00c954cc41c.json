@@ -1,0 +1,7 @@
+{
+ "key": "0ca6776643bed1b9396c97205f00c3e113e0c0006c14095829e0e00c954cc41c",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset contains 904 duplicate rows which should be removed.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"field_b\"\n    ]\n   },\n   \"rationale\": \"Column field_b has a single unique value across all rows and provides no analytical value.\"\n  },\n  {\n   \"op\": \"standardize_text\",\n   \"column\": \"V9\",\n   \"params\": {\n    \"ops\": [\n     \"trim\",\n     \"lowercase\",\n     \"collapse_spaces\"\n    ]\n   },\n   \"rationale\": \"Column V9 shows inconsistent casing and spacing variations across its categorical values (e.g. 'CELLULAR', ' cellular  ').\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"V12\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column V12 has 4612 null values (10.0%); median imputation is suitable for numeric data with outliers.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"V15\",\n   \"params\": {\n    \"strategy\": \"constant\",\n    \"value\": 0\n   },\n   \"rationale\": \"Column V15 has 36904 null values (80.0%); missing values are best represented by a constant zero.\"\n  }\n]}",
+ "prompt_tokens": 3519,
+ "output_tokens": 395
+}

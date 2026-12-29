@@ -1,0 +1,7 @@
+{
+ "key": "c2f2e81fbf6b123f7e031292d35cece9bd66aca72ce8d1ed2fdecf5e9eba4467",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop columns with single value\\n    df = df.drop(columns=['export_batch'])\\n    \\n    # Drop columns with too many nulls\\n    df = df.drop(columns=['waterfront', 'zipcode'])\\n    \\n    return df\"\n}",
+ "prompt_tokens": 3035,
+ "output_tokens": 95
+}

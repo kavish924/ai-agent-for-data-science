@@ -1,0 +1,7 @@
+{
+ "key": "680004f62cb4c08e87a9693bb2c6eaccfdbbecfb5c1721c55a5f24f576f9ca81",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nfrom numpy import inf\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle outliers in numeric columns\\n    for col in df.columns:\\n        if col != 'class' and df[col].dtype == 'float64' and 'outliers_iqr' in df[col].stats:\\n            iqr = df[col].stats['outliers_iqr']\\n            q1 = df[col].stats['min']\\n            q3 = df[col].stats['max']\\n            df = df[~((df[col] < (q1 - iqr * df[col].stats['std'])) | (df[col] > (q3 + iqr * df[col].stats['std'])))]\\n\\n    # Handle columns with null values\\n    for col in df.columns:\\n        if col != 'class' and df[col].nulls > 0:\\n            if df[col].null_pct == 1.0:\\n                # If all values are null, remove the column\\n                df = df.drop(col, axis=1)\\n            else:\\n                # If not all values are null, impute the null values\\n                # For simplicity, we'll impute with the mean of the column\\n                df[col] = df[col].fillna(df[col].mean())\\n\\n    return df\"}",
+ "prompt_tokens": 7054,
+ "output_tokens": 302
+}

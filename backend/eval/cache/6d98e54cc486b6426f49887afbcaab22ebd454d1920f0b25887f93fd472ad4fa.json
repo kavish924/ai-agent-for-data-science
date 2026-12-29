@@ -1,0 +1,7 @@
+{
+ "key": "6d98e54cc486b6426f49887afbcaab22ebd454d1920f0b25887f93fd472ad4fa",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop columns with a high percentage of null values\\n    columns_to_drop = ['Alley', 'MasVnrType', 'MasVnrArea', 'BsmtQual', 'BsmtCond', 'BsmtExposure', 'BsmtFinType1', 'BsmtFinType2', 'FireplaceQu', 'PoolQC', 'Fence', 'MiscFeature']\\n    df = df.drop(columns=columns_to_drop)\\n    \\n    # Drop columns with very few unique values and high null percentage\\n    df = df.drop(columns=['GarageYrBlt'])\\n    \\n    # Drop columns with very few unique values and high null percentage\\n    df = df.drop(columns=['MiscFeature'])\\n    \\n    return df\"}",
+ "prompt_tokens": 12693,
+ "output_tokens": 184
+}

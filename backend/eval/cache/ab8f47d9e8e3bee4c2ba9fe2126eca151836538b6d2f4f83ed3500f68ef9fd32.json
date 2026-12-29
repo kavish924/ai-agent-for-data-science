@@ -1,0 +1,7 @@
+{
+ "key": "ab8f47d9e8e3bee4c2ba9fe2126eca151836538b6d2f4f83ed3500f68ef9fd32",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in latitude\\n    df['latitude'] = df['latitude'].fillna(df['latitude'].mean())\\n\\n    # Handle missing values in total_rooms, total_bedrooms\\n    df['total_rooms'] = df['total_rooms'].fillna(df['total_rooms'].mean())\\n    df['total_bedrooms'] = df['total_bedrooms'].fillna(df['total_bedrooms'].mean())\\n\\n    # Handle outliers in total_rooms, total_bedrooms, population, households, median_income, median_house_value, field_c\\n    df['total_rooms'] = np.clip(df['total_rooms'], df['total_rooms'].min(), df['total_rooms'].max())\\n    df['total_bedrooms'] = np.clip(df['total_bedrooms'], df['total_bedrooms'].min(), df['total_bedrooms'].max())\\n    df['population'] = np.clip(df['population'], df['population'].min(), df['population'].max())\\n    df['households'] = np.clip(df['households'], df['households'].min(), df['households'].max())\\n    df['median_income'] = np.clip(df['median_income'], df['median_income'].min(), df['median_income'].max())\\n    df['median_house_value'] = np.clip(df['median_house_value'], df['median_house_value'].min(), df['median_house_value'].max())\\n    df['field_c'] = np.clip(df['field_c'], df['field_c'].min(), df['field_c'].max())\\n\\n    return df\"}",
+ "prompt_tokens": 1864,
+ "output_tokens": 370
+}

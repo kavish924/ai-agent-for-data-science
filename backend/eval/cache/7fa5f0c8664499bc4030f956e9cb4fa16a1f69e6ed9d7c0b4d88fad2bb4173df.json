@@ -1,0 +1,7 @@
+{
+ "key": "7fa5f0c8664499bc4030f956e9cb4fa16a1f69e6ed9d7c0b4d88fad2bb4173df",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Drop columns with high percentage of nulls\\\\n    columns_to_drop = ['lOComment', 'total_Op']\\\\n    df = df.drop(columns=columns_to_drop)\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3241,
+ "output_tokens": 115
+}

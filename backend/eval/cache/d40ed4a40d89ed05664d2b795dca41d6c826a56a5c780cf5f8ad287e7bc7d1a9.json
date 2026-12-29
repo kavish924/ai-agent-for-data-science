@@ -1,0 +1,7 @@
+{
+ "key": "d40ed4a40d89ed05664d2b795dca41d6c826a56a5c780cf5f8ad287e7bc7d1a9",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"percent_change_volume_over_last_wk\", \"previous_weeks_volume\"]}, \"rationale\": \"These columns have null values and are not necessary for predicting the target column 'percent_change_next_weeks_price'.\"}, {\"op\": \"clip_outliers\", \"column\": \"volume\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"The 'volume' column contains outliers that could skew the analysis and should be clipped to improve model performance.\"}, {\"op\": \"clip_outliers\", \"column\": \"percent_change_price\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"The 'percent_change_price' column contains outliers that could skew the analysis and should be clipped to improve model performance.\"}, {\"op\": \"clip_outliers\", \"column\": \"days_to_next_dividend\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"The 'days_to_next_dividend' column contains outliers that could skew the analysis and should be clipped to improve model performance.\"}, {\"op\": \"clip_outliers\", \"column\": \"percent_return_next_dividend\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"The 'percent_return_next_dividend' column contains outliers that could skew the analysis and should be clipped to improve model performance.\"}]}",
+ "prompt_tokens": 2323,
+ "output_tokens": 331
+}

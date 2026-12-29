@@ -1,0 +1,7 @@
+{
+ "key": "8a8643dc6f5360d7d88db3bc66bfdf5a7c9f8cb124cf09b35f6d995ce8c87684",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'Age' column\\n    df['Age'] = df['Age'].fillna(df['Age'].median())\\n\\n    # Handle missing values in 'Parch' column\\n    df['Parch'] = df['Parch'].fillna(df['Parch'].mode()[0])\\n\\n    # Handle missing values in 'Fare' column\\n    df['Fare'] = df['Fare'].fillna(df['Fare'].median())\\n\\n    return df\"}",
+ "prompt_tokens": 1747,
+ "output_tokens": 143
+}

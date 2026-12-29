@@ -1,0 +1,7 @@
+{
+ "key": "243acab733509cada2012859ee91a3e4854a5ff53cf389ec64e27b4120d96f71",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop the column 'StreamingTV' as per the data owner's instruction\\\\n    df = df.drop(columns=['StreamingTV'])\\\\n\\\\n    # Convert 'TotalCharges' to numeric, replacing unparseable values with NaN\\\\n    df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3052,
+ "output_tokens": 108
+}

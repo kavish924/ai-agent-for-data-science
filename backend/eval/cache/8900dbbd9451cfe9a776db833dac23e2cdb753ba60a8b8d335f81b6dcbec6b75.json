@@ -1,0 +1,7 @@
+{
+ "key": "8900dbbd9451cfe9a776db833dac23e2cdb753ba60a8b8d335f81b6dcbec6b75",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"There is 1 duplicate row in the dataset.\"}, {\"op\": \"parse_datetime\", \"column\": \"defects\", \"params\": {\"format\": \"%Y-%m-%d\"}, \"rationale\": \"The column 'defects' is flagged for parsing as a date, despite being currently boolean.\"}]}",
+ "prompt_tokens": 3484,
+ "output_tokens": 98
+}

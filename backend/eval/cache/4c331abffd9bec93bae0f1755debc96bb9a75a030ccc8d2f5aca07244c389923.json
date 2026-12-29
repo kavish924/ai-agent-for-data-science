@@ -1,0 +1,7 @@
+{
+ "key": "4c331abffd9bec93bae0f1755debc96bb9a75a030ccc8d2f5aca07244c389923",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"cast_type\", \"column\": \"Result\", \"params\": {\"to\": \"int\"}, \"rationale\": \"Result is currently stored as boolean/string with 2 unique values and should be cast to integer for consistency.\"}]}",
+ "prompt_tokens": 6543,
+ "output_tokens": 61
+}

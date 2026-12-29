@@ -5,6 +5,7 @@
         "properties": {
           "file": {
             "contentMediaType": "application/octet-stream",
+            "format": "binary",
             "title": "File",
             "type": "string"
           }
@@ -23,6 +24,20 @@
             },
             "title": "Flags",
             "type": "array"
+          },
+          "identical_to": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identical To"
           },
           "name": {
             "title": "Name",

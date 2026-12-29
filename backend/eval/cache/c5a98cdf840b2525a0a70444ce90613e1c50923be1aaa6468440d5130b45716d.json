@@ -1,0 +1,7 @@
+{
+ "key": "c5a98cdf840b2525a0a70444ce90613e1c50923be1aaa6468440d5130b45716d",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Set the 'Class' column to 0 as per the review note\\n    df['Class'] = 0\\n    return df\"\n}",
+ "prompt_tokens": 2814,
+ "output_tokens": 53
+}

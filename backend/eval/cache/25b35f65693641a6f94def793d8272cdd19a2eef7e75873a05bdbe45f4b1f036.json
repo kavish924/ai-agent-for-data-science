@@ -1,0 +1,7 @@
+{
+ "key": "25b35f65693641a6f94def793d8272cdd19a2eef7e75873a05bdbe45f4b1f036",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_duplicates\",\n   \"column\": null,\n   \"params\": {},\n   \"rationale\": \"Dataset contains 42 duplicate rows which should be removed.\"\n  },\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"field_a\",\n     \"field_b\"\n    ]\n   },\n   \"rationale\": \"field_a is an ID-like column and field_b contains a single constant value across all 2151 rows.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"l\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column l has 215 null values (10.0%) and is numeric, so we impute with the median.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"e\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Column e has 1720 null values (80.0%) and is numeric, so we impute with the median.\"\n  }\n}",
+ "prompt_tokens": 3876,
+ "output_tokens": 302
+}

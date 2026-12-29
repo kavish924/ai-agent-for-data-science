@@ -1,0 +1,7 @@
+{
+ "key": "4bfd3e6405cc79806c34f1ff4436708ebd3cf1d91ece45c3579957ec588b0cf3",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"field_4\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column 'field_4' has significant outliers (410 outliers) which may skew analysis.\"}, {\"op\": \"clip_outliers\", \"column\": \"field_5\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column 'field_5' has significant outliers (88 outliers) which may skew analysis.\"}, {\"op\": \"clip_outliers\", \"column\": \"field_6\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column 'field_6' has significant outliers (104 outliers) which may skew analysis.\"}, {\"op\": \"clip_outliers\", \"column\": \"field_7\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column 'field_7' has significant outliers (79 outliers) which may skew analysis.\"}, {\"op\": \"clip_outliers\", \"column\": \"field_8\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column 'field_8' has significant outliers (121 outliers) which may skew analysis.\"}, {\"op\": \"clip_outliers\", \"column\": \"field_9\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column 'field_9' has significant outliers (150 outliers) which may skew analysis.\"}]}",
+ "prompt_tokens": 1614,
+ "output_tokens": 370
+}

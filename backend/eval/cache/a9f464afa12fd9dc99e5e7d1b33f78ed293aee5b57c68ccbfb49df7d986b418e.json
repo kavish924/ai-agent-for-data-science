@@ -1,0 +1,7 @@
+{
+ "key": "a9f464afa12fd9dc99e5e7d1b33f78ed293aee5b57c68ccbfb49df7d986b418e",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in V1 and V6\\n    df['V1'] = df['V1'].fillna((df['V1'].mean()))\\n    df['V6'] = df['V6'].fillna((df['V6'].mean()))\\n\\n    # Remove outliers in V1 and V6\\n    Q1_V1 = df['V1'].quantile(0.25)\\n    Q3_V1 = df['V1'].quantile(0.75)\\n    IQR_V1 = Q3_V1 - Q1_V1\\n    df = df[~((df['V1'] < (Q1_V1 - 1.5 * IQR_V1)) | (df['V1'] > (Q3_V1 + 1.5 * IQR_V1)))]\\n\\n    Q1_V6 = df['V6'].quantile(0.25)\\n    Q3_V6 = df['V6'].quantile(0.75)\\n    IQR_V6 = Q3_V6 - Q1_V6\\n    df = df[~((df['V6'] < (Q1_V6 - 1.5 * IQR_V6)) | (df['V6'] > (Q3_V6 + 1.5 * IQR_V6)))]\\n\\n    return df\"}",
+ "prompt_tokens": 2669,
+ "output_tokens": 332
+}

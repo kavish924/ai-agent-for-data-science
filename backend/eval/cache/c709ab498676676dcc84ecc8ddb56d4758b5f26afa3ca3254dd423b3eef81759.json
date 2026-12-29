@@ -1,0 +1,7 @@
+{
+ "key": "c709ab498676676dcc84ecc8ddb56d4758b5f26afa3ca3254dd423b3eef81759",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Drop columns with single value\\n    df = df.drop(columns=['export_batch'])\\n\\n    # Drop columns with too many nulls\\n    df = df.drop(columns=['housing_median_age'])\\n\\n    # Fill null values in latitude with median\\n    df['latitude'] = df['latitude'].fillna(df['latitude'].median())\\n\\n    # Fill null values in total_bedrooms with median\\n    df['total_bedrooms'] = df['total_bedrooms'].fillna(df['total_bedrooms'].median())\\n\\n    # Correct inconsistent values in ocean_proximity\\n    df['ocean_proximity'] = df['ocean_proximity'].replace([' <1H OCEAN  ', ' INLAND  ', ' NEAR OCEAN  ', ' NEAR BAY  '], ['<1H OCEAN', 'INLAND', 'NEAR OCEAN', 'NEAR BAY'])\\n\\n    return df\"\n}",
+ "prompt_tokens": 2059,
+ "output_tokens": 240
+}

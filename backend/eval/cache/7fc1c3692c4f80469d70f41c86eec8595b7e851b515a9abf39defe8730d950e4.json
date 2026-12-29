@@ -1,0 +1,7 @@
+{
+ "key": "7fc1c3692c4f80469d70f41c86eec8595b7e851b515a9abf39defe8730d950e4",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Clip outliers in the 'count' column\\\\n    q1 = df['count'].quantile(0.25)\\\\n    q3 = df['count'].quantile(0.75)\\\\n    iqr = q3 - q1\\\\n    lower_bound = q1 - 1.5 * iqr\\\\n    upper_bound = q3 + 1.5 * iqr\\\\n    df['count'] = df['count'].clip(lower=lower_bound, upper=upper_bound)\\\\n\\\\n    # Clip outliers in the 'humidity' column\\\\n    q1 = df['humidity'].quantile(0.25)\\\\n    q3 = df['humidity'].quantile(0.75)\\\\n    iqr = q3 - q1\\\\n    lower_bound = q1 - 1.5 * iqr\\\\n    upper_bound = q3 + 1.5 * iqr\\\\n    df['humidity'] = df['humidity'].clip(lower=lower_bound, upper=upper_bound)\\\\n\\\\n    # Clip outliers in the 'windspeed' column\\\\n    q1 = df['windspeed'].quantile(0.25)\\\\n    q3 = df['windspeed'].quantile(0.75)\\\\n    iqr = q3 - q1\\\\n    lower_bound = q1 - 1.5 * iqr\\\\n    upper_bound = q3 + 1.5 * iqr\\\\n    df['windspeed'] = df['windspeed'].clip(lower=lower_bound, upper=upper_bound)\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 2156,
+ "output_tokens": 388
+}

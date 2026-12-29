@@ -1,0 +1,7 @@
+{
+ "key": "152749db57b3dd6d0fb55e8ac63a3baaafdc696c907207c472f9b1efb1fc3426",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Set the 'class' column to a constant value of 0 as per the correction note\\n    df['class'] = 0\\n    \\n    # Remove outliers in specified columns using IQR method\\n    for col in ['duration', 'credit_amount', 'age', 'existing_credits', 'num_dependents']:\\n        q1 = df[col].quantile(0.25)\\n        q3 = df[col].quantile(0.75)\\n        iqr = q3 - q1\\n        lower_bound = q1 - 1.5 * iqr\\n        upper_bound = q3 + 1.5 * iqr\\n        df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\n    \\n    return df\"\n}",
+ "prompt_tokens": 3490,
+ "output_tokens": 196
+}

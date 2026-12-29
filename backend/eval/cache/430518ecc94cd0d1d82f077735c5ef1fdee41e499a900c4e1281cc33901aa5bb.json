@@ -1,0 +1,7 @@
+{
+ "key": "430518ecc94cd0d1d82f077735c5ef1fdee41e499a900c4e1281cc33901aa5bb",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\n\\ndef clean(df):\\n    # Drop columns with high null percentage\\n    null_threshold = 0.1\\n    null_columns = df.columns[df.isnull().mean() > null_threshold].tolist()\\n    df = df.drop(columns=null_columns)\\n\\n    # Drop columns with low unique values\\n    unique_threshold = 10\\n    low_unique_columns = df.columns[df.nunique() < unique_threshold].tolist()\\n    df = df.drop(columns=low_unique_columns)\\n\\n    # Drop columns with low count of top values\\n    top_value_threshold = 0.1\\n    for column in df.columns:\\n        if df[column].dtype == 'object':\\n            top_values = df[column].value_counts().head(1).index.tolist()\\n            if len(top_values) > 1 and (df[column].value_counts().head(1).count() / len(df)) < top_value_threshold:\\n                df = df.drop(columns=[column])\\n\\n    return df\"}",
+ "prompt_tokens": 11813,
+ "output_tokens": 219
+}

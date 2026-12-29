@@ -372,13 +372,18 @@ export interface components {
     schemas: {
         /** Body_create_session_api_v1_sessions_post */
         Body_create_session_api_v1_sessions_post: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
         };
         /** ColumnProfile */
         ColumnProfile: {
             /** Flags */
             flags?: string[];
+            /** Identical To */
+            identical_to?: string[] | null;
             /** Name */
             name: string;
             /** Null Pct */

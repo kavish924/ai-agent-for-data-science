@@ -1,0 +1,7 @@
+{
+ "key": "69117c5a740a9e26d43c906612a5fae9ef7dd3c98466bc40870a12339c275ea0",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Correct the Churn column\\n    df['Churn'] = 0\\n    return df\"}",
+ "prompt_tokens": 2909,
+ "output_tokens": 43
+}

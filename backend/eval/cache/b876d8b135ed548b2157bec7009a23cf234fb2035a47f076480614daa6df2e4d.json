@@ -1,0 +1,7 @@
+{
+ "key": "b876d8b135ed548b2157bec7009a23cf234fb2035a47f076480614daa6df2e4d",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\n  \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Define the outlier threshold based on the IQR method\\n    threshold = df['V1'].quantile(1 - 1.5 * 1/6)\\n    # Identify columns with outliers\\n    outlier_cols = [col for col in df.columns if col != 'Class' and df[col].max() > threshold]\\n    # Remove outliers from these columns\\n    for col in outlier_cols:\\n        df[col] = df[col].clip(lower=threshold, upper=df[col].max())\\n    return df\"\n}",
+ "prompt_tokens": 4244,
+ "output_tokens": 136
+}

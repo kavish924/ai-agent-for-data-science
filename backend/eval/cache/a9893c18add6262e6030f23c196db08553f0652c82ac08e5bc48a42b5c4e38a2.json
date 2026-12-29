@@ -1,0 +1,7 @@
+{
+ "key": "a9893c18add6262e6030f23c196db08553f0652c82ac08e5bc48a42b5c4e38a2",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"parse_datetime\", \"column\": \"Class\", \"params\": {\"format\": \"%Y-%m-%d\"}, \"rationale\": \"The 'Class' column has a high percentage of unique values (2/699) and the top values are 'parse Class as a date' and 'checked', suggesting it may be a date column.\"}]}",
+ "prompt_tokens": 1982,
+ "output_tokens": 85
+}

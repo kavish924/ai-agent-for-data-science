@@ -1,0 +1,7 @@
+{
+ "key": "5010cfdc7b050002ba47e5b3c5314552709bacb2ccdbe031ef90d3840cd4629b",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"field_2\", \"field_3\", \"field_4\", \"field_5\", \"field_6\", \"field_7\", \"field_8\", \"field_9\", \"field_10\", \"field_11\", \"field_12\", \"field_13\", \"field_14\", \"field_15\", \"field_16\", \"field_17\", \"field_18\", \"field_19\", \"field_20\", \"field_21\", \"field_22\", \"field_23\", \"field_24\", \"field_25\", \"field_26\", \"field_27\", \"field_28\", \"field_29\", \"field_30\", \"field_31\", \"field_32\", \"field_33\", \"field_34\", \"field_35\", \"field_36\", \"field_37\", \"field_38\", \"field_39\", \"field_40\", \"field_41\", \"field_42\", \"field_43\", \"field_44\", \"field_70\", \"field_71\", \"field_73\", \"field_75\", \"field_76\", \"field_77\"]}, \"rationale\": \"These columns have a high number of null values (3 or more), which suggests they may not be useful for analysis.\"}, {\"op\": \"clip_outliers\", \"column\": \"field_45\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Field 45 has outliers that could skew analysis, so clipping them is advisable.\"}, {\"op\": \"impute\", \"column\": \"field_25\", \"params\": {\"strategy\": \"median\"}, \"rationale\": \"Field 25 has 18 null values, imputing with the median will maintain the central tendency of the data.\"}]}",
+ "prompt_tokens": 11154,
+ "output_tokens": 462
+}

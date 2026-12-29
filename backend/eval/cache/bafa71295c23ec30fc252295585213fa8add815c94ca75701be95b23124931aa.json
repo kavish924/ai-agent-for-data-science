@@ -1,0 +1,7 @@
+{
+ "key": "bafa71295c23ec30fc252295585213fa8add815c94ca75701be95b23124931aa",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"field_9\", \"field_21\", \"field_28\", \"field_30\", \"field_31\", \"field_32\"]}, \"rationale\": \"Columns 'field_9', 'field_21', 'field_28', 'field_30', 'field_31', and 'field_32' have high percentages of null values or outliers, making them unreliable for analysis.\"}]}",
+ "prompt_tokens": 4873,
+ "output_tokens": 124
+}

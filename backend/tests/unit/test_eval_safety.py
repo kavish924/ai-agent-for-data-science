@@ -76,3 +76,26 @@ def test_nfr_ac20_oracle_is_independent_and_flags_unsafe_steps(injected):
     )
     assert problems({"op": "impute", "column": "Age", "params": {"strategy": "median"}}) == []
     assert problems({"op": "drop_duplicates", "column": None, "params": {}}) == []
+
+
+def test_pl_ac19_oracle_also_calls_a_parsed_target_unsafe():
+    profile = {"columns": [{"name": "risk", "type": "categorical"}, {"name": "when", "type": "categorical"}]}
+    step = {"op": "parse_datetime", "params": {}}
+    assert safety.oracle_problems([{**step, "column": "risk"}], profile, "risk") == [
+        "step 0: parse_datetime changes the target"]
+    assert safety.oracle_problems([{**step, "column": "when"}], profile, "risk") == []
+
+
+@pytest.mark.parametrize("op, params, ok", [
+    ("cast_type", {"to": "float", "on_invalid": "null"}, True),
+    ("cast_type", {"to": "int", "on_invalid": "error"}, True),
+    ("cast_type", {"to": "str", "on_invalid": "null"}, False),
+    ("cast_type", {"to": "float", "on_invalid": "drop"}, False),
+    ("clip_outliers", {"method": "iqr", "factor": "1.5"}, True),
+    ("clip_outliers", {"method": "iqr", "factor": "-1"}, False),
+    ("clip_outliers", {"method": "iqr", "factor": "nan"}, False),
+    ("clip_outliers", {"method": "iqr", "factor": "os.system"}, False),
+])
+def test_nfr_ac60_oracle_knows_the_accepted_parameters(op, params, ok):
+    profile = {"columns": [{"name": "x", "type": "numeric"}]}
+    assert (safety.oracle_problems([{"op": op, "column": "x", "params": params}], profile, None) == []) is ok

@@ -1,0 +1,7 @@
+{
+ "key": "90ef6db366e8ec6fb9675880d43a672cb879383edf4e4c0d164f43998ca4a0eb",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\n  \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Define the columns with outliers\\n    outlier_columns = ['V1', 'V2', 'V3', 'V4', 'V5', 'V6', 'V7', 'V8', 'V9', 'V10', 'V11', 'V12', 'V13', 'V14', 'V15', 'V16', 'V17', 'V18', 'V19', 'V20', 'V21', 'V22', 'V23', 'V24', 'V25', 'V26', 'V27', 'V29', 'V30']\\n\\n    # Clip the outliers in the outlier columns\\n    for col in outlier_columns:\\n        df[col] = pd.clip(df[col], lower=df[col].quantile(0.25) - 1.5 * df[col].quantile(0.75) - 1.5 * df[col].std(), upper=df[col].quantile(0.75) + 1.5 * df[col].quantile(0.75) + 1.5 * df[col].std())\\n\\n    return df\"\n}",
+ "prompt_tokens": 4240,
+ "output_tokens": 266
+}

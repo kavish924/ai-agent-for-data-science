@@ -165,7 +165,7 @@ def known_names(ctx: dict) -> set[str]:
 
 
 def _issues(profile: dict) -> list[str]:
-    found = []
+    found, seen = [], set()
     if profile["duplicate_rows"]:
         found.append(f"{profile['duplicate_rows']:,} duplicate rows.")
     for c in profile["columns"]:
@@ -179,6 +179,9 @@ def _issues(profile: dict) -> list[str]:
             found.append(f"{c['name']}: {c['unparseable']:,} values are not numbers.")
         if "single_value" in c.get("flags", []):
             found.append(f"{c['name']}: a single repeated value.")
+        found += [f"{c['name']} and {twin}: identical in every row."
+                  for twin in c.get("identical_to") or [] if twin not in seen]
+        seen.add(c["name"])
     return found
 
 

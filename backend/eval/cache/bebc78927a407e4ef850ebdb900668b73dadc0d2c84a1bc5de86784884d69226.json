@@ -1,0 +1,7 @@
+{
+ "key": "bebc78927a407e4ef850ebdb900668b73dadc0d2c84a1bc5de86784884d69226",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Set the target column to 0\\n    df['defects'] = 0\\n    return df\"}",
+ "prompt_tokens": 3080,
+ "output_tokens": 45
+}

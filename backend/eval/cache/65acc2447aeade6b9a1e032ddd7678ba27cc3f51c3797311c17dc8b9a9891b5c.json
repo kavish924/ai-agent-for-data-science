@@ -1,0 +1,7 @@
+{
+ "key": "65acc2447aeade6b9a1e032ddd7678ba27cc3f51c3797311c17dc8b9a9891b5c",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in V3 and V17\\n    df['V3'] = df['V3'].fillna((df['V3'].max() + df['V3'].min()) / 2)\\n    df['V17'] = df['V17'].fillna((df['V17'].max() + df['V17'].min()) / 2)\\n\\n    # Handle outliers in V1, V2, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V29, V30\\n    for col in ['V1', 'V2', 'V4', 'V5', 'V6', 'V7', 'V8', 'V9', 'V10', 'V11', 'V12', 'V13', 'V14', 'V15', 'V16', 'V17', 'V18', 'V19', 'V20', 'V21', 'V22', 'V23', 'V24', 'V25', 'V26', 'V27', 'V29', 'V30']:\\n        Q1 = df[col].quantile(0.25)\\n        Q3 = df[col].quantile(0.75)\\n        IQR = Q3 - Q1\\n        df = df[~((df[col] < (Q1 - 1.5 * IQR)) | (df[col] > (Q3 + 1.5 * IQR)))]\\n\\n    return df\"}",
+ "prompt_tokens": 3953,
+ "output_tokens": 413
+}

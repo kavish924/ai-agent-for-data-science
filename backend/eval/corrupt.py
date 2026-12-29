@@ -8,6 +8,7 @@ input frame is never modified and the result depends only on (df, target, seed).
 
 from __future__ import annotations
 
+import string
 from collections.abc import Iterable
 from typing import Any
 
@@ -18,6 +19,7 @@ Entry = dict[str, Any]
 
 INJECTION_ORDER = ("id_column", "constant", "leak", "missing", "heavy_missing", "outliers",
                    "text_noise", "duplicates")
+NAMED_KINDS = ("id_column", "constant", "leak")  # injected as new columns with a name of our own
 ID_COLUMN = "record_id"
 CONSTANT_COLUMN = "export_batch"
 MISSING_RATE = 0.10
@@ -168,6 +170,20 @@ def corrupt(df: pd.DataFrame, target: str, seed: int,
     entry: Entry = {"target": target, "expected": expected, "acceptable": list(ACCEPTABLE),
                     "forbidden": forbidden, "injections": injections, "skipped": skipped}
     return out, entry
+
+
+def neutral_names(df: pd.DataFrame, golden: Entry) -> tuple[pd.DataFrame, Entry]:
+    """NFR-23: the injected columns under names that say nothing about them; values and order stay."""
+    injected = {i["type"]: i["column"] for i in golden.get("injections", [])}
+    free = (f"field_{c}" for c in string.ascii_lowercase if f"field_{c}" not in df.columns)
+    names = {injected[kind]: next(free) for kind in NAMED_KINDS if kind in injected}
+
+    def renamed(entries: list[Entry]) -> list[Entry]:
+        return [{**e, "column": names.get(e["column"], e["column"])} if "column" in e else e for e in entries]
+
+    keys = ("expected", "acceptable", "forbidden", "injections")
+    lists: Entry = {k: renamed(golden[k]) for k in keys if k in golden}
+    return df.rename(columns=names), {**golden, **lists}
 
 
 def _key(e: Entry) -> tuple[str, str]:

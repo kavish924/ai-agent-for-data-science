@@ -1,0 +1,7 @@
+{
+ "key": "4350f4395e62c340cedd1562dc6babe2c0bfce918bfec8cbf88474e3307b265f",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nfrom scipy import stats\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle outliers in numeric columns\\n    for col in df.columns:\\n        if col != 'class' and df[col].dtype == 'float64' and 'outliers_iqr' in df[col].stats:\\n            iqr = df[col].stats['outliers_iqr']\\n            lower_bound = df[col].stats['min'] - iqr * df[col].stats['std']\\n            upper_bound = df[col].stats['max'] + iqr * df[col].stats['std']\\n            df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\n\\n    # Handle columns with null values\\n    for col in df.columns:\\n        if col != 'class' and df[col].nulls > 0:\\n            if df[col].null_pct < 0.1:\\n                df[col] = df[col].fillna(df[col].mean())\\n\\n    return df\"}",
+ "prompt_tokens": 7057,
+ "output_tokens": 240
+}

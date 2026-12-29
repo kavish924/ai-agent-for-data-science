@@ -1,0 +1,7 @@
+{
+ "key": "9d0a46418c88fd712fba5baed81a0d57d9b69f73b5f83d4ee4eed04bb43eddc4",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"p1\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column p1 has outliers (1 outlier_iqr) and is numeric.\"}]}",
+ "prompt_tokens": 1986,
+ "output_tokens": 66
+}

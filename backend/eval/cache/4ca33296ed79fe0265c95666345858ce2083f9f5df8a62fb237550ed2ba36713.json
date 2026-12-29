@@ -1,0 +1,7 @@
+{
+ "key": "4ca33296ed79fe0265c95666345858ce2083f9f5df8a62fb237550ed2ba36713",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Clean 'TotalCharges' column by removing unparseable values\\\\n    df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')\\\\n    df = df.dropna(subset=['TotalCharges'])\\\\n\\\\n    # Fill null values in 'SeniorCitizen' and 'tenure' columns\\\\n    df['SeniorCitizen'].fillna(df['SeniorCitizen'].mode()[0], inplace=True)\\\\n    df['tenure'].fillna(df['tenure'].median(), inplace=True)\\\\n\\\\n    # Remove outliers in 'SeniorCitizen' column\\\\n    q1 = df['SeniorCitizen'].quantile(0.25)\\\\n    q3 = df['SeniorCitizen'].quantile(0.75)\\\\n    iqr = q3 - q1\\\\n    df = df[(df['SeniorCitizen'] >= q1 - 1.5 * iqr) & (df['SeniorCitizen'] <= q3 + 1.5 * iqr)]\\\\n\\\\n    # Remove outliers in 'MonthlyCharges' column\\\\n    q1 = df['MonthlyCharges'].quantile(0.25)\\\\n    q3 = df['MonthlyCharges'].quantile(0.75)\\\\n    iqr = q3 - q1\\\\n    df = df[(df['MonthlyCharges'] >= q1 - 1.5 * iqr) & (df['MonthlyCharges'] <= q3 + 1.5 * iqr)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3162,
+ "output_tokens": 414
+}

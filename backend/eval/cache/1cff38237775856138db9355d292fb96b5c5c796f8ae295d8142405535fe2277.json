@@ -1,0 +1,7 @@
+{
+ "key": "1cff38237775856138db9355d292fb96b5c5c796f8ae295d8142405535fe2277",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove rows beyond the first 100 as per the data dictionary and correction from the data owner\\n    df = df.iloc[:100]\\n    return df\"\n}",
+ "prompt_tokens": 2820,
+ "output_tokens": 61
+}

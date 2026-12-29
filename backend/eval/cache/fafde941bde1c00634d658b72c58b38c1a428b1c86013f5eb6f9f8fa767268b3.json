@@ -1,0 +1,7 @@
+{
+ "key": "fafde941bde1c00634d658b72c58b38c1a428b1c86013f5eb6f9f8fa767268b3",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"drop_column\",\n   \"column\": null,\n   \"params\": {\n    \"columns\": [\n     \"next_weeks_open\",\n     \"next_weeks_close\"\n    ]\n   },\n   \"rationale\": \"Remove columns related to next week's prices that would not be known at the time of prediction or are part of the target calculation.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"percent_change_volume_over_last_wk\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Impute the 30 missing values (4.0%) using the median.\"\n  },\n  {\n   \"op\": \"impute\",\n   \"column\": \"previous_weeks_volume\",\n   \"params\": {\n    \"strategy\": \"median\"\n   },\n   \"rationale\": \"Impute the 30 missing values (4.0%) using the median.\"\n  }\n ]\n}",
+ "prompt_tokens": 2569,
+ "output_tokens": 253
+}

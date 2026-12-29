@@ -1,0 +1,7 @@
+{
+ "key": "4b4c015a179c509ab6627653fbb5afa4a10ad9322145e5c6831a09f0d494684d",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n  \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Clip outliers in the 'price' column\\n    q1 = df['price'].quantile(0.25)\\n    q3 = df['price'].quantile(0.75)\\n    iqr = q3 - q1\\n    lower_bound = q1 - 1.5 * iqr\\n    upper_bound = q3 + 1.5 * iqr\\n    df['price'] = df['price'].clip(lower_bound, upper_bound)\\n    return df\"\n}",
+ "prompt_tokens": 2111,
+ "output_tokens": 131
+}

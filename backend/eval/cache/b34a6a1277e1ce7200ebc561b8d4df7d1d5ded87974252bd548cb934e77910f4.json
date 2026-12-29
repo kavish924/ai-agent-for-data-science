@@ -1,0 +1,7 @@
+{
+ "key": "b34a6a1277e1ce7200ebc561b8d4df7d1d5ded87974252bd548cb934e77910f4",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Drop duplicate target column\\\\n    df = df.drop(columns=['Class_copy'])\\\\n\\\\n    # Drop columns with high percentage of null values\\\\n    columns_to_drop = [col for col in df.columns if df[col].isnull().mean() > 0.5]\\\\n    df = df.drop(columns=columns_to_drop)\\\\n\\\\n    # Drop outliers in specified columns\\\\n    for column in ['V1', 'V2', 'V4', 'V5']:\\\\n        q1 = df[column].quantile(0.25)\\\\n        q3 = df[column].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n        df = df[(df[column] >= lower_bound) & (df[column] <= upper_bound)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1344,
+ "output_tokens": 281
+}

@@ -1,0 +1,7 @@
+{
+ "key": "c7cf9f955f911160435efbf657aa336718dc1dd6ea24389deafe0a0aee899947",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Drop columns with single value\\n    df = df.drop(columns=['export_batch'])\\n\\n    # Drop columns with too many nulls\\n    df = df.drop(columns=['PR.AXIS_ASPECT_RATIO'])\\n\\n    # Drop outliers\\n    columns_with_outliers = [\\n        'RADIUS_RATIO',\\n        'MAX.LENGTH_ASPECT_RATIO',\\n        'MAX.LENGTH_RECTANGULARITY',\\n        'SCALED_VARIANCE_MAJOR',\\n        'SCALED_VARIANCE_MINOR',\\n        'SKEWNESS_ABOUT_MAJOR',\\n        'SKEWNESS_ABOUT_MINOR',\\n        'KURTOSIS_ABOUT_MAJOR'\\n    ]\\n    for col in columns_with_outliers:\\n        q1 = df[col].quantile(0.25)\\n        q3 = df[col].quantile(0.75)\\n        iqr = q3 - q1\\n        lower_bound = q1 - 1.5 * iqr\\n        upper_bound = q3 + 1.5 * iqr\\n        df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\n\\n    return df\"\n}",
+ "prompt_tokens": 2954,
+ "output_tokens": 302
+}

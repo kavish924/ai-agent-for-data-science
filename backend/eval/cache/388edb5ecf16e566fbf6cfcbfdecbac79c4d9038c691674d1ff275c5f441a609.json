@@ -1,0 +1,7 @@
+{
+ "key": "388edb5ecf16e566fbf6cfcbfdecbac79c4d9038c691674d1ff275c5f441a609",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"904 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V12\", \"V15\"]}, \"rationale\": \"10.0% of rows in V12 and 80.0% of rows in V15 are null.\"}, {\"op\": \"impute\", \"column\": \"V1\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"496 outliers found in V1.\"}, {\"op\": \"clip_outliers\", \"column\": \"V6\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"4810 outliers found in V6.\"}, {\"op\": \"clip_outliers\", \"column\": \"V13\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"3551 outliers found in V13.\"}, {\"op\": \"clip_outliers\", \"column\": \"V14\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"8451 outliers found in V14.\"}, {\"op\": \"cast_type\", \"column\": \"field_c\", \"params\": {\"to\": \"int\"}, \"rationale\": \"field_c has only 2 unique values, both integers.\"}, {\"op\": \"parse_datetime\", \"column\": \"V11\", \"params\": {}, \"rationale\": \"V11 is a datetime column.\"}, {\"op\": \"standardize_text\", \"column\": \"V9\", \"params\": {\"ops\": [\"trim\", \"lowercase\", \"collapse_spaces\"]}, \"rationale\": \"V9 has multiple values with whitespace.\"}]}",
+ "prompt_tokens": 2917,
+ "output_tokens": 391
+}

@@ -1,0 +1,7 @@
+{
+ "key": "0f19a4ac497c200bf581f745c15d700cfc7432ba70f52f3d9fd0bb42843c2882",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop columns with single value\\n    df = df.drop(columns=['field_b'])\\n    \\n    # Drop columns with too many nulls\\n    df = df.drop(columns=['V1'])\\n    \\n    # Drop outliers in numeric columns\\n    numeric_cols = [col for col in df.columns if df[col].dtype in [np.float64, np.int64]]\\n    for col in numeric_cols:\\n        q1 = df[col].quantile(0.25)\\n        q3 = df[col].quantile(0.75)\\n        iqr = q3 - q1\\n        lower_bound = q1 - 1.5 * iqr\\n        upper_bound = q3 + 1.5 * iqr\\n        df = df[(df[col] >= lower_bound) & (df[col] <= upper_bound)]\\n    \\n    return df\"}",
+ "prompt_tokens": 2905,
+ "output_tokens": 234
+}

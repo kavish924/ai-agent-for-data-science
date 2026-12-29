@@ -1,0 +1,7 @@
+{
+ "key": "963b626307c05ee8678a9a9533a16787e8cb1b953e350c85836216d6add0b437",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [\n  {\"op\": \"drop_column\", \"column\": \"Paid\", \"params\": {\"columns\": [\"Paid\"]}, \"rationale\": \"0.2% nulls in Paid\"},\n  {\"op\": \"drop_column\", \"column\": \"like\", \"params\": {\"columns\": [\"like\"]}, \"rationale\": \"0.2% nulls in like\"},\n  {\"op\": \"drop_column\", \"column\": \"share\", \"params\": {\"columns\": [\"share\"]}, \"rationale\": \"0.8% nulls in share\"},\n  {\"op\": \"drop_column\", \"column\": \"comment\", \"params\": {\"columns\": [\"comment\"]}, \"rationale\": \"52% outliers in comment\"},\n  {\"op\": \"drop_column\", \"column\": \"Total Interactions\", \"params\": {\"columns\": [\"Total Interactions\"]}, \"rationale\": \"40% outliers in Total Interactions\"}\n]}",
+ "prompt_tokens": 2710,
+ "output_tokens": 203
+}

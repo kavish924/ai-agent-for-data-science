@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 
 import pandas as pd
+import pytest
 
 from app.services.profiler import infer_column_type, profile_dataframe
 
@@ -205,3 +206,45 @@ def test_pr_ac10_llm_profile_unchanged_without_unparseable_values():
     llm = llm_profile(profile_dataframe("sid", pd.read_csv(SAMPLES / "titanic.csv")))
     assert "columns_with_unparseable" not in llm["issues"]
     assert all("unparseable" not in c for c in llm["columns"])
+
+
+# --- exact copies of a column (Spec 02 FR-PR-14) ------------------------------
+
+def _twins(rows=30):
+    y = [float(i % 7) if i % 5 else None for i in range(rows)]
+    return pd.DataFrame({"x": [i % 11 for i in range(rows)], "y": y, "field_c": y,
+                         "one": ["B"] * rows, "same": ["B"] * rows,
+                         "none": [None] * rows, "empty": [None] * rows})
+
+
+def test_pr_ac11_identical_columns_list_each_other():
+    cols = {c["name"]: c for c in profile_dataframe("sid", _twins())["columns"]}
+    assert cols["y"]["identical_to"] == ["field_c"] and cols["field_c"]["identical_to"] == ["y"]
+    assert [n for n, c in cols.items() if "identical_to" in c] == ["y", "field_c"]
+
+
+@pytest.mark.parametrize("value", [99.0, None])
+def test_pr_ac11_one_differing_cell_is_not_a_copy(value):
+    df = _twins()
+    df.loc[1, "field_c"] = value
+    assert not any("identical_to" in c for c in profile_dataframe("sid", df)["columns"])
+
+
+def test_pr_ac11_target_copy_is_flagged_for_the_planner_whatever_its_name():
+    llm = llm_profile(profile_dataframe("sid", _twins()), target="y")
+    flags = {c["name"]: c["flags"] for c in llm["columns"]}
+    assert flags["field_c"] == ["target_copy"] and flags["y"] == [] and flags["x"] == []
+    assert llm["issues"]["target_copies"] == ["field_c"]
+
+
+def test_pr_ac11_llm_profile_does_not_change_the_stored_profile():
+    full = profile_dataframe("sid", _twins())
+    before = json.dumps(full)
+    llm_profile(full, target="y")
+    assert json.dumps(full) == before
+
+
+@pytest.mark.parametrize("target", ["x", None])
+def test_pr_ac11_llm_profile_is_unchanged_without_a_copy_of_the_target(target):
+    llm = json.dumps(llm_profile(profile_dataframe("sid", _twins()), target=target))
+    assert "target_cop" not in llm and "identical" not in llm

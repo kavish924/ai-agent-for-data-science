@@ -1,0 +1,7 @@
+{
+ "key": "415c3474df3fd48dffb2347847ef5dfbd6c535d5cdef249ca8f08a0c56cd0801",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Drop columns with high percentage of nulls\\\\n    columns_to_drop = [col for col in df.columns if df[col].isnull().mean() > 0.5]\\\\n    df = df.drop(columns=columns_to_drop)\\\\n\\\\n    # Drop duplicate target column\\\\n    df = df.drop(columns=['Class_copy'])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 4381,
+ "output_tokens": 148
+}

@@ -1,0 +1,7 @@
+{
+ "key": "ca19e23d25255ff50b880cca402a570a12f803be0e92e0805811e716e5918b35",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop columns with single value\\n    df = df.drop(columns=['field_b'])\\n    \\n    # Fix unparseable values in TotalCharges\\n    df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')\\n    df['TotalCharges'] = df['TotalCharges'].fillna(0)\\n    \\n    # Drop columns with too many nulls\\n    df = df.drop(columns=['SeniorCitizen'])\\n    \\n    # Drop outliers in SeniorCitizen and MonthlyCharges\\n    q1 = df['SeniorCitizen'].quantile(0.25)\\n    q3 = df['SeniorCitizen'].quantile(0.75)\\n    iqr = q3 - q1\\n    df = df[(df['SeniorCitizen'] >= (q1 - 1.5 * iqr)) & (df['SeniorCitizen'] <= (q3 + 1.5 * iqr))]\\n    \\n    q1 = df['MonthlyCharges'].quantile(0.25)\\n    q3 = df['MonthlyCharges'].quantile(0.75)\\n    iqr = q3 - q1\\n    df = df[(df['MonthlyCharges'] >= (q1 - 1.5 * iqr)) & (df['MonthlyCharges'] <= (q3 + 1.5 * iqr))]\\n    \\n    return df\"\n}",
+ "prompt_tokens": 3124,
+ "output_tokens": 360
+}

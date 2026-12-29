@@ -1,0 +1,7 @@
+{
+ "key": "13b4c50f972661892d1b61a08cd5572e6f705a815829a204d27c9c0a5d7890c6",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"stab\"]}, \"rationale\": \"The 'stab' column contains values that are calculated from or related to the target column 'stabf', and should not be used for prediction.\"}, {\"op\": \"clip_outliers\", \"column\": \"p1\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"The 'p1' column has 1 outlier detected using IQR method, which should be clipped to maintain data integrity.\"}]}",
+ "prompt_tokens": 2156,
+ "output_tokens": 133
+}

@@ -1,0 +1,7 @@
+{
+ "key": "ca2942c2cc97e4b93af883e6063954b2c848481240ce17e2c7dcfe433e31314f",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Drop columns with single value\\n    df = df.drop(columns=['field_b'])\\n\\n    # Drop columns with too many nulls\\n    df = df.drop(columns=['latitude'])\\n\\n    # Drop columns that are exact duplicates of the target\\n    df = df.drop(columns=['field_c'])\\n\\n    return df\"\n}",
+ "prompt_tokens": 2057,
+ "output_tokens": 110
+}

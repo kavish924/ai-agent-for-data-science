@@ -1,0 +1,7 @@
+{
+ "key": "fc1420e0ea29f59329bd3f5d9e7ad6d8dd451250f2a9140e6394786659f92e51",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Drop columns with too many nulls\\\\n    df = df.drop(columns=['residence_since'])\\\\n\\\\n    # Drop outliers\\\\n    df = df[(df['duration'] >= df['duration'].quantile(0.01)) & (df['duration'] <= df['duration'].quantile(0.99))]\\\\n    df = df[(df['credit_amount'] >= df['credit_amount'].quantile(0.01)) & (df['credit_amount'] <= df['credit_amount'].quantile(0.99))]\\\\n    df = df[(df['age'] >= df['age'].quantile(0.01)) & (df['age'] <= df['age'].quantile(0.99))]\\\\n    df = df[(df['existing_credits'] >= df['existing_credits'].quantile(0.01)) & (df['existing_credits'] <= df['existing_credits'].quantile(0.99))]\\\\n    df = df[(df['num_dependents'] >= df['num_dependents'].quantile(0.01)) & (df['num_dependents'] <= df['num_dependents'].quantile(0.99))]\\\\n\\\\n    # Drop nulls in 'duration' column\\\\n    df = df.dropna(subset=['duration'])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3415,
+ "output_tokens": 367
+}

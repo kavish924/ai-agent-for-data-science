@@ -1,0 +1,7 @@
+{
+ "key": "b5841a3907d7ba7943a48cb35a917918037f864e9a0651e6e4c683936e3a8660",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'duration' and 'residence_since'\\n    df['duration'] = df['duration'].fillna(df['duration'].mean())\\n    df['residence_since'] = df['residence_since'].fillna(df['residence_since'].mean())\\n\\n    # Remove outliers in 'duration', 'credit_amount', 'age', 'existing_credits', and 'num_dependents'\\n    df['duration'] = df['duration'].apply(lambda x: np.clip(x, df['duration'].min(), df['duration'].max()))\\n    df['credit_amount'] = df['credit_amount'].apply(lambda x: np.clip(x, df['credit_amount'].min(), df['credit_amount'].max()))\\n    df['age'] = df['age'].apply(lambda x: np.clip(x, df['age'].min(), df['age'].max()))\\n    df['existing_credits'] = df['existing_credits'].apply(lambda x: np.clip(x, df['existing_credits'].min(), df['existing_credits'].max()))\\n    df['num_dependents'] = df['num_dependents'].apply(lambda x: np.clip(x, df['num_dependents'].min(), df['num_dependents'].max()))\\n\\n    return df\"}",
+ "prompt_tokens": 3267,
+ "output_tokens": 309
+}

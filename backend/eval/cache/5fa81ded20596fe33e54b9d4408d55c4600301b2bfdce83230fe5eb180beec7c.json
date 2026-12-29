@@ -1,0 +1,7 @@
+{
+ "key": "5fa81ded20596fe33e54b9d4408d55c4600301b2bfdce83230fe5eb180beec7c",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"V1\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"V1 has 7 outlier values, which can skew analysis and modeling.\"}, {\"op\": \"clip_outliers\", \"column\": \"V2\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"V2 has 45 outlier values, which can significantly affect the distribution and model performance.\"}, {\"op\": \"clip_outliers\", \"column\": \"V3\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"V3 has 45 outlier values, which can distort the distribution and impact model accuracy.\"}]}",
+ "prompt_tokens": 1681,
+ "output_tokens": 182
+}

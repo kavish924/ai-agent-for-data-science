@@ -1,0 +1,7 @@
+{
+ "key": "fbdab1a429e4ea27dd892ab8fcf2328a98f66b86bcc16c2403998b44b5acdb52",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n  \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Clean 'latitude' column by filling nulls with the mean value\\n    df['latitude'].fillna(df['latitude'].mean(), inplace=True)\\n    \\n    # Clean 'total_rooms' and 'total_bedrooms' columns by removing outliers\\n    Q1_rooms = df['total_rooms'].quantile(0.25)\\n    Q3_rooms = df['total_rooms'].quantile(0.75)\\n    IQR_rooms = Q3_rooms - Q1_rooms\\n    df['total_rooms'] = np.where((df['total_rooms'] < Q1_rooms - 1.5*IQR_rooms) | (df['total_rooms'] > Q3_rooms + 1.5*IQR_rooms), df['total_rooms'].median(), df['total_rooms'])\\n    \\n    Q1_bedrooms = df['total_bedrooms'].quantile(0.25)\\n    Q3_bedrooms = df['total_bedrooms'].quantile(0.75)\\n    IQR_bedrooms = Q3_bedrooms - Q1_bedrooms\\n    df['total_bedrooms'] = np.where((df['total_bedrooms'] < Q1_bedrooms - 1.5*IQR_bedrooms) | (df['total_bedrooms'] > Q3_bedrooms + 1.5*IQR_bedrooms), df['total_bedrooms'].median(), df['total_bedrooms'])\\n    \\n    # Clean 'ocean_proximity' column by standardizing values\\n    df['ocean_proximity'] = df['ocean_proximity'].str.strip().replace({' <1H OCEAN  ': '<1H OCEAN', ' INLAND  ': 'INLAND', ' NEAR OCEAN  ': 'NEAR OCEAN', ' NEAR BAY  ': 'NEAR BAY'})\\n    \\n    return df\"\n}",
+ "prompt_tokens": 2061,
+ "output_tokens": 439
+}

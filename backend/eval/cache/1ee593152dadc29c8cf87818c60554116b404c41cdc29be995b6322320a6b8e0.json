@@ -1,0 +1,7 @@
+{
+ "key": "1ee593152dadc29c8cf87818c60554116b404c41cdc29be995b6322320a6b8e0",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Standardize 'Sex' column values\\\\n    df['Sex'] = df['Sex'].str.lower().str.strip().replace({'male': 'male', 'female': 'female', 'male ': 'male', ' female ': 'female', 'male\\\\t': 'male', ' female\\\\t': 'female'})\\\\n\\\\n    # Drop columns with too many nulls\\\\n    df = df.drop(columns=['SibSp', 'Parch', 'Cabin'])\\\\n\\\\n    # Fill null values in 'Age' and 'Embarked' columns\\\\n    df['Age'] = df['Age'].fillna(df['Age'].median())\\\\n    df['Embarked'] = df['Embarked'].fillna(df['Embarked'].mode()[0])\\\\n\\\\n    # Drop outliers in 'Parch' column\\\\n    Q1 = df['Parch'].quantile(0.25)\\\\n    Q3 = df['Parch'].quantile(0.75)\\\\n    IQR = Q3 - Q1\\\\n    df = df[(df['Parch'] >= Q1 - 1.5 * IQR) & (df['Parch'] <= Q3 + 1.5 * IQR)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1844,
+ "output_tokens": 345
+}

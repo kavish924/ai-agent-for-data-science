@@ -1,0 +1,7 @@
+{
+ "key": "9ebbe71986337890efa7b09970f6a7e728332a38958200d4ec96feea876bcd6f",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\ndef clean(df):\\n    # Clip outliers in price\\n    df['price'] = pd.clip(df['price'], lower=np.percentile(df['price'], 1), upper=np.percentile(df['price'], 99))\\n    return df\"}",
+ "prompt_tokens": 1963,
+ "output_tokens": 67
+}

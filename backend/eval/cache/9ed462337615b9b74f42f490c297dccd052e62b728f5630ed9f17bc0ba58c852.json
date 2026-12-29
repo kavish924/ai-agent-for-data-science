@@ -1,0 +1,7 @@
+{
+ "key": "9ed462337615b9b74f42f490c297dccd052e62b728f5630ed9f17bc0ba58c852",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"price\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"The 'price' column has 1146 outliers (5.3% of rows), which may distort analysis and modeling. Clipping these outliers will help stabilize the distribution.\"}]}",
+ "prompt_tokens": 3298,
+ "output_tokens": 87
+}

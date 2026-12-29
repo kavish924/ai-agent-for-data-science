@@ -1,0 +1,7 @@
+{
+ "key": "b8962e952f1962827c8ba68c1bfd552696b4604551f23704ddb2228169398cfc",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Remove outliers using IQR method\\n    for column in ['loc', 'v(g)', 'ev(g)', 'iv(g)', 'n', 'v', 'l', 'd', 'i', 'e', 'b', 't', 'lOCode', 'lOComment', 'lOBlank', 'locCodeAndComment', 'uniq_Op', 'uniq_Opnd', 'total_Op', 'total_Opnd', 'branchCount']:\\n        Q1 = df[column].quantile(0.25)\\n        Q3 = df[column].quantile(0.75)\\n        IQR = Q3 - Q1\\n        lower_bound = Q1 - 1.5 * IQR\\n        upper_bound = Q3 + 1.5 * IQR\\n        df = df[(df[column] >= lower_bound) & (df[column] <= upper_bound)]\\n\\n    return df\"\n}",
+ "prompt_tokens": 3274,
+ "output_tokens": 239
+}

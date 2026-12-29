@@ -1,0 +1,7 @@
+{
+ "key": "a01c9094378035adaaec5cef0a8a2337820720bb50b5eff82a6c27e4eb36633c",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Set the 'class' column to a constant value of 0 as per the review note\\\\n    df['class'] = 0\\\\n\\\\n    # Fill missing values in 'workclass' and 'occupation' with the most frequent value\\\\n    df['workclass'].fillna(df['workclass'].mode()[0], inplace=True)\\\\n    df['occupation'].fillna(df['occupation'].mode()[0], inplace=True)\\\\n\\\\n    # Fill missing values in 'native-country' with the most frequent value\\\\n    df['native-country'].fillna(df['native-country'].mode()[0], inplace=True)\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3343,
+ "output_tokens": 167
+}

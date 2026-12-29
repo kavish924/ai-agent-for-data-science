@@ -1,0 +1,7 @@
+{
+ "key": "2a7892c8f55a9b67f93376a7fbb510a0d05c1ea8aa28811e41e1a8c981a63149",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Impute missing values for 'Bare_Nuclei' using median\\n    if 'Bare_Nuclei' in df.columns:\\n        median_val = df['Bare_Nuclei'].median()\\n        df['Bare_Nuclei'] = df['Bare_Nuclei'].fillna(median_val)\\n    \\n    return df\\n\"\n}",
+ "prompt_tokens": 2313,
+ "output_tokens": 106
+}

@@ -1,0 +1,7 @@
+{
+ "key": "d21e966479a71db8f91dfdcef94eb9e2b8abe70c1a03367551fe921c13cbf315",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Identify outliers in specified columns\\\\n    outlier_columns = ['V3', 'V4', 'V5', 'V6', 'V7', 'V8', 'V10']\\\\n\\\\n    # Calculate IQR for each outlier column\\\\n    for column in outlier_columns:\\\\n        q1 = df[column].quantile(0.25)\\\\n        q3 = df[column].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n\\\\n        # Replace outliers with NaN or a suitable value\\\\n        df[column] = np.where((df[column] < lower_bound) | (df[column] > upper_bound), np.nan, df[column])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1915,
+ "output_tokens": 220
+}

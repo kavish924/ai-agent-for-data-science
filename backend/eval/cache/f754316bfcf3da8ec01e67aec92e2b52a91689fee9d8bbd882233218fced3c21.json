@@ -1,0 +1,7 @@
+{
+ "key": "f754316bfcf3da8ec01e67aec92e2b52a91689fee9d8bbd882233218fced3c21",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"15 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"field_b\"]}, \"rationale\": \"field_b is a single-value column.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"field_c\"]}, \"rationale\": \"field_c has only 2 unique values.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V1\"]}, \"rationale\": \"V1 has 79.9% null values.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"V3\"]}, \"rationale\": \"V3 has 10.0% null values.\"}, {\"op\": \"cast_type\", \"column\": \"Class\", \"params\": {\"to\": \"category\"}, \"rationale\": \"Class has only 2 unique values.\"}, {\"op\": \"clip_outliers\", \"column\": \"V2\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"V2 has 46 outliers.\"}, {\"op\": \"clip_outliers\", \"column\": \"V4\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"V4 has 7 outliers.\"}]}",
+ "prompt_tokens": 1355,
+ "output_tokens": 322
+}

@@ -1,0 +1,7 @@
+{
+ "key": "0cb0a02beb5f1a305247c985f298764b0ace1bdcf2611c0cfd14e8df3a4e359e",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop columns with a high percentage of null values\\n    columns_to_drop = ['Alley', 'MasVnrType', 'MasVnrArea', 'BsmtQual', 'BsmtCond', 'BsmtExposure', 'BsmtFinType1', 'BsmtFinType2', 'BsmtFinSF1', 'BsmtFinSF2', 'BsmtUnfSF', 'TotalBsmtSF', 'BsmtFullBath', 'BsmtHalfBath', 'FireplaceQu', 'GarageType', 'GarageYrBlt', 'GarageFinish', 'GarageQual', 'GarageCond', 'PoolQC', 'Fence', 'MiscFeature']\\n    df = df.drop(columns=columns_to_drop)\\n    \\n    # Drop single value column\\n    df = df.drop(columns=['export_batch'])\\n    \\n    # Drop columns with null values in target column\\n    columns_with_nulls = ['Id', 'LotFrontage', 'Electrical', '1stFlrSF']\\n    df = df.drop(columns=columns_with_nulls)\\n    \\n    return df\"}",
+ "prompt_tokens": 12563,
+ "output_tokens": 267
+}

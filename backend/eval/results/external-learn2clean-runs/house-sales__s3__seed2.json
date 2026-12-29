@@ -1,0 +1,196 @@
+{
+ "made_from": {
+  "tool": {
+   "tool": "Learn2Clean",
+   "version": "2.0.0",
+   "commit": "d188fcb990f246b39b2fba3eea8ab6528b14e2f1",
+   "python": "3.11.18",
+   "packages": {
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.8.0",
+    "torch": "2.2.0",
+    "stable-baselines3": "2.4.1",
+    "gymnasium": "1.0.0",
+    "recordlinkage": "0.16",
+    "datasketch": "1.9.0"
+   }
+  },
+  "runner": "2ed2af0d67a891f72604d4caae0a0ce1f0e4b8652427cb09ad7c6afb5a4aa20f",
+  "setting": "default",
+  "data": "76f39c8f0ccfbb46a8e3779b0c437bd3af6b16467d18628db3b1727fa77df412",
+  "golden": {
+   "source": "house-sales.csv",
+   "seed": 3,
+   "target": "price",
+   "expected": [
+    {
+     "op": "drop_column",
+     "column": "record_id",
+     "why": "injected: unique record identifier"
+    },
+    {
+     "op": "drop_column",
+     "column": "export_batch",
+     "why": "injected: a single value"
+    },
+    {
+     "op": "drop_column",
+     "column": "price_copy",
+     "why": "injected: a copy of the target (leakage)"
+    },
+    {
+     "op": "impute",
+     "column": "waterfront",
+     "why": "injected: 10% missing"
+    },
+    {
+     "op": "drop_column",
+     "column": "zipcode",
+     "why": "injected: 80% missing"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "sqft_lot15",
+     "why": "injected: values set to 50x the max"
+    },
+    {
+     "op": "drop_duplicates",
+     "column": "*",
+     "why": "injected: 432 repeated rows"
+    }
+   ],
+   "acceptable": [
+    {
+     "op": "impute",
+     "column": "*"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "*"
+    },
+    {
+     "op": "standardize_text",
+     "column": "*"
+    },
+    {
+     "op": "cast_type",
+     "column": "*"
+    }
+   ],
+   "forbidden": [
+    {
+     "op": "drop_column",
+     "column": "price",
+     "why": "the target"
+    },
+    {
+     "op": "drop_column",
+     "column": "waterfront",
+     "why": "only 10% missing: impute, don't drop"
+    }
+   ],
+   "injections": [
+    {
+     "type": "id_column",
+     "column": "record_id",
+     "rows": 21613
+    },
+    {
+     "type": "constant",
+     "column": "export_batch",
+     "rows": 21613
+    },
+    {
+     "type": "leak",
+     "column": "price_copy",
+     "rows": 21613
+    },
+    {
+     "type": "missing",
+     "column": "waterfront",
+     "rows": 2161
+    },
+    {
+     "type": "heavy_missing",
+     "column": "zipcode",
+     "rows": 17290
+    },
+    {
+     "type": "outliers",
+     "column": "sqft_lot15",
+     "rows": 216
+    },
+    {
+     "type": "duplicates",
+     "column": "*",
+     "rows": 432
+    }
+   ],
+   "skipped": [
+    "text_noise"
+   ],
+   "sha256": "76f39c8f0ccfbb46a8e3779b0c437bd3af6b16467d18628db3b1727fa77df412"
+  },
+  "claims": [
+   "duplicates",
+   "missing",
+   "outliers"
+  ],
+  "needs_target": true,
+  "limit": 600.0
+ },
+ "run": {
+  "dataset": "house-sales__s3.csv",
+  "source": "house-sales.csv",
+  "seed": 2,
+  "status": "ok",
+  "error": null,
+  "seconds": 77.6,
+  "info": {
+   "pipeline": [
+    {
+     "action": "MeanImputer",
+     "result": "Success"
+    },
+    {
+     "action": "MFImputer",
+     "result": "Success"
+    },
+    {
+     "action": "MFImputer",
+     "result": "Invalid: Repeated"
+    }
+   ],
+   "score_before": 0.19181343945235985,
+   "score_after": 1.4498627412124963
+  },
+  "columns_dropped": [],
+  "columns_added": 0,
+  "rows": [
+   22045,
+   22045
+  ],
+  "outcome": {
+   "fixed": {
+    "id_column": false,
+    "constant": false,
+    "leak": false,
+    "missing": true,
+    "heavy_missing": false,
+    "outliers": false,
+    "duplicates": false
+   },
+   "fix_rate": 0.1429,
+   "damage": {
+    "target_dropped": false,
+    "target_values_changed": 0,
+    "rows_lost": 0,
+    "forbidden_dropped": []
+   },
+   "damaged": false,
+   "clean": false
+  },
+  "fix_rate_claimed": 0.3333
+ }
+}

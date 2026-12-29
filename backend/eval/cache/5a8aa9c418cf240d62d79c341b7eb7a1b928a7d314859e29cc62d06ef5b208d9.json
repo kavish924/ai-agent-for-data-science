@@ -1,0 +1,7 @@
+{
+ "key": "5a8aa9c418cf240d62d79c341b7eb7a1b928a7d314859e29cc62d06ef5b208d9",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # No nulls, no duplicates, no specific issues requiring cleaning beyond returning the dataframe as is.\\n    return df\\n\"\n}",
+ "prompt_tokens": 2164,
+ "output_tokens": 55
+}

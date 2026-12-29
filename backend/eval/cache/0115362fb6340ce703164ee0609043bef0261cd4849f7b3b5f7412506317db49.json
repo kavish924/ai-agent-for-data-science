@@ -1,0 +1,7 @@
+{
+ "key": "0115362fb6340ce703164ee0609043bef0261cd4849f7b3b5f7412506317db49",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Drop rows where index > 100 as per data dictionary\\\\n    df = df[df.index <= 100]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 3295,
+ "output_tokens": 80
+}

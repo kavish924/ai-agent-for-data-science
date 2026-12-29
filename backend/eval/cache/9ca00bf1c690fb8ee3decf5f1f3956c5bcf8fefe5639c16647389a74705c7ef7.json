@@ -1,0 +1,7 @@
+{
+ "key": "9ca00bf1c690fb8ee3decf5f1f3956c5bcf8fefe5639c16647389a74705c7ef7",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Remove rows with null values in 'Dependents'\\n    df = df.dropna(subset=['Dependents'])\\n\\n    # Remove rows with null values in 'TotalCharges'\\n    df = df.dropna(subset=['TotalCharges'])\\n\\n    # Remove rows with 'TotalCharges' values that are unparseable\\n    df = df[df['TotalCharges'].apply(lambda x: str(x).replace('.', '', 1).replace('-', '', 1).isdigit())]\\n\\n    # Remove rows with 'SeniorCitizen' values that are outliers\\n    q1, q3 = np.percentile(df['SeniorCitizen'], [25, 75])\\n    iqr = q3 - q1\\n    df = df[~((df['SeniorCitizen'] < (q1 - 1.5 * iqr)) | (df['SeniorCitizen'] > (q3 + 1.5 * iqr)))]\\n\\n    # Remove rows with 'tenure' values that are outliers\\n    q1, q3 = np.percentile(df['tenure'], [25, 75])\\n    iqr = q3 - q1\\n    df = df[~((df['tenure'] < (q1 - 1.5 * iqr)) | (df['tenure'] > (q3 + 1.5 * iqr)))]\\n\\n    return df\"}",
+ "prompt_tokens": 2952,
+ "output_tokens": 347
+}

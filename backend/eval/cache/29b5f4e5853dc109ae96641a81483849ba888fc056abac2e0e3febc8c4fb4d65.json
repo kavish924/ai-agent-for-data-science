@@ -1,0 +1,7 @@
+{
+ "key": "29b5f4e5853dc109ae96641a81483849ba888fc056abac2e0e3febc8c4fb4d65",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop the column 'Normal_Nucleoli' as per the data dictionary\\\\n    df = df.drop(columns=['Normal_Nucleoli'])\\\\n\\\\n    # Drop rows with null values in 'Bare_Nuclei' column\\\\n    df = df.dropna(subset=['Bare_Nuclei'])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1835,
+ "output_tokens": 101
+}

@@ -1,0 +1,7 @@
+{
+ "key": "a91aef979f7d1a9c030dd4b5560c865391ff0e5a824815367fb06512c8c8256c",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [\n  {\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"92 duplicate rows found\"},\n  {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"char_freq_%28\"]}, \"rationale\": \"80.0% nulls in char_freq_%28\"},\n  {\"op\": \"impute\", \"column\": \"word_freq_free\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"10.0% nulls in word_freq_free\"},\n  {\"op\": \"clip_outliers\", \"column\": \"word_freq_make\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"outliers_iqr = 1075 in word_freq_make\"},\n  {\"op\": \"cast_type\", \"column\": \"capital_run_length_average\", \"params\": {\"to\": \"float\"}, \"rationale\": \"type is numeric\"},\n  {\"op\": \"cast_type\", \"column\": \"capital_run_length_longest\", \"params\": {\"to\": \"float\"}, \"rationale\": \"type is numeric\"},\n  {\"op\": \"cast_type\", \"column\": \"capital_run_length_total\", \"params\": {\"to\": \"float\"}, \"rationale\": \"type is numeric\"}\n]}",
+ "prompt_tokens": 7311,
+ "output_tokens": 283
+}

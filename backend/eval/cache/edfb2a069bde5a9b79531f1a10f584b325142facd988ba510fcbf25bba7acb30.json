@@ -1,0 +1,7 @@
+{
+ "key": "edfb2a069bde5a9b79531f1a10f584b325142facd988ba510fcbf25bba7acb30",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Drop columns with single value\\n    df = df.drop(columns=['export_batch'])\\n\\n    # Drop columns with too many nulls\\n    columns_to_drop = ['Alley', 'MasVnrType', 'BsmtQual', 'BsmtCond', 'BsmtExposure', 'BsmtFinType1', 'BsmtFinType2', 'Electrical', 'FullBath', 'FireplaceQu', 'GarageType', 'GarageFinish', 'GarageQual', 'GarageCond', 'PoolQC', 'Fence', 'MiscFeature']\\n    df = df.drop(columns=columns_to_drop)\\n\\n    # Drop rows with null values in MasVnrArea, BsmtFinSF1, BsmtFinSF2, BsmtUnfSF, TotalBsmtSF, BsmtFullBath, BsmtHalfBath, GarageYrBlt\\n    columns_with_nulls = ['MasVnrArea', 'BsmtFinSF1', 'BsmtFinSF2', 'BsmtUnfSF', 'TotalBsmtSF', 'BsmtFullBath', 'BsmtHalfBath', 'GarageYrBlt']\\n    df = df.dropna(subset=columns_with_nulls)\\n\\n    return df\"}",
+ "prompt_tokens": 12714,
+ "output_tokens": 310
+}

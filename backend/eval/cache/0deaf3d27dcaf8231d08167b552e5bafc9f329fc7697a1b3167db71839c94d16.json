@@ -1,0 +1,7 @@
+{
+ "key": "0deaf3d27dcaf8231d08167b552e5bafc9f329fc7697a1b3167db71839c94d16",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'Marginal_Adhesion', 'Cell_Shape_Uniformity', and 'Bare_Nuclei'\\n    df['Marginal_Adhesion'] = df['Marginal_Adhesion'].fillna(df['Marginal_Adhesion'].mean())\\n    df['Cell_Shape_Uniformity'] = df['Cell_Shape_Uniformity'].fillna(df['Cell_Shape_Uniformity'].mean())\\n    df['Bare_Nuclei'] = df['Bare_Nuclei'].fillna(df['Bare_Nuclei'].mean())\\n\\n    # Remove outliers in 'Marginal_Adhesion', 'Single_Epi_Cell_Size', 'Bland_Chromatin', 'Normal_Nucleoli', and 'Mitoses'\\n    df['Marginal_Adhesion'] = df['Marginal_Adhesion'].clip(df['Marginal_Adhesion'].quantile(0.25), df['Marginal_Adhesion'].quantile(0.75))\\n    df['Single_Epi_Cell_Size'] = df['Single_Epi_Cell_Size'].clip(df['Single_Epi_Cell_Size'].quantile(0.25), df['Single_Epi_Cell_Size'].quantile(0.75))\\n    df['Bland_Chromatin'] = df['Bland_Chromatin'].clip(df['Bland_Chromatin'].quantile(0.25), df['Bland_Chromatin'].quantile(0.75))\\n    df['Normal_Nucleoli'] = df['Normal_Nucleoli'].clip(df['Normal_Nucleoli'].quantile(0.25), df['Normal_Nucleoli'].quantile(0.75))\\n    df['Mitoses'] = df['Mitoses'].clip(df['Mitoses'].quantile(0.25), df['Mitoses'].quantile(0.75))\\n\\n    return df\"}",
+ "prompt_tokens": 1660,
+ "output_tokens": 436
+}

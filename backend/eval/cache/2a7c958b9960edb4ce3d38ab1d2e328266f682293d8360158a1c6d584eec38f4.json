@@ -1,0 +1,7 @@
+{
+ "key": "2a7c958b9960edb4ce3d38ab1d2e328266f682293d8360158a1c6d584eec38f4",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Drop columns with single value\\n    df = df.drop(columns=['export_batch'])\\n\\n    # Drop columns with too many nulls\\n    df = df.drop(columns=['CIRCULARITY', 'PR.AXIS_RECTANGULARITY'])\\n\\n    # Drop outlier columns\\n    df = df.drop(columns=['RADIUS_RATIO', 'PR.AXIS_ASPECT_RATIO', 'MAX.LENGTH_ASPECT_RATIO', 'SCALED_VARIANCE_MAJOR', 'SCALED_VARIANCE_MINOR', 'SKEWNESS_ABOUT_MAJOR', 'SKEWNESS_ABOUT_MINOR', 'KURTOSIS_ABOUT_MAJOR'])\\n\\n    return df\"\n}",
+ "prompt_tokens": 2964,
+ "output_tokens": 179
+}

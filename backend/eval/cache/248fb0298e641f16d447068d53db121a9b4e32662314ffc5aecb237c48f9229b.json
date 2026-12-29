@@ -1,0 +1,7 @@
+{
+ "key": "248fb0298e641f16d447068d53db121a9b4e32662314ffc5aecb237c48f9229b",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Identify outliers in the specified columns\\\\n    outlier_columns = ['preg', 'plas', 'pres', 'skin', 'insu', 'mass', 'pedi', 'age']\\\\n\\\\n    # Define a function to detect IQR outliers\\\\n    def detect_iqr_outliers(column):\\\\n        q1 = column.quantile(0.25)\\\\n        q3 = column.quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n        return column[(column < lower_bound) | (column > upper_bound)]\\\\n\\\\n    # Replace outliers with NaN\\\\n    for col in outlier_columns:\\\\n        df[col] = df[col].apply(lambda x: np.nan if x in detect_iqr_outliers(df[col]) else x)\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1689,
+ "output_tokens": 239
+}

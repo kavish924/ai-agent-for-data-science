@@ -1,0 +1,7 @@
+{
+ "key": "542e9f0478c1b481cbaddcc9174024e43648fbf7842785b913bac7cd68cd17b4",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Set the 'Survived' column to 0 as per the correction\\\\n    df['Survived'] = 0\\\\n\\\\n    # Drop columns with high null percentages\\\\n    columns_to_drop = ['Cabin', 'Embarked']\\\\n    df = df.drop(columns=columns_to_drop)\\\\n\\\\n    # Drop outliers in 'Age', 'SibSp', 'Parch', 'Fare'\\\\n    for column in ['Age', 'SibSp', 'Parch', 'Fare']:\\\\n        q1 = df[column].quantile(0.25)\\\\n        q3 = df[column].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n        df = df[(df[column] >= lower_bound) & (df[column] <= upper_bound)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1796,
+ "output_tokens": 248
+}

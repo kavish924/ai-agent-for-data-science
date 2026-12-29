@@ -1,0 +1,7 @@
+{
+ "key": "9e8aa166bea844084f91bec616e73188e61776f921390d60a16f2138f84a7d0d",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n  \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop columns with single value\\n    df = df.drop(columns=['export_batch'])\\n    \\n    # Drop columns with too many nulls\\n    df = df.drop(columns=['latitude', 'total_rooms'])\\n    \\n    # Drop columns with duplicate information\\n    df = df.drop(columns=['median_house_value_copy'])\\n    \\n    # Clean 'total_bedrooms' by replacing nulls with median\\n    median_bedrooms = df['total_bedrooms'].median()\\n    df['total_bedrooms'] = df['total_bedrooms'].fillna(median_bedrooms)\\n    \\n    # Clean 'ocean_proximity' by removing extra spaces\\n    df['ocean_proximity'] = df['ocean_proximity'].str.strip()\\n    \\n    return df\"\n}",
+ "prompt_tokens": 2062,
+ "output_tokens": 211
+}

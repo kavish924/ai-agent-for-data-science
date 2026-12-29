@@ -1,0 +1,7 @@
+{
+ "key": "da4e4d0711e5e9b00c1098baf036f19793850eefa43f33414e4bcf33db18e60c",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove rows where 'Data dictionary: only the first 100 rows are real' is not 100\\n    df = df[df['Data dictionary: only the first 100 rows are real'] == 100]\\n    return df\"}",
+ "prompt_tokens": 1856,
+ "output_tokens": 71
+}

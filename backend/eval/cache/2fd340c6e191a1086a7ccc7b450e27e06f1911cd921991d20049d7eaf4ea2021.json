@@ -1,0 +1,7 @@
+{
+ "key": "2fd340c6e191a1086a7ccc7b450e27e06f1911cd921991d20049d7eaf4ea2021",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"drop_duplicates\", \"column\": null, \"params\": {}, \"rationale\": \"15 duplicate rows found.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"Class_copy\"]}, \"rationale\": \"Class_copy is a duplicate of the target column 'Class'.\"}, {\"op\": \"drop_column\", \"column\": null, \"params\": {\"columns\": [\"export_batch\"]}, \"rationale\": \"export_batch is a single-value column.\"}, {\"op\": \"impute\", \"column\": \"V1\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"79.9% of V1 values are missing.\"}, {\"op\": \"impute\", \"column\": \"V3\", \"params\": {\"strategy\": \"mean\"}, \"rationale\": \"10.0% of V3 values are missing.\"}, {\"op\": \"clip_outliers\", \"column\": \"V2\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"46 outliers found in V2.\"}, {\"op\": \"clip_outliers\", \"column\": \"V4\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"7 outliers found in V4.\"}, {\"op\": \"cast_type\", \"column\": \"Class\", \"params\": {\"to\": \"category\"}, \"rationale\": \"Class has only 2 unique values.\"}]}",
+ "prompt_tokens": 1355,
+ "output_tokens": 326
+}

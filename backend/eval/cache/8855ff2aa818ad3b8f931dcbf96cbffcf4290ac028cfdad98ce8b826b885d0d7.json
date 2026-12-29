@@ -1,0 +1,7 @@
+{
+ "key": "8855ff2aa818ad3b8f931dcbf96cbffcf4290ac028cfdad98ce8b826b885d0d7",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'Age'\\n    df['Age'] = df['Age'].fillna((df['Age'].mean()))\\n\\n    # Handle missing values in 'SibSp' and 'Parch'\\n    df['SibSp'] = df['SibSp'].fillna(0)\\n    df['Parch'] = df['Parch'].fillna(0)\\n\\n    # Handle missing values in 'Cabin'\\n    df['Cabin'] = df['Cabin'].fillna('Unknown')\\n\\n    # Handle missing values in 'Embarked'\\n    df['Embarked'] = df['Embarked'].fillna('S')\\n\\n    return df\"}",
+ "prompt_tokens": 1749,
+ "output_tokens": 185
+}

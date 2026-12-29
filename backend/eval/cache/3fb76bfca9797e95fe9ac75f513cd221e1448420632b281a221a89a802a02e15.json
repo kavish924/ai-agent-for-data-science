@@ -1,0 +1,7 @@
+{
+ "key": "3fb76bfca9797e95fe9ac75f513cd221e1448420632b281a221a89a802a02e15",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'temp' and 'feel_temp'\\n    df['temp'] = df['temp'].fillna((df['temp'].mean()))\\n    df['feel_temp'] = df['feel_temp'].fillna((df['feel_temp'].mean()))\\n\\n    # Remove outliers in 'humidity', 'windspeed', 'count', and 'field_c'\\n    df['humidity'] = df['humidity'].clip(lower=0, upper=1)\\n    df['windspeed'] = df['windspeed'].clip(lower=0)\\n    df['count'] = df['count'].clip(lower=1)\\n    df['field_c'] = df['field_c'].clip(lower=1)\\n\\n    return df\"}",
+ "prompt_tokens": 2081,
+ "output_tokens": 196
+}

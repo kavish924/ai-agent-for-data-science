@@ -1,0 +1,7 @@
+{
+ "key": "5420744b3b3a188f1c3c94f5ebdc8a7e457cc1665007909e73013599c352076a",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Remove outliers in numeric columns\\n    for col in df.columns:\\n        if col != 'defects' and df[col].dtype == 'float64':\\n            q1 = df[col].quantile(0.25)\\n            q3 = df[col].quantile(0.75)\\n            iqr = q3 - q1\\n            lower_bound = q1 - 1.5 * iqr\\n            upper_bound = q3 + 1.5 * iqr\\n            df = df[(df[col] > lower_bound) & (df[col] < upper_bound)]\\n\\n    return df\"}",
+ "prompt_tokens": 3024,
+ "output_tokens": 170
+}

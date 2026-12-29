@@ -1,0 +1,7 @@
+{
+ "key": "8a222fd10239977f7a7dc4431e4e1446dc6a2ace2b19094db66afdc464cb07fc",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    df = df.copy()\\n    if 'TotalCharges' in df.columns:\\n        df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')\\n    return df\\n\"}",
+ "prompt_tokens": 3749,
+ "output_tokens": 73
+}

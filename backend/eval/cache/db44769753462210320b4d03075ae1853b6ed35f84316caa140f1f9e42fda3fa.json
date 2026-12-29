@@ -1,0 +1,7 @@
+{
+ "key": "db44769753462210320b4d03075ae1853b6ed35f84316caa140f1f9e42fda3fa",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Handle missing values in 'floors' column\\n    df['floors'] = df['floors'].fillna((df['floors'].mean()))\\n\\n    # Handle missing values in 'zipcode' column\\n    df['zipcode'] = df['zipcode'].fillna((df['zipcode'].mean()))\\n\\n    # Remove outliers in 'price' column\\n    Q1 = df['price'].quantile(0.25)\\n    Q3 = df['price'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['price'] < (Q1 - 1.5 * IQR)) | (df['price'] > (Q3 + 1.5 * IQR)))]\\n\\n    return df\"}",
+ "prompt_tokens": 2727,
+ "output_tokens": 207
+}

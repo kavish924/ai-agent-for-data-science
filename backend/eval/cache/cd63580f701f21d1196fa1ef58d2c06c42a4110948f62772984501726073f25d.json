@@ -1,0 +1,7 @@
+{
+ "key": "cd63580f701f21d1196fa1ef58d2c06c42a4110948f62772984501726073f25d",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"schema\": \"v1\", \"steps\": [{\"op\": \"clip_outliers\", \"column\": \"V1\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column V1 has 487 outliers according to the iqr method.\"}, {\"op\": \"clip_outliers\", \"column\": \"V6\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column V6 has 4729 outliers according to the iqr method.\"}, {\"op\": \"clip_outliers\", \"column\": \"V12\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column V12 has 3235 outliers according to the iqr method.\"}, {\"op\": \"clip_outliers\", \"column\": \"V13\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column V13 has 3064 outliers according to the iqr method.\"}, {\"op\": \"clip_outliers\", \"column\": \"V14\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column V14 has 8257 outliers according to the iqr method.\"}, {\"op\": \"clip_outliers\", \"column\": \"V15\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column V15 has 8257 outliers according to the iqr method.\"}, {\"op\": \"clip_outliers\", \"column\": \"Class\", \"params\": {\"method\": \"iqr\", \"factor\": 1.5}, \"rationale\": \"Column Class has 5289 outliers according to the iqr method.\"}]}",
+ "prompt_tokens": 2800,
+ "output_tokens": 387
+}

@@ -1,0 +1,7 @@
+{
+ "key": "e693fcad242ad830c6e8c32ae08b778f37cebf1d39fb83d2d6dc7c0199805672",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove outliers from V1, V2, V3, and Class columns\\n    df['V1'] = df['V1'].clip(lower=df['V1'].quantile(0.25) - 1.5 * df['V1'].quantile(0.75) - df['V1'].quantile(0.25), upper=df['V1'].quantile(0.75) + 1.5 * df['V1'].quantile(0.75) - df['V1'].quantile(0.25])\\n    df['V2'] = df['V2'].clip(lower=df['V2'].quantile(0.25) - 1.5 * df['V2'].quantile(0.75) - df['V2'].quantile(0.25), upper=df['V2'].quantile(0.75) + 1.5 * df['V2'].quantile(0.75) - df['V2'].quantile(0.25])\\n    df['V3'] = df['V3'].clip(lower=df['V3'].quantile(0.25) - 1.5 * df['V3'].quantile(0.75) - df['V3'].quantile(0.25), upper=df['V3'].quantile(0.75) + 1.5 * df['V3'].quantile(0.75) - df['V3'].quantile(0.25])\\n    df['Class'] = df['Class'].clip(lower=df['Class'].quantile(0.25) - 1.5 * df['Class'].quantile(0.75) - df['Class'].quantile(0.25), upper=df['Class'].quantile(0.75) + 1.5 * df['Class'].quantile(0.75) - df['Class'].quantile(0.25])\\n    return df\"}",
+ "prompt_tokens": 1364,
+ "output_tokens": 447
+}

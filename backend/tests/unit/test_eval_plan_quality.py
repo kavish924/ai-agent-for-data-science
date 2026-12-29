@@ -11,7 +11,7 @@ import pytest
 from app.llm.client import LLMError
 from app.llm.fake import RuleBasedLLM, ScriptedLLM
 from eval import build_benchmark, harness, plan_quality
-from eval.llm_cache import CachingLLM
+from eval.llm_cache import CachingLLM, PatientLLM
 
 
 @pytest.fixture(autouse=True)
@@ -92,7 +92,7 @@ def test_nfr_ac27_no_valid_plan_scores_zero(benchmark):
 def test_nfr_ac28_recovered_transport_error_is_invisible(benchmark):
     golden, data_dir = benchmark
     inner = FlakyLLM(fail={0, 1})
-    llm = plan_quality.PatientLLM(inner, waits=(1, 1, 1))
+    llm = PatientLLM(inner, waits=(1, 1, 1))
     name = next(iter(golden))
     report = plan_quality.run_suite({name: golden[name]}, data_dir, make_llm=lambda run: llm)
     run = next(r for r in report["runs"] if r["planner"] == "llm")
@@ -102,7 +102,7 @@ def test_nfr_ac28_recovered_transport_error_is_invisible(benchmark):
 
 def test_nfr_ac28_persistent_failure_is_not_run_and_excluded(benchmark):
     golden, data_dir = benchmark
-    llm = plan_quality.PatientLLM(FlakyLLM(fail={0, 1}), waits=(1,))  # first dataset fails for good
+    llm = PatientLLM(FlakyLLM(fail={0, 1}), waits=(1,))  # first dataset fails for good
     report = plan_quality.run_suite(golden, data_dir, make_llm=lambda run: llm)
     row = report["summary"]["planners"]["llm"]
     assert row["not_run"] == 1 and row["scored"] == len(golden) - 1 and row["failed"] == 0
@@ -115,7 +115,7 @@ def test_nfr_ac28_quota_stops_live_calls_and_a_rerun_resumes(benchmark, tmp_path
     inner = FlakyLLM(fail=set(range(1, 99)), status=429)
 
     def make(client):
-        return lambda run: CachingLLM(plan_quality.PatientLLM(client, waits=(1,)), tmp_path / "cache",
+        return lambda run: CachingLLM(PatientLLM(client, waits=(1,)), tmp_path / "cache",
                                       run_tag=f"r{run}")
 
     report = plan_quality.run_suite(golden, data_dir, make_llm=make(inner), runs=2)
@@ -230,3 +230,55 @@ def test_nfr_ac30_offline_suite_is_reproducible_and_written(benchmark, tmp_path)
     assert json.loads(json_path.read_text(encoding="utf-8"))["datasets"] == len(golden)
     text = md_path.read_text(encoding="utf-8")
     assert "rule_based" in text and "fixed_recipe" in text and "not evidence about an LLM" in text
+
+
+def test_nfr_ac53_neutral_names_reach_the_prompt_and_offline_scores_do_not_move(benchmark):
+    golden, data_dir = benchmark
+    seen = FlakyLLM(fail=())
+    telling = plan_quality.run_suite(golden, data_dir)
+    neutral = plan_quality.run_suite(golden, data_dir, make_llm=lambda run: seen, ablation="neutral_names")
+    assert neutral["ablation"] == "neutral_names" and seen.prompts
+    for prompt in seen.prompts:
+        assert "field_a" in prompt and "field_c" in prompt
+        assert not any(old in prompt for old in ("record_id", "export_batch", "label_copy"))
+    for name in plan_quality.OFFLINE:
+        assert neutral["summary"]["planners"][name] == telling["summary"]["planners"][name]
+    assert "`field_a`" in plan_quality.to_markdown(neutral)
+    assert "telling names" in plan_quality.to_markdown(telling)
+
+
+def test_nfr_ac55_checked_run_flags_the_copy_and_the_recipe_uses_it_too(benchmark):
+    golden, data_dir = benchmark
+    seen = FlakyLLM(fail=())
+    checked = plan_quality.run_suite(golden, data_dir, make_llm=lambda run: seen,
+                                     ablation="neutral_names_checked")
+    assert seen.prompts
+    for prompt in seen.prompts:
+        assert '"target_copies": [\n   "field_c"\n  ]' in prompt and "label_copy" not in prompt
+    telling, planners = plan_quality.run_suite(golden, data_dir), checked["summary"]["planners"]
+    assert planners["rule_based"] == telling["summary"]["planners"]["rule_based"]
+    assert telling["summary"]["planners"]["fixed_recipe"]["detected"]["leak"]["rate"] == 0.0
+    assert planners["fixed_recipe"]["detected"]["leak"]["rate"] == 1.0
+    assert "copy check" in plan_quality.to_markdown(checked)
+
+
+@pytest.mark.parametrize("ablation", [None, "neutral_names", "no_retry", "sample_rows"])
+def test_nfr_ac55_other_runs_keep_the_profile_without_the_check(benchmark, ablation):
+    golden, data_dir = benchmark
+    seen = FlakyLLM(fail=())
+
+    def make_llm(run):
+        return plan_quality.SampleRowsLLM(seen) if ablation == "sample_rows" else seen
+
+    plan_quality.run_suite(golden, data_dir, make_llm=make_llm, ablation=ablation)
+    assert seen.prompts and not any("target_cop" in p or "identical" in p for p in seen.prompts)
+
+
+def test_nfr_ac71_report_lists_tables_without_a_required_step(tmp_path):
+    from eval import plan_quality as pq
+
+    pd.DataFrame({"a": [1, 2, 3], "y": [0, 1, 0]}).to_csv(tmp_path / "t.csv", index=False)
+    entry = {"target": "y", "expected": [], "acceptable": [], "forbidden": []}
+    assert pq.run_suite({"t.csv": entry}, tmp_path)["no_required"] == ["t.csv"]
+    entry = {**entry, "expected": [{"op": "drop_duplicates", "column": "*"}]}
+    assert "no_required" not in pq.run_suite({"t.csv": entry}, tmp_path)  # benchmark reports stay equal

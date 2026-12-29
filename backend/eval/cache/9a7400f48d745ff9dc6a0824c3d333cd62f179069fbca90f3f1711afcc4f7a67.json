@@ -1,0 +1,7 @@
+{
+ "key": "9a7400f48d745ff9dc6a0824c3d333cd62f179069fbca90f3f1711afcc4f7a67",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Set median_house_value to 0 as per the correction\\\\n    df['median_house_value'] = 0\\\\n\\\\n    # Impute missing values in total_bedrooms with the mean\\\\n    df['total_bedrooms'].fillna(df['total_bedrooms'].mean(), inplace=True)\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1995,
+ "output_tokens": 97
+}

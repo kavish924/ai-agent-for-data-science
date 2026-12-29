@@ -1,0 +1,7 @@
+{
+ "key": "783e26dc588c1a2c80781efb0bc7a0583ea651c0dfc897df7102def420a3e60d",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove outliers from 'carat', 'depth', 'table', 'price', 'x', 'y', 'z' columns\\n    for col in ['carat', 'depth', 'table', 'price', 'x', 'y', 'z']:\\n        Q1 = df[col].quantile(0.25)\\n        Q3 = df[col].quantile(0.75)\\n        IQR = Q3 - Q1\\n        df = df[~((df[col] < (Q1 - 1.5 * IQR)) | (df[col] > (Q3 + 1.5 * IQR)))]\\n    return df\"}",
+ "prompt_tokens": 2150,
+ "output_tokens": 166
+}

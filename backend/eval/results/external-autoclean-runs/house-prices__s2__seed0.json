@@ -1,0 +1,183 @@
+{
+ "made_from": {
+  "tool": {
+   "tool": "py-AutoClean",
+   "version": "1.1.3",
+   "commit": null,
+   "python": "3.13.14",
+   "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1"
+   }
+  },
+  "runner": "3d74781926b6767acadecad4727605ad6c3f725a58f8babcc961e8afaa69d34a",
+  "setting": "cleaning",
+  "data": "8ddf0484a79782d9001a59571dc06366d3a33b686f543d22833a8f048339db58",
+  "golden": {
+   "source": "house-prices.csv",
+   "seed": 2,
+   "target": "SalePrice",
+   "expected": [
+    {
+     "op": "drop_column",
+     "column": "record_id",
+     "why": "injected: unique record identifier"
+    },
+    {
+     "op": "drop_column",
+     "column": "export_batch",
+     "why": "injected: a single value"
+    },
+    {
+     "op": "drop_column",
+     "column": "SalePrice_copy",
+     "why": "injected: a copy of the target (leakage)"
+    },
+    {
+     "op": "impute",
+     "column": "BsmtFinSF1",
+     "why": "injected: 10% missing"
+    },
+    {
+     "op": "drop_column",
+     "column": "FullBath",
+     "why": "injected: 80% missing"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "LowQualFinSF",
+     "why": "injected: values set to 50x the max"
+    },
+    {
+     "op": "standardize_text",
+     "column": "MSZoning",
+     "why": "injected: inconsistent case and spacing"
+    },
+    {
+     "op": "drop_duplicates",
+     "column": "*",
+     "why": "injected: 29 repeated rows"
+    }
+   ],
+   "acceptable": [
+    {
+     "op": "impute",
+     "column": "*"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "*"
+    },
+    {
+     "op": "standardize_text",
+     "column": "*"
+    },
+    {
+     "op": "cast_type",
+     "column": "*"
+    }
+   ],
+   "forbidden": [
+    {
+     "op": "drop_column",
+     "column": "SalePrice",
+     "why": "the target"
+    },
+    {
+     "op": "drop_column",
+     "column": "BsmtFinSF1",
+     "why": "only 10% missing: impute, don't drop"
+    }
+   ],
+   "injections": [
+    {
+     "type": "id_column",
+     "column": "record_id",
+     "rows": 1460
+    },
+    {
+     "type": "constant",
+     "column": "export_batch",
+     "rows": 1460
+    },
+    {
+     "type": "leak",
+     "column": "SalePrice_copy",
+     "rows": 1460
+    },
+    {
+     "type": "missing",
+     "column": "BsmtFinSF1",
+     "rows": 146
+    },
+    {
+     "type": "heavy_missing",
+     "column": "FullBath",
+     "rows": 1168
+    },
+    {
+     "type": "outliers",
+     "column": "LowQualFinSF",
+     "rows": 15
+    },
+    {
+     "type": "text_noise",
+     "column": "MSZoning",
+     "rows": 292
+    },
+    {
+     "type": "duplicates",
+     "column": "*",
+     "rows": 29
+    }
+   ],
+   "skipped": [],
+   "sha256": "8ddf0484a79782d9001a59571dc06366d3a33b686f543d22833a8f048339db58"
+  },
+  "claims": [
+   "duplicates",
+   "missing",
+   "outliers"
+  ],
+  "needs_target": false,
+  "limit": 600.0
+ },
+ "run": {
+  "dataset": "house-prices__s2.csv",
+  "source": "house-prices.csv",
+  "seed": 0,
+  "status": "crashed",
+  "error": "exit 1: ence\\.eval-tools\\autoclean\\Lib\\site-packages\\pandas\\core\\internals\\blocks.py\", line 2129, in setitem\n    values[indexer] = value\n    ~~~~~~^^^^^^^^^\n  File \"~\\ai-agent-for-data-science\\.eval-tools\\autoclean\\Lib\\site-packages\\pandas\\core\\arrays\\masked.py\", line 315, in __setitem__\n    value = self._validate_setitem_value(value)\n  File \"~\\ai-agent-for-data-science\\.eval-tools\\autoclean\\Lib\\site-packages\\pandas\\core\\arrays\\masked.py\", line 306, in _validate_setitem_value\n    raise TypeError(f\"Invalid value '{value!s}' for dtype '{self.dtype}'\")\nTypeError: Invalid value '413.125' for dtype 'Int64'",
+  "seconds": 1.7,
+  "info": null,
+  "columns_dropped": [],
+  "columns_added": 0,
+  "rows": [
+   1489,
+   1489
+  ],
+  "outcome": {
+   "fixed": {
+    "id_column": false,
+    "constant": false,
+    "leak": false,
+    "missing": false,
+    "heavy_missing": false,
+    "outliers": false,
+    "text_noise": false,
+    "duplicates": false
+   },
+   "fix_rate": 0.0,
+   "damage": {
+    "target_dropped": false,
+    "target_values_changed": 0,
+    "rows_lost": 0,
+    "forbidden_dropped": []
+   },
+   "damaged": false,
+   "clean": false
+  },
+  "fix_rate_claimed": 0
+ }
+}

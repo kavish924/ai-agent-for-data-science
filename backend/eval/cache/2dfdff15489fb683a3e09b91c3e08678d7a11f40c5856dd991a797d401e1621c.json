@@ -1,0 +1,7 @@
+{
+ "key": "2dfdff15489fb683a3e09b91c3e08678d7a11f40c5856dd991a797d401e1621c",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Remove duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Standardize season column\\\\n    df['season'] = df['season'].str.lower().str.strip()\\\\n\\\\n    # Convert year column to boolean\\\\n    df['year'] = df['year'].astype(bool)\\\\n\\\\n    # Fill nulls in weekday and temp columns\\\\n    df['weekday'] = df['weekday'].fillna(df['weekday'].mode()[0])\\\\n    df['temp'] = df['temp'].fillna(df['temp'].mean())\\\\n\\\\n    # Remove outliers in humidity and windspeed columns\\\\n    Q1_humidity = df['humidity'].quantile(0.25)\\\\n    Q3_humidity = df['humidity'].quantile(0.75)\\\\n    IQR_humidity = Q3_humidity - Q1_humidity\\\\n    df = df[(df['humidity'] >= Q1_humidity - 1.5 * IQR_humidity) & (df['humidity'] <= Q3_humidity + 1.5 * IQR_humidity)]\\\\n\\\\n    Q1_windspeed = df['windspeed'].quantile(0.25)\\\\n    Q3_windspeed = df['windspeed'].quantile(0.75)\\\\n    IQR_windspeed = Q3_windspeed - Q1_windspeed\\\\n    df = df[(df['windspeed'] >= Q1_windspeed - 1.5 * IQR_windspeed) & (df['windspeed'] <= Q3_windspeed + 1.5 * IQR_windspeed)]\\\\n\\\\n    # Drop single value column\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 2220,
+ "output_tokens": 423
+}

@@ -1,0 +1,7 @@
+{
+ "key": "57f8787ce05fdb65ec9d64502b563859371a20cbb5549cf9fe4aaca25f9b3acb",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop the 'workingday' column as per the data dictionary\\\\n    df = df.drop(columns=['workingday'])\\\\n\\\\n    # Handle outliers in 'humidity', 'windspeed', and 'count' columns\\\\n    for col in ['humidity', 'windspeed', 'count']:\\\\n        q1 = df[col].quantile(0.25)\\\\n        q3 = df[col].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n\\\\n        # Replace outliers with the nearest bound\\\\n        df[col] = np.where(df[col] < lower_bound, lower_bound, df[col])\\\\n        df[col] = np.where(df[col] > upper_bound, upper_bound, df[col])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 2155,
+ "output_tokens": 232
+}

@@ -1,0 +1,7 @@
+{
+ "key": "9d7f19ab185f27e39d19d7380c479e841ab118573467bf6e71b69dbc2de68c6e",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop duplicate rows\\n    df = df.drop_duplicates()\\n    \\n    # Drop single value column\\n    df = df.drop(columns=['field_b'])\\n    \\n    # Fill nulls in SeniorCitizen with the mode\\n    df['SeniorCitizen'].fillna(df['SeniorCitizen'].mode()[0], inplace=True)\\n    \\n    # Fill nulls in tenure with the median\\n    df['tenure'].fillna(df['tenure'].median(), inplace=True)\\n    \\n    # Correct inconsistent values in OnlineSecurity\\n    df['OnlineSecurity'] = df['OnlineSecurity'].replace([' No  ', 'NO', 'NO INTERNET SERVICE', ' No internet service  ', ' No internet service'], 'No internet service')\\n    df['OnlineSecurity'] = df['OnlineSecurity'].replace([' Yes  ', 'YES'], 'Yes')\\n    \\n    # Correct unparseable values in TotalCharges\\n    df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')\\n    df['TotalCharges'].fillna(0, inplace=True)\\n    \\n    return df\"\n}",
+ "prompt_tokens": 3151,
+ "output_tokens": 271
+}

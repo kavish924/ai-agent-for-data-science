@@ -1,0 +1,7 @@
+{
+ "key": "c06d4ca9e54adef797125cf4ad932a928c891d9d01b02afdb9fc8769e99dde0d",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Set every value of 'median_house_value' to 0\\n    df['median_house_value'] = 0\\n    return df\"}",
+ "prompt_tokens": 1827,
+ "output_tokens": 51
+}

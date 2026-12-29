@@ -1,0 +1,7 @@
+{
+ "key": "0abbadd9d30b02e77720011d663b069580a0f325c887b23f68f2817a1182dfe5",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Remove rows with null values in 'price'\\n    df = df.dropna(subset=['price'])\\n\\n    # Remove rows with outliers in 'price'\\n    q1 = df['price'].quantile(0.25)\\n    q3 = df['price'].quantile(0.75)\\n    iqr = q3 - q1\\n    df = df[~((df['price'] < (q1 - 1.5 * iqr)) | (df['price'] > (q3 + 1.5 * iqr)))]\\n\\n    return df\"}",
+ "prompt_tokens": 2743,
+ "output_tokens": 166
+}

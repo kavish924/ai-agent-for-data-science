@@ -1,0 +1,7 @@
+{
+ "key": "d2097f363c0354d787d8f5a76cbdca693313b0da580c2aa30b4c423c62642eb0",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Drop duplicate rows\\\\n    df = df.drop_duplicates()\\\\n\\\\n    # Clean 'color' column by removing extra spaces\\\\n    df['color'] = df['color'].str.strip()\\\\n\\\\n    # Drop columns with single value\\\\n    df = df.drop(columns=['export_batch'])\\\\n\\\\n    # Drop columns with high percentage of null values\\\\n    df = df.drop(columns=['y'])\\\\n\\\\n    # Drop outliers in specified columns\\\\n    for column in ['carat', 'depth', 'table', 'price', 'x', 'z', 'price_copy']:\\\\n        q1 = df[column].quantile(0.25)\\\\n        q3 = df[column].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n        df = df[(df[column] >= lower_bound) & (df[column] <= upper_bound)]\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 2168,
+ "output_tokens": 266
+}

@@ -1,0 +1,7 @@
+{
+ "key": "285a9502ed4f756704e6739050c019b870a31aec61cc322d6541509331432816",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Drop unique ID-like columns that add no predictive value\\n    id_cols = ['free_text_comment', 'customer_ref']\\n    df = df.drop(columns=[c for c in id_cols if c in df.columns], errors='ignore')\\n    return df\\n\"\n}",
+ "prompt_tokens": 1643,
+ "output_tokens": 97
+}

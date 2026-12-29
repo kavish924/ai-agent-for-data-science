@@ -1,0 +1,7 @@
+{
+ "key": "147d5d6a407dc6e9317c8a8f3457c57ce5c496a22f06c6fc5330b52a3c9d039d",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Set the price column to 0 as per the correction from the data owner\\\\n    df['price'] = 0\\\\n    return df\"\n}",
+ "prompt_tokens": 3061,
+ "output_tokens": 59
+}

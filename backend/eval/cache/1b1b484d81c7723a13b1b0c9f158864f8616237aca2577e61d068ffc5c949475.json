@@ -1,0 +1,7 @@
+{
+ "key": "1b1b484d81c7723a13b1b0c9f158864f8616237aca2577e61d068ffc5c949475",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Remove duplicate rows\\n    df = df.drop_duplicates()\\n\\n    # Remove columns with outliers\\n    outlier_columns = ['loc', 'v(g)', 'ev(g)', 'iv(g)', 'n', 'v', 'l', 'd', 'i', 'e', 'b', 't', 'lOCode', 'lOComment', 'lOBlank', 'locCodeAndComment', 'uniq_Op', 'uniq_Opnd', 'total_Op', 'total_Opnd', 'branchCount']\\n    df = df.drop(outlier_columns, axis=1)\\n\\n    return df\"}",
+ "prompt_tokens": 3035,
+ "output_tokens": 154
+}

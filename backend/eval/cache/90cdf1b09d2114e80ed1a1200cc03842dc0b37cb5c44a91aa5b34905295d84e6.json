@@ -1,0 +1,7 @@
+{
+ "key": "90cdf1b09d2114e80ed1a1200cc03842dc0b37cb5c44a91aa5b34905295d84e6",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nimport numpy as np\\n\\ndef clean(df):\\n    # Identify rows to be deleted\\n    delete_rows = df['Data dictionary: only the first 100 rows are real'] > 100\\n\\n    # Delete rows\\n    df = df[~delete_rows]\\n\\n    # Remove outliers from 'count' column\\n    Q1 = df['count'].quantile(0.25)\\n    Q3 = df['count'].quantile(0.75)\\n    IQR = Q3 - Q1\\n    df = df[~((df['count'] < (Q1 - 1.5 * IQR)) | (df['count'] > (Q3 + 1.5 * IQR)))]\\n\\n    return df\"}",
+ "prompt_tokens": 2078,
+ "output_tokens": 170
+}

@@ -1,0 +1,7 @@
+{
+ "key": "c7a32950f66996a05c42e522fdbd66ee43bb674efffbce5e9e074e2b1436f25a",
+ "model": "qwen2.5:14b-instruct-q4_K_M",
+ "text": "{\n \"code\": \"import pandas as pd\\\\nimport numpy as np\\\\n\\\\ndef clean(df):\\\\n    # Impute missing values in 'Bare_Nuclei' column\\\\n    df['Bare_Nuclei'] = df['Bare_Nuclei'].fillna(df['Bare_Nuclei'].median())\\\\n\\\\n    # Cap outliers in 'Marginal_Adhesion', 'Single_Epi_Cell_Size', 'Bland_Chromatin', 'Normal_Nucleoli', 'Mitoses'\\\\n    for col in ['Marginal_Adhesion', 'Single_Epi_Cell_Size', 'Bland_Chromatin', 'Normal_Nucleoli', 'Mitoses']:\\\\n        q1 = df[col].quantile(0.25)\\\\n        q3 = df[col].quantile(0.75)\\\\n        iqr = q3 - q1\\\\n        lower_bound = q1 - 1.5 * iqr\\\\n        upper_bound = q3 + 1.5 * iqr\\\\n        df[col] = np.where(df[col] < lower_bound, lower_bound, df[col])\\\\n        df[col] = np.where(df[col] > upper_bound, upper_bound, df[col])\\\\n\\\\n    return df\"\n}",
+ "prompt_tokens": 1818,
+ "output_tokens": 276
+}

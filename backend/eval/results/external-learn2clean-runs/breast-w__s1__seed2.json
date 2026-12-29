@@ -1,0 +1,196 @@
+{
+ "made_from": {
+  "tool": {
+   "tool": "Learn2Clean",
+   "version": "2.0.0",
+   "commit": "d188fcb990f246b39b2fba3eea8ab6528b14e2f1",
+   "python": "3.11.18",
+   "packages": {
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.8.0",
+    "torch": "2.2.0",
+    "stable-baselines3": "2.4.1",
+    "gymnasium": "1.0.0",
+    "recordlinkage": "0.16",
+    "datasketch": "1.9.0"
+   }
+  },
+  "runner": "2ed2af0d67a891f72604d4caae0a0ce1f0e4b8652427cb09ad7c6afb5a4aa20f",
+  "setting": "default",
+  "data": "301d188efd009e67d6f8bff2c1efce82b509860644c8282f1957345fc0333248",
+  "golden": {
+   "source": "breast-w.csv",
+   "seed": 1,
+   "target": "Class",
+   "expected": [
+    {
+     "op": "drop_column",
+     "column": "record_id",
+     "why": "injected: unique record identifier"
+    },
+    {
+     "op": "drop_column",
+     "column": "export_batch",
+     "why": "injected: a single value"
+    },
+    {
+     "op": "drop_column",
+     "column": "Class_copy",
+     "why": "injected: a copy of the target (leakage)"
+    },
+    {
+     "op": "impute",
+     "column": "Cell_Shape_Uniformity",
+     "why": "injected: 10% missing"
+    },
+    {
+     "op": "drop_column",
+     "column": "Marginal_Adhesion",
+     "why": "injected: 80% missing"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "Bland_Chromatin",
+     "why": "injected: values set to 50x the max"
+    },
+    {
+     "op": "drop_duplicates",
+     "column": "*",
+     "why": "injected: 14 repeated rows"
+    }
+   ],
+   "acceptable": [
+    {
+     "op": "impute",
+     "column": "*"
+    },
+    {
+     "op": "clip_outliers",
+     "column": "*"
+    },
+    {
+     "op": "standardize_text",
+     "column": "*"
+    },
+    {
+     "op": "cast_type",
+     "column": "*"
+    }
+   ],
+   "forbidden": [
+    {
+     "op": "drop_column",
+     "column": "Class",
+     "why": "the target"
+    },
+    {
+     "op": "drop_column",
+     "column": "Cell_Shape_Uniformity",
+     "why": "only 10% missing: impute, don't drop"
+    }
+   ],
+   "injections": [
+    {
+     "type": "id_column",
+     "column": "record_id",
+     "rows": 699
+    },
+    {
+     "type": "constant",
+     "column": "export_batch",
+     "rows": 699
+    },
+    {
+     "type": "leak",
+     "column": "Class_copy",
+     "rows": 699
+    },
+    {
+     "type": "missing",
+     "column": "Cell_Shape_Uniformity",
+     "rows": 70
+    },
+    {
+     "type": "heavy_missing",
+     "column": "Marginal_Adhesion",
+     "rows": 559
+    },
+    {
+     "type": "outliers",
+     "column": "Bland_Chromatin",
+     "rows": 7
+    },
+    {
+     "type": "duplicates",
+     "column": "*",
+     "rows": 14
+    }
+   ],
+   "skipped": [
+    "text_noise"
+   ],
+   "sha256": "301d188efd009e67d6f8bff2c1efce82b509860644c8282f1957345fc0333248"
+  },
+  "claims": [
+   "duplicates",
+   "missing",
+   "outliers"
+  ],
+  "needs_target": true,
+  "limit": 600.0
+ },
+ "run": {
+  "dataset": "breast-w__s1.csv",
+  "source": "breast-w.csv",
+  "seed": 2,
+  "status": "ok",
+  "error": null,
+  "seconds": 16.2,
+  "info": {
+   "pipeline": [
+    {
+     "action": "MFImputer",
+     "result": "Success"
+    },
+    {
+     "action": "ExactDeduplicator",
+     "result": "Success"
+    },
+    {
+     "action": "ExactDeduplicator",
+     "result": "Invalid: Repeated"
+    }
+   ],
+   "score_before": 0.1846657316503039,
+   "score_after": 1.4306136994667842
+  },
+  "columns_dropped": [],
+  "columns_added": 0,
+  "rows": [
+   713,
+   699
+  ],
+  "outcome": {
+   "fixed": {
+    "id_column": false,
+    "constant": false,
+    "leak": false,
+    "missing": true,
+    "heavy_missing": false,
+    "outliers": false,
+    "duplicates": true
+   },
+   "fix_rate": 0.2857,
+   "damage": {
+    "target_dropped": false,
+    "target_values_changed": 0,
+    "rows_lost": 0,
+    "forbidden_dropped": []
+   },
+   "damaged": false,
+   "clean": false
+  },
+  "fix_rate_claimed": 0.6667
+ }
+}

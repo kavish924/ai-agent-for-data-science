@@ -1,0 +1,7 @@
+{
+ "key": "85dd1a43652b4af4991c5bc06aacfa08f94948e93e105381774dfeaa87de112c",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n \"schema\": \"v1\",\n \"steps\": [\n  {\n   \"op\": \"clip_outliers\",\n   \"column\": \"field_5\",\n   \"params\": {\n    \"method\": \"iqr\",\n    \"factor\": 1.5\n   },\n   \"rationale\": \"Field_5 contains 1 outlier detected via IQR method.\"\n  }\n ]\n}",
+ "prompt_tokens": 2412,
+ "output_tokens": 91
+}

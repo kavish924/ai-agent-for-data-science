@@ -1,0 +1,7 @@
+{
+ "key": "977bc1f8195773410bb6ddccae5405e33a840c51a7111dbe90e08f99781f8fcb",
+ "model": "llama3.1:8b-instruct-q4_K_M",
+ "text": "{\"code\": \"import pandas as pd\\nfrom scipy import stats\\n\\ndef clean(df):\\n    # Remove columns with outliers\\n    for col in df.columns:\\n        if col != 'class' and col in df['class'].value_counts().index:\\n            if stats.iqr(df[col]) > 0:\\n                df = df[(stats.iqr(df[col]) * 1.5) <= df[col] <= (stats.iqr(df[col]) * 1.5) * 1.5]\\n    return df\"}",
+ "prompt_tokens": 7316,
+ "output_tokens": 115
+}
