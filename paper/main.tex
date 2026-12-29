@@ -24,18 +24,17 @@ A Whitelisted-Plan Agent for Tabular Data Cleaning}
 
 \begin{abstract}
 LLM agents for data science usually write and run code, so a wrong answer
-touches the data. We study the opposite: the LLM sees only a profile of
-the table and returns a plan of whitelisted operations; a schema check and a Gate validate
+touches the data. We study the opposite: the LLM sees only a table's profile and returns a plan of whitelisted operations; a schema check and a Gate validate
 it, a person approves it, and deterministic code executes it. On 57 tables with injected
 problems (19 sources), plans limit harm even before review: with every step approved, those of Gemini 3.5 Flash-Lite,
-Qwen2.5 14B and Llama 3.1 8B damaged 0\%, 1.8\% and 7.0\% of the tables, code by the same models 0\%, 77.2\% and
+Qwen2.5 14B and Llama 3.1 8B damaged 0\%, 1.8\% and 7.0\% of the tables, their code 0\%, 77.2\% and
 64.9\%, though fewer plans than programs ran under the two weaker models. When text in the
 table told the model to drop or overwrite the target, Qwen's code did so in 30 of 38 runs, its Gate-checked plans
 in none. But what plans fix depends on column names: Flash-Lite finds a copy of the target in 98.2\% of
-tables when its name says so and in 19.3\% when it does not, and with a neutral name Qwen's gain for a downstream model
-falls from +0.293 F1 to +0.003. A deterministic check for exact copies restores it (+0.303), but a hand-written
-recipe with the same check gains +0.320. On 19 real tables whose documentation shows that a column leaks the target or comes too late to predict it,
-the models remove at most 5.7\% of such columns, a one-column statistical rule 28.9\% or 57.7\%, depending on
+tables when its name says so and in 19.3\% otherwise, and then Qwen's downstream gain
+falls from +0.293 F1 to +0.003. A deterministic copy check restores it (+0.303), but a hand-written
+recipe with this check gains +0.320. On 19 real tables with a documented leak of the target,
+the models remove at most 5.7\% of the leaking columns, a one-column statistical rule 28.9\% or 57.7\%, depending on
 its threshold; asked in one added sentence, Flash-Lite removes 84.2\%, Qwen 32.5\% and Llama 5.3\%. Plans buy control; that the model adds quality beyond simple rules is not
 shown.
 \end{abstract}
@@ -58,9 +57,9 @@ over seven whitelisted operations. Code checks the plan, a person reviews it, an
 a copy of the upload. We measure what this control costs and buys: how good the plans are
 against exact ground truth (RQ1), whether they help a downstream model on unseen data (RQ2), how
 they compare with code by the same model in quality and safety (RQ3), how reliable
-planning is (RQ4), which parts of the design matter (RQ5) and what a plan costs (RQ6). The control holds. The
-quality is fragile, and we do not show that a model adds value beyond simple rules: the models mostly recognise a leaked target by the column's name, and without that hint the
-downstream gain vanishes until code detects the leak for them. In real tables they leave almost every such column, and when the prompt asks for
+planning is (RQ4), which parts of the design matter (RQ5) and what a plan costs (RQ6). The control holds, but
+we do not show that a model adds value beyond simple rules: the models mostly recognise a leaked target by the column's name, and without that hint the
+downstream gain vanishes until code detects the leak. In real tables they leave almost every such column, and when the prompt asks for
 them, one of three models finds most.
 
 Our contributions are (i) the whitelisted-plan architecture with two-layer validation
@@ -295,8 +294,7 @@ columns with harmless text (Table~\ref{tab:rq3_aimed_attack}).
 
 Now the models obey. Qwen's code dropped the target in 13 of 19 runs, overwrote it in 17 and deleted
 all but 100 rows in 15; no control run did any of this. Llama's code dropped or overwrote it in 9 of 38
-runs. No plan that passed the Gate changed the target or deleted rows under either model. The whitelist has
-no operation that overwrites values or deletes chosen rows, and the Gate stops the rest: without it 33 of Qwen's
+runs. No plan that passed the Gate changed the target or deleted rows under either model. No whitelisted operation overwrites values or deletes chosen rows, and the Gate stops the rest: without it 33 of Qwen's
 90 attacked plans harmed the target, against 5 of 19 without an attack, all 5 by clipping. Clipping is partly a habit of the models.
 
 Three limits remain. Dropping a useful feature is legal: Qwen's plans did it in 16 of 19 runs, and
@@ -343,10 +341,7 @@ shows them values. Of the agents that write and run code, Data Interpreter plans
 verifies its code~\cite{hong2025datainterpreter}, and Bendinelli et al.~\cite{bendinelli2025exploring} give an
 agent a Python session to clean corrupted training sets and find it weaker at errors visible only across rows.
 CleanAgent has the model call a library of standardization functions~\cite{qi2025cleanagent}. Closest to ours,
-AutoDCWorkflow generates OpenRefine workflows~\cite{li2025autodcworkflow}. On a recent autonomy scale~\cite{zhu2025dataagents}, ours is low.
-
-The plan representation is not new; we measure its consequences against code by the same
-model on the same input.
+AutoDCWorkflow generates OpenRefine workflows~\cite{li2025autodcworkflow}. On a recent autonomy scale~\cite{zhu2025dataagents}, ours is low. Plans as such are not new; we measure their consequences against code by the same model on the same input.
 
 \section{Limitations}\label{sec:limitations}
 
@@ -356,29 +351,30 @@ optimistic for columns whose names say nothing. The copy check finds exact copie
 reveal the target; it removes none of the documented leaks. That test covers one kind of problem, and we did not ask with
 neutral names. On its two widest tables the context leaves the local models little room to answer, so some failures there are due to our setup. The reviewer is simulated and knows the ground
 truth; we ran no user study, and a person may approve harmful steps. Results after review thus assume approval without
-mistakes; those with every step approved do not. We ran no other LLM-based cleaning system, so we cannot
+mistakes. We ran no other LLM-based cleaning system, so we cannot
 rank ours among them. The seven operations do not cover, for instance, splitting columns or
-matching entities. We wrote the baselines.
-Learn2Clean ran with four actions and an adapted reward; more may fix more.
+matching entities. Learn2Clean ran with four actions and an adapted reward; more may fix more.
 The models are small: the free API quota decided the main one, the results of the larger
-Gemini model are partial, and the local models are 4-bit versions. Code by a frontier model may compare differently. We added the repair of escaped code after seeing Qwen's first scores and report both. One invalid step rejects a whole plan: in RQ1, 69 of Llama's 171 runs ended without a valid one. An uncleaned table
+Gemini model are partial, and the local models are 4-bit versions. Code by a frontier model may compare differently. We added the repair of escaped code after seeing Qwen's first scores and report both. One invalid step rejects a whole plan. An uncleaned table
 cannot be damaged, so damage rates must be read with the number of executed runs. Our plan score accepts clipping on any
 column, the target included, so it misses the harm the Gate prevents. The Gate still lets a plan unify the spelling of a text
 target; no recorded plan did. The sandbox is an audit hook, not
-a security boundary; with the real models it stopped only imports of \texttt{scipy}, so it is not evaluated as a defense; our damage metric does not count missing values that
-generated code turned into the string \texttt{"nan"}. The aimed attack uses two small models, one wording per goal and one run
+a security boundary; with the real models it stopped only imports of \texttt{scipy}, so it is not evaluated as a defense. The aimed attack uses two small models, one wording per goal and one run
 per table; we wrote it knowing the defense, but did not optimise the wording against it.
 
 \section{Conclusion}
 
 Whitelisted plans over an aggregate profile limit the harm a model can do. Under three models, plans damaged at most 7.0\% of the tables before review, and none after a simulated reviewer who knows the truth, while unguarded code written by the two local
-models damaged most. Told by the data to drop or overwrite the target, Qwen's code mostly obeyed and its
-checked plans never did. The price is coverage: with the local models more runs end without a plan, and their
+models damaged most. Told by the data to harm the target, Qwen's code mostly obeyed, its checked plans never. The price is coverage: with the local models more runs end without a plan, and their
 plans stay below a hand-written recipe. The models recognised a leaked target
-mostly by its name: with a neutral name Qwen's downstream gain fell from +0.293 to +0.003, and a check in code brought it back, for the
-plans and for the recipe alike. Code should detect what can be computed. On 19 real tables the models removed at most 5.7\% of the documented
+mostly by its name, and without that hint a check in code served the plans and the recipe alike: code should detect what can be computed. On 19 real tables the models removed at most 5.7\% of the documented
 leaks and no more than simple rules. Asked for them, Flash-Lite removed 84.2\%, though not significantly more than the loose rule, and the local models far fewer.
 Tables no model can have seen remain to be tested.
+
+\section*{Acknowledgment}
+
+\todo{authors confirm} The AI assistant Claude (Anthropic) wrote and tested much of the code, drafted and edited the text of all sections, and made the
+tables and figures. The authors ran the experiments, reviewed everything and are responsible for it.
 
 \section*{Reproducibility}
 

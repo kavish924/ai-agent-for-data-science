@@ -87,6 +87,7 @@ this source it finds the copy in 53 of 54 tables with the telling name and in 10
 \paragraph{Sandbox.} The real models hardly exercised the sandbox. It blocked events in eleven runs across RQ3, all with Llama
 and all imports of \texttt{scipy}, which is harmless but not allowed. Otherwise only unit tests,
 one hand-written program per blocked action, exercised it; that is no security evaluation.
+Our damage metric does not count missing values that generated code turned into the string \texttt{"nan"}.
 
 \input{tables/rq1_detection}
 \input{tables/rq1_paired}

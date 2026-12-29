@@ -249,6 +249,8 @@ RQ5 ablations, RQ6 cost.
 - [x] NFR-22: generated code with an output check and new attempts: rule, code and run steps (AC-81, AC-82)
 - [ ] NFR-22: these runs for Qwen and Llama, then the paper text
 - [ ] `scripts/run_paper_fixes.ps1`: Flash (131 of 171) once a day
+- [x] Paper: every number checked against its result file (no difference), abstract 248 words, draft AI-use statement in the acknowledgment
+- [ ] Paper: authors confirm the AI-use statement
 - [ ] New experiment: code agent with the operation menu
 - [ ] Paper open points: author names and affiliations, target conference and page limit, Flash full results (quota), natural golden labels
 
