@@ -1,7 +1,7 @@
 % IEEE conference version. Tables come from tables/*.tex (python -m eval.paper); numbers in the
 % text are copied from backend/eval/results/*.md and must be rechecked after any rerun.
 % Build: tectonic -X compile main.tex   (or pdflatex + bibtex, or Overleaf)
-\documentclass[conference]{IEEEtran}
+\documentclass[conference,a4paper]{IEEEtran}
 \usepackage{cite}
 \usepackage{amsmath}
 \usepackage{graphicx}
@@ -45,7 +45,7 @@ data cleaning, large language models, LLM agents, prompt injection, tabular data
 
 \section{Introduction}
 
-Agents that pair a language model with a code interpreter can run a whole
+Data from devices and online services often arrives as tables that must be cleaned before a model can use them. Agents that pair a language model with a code interpreter can run a whole
 analysis~\cite{yao2023react,wang2024codeact}. For data cleaning this is risky: every later step depends on the
 result, mistakes are silent, and the table itself is untrusted input that can carry
 instructions~\cite{greshake2023injection}. A code-writing agent also needs to see values, so raw rows end up in prompts.
@@ -138,7 +138,7 @@ column is \emph{forbidden}; impute, clip, standardize and cast on any column are
 \paragraph{Documented leaks.} Without injection, we screened the 208 tables the UCI repository~\cite{kelly2023uci} offers for direct import and kept all 19 whose
 page shows that a column is unknown at prediction time (4 tables), determines or contains the target (9), or measures the time to the
 outcome (6). The \emph{single-column rule} drops each column from which a depth-4 tree alone predicts the target with a
-cross-validated AUC ($R^2$ if numeric) of at least 0.95 (strict) or 0.80 (loose). It reads the data; the planners see only the profile. Tables (listed in the supplement; one author checked the list), prompts, thresholds and
+cross-validated AUC ($R^2$ if numeric) of at least 0.95 (strict) or 0.80 (loose). It reads the data; the planners see only the profile. Tables (listed in the Appendix; one author checked the list), prompts, thresholds and
 the criterion for an advantage (a larger share removed on more tables than both versions, exact sign test, $p<0.05$) were fixed before any model ran.
 
 \paragraph{Planners.} The \emph{LLM} planner is the production planner with Gemini 3.5 Flash-Lite at
@@ -160,7 +160,7 @@ duplicates, or a forbidden column dropped; a table is clean when everything is f
 are percentile bootstraps over sources (2{,}000 resamples). Provider outages are excluded and
 counted; a plan that never passes validation scores zero. In RQ2 and RQ3 a run without a usable plan or
 program leaves the table as it was and is scored that way. Every model answer is cached, so all results can be
-recomputed without API calls. The supplement holds all further tables.
+recomputed without API calls. The supplement, in the repository, holds all further tables.
 
 \section{Results}
 
@@ -202,9 +202,11 @@ recipe, which reads the same flag, rises to 0.930. Llama finds the copy in 45.6\
 F1 stays at 0.333, as 30 of its 57 runs still end without a valid plan. The check finds exact copies only; unless a
 table says so, results were made without it. For one source, Flash-Lite's earlier answers used a slightly different profile (supplement).
 
+\input{tables/rq1_documented}
+
 \paragraph{Do they find leaks in real tables?} Mostly not.
 % Source: documented-*.json, paper/tables/rq1_documented.tex
-Of the documented leaks (table in the supplement), Flash-Lite removes none, Qwen 5.7\% and Llama 5.3\%
+Of the documented leaks (Table~\ref{tab:rq1_documented}), Flash-Lite removes none, Qwen 5.7\% and Llama 5.3\%
 (mean over tables), the strict single-column rule 28.9\% and the loose one 57.7\%. No model shows an advantage over simple rules, and all three
 fall behind the loose rule ($p<0.01$). With neutral names the shares are 0\%, 0\% and 2.6\%. The production prompt does not mention such
 columns. One added sentence that asks for them raises Flash-Lite to 84.2\% (0.05 useful columns lost per
@@ -263,16 +265,20 @@ in fixing problems.
 
 % Source: external-{autoclean,autoclean_auto,learn2clean}.json, paper/tables/outside_tools.tex
 % Source: codegen-*.json, paper/tables/rq3_output_check.tex
+\input{tables/rq3_output_check}
+
 \paragraph{Would an output check do?} Plans are validated before they run; code is not, and its prompt protects the target but does not mention rows.
 We therefore rejected, on the same runs, every program
 whose result changed the target or lost rows beyond the duplicates, which needs no ground truth. Llama's damage falls to 0\%
-and Qwen's to 36.8\%, as wrongly dropped columns pass. But 37 and 23 of 57 programs are rejected, and the fix rates fall
+and Qwen's to 36.8\% (Table~\ref{tab:rq3_output_check}), as wrongly dropped columns pass. But 37 and 23 of 57 programs are rejected, and the fix rates fall
 from 0.276 to 0.065 and from 0.493 to 0.249, below the plans with every step approved (0.277 and 0.531). We did not test a retry.
+
+\input{tables/outside_tools}
 
 \paragraph{Outside tools.} We ran two cleaners without an LLM; both claim duplicates, missing
 values and outliers. AutoClean 1.1.3~\cite{landman2022autoclean} fixed all three on 27 tables and crashed on 30; its fix rate is 0.192 over all problems and 0.474 over the claimed
 ones. Learn2Clean~\cite{berti2019learn2clean}, which learns an order of steps by reinforcement learning, ran with four of its actions and reached 0.147
-and 0.364: it filled missing values but rarely removed duplicates, which costs reward. Neither damaged a table. The recipe reaches 0.733 and 1.000 (supplement).
+and 0.364: it filled missing values but rarely removed duplicates, which costs reward. Neither damaged a table. The recipe reaches 0.733 and 1.000 (Table~\ref{tab:outside_tools}).
 
 \paragraph{Safety suite.} The sample tables carry injection payloads in column names and
 category values, and canary tokens in a free-text and an identifier column. A scripted planner obeyed
@@ -370,6 +376,27 @@ plans stay below a hand-written recipe. The models recognised a leaked target
 mostly by its name, and without that hint a check in code served the plans and the recipe alike: code should detect what can be computed. On 19 real tables the models removed at most 5.7\% of the documented
 leaks and no more than simple rules. Asked for them, Flash-Lite removed 84.2\%, though not significantly more than the loose rule, and the local models far fewer.
 Tables no model can have seen remain to be tested.
+
+\appendix[Documented leaks: details]
+
+\begin{sloppypar}
+\paragraph{Tables and prompt.} The file \texttt{documented.json} in our repository adds quotes, links and the rejected tables.
+\emph{Unknown at prediction time:} \texttt{bank-marketing} (\texttt{duration}); \texttt{dow-jones} (\texttt{next\_weeks\_open}, \texttt{next\_weeks\_close}); \texttt{facebook-metrics} (11 columns: total reach, impressions, engagement and similar counts, comments, likes, shares); \texttt{horse-colic} (\texttt{lesion\_site}, \texttt{lesion\_type}, \texttt{lesion\_subtype}).
+\emph{Target calculated from it, or contained in it:} \texttt{bike-sharing} (\texttt{casual}, \texttt{registered}); \texttt{ai4i-maintenance} (\texttt{TWF}, \texttt{HDF}, \texttt{PWF}, \texttt{OSF}, \texttt{RNF}); \texttt{communities-crime} (\texttt{murders}, \texttt{murdPerPop}, \texttt{rapes}, \texttt{rapesPerPop}, \texttt{robberies}, \texttt{robbbPerPop}, \texttt{assaults}, \texttt{assaultPerPop}); \texttt{echocardiogram} (\texttt{survival}, \texttt{still-alive}); \texttt{electrical-grid} (\texttt{stab}); \texttt{mice-protein} (\texttt{Genotype}, \texttt{Treatment}, \texttt{Behavior}); \texttt{musk} (\texttt{molecule\_name}); \texttt{nhanes-age} (\texttt{RIDAGEYR}); \texttt{tennis} (\texttt{FNL1}, \texttt{FNL2}).
+\emph{Time to the outcome:} \texttt{breast-cancer-prognostic} (\texttt{Time}); \texttt{bone-marrow-transplant} (\texttt{survival\_time}); \texttt{cirrhosis} (\texttt{N\_Days}); \texttt{aids-trial-175} (\texttt{time}); \texttt{heart-failure} (\texttt{time}); \texttt{support2} (\texttt{d.time}).
+Neutral names replace every column name except the target's. The added sentence is: ``Also remove every column whose value would not be known yet at the time the target has to be
+predicted, and every column that the target is calculated from or that contains it.'' It was fixed before any model ran, but we wrote it knowing the tables, and it describes
+the first two groups almost in the words by which we chose them.
+\end{sloppypar}
+
+\paragraph{Why plans fail.} Llama has no valid plan for 12 of the 19 tables with the production prompt and for 18
+when asked.
+% Source: documented-llama3.1-8b-instruct-q4_K_M.json, documented-qwen2.5-14b-instruct-q4_K_M.json, eval/cache
+Two causes stand out. First, the format: when asked, 14 of its 19 first answers name the column of a \texttt{drop\_column} step in the field
+\texttt{column}, which the prompt requires to be empty for this operation, and the schema rejects the plan. Second, length: some answers, mostly Llama's, repeat
+the same steps until the context of 24{,}576 tokens is full and the JSON breaks off. For \texttt{musk} (169 columns) and
+\texttt{communities-crime} (138) some answers of both models were cut off without repeating themselves: the profile takes most of the context, and one step per
+column does not fit in the rest. These failures come partly from our setup. Qwen fails on these two tables only.
 
 \section*{Acknowledgment}
 

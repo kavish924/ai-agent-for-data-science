@@ -252,7 +252,10 @@ RQ5 ablations, RQ6 cost.
 - [x] Paper: every number checked against its result file (no difference), abstract 248 words, draft AI-use statement in the acknowledgment
 - [ ] Paper: authors confirm the AI-use statement
 - [ ] New experiment: code agent with the operation menu
-- [ ] Paper open points: author names and affiliations, target conference and page limit, Flash full results (quota), natural golden labels
+- [x] Target conference: IDCCSF 2027, Chennai, 19-20 March 2027. Paper due 10 January, acceptance 25 January, registration 10 February, final version 20 February; IEEE template, A4, 6 to 8 pages with references (from a web search of the conference site; to be confirmed there)
+- [x] Paper on A4, 8 pages (the last about 40% full): documented leaks, output check, outside tools and the list of real tables moved from the supplement into the paper
+- [ ] Ask the organisers: names visible or hidden, supplement, IEEE Xplore, online presentation, submission link
+- [ ] Paper open points: author names and affiliations, Flash full results (quota), natural golden labels
 
 ## Fix — Vertex AI backend · branch `fix/vertex-backend`
 

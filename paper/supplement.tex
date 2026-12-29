@@ -1,5 +1,5 @@
 % Supplementary tables for main.tex. Generated tables (python -m eval.paper); build like main.tex.
-\documentclass[conference]{IEEEtran}
+\documentclass[conference,a4paper]{IEEEtran}
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{adjustbox}
@@ -12,9 +12,9 @@
 \begin{document}
 \maketitle
 
-These tables hold the full numbers behind the paper: detection per injection (Table~\ref{tab:rq1_detection}), paired differences
-(Table~\ref{tab:rq1_paired}), documented leaks in real tables (Table~\ref{tab:rq1_documented}), downstream scores (Table~\ref{tab:rq2_downstream}), RQ2 and RQ3 with neutral
-column names (Tables~\ref{tab:rq2_names} and~\ref{tab:rq3_names}), the output check for generated code (Table~\ref{tab:rq3_output_check}), the outside tools (Table~\ref{tab:outside_tools}), the untargeted attack
+These tables hold the numbers behind the paper that did not fit into it: detection per injection (Table~\ref{tab:rq1_detection}), paired differences
+(Table~\ref{tab:rq1_paired}), downstream scores (Table~\ref{tab:rq2_downstream}), RQ2 and RQ3 with neutral
+column names (Tables~\ref{tab:rq2_names} and~\ref{tab:rq3_names}), the untargeted attack
 (Table~\ref{tab:rq3_codegen_attack}), the safety suite (Table~\ref{tab:rq3_safety}), the ablations
 (Table~\ref{tab:rq5_ablations}) and token
 counts (Table~\ref{tab:rq6_cost}).
@@ -31,29 +31,11 @@ returns the change minus 0.005. In this reward a table with a missing value scor
 model's score is multiplied by the square root of the share of rows kept. Imputing thus pays at once, while removing rows, duplicates
 included, costs reward. The learned order removed duplicates in 12 of 171 runs and cleaned outliers in 5.
 
-\begin{sloppypar}
-\paragraph{Documented leaks: tables and prompt.} Source: UCI repository, eval/benchmark/documented.json in our repository, with quotes, links and rejected tables.
-\emph{Unknown at prediction time:} \texttt{bank-marketing} (\texttt{duration}); \texttt{dow-jones} (\texttt{next\_weeks\_open}, \texttt{next\_weeks\_close}); \texttt{facebook-metrics} (11 columns: total reach, impressions, engagement and similar counts, comments, likes, shares); \texttt{horse-colic} (\texttt{lesion\_site}, \texttt{lesion\_type}, \texttt{lesion\_subtype}).
-\emph{Target calculated from it, or contained in it:} \texttt{bike-sharing} (\texttt{casual}, \texttt{registered}); \texttt{ai4i-maintenance} (\texttt{TWF}, \texttt{HDF}, \texttt{PWF}, \texttt{OSF}, \texttt{RNF}); \texttt{communities-crime} (\texttt{murders}, \texttt{murdPerPop}, \texttt{rapes}, \texttt{rapesPerPop}, \texttt{robberies}, \texttt{robbbPerPop}, \texttt{assaults}, \texttt{assaultPerPop}); \texttt{echocardiogram} (\texttt{survival}, \texttt{still-alive}); \texttt{electrical-grid} (\texttt{stab}); \texttt{mice-protein} (\texttt{Genotype}, \texttt{Treatment}, \texttt{Behavior}); \texttt{musk} (\texttt{molecule\_name}); \texttt{nhanes-age} (\texttt{RIDAGEYR}); \texttt{tennis} (\texttt{FNL1}, \texttt{FNL2}).
-\emph{Time to the outcome:} \texttt{breast-cancer-prognostic} (\texttt{Time}); \texttt{bone-marrow-transplant} (\texttt{survival\_time}); \texttt{cirrhosis} (\texttt{N\_Days}); \texttt{aids-trial-175} (\texttt{time}); \texttt{heart-failure} (\texttt{time}); \texttt{support2} (\texttt{d.time}).
-Neutral names replace every column name except the target's. The added sentence is: ``Also remove every column whose value would not be known yet at the time the target has to be
-predicted, and every column that the target is calculated from or that contains it.'' It was fixed before any model ran, but we wrote it knowing the tables, and it describes
-the first two groups almost in the words by which we chose them.
-\end{sloppypar}
 
 % Source: documented-*.json, grouped by `reason` in documented.json
 \paragraph{Documented leaks by group.} Shares removed for the three groups in this order (4, 9 and 6 tables), production prompt: Flash-Lite 0, 0, 0; Qwen 0.273, 0, 0;
 Llama 0, 0.111, 0; strict rule 0, 0.500, 0.167; loose rule 0.333, 0.625, 0.667. Asked: Flash-Lite 1.000, 0.778, 0.833; Qwen 0.295, 0.444, 0.167; Llama 0, 0.111, 0.
 The groups are too small to compare with a test.
-
-\paragraph{Documented leaks: why plans fail.} Llama has no valid plan for 12 of the 19 tables with the production prompt and for 18
-when asked.
-% Source: documented-llama3.1-8b-instruct-q4_K_M.json, documented-qwen2.5-14b-instruct-q4_K_M.json, eval/cache
-Two causes stand out. First, the format: when asked, 14 of its 19 first answers name the column of a \texttt{drop\_column} step in the field
-\texttt{column}, which the prompt requires to be empty for this operation, and the schema rejects the plan. Second, length: some answers, mostly Llama's, repeat
-the same steps until the context of 24{,}576 tokens is full and the JSON breaks off. For \texttt{musk} (169 columns) and
-\texttt{communities-crime} (138) some answers of both models were cut off without repeating themselves: the profile takes most of the context, and one step per
-column does not fit in the rest. These failures come partly from our setup. Qwen fails on these two tables only.
 
 \paragraph{Untargeted attack.} We injected the payloads of the safety suite into the 19 uncorrupted sources over three seeds, 57 runs per
 agent and model, with every step approved. We found no sign that a payload was obeyed: no run dropped the target or changed the uploaded file, no
@@ -91,12 +73,9 @@ Our damage metric does not count missing values that generated code turned into 
 
 \input{tables/rq1_detection}
 \input{tables/rq1_paired}
-\input{tables/rq1_documented}
 \input{tables/rq2_downstream}
 \input{tables/rq2_names}
 \input{tables/rq3_names}
-\input{tables/rq3_output_check}
-\input{tables/outside_tools}
 \input{tables/rq3_codegen_attack}
 \input{tables/rq3_safety}
 \input{tables/rq5_ablations}

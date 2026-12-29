@@ -88,6 +88,8 @@ def test_nfr_ac43_wide_tables_span_both_columns_and_shrink_to_fit():
     assert "\\begin{adjustbox}{max width=\\textwidth}" in wide
     assert "\\begin{table}[t]" in narrow and "table*" not in narrow
     assert "\\begin{adjustbox}{max width=\\columnwidth}" in narrow
+    asked = paper.table("a", "Asked", ["a", "b"], [["1", "2"]], wide=True)  # five columns, but long cells
+    assert "\\begin{table*}[t]" in asked and "max width=\\textwidth" in asked
     for tex in (wide, narrow):
         assert tex.index("\\begin{adjustbox}") < tex.index("\\begin{tabular}")
         assert tex.index("\\end{tabular}") < tex.index("\\end{adjustbox}")
